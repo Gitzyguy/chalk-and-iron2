@@ -193,11 +193,51 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .right{text-align:right}
 .mt{margin-top:10px}
 .small{font-size:12px;color:var(--dim)}
+/* ---------- 3.9.0 design system: if it can be tapped, it looks tappable ---------- */
+:root{--red-dim:rgba(192,84,74,.16);--green-dim:rgba(95,156,112,.16);--accent-line:rgba(210,85,26,.6)}
+button:active{transform:scale(.97)}
+.btn{border-color:#4a4b53}
+.link{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent-line);padding:6px 0}
+.chipbtn{border-color:var(--accent-line);color:#f08a55;background:rgba(210,85,26,.10);padding:5px 11px}
+.chipbtn:after{content:" \25BE"}
+.exname{text-decoration:underline dotted var(--accent-line);text-underline-offset:6px}
+.list button.it{position:relative;padding-right:24px}
+.list button.it:after{content:"\203A";position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--rust);font-size:24px;font-weight:700}
+.list button.it:active{background:var(--panel2)}
+.edrow .nm{border-color:var(--accent-line)}
+.edrow .nm:after{content:" \203A";color:var(--rust);font-weight:700}
+.info{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--accent-line);background:none;color:#f08a55;font:italic 700 13px Georgia,serif;margin-left:6px;vertical-align:middle;padding:0;flex-shrink:0}
+h3 .info{margin-left:8px;transform:translateY(-1px)}
+.ib{border:1px solid #4a4b53;border-radius:8px;min-width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.infobody{line-height:1.6;font-size:15px;color:var(--text)}.infobody p{margin:0 0 10px}
+.hs.miss{border-color:var(--red);background:var(--red-dim);color:#e08a80}.hs.miss b{color:#ff8a7e}
+.hs.hit{border-color:var(--green);background:var(--green-dim)}.hs.hit b{color:#8fd4a2}
+.fold{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:2px 0;text-align:left}
+.fold .grow{flex:1;min-width:0}.fold .chev{color:var(--rust);font-size:18px;font-weight:800;border:1px solid var(--accent-line);border-radius:8px;padding:2px 9px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.tile{background:var(--panel2);border-radius:10px;padding:9px 6px;text-align:center;min-width:0}
+.tile .v{font-family:var(--mono);font-size:21px;font-weight:700}.tile .k{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.tile .s2{font-size:11px;color:var(--dim);margin-top:2px}
+body.resting #app{padding-bottom:calc(240px + var(--safe-b))}
+body.resting .backcur{bottom:calc(196px + var(--safe-b))}
+body.resting .toast{bottom:calc(236px + var(--safe-b))}
+#rest .in{flex-direction:column;align-items:stretch;gap:6px;padding:10px 12px 12px}
+#rest .rtop{display:flex;align-items:center;gap:10px}
+#rest .rlbl{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#f08a55}
+#rest .time{font-size:34px;flex:1;text-align:right;line-height:1}
+#rest .rx{width:30px;height:30px;font-size:14px;flex-shrink:0}
+#rest .rnext{font-size:15px;font-weight:600;color:var(--text);line-height:1.3}
+#rest .rnext b{font-family:var(--mono)}
+#rest .rbtns{display:flex;align-items:center;gap:6px}
+#rest .rbtns .eff{flex:1}
+#rest.done .in{border-color:var(--green);background:#1c2a21}#rest.done .rlbl{color:#8fd4a2}#rest.done .eff,#rest.done [data-act=restAdd],#rest.done .bar{display:none}
+#rest.pulse .in{animation:rpulse .8s ease 3}
+@keyframes rpulse{50%{box-shadow:0 0 0 7px rgba(210,85,26,.35)}}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<div id="rest"><div class="in"><div class="bar" id="restBar"></div><div class="time" id="restTime">0:00</div><div class="eff" id="restEff"><button data-eff="easy">Easy</button><button data-eff="hard">Hard</button><button data-eff="fail">Fail</button></div><button class="btn sm" data-act="restAdd">+30</button><button class="btn sm" data-act="restSkip">Skip</button></div></div>
+<div id="rest"><div class="in"><div class="bar" id="restBar"></div><div class="rtop"><div class="rlbl" id="restLbl">Next set in</div><div class="time" id="restTime">0:00</div><button class="x rx" data-act="restSkip" aria-label="Close the rest timer">✕</button></div><div class="rnext" id="restNext"></div><div class="rbtns"><div class="eff" id="restEff"><button data-eff="easy">Easy</button><button data-eff="hard">Hard</button><button data-eff="fail">Fail</button></div><button class="btn sm" data-act="restAdd">+30</button><button class="btn sm" data-act="restSkip">Skip</button></div></div></div>
 <nav><div class="in" id="nav"></div></nav>
 <div class="toast" id="toast"></div>
 <script>
@@ -205,7 +245,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.8.2';
+const APP_VERSION = '3.9.0';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
@@ -328,6 +368,7 @@ function normalize(st) {
   if (!out.settings.mig371) { if (out.settings.mig37 && out.settings.rest.acc.easy === 60) out.settings.rest.acc.easy = 45; out.settings.mig371 = 1; }
   const bd = st && st.body && !Array.isArray(st.body) ? st.body : {};
   out.body = Object.assign(defaultBody(), bd);
+  out.body.profile = Object.assign(defaultBody().profile, bd.profile && typeof bd.profile === 'object' ? bd.profile : {});   // 3.9.0: stats for the starting estimate
   ['weights', 'waist', 'intake', 'phases'].forEach(k => { if (!Array.isArray(out.body[k])) out.body[k] = []; });
   out.body.targets = Object.assign(defaultBody().targets, bd.targets || {});
   out.body.goal = Object.assign(defaultBody().goal, bd.goal || {});
@@ -915,8 +956,30 @@ function startRest(kind, set, tier, ov) {
   rest.start = Date.now();
   const sec = restSecs(kind, rest.tier, rest.ov); if (!sec) { stopRest(); return; }   // 0 = timer off
   rest.total = sec; rest.end = rest.start + sec * 1000;
-  $('#rest').classList.add('show'); drawEff();
+  restShow(); drawEff();
   clearInterval(rest.h); rest.h = setInterval(tickRest, 250); tickRest();
+}
+/* The banner says what comes next: exercise, set, weight and reps. */
+function restNextHtml() {
+  const n = currentSet();
+  if (!n) return 'Last set done. Finish the workout when you are ready.';
+  const e = L.ex[n.ei], s = e.sets[n.si], w = s.w != null ? s.w : s.tw;
+  const reps = s.amrap ? s.tr + '+' : (s.trMin && s.trMin !== s.tr ? s.trMin + '-' + s.tr : s.tr);
+  return `Next: ${esc(exShort(e))} · set ${esc(s.lbl)} · <b>${w ? fmtW(w) + ' lb' : 'BW'} × ${reps}</b>`;
+}
+function restShow() {
+  $('#rest').classList.add('show'); $('#rest').classList.remove('done'); document.body.classList.add('resting');
+  $('#restLbl').textContent = 'Next set in'; $('#restNext').innerHTML = restNextHtml();
+}
+/* Rest ended while the app was in the background: stay up in green until the next set is checked or closed. */
+function restShowDone() {
+  $('#rest').classList.add('show', 'done'); document.body.classList.add('resting');
+  $('#restLbl').textContent = 'Rest done: go'; $('#restTime').textContent = '0:00'; $('#restNext').innerHTML = restNextHtml();
+}
+function restPulse() {
+  const r = $('#rest'); r.classList.remove('pulse'); void r.offsetWidth; r.classList.add('pulse');
+  const n = currentSet(), row = n && document.querySelector(`[data-row="${n.ei}-${n.si}"]`);
+  if (row && tab === 'today') row.scrollIntoView({block:'center', behavior:'smooth'});
 }
 function drawEff() {
   const box = $('#restEff'); box.classList.toggle('hide', !rest.tier);
@@ -934,13 +997,13 @@ function setEffort(tier) {
   drawEff(); tickRest();
 }
 document.getElementById('restEff').addEventListener('click', e => { const b = e.target.closest('[data-eff]'); if (b) setEffort(b.dataset.eff); });
-function stopRest() { clearInterval(rest.h); rest.end = 0; $('#rest').classList.remove('show'); }
+function stopRest() { clearInterval(rest.h); rest.end = 0; $('#rest').classList.remove('show', 'done', 'pulse'); document.body.classList.remove('resting'); }
 function tickRest() {
   if (!rest.end) return;
   const left = Math.max(0, Math.ceil((rest.end - Date.now()) / 1000));
   $('#restTime').textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
   $('#restBar').style.width = (100 * left / rest.total) + '%';
-  if (left <= 0) { stopRest(); if (document.visibilityState === 'hidden') { rest.missed = true; notifyRest(); if (navigator.vibrate) navigator.vibrate([400, 150, 400]); } else restDone(); }
+  if (left <= 0) { stopRest(); if (document.visibilityState === 'hidden') { rest.missed = true; restShowDone(); notifyRest(); if (navigator.vibrate) navigator.vibrate([400, 150, 400]); } else restDone(); }
 }
 /* Rest is over while another app is on screen. Android may freeze the page first, so this can be late. */
 async function notifyRest() {
@@ -1038,6 +1101,26 @@ function downloadJson(obj, name) {
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 
+/* ---------- info buttons (3.9.0): explanations live behind a small i instead of paragraphs ---------- */
+const INFO = {
+  weighin: ['Weigh-in tips', '<p>Weigh in each morning after the bathroom, before eating, so days compare fairly.</p><p>Body fat from your scale is optional. It powers the abs estimate.</p><p>Import file reads a Cronometer or Arboleaf export (CSV or Excel) and shows a preview before adding anything.</p>'],
+  chart: ['Reading the chart', '<p>Dots are scale readings; the orange line is your trend, which smooths out water swings.</p><p>Shading shows each phase. The green band is your abs weight range.</p>'],
+  start: ['Starting estimate', '<p>Until about 2 weeks of weigh-ins show your real maintenance, the app estimates it from your stats with the Mifflin-St Jeor formula:</p><p>10 × weight (kg) + 6.25 × height (cm) minus 5 × age, plus 5 for men or minus 161 for women. That is your resting burn.</p><p>It is multiplied by an activity factor from your training days per week: 0 days 1.2, 1 to 2 days 1.375, 3 to 5 days 1.55, 6 to 7 days 1.725.</p><p>Formulas can be off by 10% either way, so the real number from your weigh-ins replaces it.</p>'],
+  plates: ['Plates you own', '<p>Enter the total count of each plate (pairs = count ÷ 2). The plate math only uses plates you own.</p><p>Deadlifts and rows load as much bumper weight as possible, then steel.</p>'],
+  pin: ['Pulley pin plates', '<p>Iron plates that fit on the pulley\'s loading pin, counted as single plates, not pairs. Set a size to 0 if it does not fit.</p><p>The weight you log is always the total. Change one exercise with the bar button on its card.</p>'],
+  rest: ['Rest timer', '<p>After each set, tap Easy, Hard or Fail on the timer and the rest changes to match. An AMRAP set short of its target starts on Fail.</p><p>Set a time to 0 to turn that timer off.</p><p>If you leave the app, the banner shows the time left when you come back, and turns green when rest is done.</p>'],
+  data: ['Your data', '<p>Everything is stored on this phone only. Keep a backup file somewhere safe; Google Drive works.</p><p>Clearing Chrome\'s <b>Cookies and site data</b> deletes everything here. When clearing Chrome, tick only <b>Cached images and files</b>.</p>'],
+  tm: ['Training maxes', '<p>Weights for the main lifts come from these. After each cycle the app suggests raising them if you hit your AMRAP reps.</p><p>Programs without training maxes use your last session instead. To change one, tap the exercise below and set <b>Next workout weight</b>, or type the weight in set 1 on the Workout screen.</p>'],
+  last: ['Your last session', '<p>The sets you did last time at this exercise.</p><p><b style="color:#ff8a7e">Red</b>: fewer reps than the target. <b style="color:#8fd4a2">Green</b>: an AMRAP set that beat its target. <b style="color:var(--gold)">Gold</b>: an AMRAP set that hit it.</p>'],
+  bar: ['Bar and plates', '<p>Plates and suggested weights use this bar, rounded to weights you can actually load.</p><p>Default bar weights and pulley pin plates are in Settings.</p>']
+};
+const infoDyn = {};   // explanations built while drawing a screen (calories, abs)
+const info = k => `<button class="info" data-act="info" data-k="${k}" aria-label="What is this?">i</button>`;
+function infoSheet(k) {
+  const x = INFO[k] || infoDyn[k]; if (!x) return;
+  sheet(`<div class="hd"><h2>${esc(x[0])}</h2><button class="x" data-act="close">✕</button></div><div class="infobody">${x[1]}</div>`);
+}
+
 /* ---------- views: today ---------- */
 function viewToday() {
   const p = prog(), ps = pos();
@@ -1127,7 +1210,7 @@ function exerciseCard(e, ei, p, nx) {
   else if (e.reset) h += `<span class="tag gold">Reset</span>`;
   h += `</div>`;
   const rg = rigOf(ex, e);
-  const barBtn = ex.equip === 'bodyweight' && ex.bar == null && e.bar == null ? '' : `<button class="chipbtn" data-act="pickBar" data-ex="${esc(e.ex)}" data-ei="${ei}">${rg ? (rg.mode === 'pin' ? (rg.m === 2 ? 'Pulley pin, per side' : 'Pulley pin, single') : 'Bar ' + fmtW(rg.base) + ' lb') : 'No plates'}${e.bar != null ? ' (today)' : ''}</button>`;
+  const barBtn = ex.equip === 'bodyweight' && ex.bar == null && e.bar == null ? '' : `<button class="chipbtn" data-act="pickBar" data-ex="${esc(e.ex)}" data-ei="${ei}">${rg ? (rg.mode === 'pin' ? (rg.m === 2 ? 'Pulley pin, per side' : 'Pulley pin, single') : 'Bar: ' + fmtW(rg.base) + ' lb') : 'No plates'}${e.bar != null ? ' (today)' : ''}</button>`;
   const tmLink = () => { const tm = p.tm[e.ex]; return `<button class="link" data-act="editTm" data-ex="${esc(e.ex)}">${tm ? 'Training max ' + fmtW(tm) + ' lb · change' : 'Set training max'}</button>`; };
   if (e.kind === 'main' || e.kind === '531') {
     h += `<div class="meta">${tmLink()}${barBtn}${lastLine(e.ex)}</div>`;
@@ -1156,11 +1239,12 @@ function exerciseCard(e, ei, p, nx) {
   h += `<div class="exfoot"><button class="btn sm" data-act="addSet" data-ei="${ei}">+ Set</button><button class="btn sm" data-act="delSet" data-ei="${ei}">− Set</button><button class="btn sm" data-act="exOpts" data-ei="${ei}">Options</button>${e.kind !== 'main' ? `<button class="btn sm ghost" data-act="swapToday" data-ei="${ei}" style="margin-left:auto">Swap</button><button class="btn sm ghost" data-act="removeExToday" data-ei="${ei}">Remove</button>` : ''}</div></div>`;
   return h;
 }
-const setChips = (sets, opts) => sets.map(s => `<span class="hs ${s.amrap ? 'a' : ''}">${s.w ? `<b>${fmtW(s.w)}</b>×${s.r}` : `<b>${s.r}</b> reps`}${s.amrap ? '+' : ''}</span>`).join('');
+const setCls = s => !s.warm && s.t && s.r != null && s.r < s.t ? 'miss' : (s.amrap && s.t && s.r > s.t ? 'hit' : (s.amrap ? 'a' : ''));
+const setChips = (sets, opts) => sets.map(s => `<span class="hs ${setCls(s)}">${s.w ? `<b>${fmtW(s.w)}</b>×${s.r}` : `<b>${s.r}</b> reps`}${s.amrap ? '+' : ''}${setCls(s) === 'miss' ? ' ✕' : ''}</span>`).join('');
 function lastLine(exId) {
   const l = lastPerformance(exId);
   if (!l) return '';
-  return `<div class="hist-sets"><span style="font-size:13px">Last (${esc(fmtShort(l.session.date))}):</span> ${setChips(l.sets)}</div>`;
+  return `<div class="hist-sets"><span style="font-size:13px">Last (${esc(fmtShort(l.session.date))})${info('last')}:</span> ${setChips(l.sets)}</div>`;
 }
 function backupBanner() {
   const st = S.settings, n = S.dirtySinceBackup || 0;
@@ -1180,7 +1264,7 @@ function viewHistory() {
       const sets = s.ex.reduce((n, e) => n + e.sets.filter(x => !x.warm).length, 0);
       const f = s.ex[0], top = f ? f.sets.filter(x => !x.warm).reduce((a, x) => (x.w || 0) > (a ? a.w || 0 : -1) ? x : a, null) : null;
       const topTxt = top && top.w ? `<div class="s"><span style="color:var(--text)">${esc(exName(f.ex))}</span> <span class="hl">${fmtW(top.w)}×${top.r}${top.amrap ? '+' : ''}</span></div>` : '';
-      h += `<button class="it" data-act="openSession" data-id="${esc(s.id)}"><div class="grow"><div class="t">${esc(s.day)}</div>${topTxt}<div class="s">${esc(fmtShort(s.date))} · ${esc(s.program)} · ${sets} sets${s.dur ? ' · ' + s.dur + ' min' : ''}</div></div><span class="sub">›</span></button>`;
+      h += `<button class="it" data-act="openSession" data-id="${esc(s.id)}"><div class="grow"><div class="t">${esc(s.day)}</div>${topTxt}<div class="s">${esc(fmtShort(s.date))} · ${esc(s.program)} · ${sets} sets${s.dur ? ' · ' + s.dur + ' min' : ''}</div></div></button>`;
     });
     h += `</div>`;
     if (S.sessions.length > histLimit) h += `<button class="btn block" data-act="more">Show more</button>`;
@@ -1203,7 +1287,7 @@ function exerciseListHtml() {
   const list = Object.values(S.exercises).filter(e => !q || e.name.toLowerCase().includes(q))
     .sort((a, b) => ((st[b.id] || {}).last || 0) - ((st[a.id] || {}).last || 0) || a.name.localeCompare(b.name));
   if (!list.length) return `<div class="empty">No exercises match.</div>`;
-  return list.map(e => { const x = st[e.id] || {n:0}; return `<button class="it" data-act="openEx" data-ex="${esc(e.id)}"><div class="grow"><div class="t">${esc(e.name)}</div><div class="s">${EQUIP[e.equip] || ''} · ${x.n} session${x.n === 1 ? '' : 's'}${x.last ? ' · last ' + esc(fmtShort(x.last)) : ''}</div></div><span class="sub">›</span></button>`; }).join('');
+  return list.map(e => { const x = st[e.id] || {n:0}; return `<button class="it" data-act="openEx" data-ex="${esc(e.id)}"><div class="grow"><div class="t">${esc(e.name)}</div><div class="s">${EQUIP[e.equip] || ''} · ${x.n} session${x.n === 1 ? '' : 's'}${x.last ? ' · last ' + esc(fmtShort(x.last)) : ''}</div></div></button>`; }).join('');
 }
 
 /* ---------- views: program ---------- */
@@ -1224,14 +1308,14 @@ function viewProgram() {
 
   const mains = tmLifts(p);
   if (mains.length) {
-    h += `<h3>Training maxes</h3><div class="card"><div class="small" style="margin-bottom:10px">Weights for the main lifts come from these. After each cycle the app suggests raising them if you hit your AMRAP reps.</div>`;
+    h += `<h3>Training maxes${info('tm')}</h3><div class="card">`;
     mains.forEach(m => {
       h += `<div class="grid2"><div class="field"><label>${esc(exName(m))} TM</label><input type="number" inputmode="decimal" step="any" data-in="tm" data-ex="${esc(m)}" value="${p.tm[m] != null ? fmtW(p.tm[m]) : ''}"></div>
         <div class="field"><label>+ per cycle</label><input type="number" inputmode="decimal" step="any" data-in="tmInc" data-ex="${esc(m)}" value="${p.tmInc[m] != null ? p.tmInc[m] : 5}"></div></div>`;
     });
     h += `</div>`;
   }
-  if (!mains.length) h += `<div class="small" style="margin:6px 2px 0">This program has no training maxes: weights come from your last session. To change one, tap the exercise below and set <b>Next workout weight</b>, or type the weight in set 1 on the Workout screen.</div>`;
+  if (!mains.length) h += `<div class="small" style="margin:6px 2px 0">Weights come from your last session ${info('tm')}</div>`;
   h += `<h3>Days</h3>`;
   p.days.forEach((d, di) => {
     h += `<div class="card daycard"><div class="hdr"><input class="dayin" data-in="dayName" data-di="${di}" value="${esc(d.name)}">
@@ -1259,25 +1343,24 @@ function viewSettings() {
   let h = topbar(`<span class="pill">v${APP_VERSION}</span>`);
   h += `<div class="grid2" style="margin-bottom:4px"><button class="btn" data-act="help">Help &amp; guide</button><button class="btn" data-act="checkUpdate">Check for updates</button></div>
     <div class="small" id="updInfo" style="text-align:center;margin-top:6px">You are on version ${APP_VERSION}.</div>`;
-  h += `<h3>Your data</h3><div class="card"><div class="sub">${S.sessions.length} workouts · ${Object.keys(S.exercises).length} exercises · last backup ${st.lastBackup ? esc(fmtDate(st.lastBackup)) : 'never'}</div>
+  h += `<h3>Your data${info('data')}</h3><div class="card"><div class="sub">${S.sessions.length} workouts · ${Object.keys(S.exercises).length} exercises · last backup ${st.lastBackup ? esc(fmtDate(st.lastBackup)) : 'never'}</div>
     <div class="grid2 mt"><button class="btn primary" data-act="backup">Back up now</button><button class="btn" data-act="restorePick">Restore</button></div>
-    <div class="small mt" id="persistInfo">Data is stored on this phone only. Keep a backup file somewhere safe (Google Drive works).</div>
-    <div class="small mt">Clearing Chrome's <b>Cookies and site data</b> deletes everything here. When clearing Chrome, tick only <b>Cached images and files</b>.</div>
+    <div class="small mt" id="persistInfo">Stored on this phone only.</div>
     ${swRow('askBackup', 'Ask to back up after each workout', 'Opens a Back up now prompt when you finish a workout.')}</div>`;
-  h += `<h3>Plates you own</h3><div class="card"><div class="small" style="margin-bottom:8px">Total count of each plate (pairs = count ÷ 2). Deadlifts and rows load as much bumper weight as possible, then steel.</div>`;
+  h += `<h3>Plates you own${info('plates')}</h3><div class="card">`;
   for (const kind of ['bumper', 'iron']) {
-    h += `<div class="between" style="margin:6px 0"><b>${kind === 'bumper' ? 'Bumper' : 'Iron'}</b><button class="link" data-act="addPlate" data-k="${kind}">+ size</button></div><div class="plategrid">`;
+    h += `<div class="between" style="margin:6px 0"><b>${kind === 'bumper' ? 'Bumper' : 'Iron'}</b><button class="btn sm" data-act="addPlate" data-k="${kind}">+ Size</button></div><div class="plategrid">`;
     Object.keys(st.plates[kind]).sort((a, b) => b - a).forEach(w => {
       h += `<div class="field"><label>${fmtW(+w)} lb</label><input class="num" type="number" inputmode="numeric" data-in="plate" data-k="${kind}" data-w="${w}" value="${st.plates[kind][w]}"></div>`;
     });
     h += `</div>`;
   }
-  h += `</div><h3>Pulley pin plates</h3><div class="card"><div class="small" style="margin-bottom:8px">Iron plates that fit on the pulley's loading pin (single plates, not pairs). Set a size to 0 if it does not fit. The weight you log is always the total.</div>
+  h += `</div><h3>Pulley pin plates${info('pin')}</h3><div class="card">
     <div class="toggle"><div><b>Load the pin</b><div class="small">Change one exercise with the pin button on its card.</div></div><select data-in="pinSides" class="num" style="width:110px"><option value="2" ${st.pinSides !== 1 ? 'selected' : ''}>Per side</option><option value="1" ${st.pinSides === 1 ? 'selected' : ''}>Single</option></select></div><div class="plategrid">`;
   Object.keys(st.pin).sort((a, b) => b - a).forEach(w => { h += `<div class="field"><label>${fmtW(+w)} lb</label><input class="num" type="number" inputmode="numeric" data-in="pinPlate" data-w="${w}" value="${st.pin[w]}"></div>`; });
-  h += `</div><h3>Bars</h3><div class="card grid3">${['barbell', 'hex', 'ez'].map(k => `<div class="field"><label>${EQUIP[k]}</label><input class="num" type="number" inputmode="decimal" data-in="bar" data-k="${k}" value="${st.bars[k]}"></div>`).join('')}</div>`;
+  h += `</div><h3>Default bars${info('bar')}</h3><div class="card grid3">${['barbell', 'hex', 'ez'].map(k => `<div class="field"><label>${EQUIP[k]}</label><input class="num" type="number" inputmode="decimal" data-in="bar" data-k="${k}" value="${st.bars[k]}"></div>`).join('')}</div>`;
   const rs = st.rest, rin = (k, t) => `<input class="num" type="number" inputmode="numeric" data-in="rest" data-k="${k}" data-t="${t}" value="${rs[k][t]}">`;
-  h += `<h3>Rest timer (seconds)</h3><div class="card"><div class="small" style="margin-bottom:8px">After each set, tap Easy, Hard or Fail on the timer bar and the rest changes to match. An AMRAP set short of its target starts on Fail. Set a time to 0 to turn that timer off.</div>
+  h += `<h3>Rest timer (seconds)${info('rest')}</h3><div class="card">
     <div class="edhead" style="grid-template-columns:1fr 62px 62px 62px"><span></span><span>Easy</span><span>Hard</span><span>Fail</span></div>
     <div class="edrow" style="grid-template-columns:1fr 62px 62px 62px"><b>Main lifts</b>${rin('main', 'easy')}${rin('main', 'hard')}${rin('main', 'fail')}</div>
     <div class="edrow" style="grid-template-columns:1fr 62px 62px 62px"><b>Accessories</b>${rin('acc', 'easy')}${rin('acc', 'hard')}${rin('acc', 'fail')}</div>
@@ -1483,10 +1566,10 @@ function barSheet(exId, ei) {
   sheet(`<div class="hd"><h2>${esc(ex.name)}</h2><button class="x" data-act="close">✕</button></div>
     <p class="sub"><b style="color:var(--text)">Today: ${name(rigOf(ex, e))}</b>${e && e.bar != null ? ' (changed for today)' : ''} · Always: ${name(rigOf(ex))}</p>
     ${e ? `<div class="seg" id="bsScope"><button data-sc="today" class="on">This workout only</button><button data-sc="always">Always for this exercise</button></div>` : ''}
+    <div class="row" style="margin-bottom:12px"><div class="field" style="flex:1;margin:0"><label>Bar weight (lb)</label><input id="barC" class="num" type="number" inputmode="decimal" step="any" placeholder="e.g. 35"></div><button class="btn primary" id="barCGo" style="align-self:flex-end">Use</button></div>
     <div class="card list">${opts.map(([n, w]) => `<button class="it" data-bar="${w}"><div class="grow"><div class="t">${esc(n)}</div>${+w ? `<div class="s">${fmtW(w)} lb</div>` : ''}</div></button>`).join('')}</div>
-    <div class="row"><div class="field" style="flex:1;margin:0"><label>Other bar weight (lb)</label><input id="barC" class="num" type="number" inputmode="decimal" step="any" placeholder="e.g. 35"></div><button class="btn" id="barCGo" style="align-self:flex-end">Use</button></div>
     ${ex.bar != null || (e && e.bar != null) ? '<button class="btn ghost block mt" data-bar="default">Back to the default</button>' : ''}
-    <div class="small mt">Plates and suggested weights use this, rounded to weights you can actually load. Bar weights and pulley pin plates are in Settings.</div>`, bg => {
+    <div class="small mt">How this works ${info('bar')}</div>`, bg => {
     const apply = v => {
       if (v === 'default') { delete ex.bar; if (L) L.ex.forEach(x => { if (x.ex === exId) delete x.bar; }); }
       else if (scope === 'today' && e) L.ex.forEach(x => { if (x.ex === exId) x.bar = v; });
@@ -1604,7 +1687,7 @@ const PHASES = {
 const CUT_PACE = {0.005:'Gentle (0.5% a week)', 0.0075:'Standard (0.75% a week)', 0.01:'Fast (1% a week)'};
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 function defaultBody() {
-  return {weights:[], waist:[], intake:[], phases:[], targets:{train:2300, rest:2000, days:[1, 2, 4, 5]}, goal:{bfLow:12, bfHigh:15}, bfManual:null};
+  return {weights:[], waist:[], intake:[], phases:[], targets:{train:2300, rest:2000, days:[1, 2, 4, 5]}, goal:{bfLow:12, bfHigh:15}, bfManual:null, profile:{sex:null, age:null, heightIn:null}};
 }
 const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const dnum = s => Math.floor(Date.parse(s + 'T12:00:00Z') / DAY);   // day number for a YYYY-MM-DD string
@@ -1866,7 +1949,7 @@ function eatView() {
   if (q) {
     const places = EAT.restaurants.filter(r => r.name.toLowerCase().includes(q));
     const items = EAT.items.filter(x => (x.item + ' ' + x.restaurant + ' ' + x.type).toLowerCase().includes(q)).sort(sortFn).slice(0, 40);
-    if (places.length) h += `<div class="card list">${places.map(r => `<button class="it" data-eat="rest" data-v="${esc(r.name)}"><div class="grow"><div class="t">${esc(r.name)}</div><div class="s">${esc(r.type)}</div></div>›</button>`).join('')}</div>`;
+    if (places.length) h += `<div class="card list">${places.map(r => `<button class="it" data-eat="rest" data-v="${esc(r.name)}"><div class="grow"><div class="t">${esc(r.name)}</div><div class="s">${esc(r.type)}</div></div></button>`).join('')}</div>`;
     h += sortChips + (items.length ? `<div class="eatList">${items.map(x => eatRow(x, n++, {rest:true})).join('')}</div>` : '<div class="empty">Nothing matches. Try a restaurant name or a food like chicken.</div>');
     return h;
   }
@@ -1887,7 +1970,7 @@ function eatView() {
   const places = EAT.restaurants.filter(r => inKind(r.name)).sort((a, b) => a.name.localeCompare(b.name));
   h += `<h3>Places</h3><div class="card list">${places.map(r => {
     const its = EAT.items.filter(x => x.restaurant === r.name), best = its.slice().sort((a, b) => eatRatio(b) - eatRatio(a))[0];
-    return `<button class="it" data-eat="rest" data-v="${esc(r.name)}"><div class="grow"><div class="t">${esc(r.name)}</div><div class="s">${its.length} items${best ? ' · best: ' + esc(best.item) : ''}</div></div>›</button>`;
+    return `<button class="it" data-eat="rest" data-v="${esc(r.name)}"><div class="grow"><div class="t">${esc(r.name)}</div><div class="s">${its.length} items${best ? ' · best: ' + esc(best.item) : ''}</div></div></button>`;
   }).join('')}</div>`;
   return h;
 }
@@ -1936,20 +2019,77 @@ function eatOpen() {
   loadEatOut().then(d => d ? open() : toast('Could not load the guide. Connect to the internet once, then try again.', 3500));
 }
 
+/* Weigh-in card fold (3.9.0): open until today is logged, then folded; a tap always toggles it. */
+let wiOpen = null, wiDay = null;
+function wiIsOpen() {
+  const today = todayStr();
+  if (wiDay !== today) { wiDay = today; wiOpen = null; }
+  return wiOpen != null ? wiOpen : !S.body.weights.some(w => w.d === today);
+}
+/* Starting estimate (3.9.0): Mifflin-St Jeor resting burn times an activity factor from training days. */
+const ACT_FACTOR = n => n === 0 ? 1.2 : n <= 2 ? 1.375 : n <= 5 ? 1.55 : 1.725;
+function startEstimate(bw) {
+  const p = S.body.profile;
+  if (!p || !p.sex || !p.age || !p.heightIn || !bw) return null;
+  const bmr = 10 * bw * 0.45359237 + 6.25 * p.heightIn * 2.54 - 5 * p.age + (p.sex === 'm' ? 5 : -161);
+  const n = S.body.targets.days.length, f = ACT_FACTOR(n);
+  return {bmr:Math.round(bmr), kcal:r25(bmr * f), f, n};
+}
+function startTargets(est, bw) { return phaseCalories(currentPhase() || {type:'maintain'}, est.kcal, bw); }
+function startUseTargets() {
+  const tr = bodyTrend(), last = tr[tr.length - 1], est = last && startEstimate(last.t);
+  if (!est) return;
+  const c = startTargets(est, last.t);
+  if (!confirm(`Set your daily targets to ${c.train} kcal on training days and ${c.rest} on rest days?`)) return;
+  S.body.targets.train = c.train; S.body.targets.rest = c.rest; save(); render(); toast('Daily targets updated.');
+}
+function statsSheet() {
+  const p = S.body.profile, noW = !S.body.weights.length;
+  let sex = p.sex;
+  const ft = p.heightIn ? Math.floor(p.heightIn / 12) : '', inch = p.heightIn ? Math.round((p.heightIn % 12) * 10) / 10 : '';
+  sheet(`<div class="hd"><h2>Your stats</h2><button class="x" data-act="close">✕</button></div>
+    <p class="sub">Used once for a starting calorie estimate ${info('start')}</p>
+    <div class="field"><label>Sex</label><div class="chips" id="stSex"></div></div>
+    <div class="grid3"><div class="field"><label>Age</label><input id="stAge" class="num" type="number" inputmode="numeric" value="${p.age || ''}"></div>
+      <div class="field"><label>Height ft</label><input id="stFt" class="num" type="number" inputmode="numeric" value="${ft}"></div>
+      <div class="field"><label>in</label><input id="stIn" class="num" type="number" inputmode="decimal" step="any" value="${inch}"></div></div>
+    ${noW ? '<div class="field"><label>Current weight (lb)</label><input id="stLb" class="num" type="number" inputmode="decimal" step="any"></div>' : ''}
+    <button class="btn primary block" id="stGo">Save</button>`, bg => {
+    const draw = () => { bg.querySelector('#stSex').innerHTML = [['m', 'Male'], ['f', 'Female']].map(([k, l]) => `<button class="chip ${sex === k ? 'on' : ''}" data-sx="${k}">${l}</button>`).join(''); };
+    draw();
+    bg.addEventListener('click', e => {
+      const c = e.target.closest('[data-sx]'); if (c) { sex = c.dataset.sx; draw(); return; }
+      if (e.target.id !== 'stGo') return;
+      const age = parseInt(bg.querySelector('#stAge').value), f = num(bg.querySelector('#stFt').value) || 0, i = num(bg.querySelector('#stIn').value) || 0, h = f * 12 + i;
+      if (!sex) return toast('Pick male or female.');
+      if (!age || age < 13 || age > 100) return toast('Enter your age.');
+      if (h < 48 || h > 90) return toast('Enter your height in feet and inches.');
+      if (noW) {
+        const lb = num(bg.querySelector('#stLb').value);
+        if (!lb || lb < 70 || lb > 600) return toast('Enter your current weight.');
+        S.body.weights.push({d:todayStr(), lb});
+      }
+      S.body.profile = {sex, age, heightIn:h}; save(); closeSheet(bg); render(); toast('Stats saved.');
+    });
+  });
+}
 function viewBody() {
   const B = S.body, tr = bodyTrend(), last = tr[tr.length - 1], ph = currentPhase();
   let h = topbar(ph ? `<span class="pill" style="border-color:${PHASES[ph.type].color};color:${PHASES[ph.type].color}">${PHASES[ph.type].name}</span>` : '');
   const d = bodyLogDate || todayStr();
   const existing = B.weights.find(w => w.d === d);
-  h += `<div class="card"><div class="eyebrow">Weigh-in</div><div class="grid3 mt" style="grid-template-columns:1.35fr 1fr 1fr">
+  const todayW = B.weights.find(w => w.d === todayStr()), wo = wiIsOpen();
+  h += `<div class="card"><button class="fold" data-act="wiToggle" aria-expanded="${wo}"><div class="grow"><div class="eyebrow">Weigh-in</div><div class="sub" style="margin-top:2px">${todayW ? `Today <b class="mono" style="color:var(--text)">${fmtW(todayW.lb)} lb</b> <span style="color:var(--green)">✓</span>` : '<span style="color:var(--gold)">Not logged today</span>'}</div></div><span class="chev">${wo ? '▴' : '▾'}</span></button>`;
+  if (wo) h += `<div class="grid3 mt" style="grid-template-columns:1.35fr 1fr 1fr">
     <div class="field"><label>Date</label><input type="date" id="bwDate" value="${d}" max="${todayStr()}" data-in="bwDate"></div>
     <div class="field"><label>Weight lb</label><input class="num" id="bwLb" type="number" inputmode="decimal" step="any" value="${existing ? existing.lb : ''}" placeholder="${last ? fmtW(last.lb) : 'lb'}"></div>
     <div class="field"><label>Body fat %</label><input class="num" id="bwBf" type="number" inputmode="decimal" step="any" value="${existing && existing.bf ? existing.bf : ''}" placeholder="opt"></div></div>
     <button class="btn primary block" data-act="bwSave">${existing ? 'Update' : 'Save'} weigh-in</button>
-    <div class="small mt">Weigh in each morning after the bathroom, before eating. Body fat from your scale is optional; it powers the abs estimate.</div><button class="btn sm mt" data-act="importCsv">Import file (Cronometer or Arboleaf)</button></div>`;
+    <div class="row mt"><button class="btn sm" data-act="importCsv">Import file</button><span class="small">Tips ${info('weighin')}</span></div>`;
+  h += `</div>`;
   h += eatOutBar();
   if (!ph) h += `<div class="card"><div class="eyebrow">Start here</div><h2 class="mt">What are you doing right now?</h2><p class="sub">Pick a phase: cut, maintain, lean gain or recomp. You can switch any time and each phase gets its own targets.</p><button class="btn primary block" data-act="phaseSet">Choose phase</button></div>`;
-  if (!last) return h + `<div class="empty">Log a few weigh-ins and your trend, pace and estimates show up here.</div>`;
+  if (!last) return h + `<div class="card"><div class="eyebrow">New here?</div><h2 class="mt">Get a starting calorie target</h2><p class="sub">Add your stats and the app estimates your maintenance and daily targets until your weigh-ins show the real number.</p><button class="btn primary block" data-act="statsOpen">Add your stats</button></div><div class="empty">Log a few weigh-ins and your trend, pace and estimates show up here.</div>`;
 
   const slope = trendSlope(tr, 21), band = phaseRateBand(ph);
   const wk = slope != null ? slope * 7 : null, pct = wk != null ? wk / last.t : null;
@@ -1966,13 +2106,20 @@ function viewBody() {
     ${band ? '<br>Target for this phase: ' + rateText(band, last.t) : ''}</div>${pace ? `<div class="small mt">${pace}</div>` : ''}
     ${bodyChart(tr)}</div>`;
 
-  const m = maintenanceEstimate(tr), cal = phaseCalories(ph, m && m.kcal, last.t);
+  const m = maintenanceEstimate(tr), cal = phaseCalories(ph, m && m.kcal, last.t), est = startEstimate(last.t);
   h += `<h3>Calories</h3><div class="card">`;
   if (m) {
     h += `<div class="grid2"><div class="stat"><div class="v">${m.kcal}</div><div class="k">Your maintenance</div></div>${cal ? `<div class="stat"><div class="v">${cal.avg}</div><div class="k">${esc(PHASES[ph.type].name)} daily avg</div></div>` : ''}</div>
       ${cal ? `<div class="grid2 mt"><div class="stat"><div class="v">${cal.train}</div><div class="k">Training days</div></div><div class="stat"><div class="v">${cal.rest}</div><div class="k">Rest days</div></div></div>` : ''}
-      <div class="small mt">From the last ${m.days} days: you averaged about ${m.intake} kcal ${m.fromAvg >= 0.5 ? '(your Cronometer averages)' : '(your daily targets)'} and your trend moved ${(m.slope * 7 > 0 ? '+' : '') + (m.slope * 7).toFixed(2)} lb/week.${m.fromAvg < 0.5 ? ' Entering your real weekly averages makes this sharper.' : ''}<br>Weekly averages cover ${m.avgDays} of ${m.days} days (${esc(weekTxt(dstr(m.start)))} to ${esc(weekTxt(dstr(m.end)))}).</div>`;
-  } else h += `<div class="small">After about 2 weeks of weigh-ins, this works out your real maintenance calories and gives training and rest day targets for your phase.</div>`;
+      <div class="small mt">From your last ${m.days} days of data ${info('cal')}${est ? ` · your starting estimate was ${est.kcal}` : ''}</div>`;
+    infoDyn.cal = ['How maintenance is worked out', `<p>From the last ${m.days} days: you averaged about ${m.intake} kcal ${m.fromAvg >= 0.5 ? '(your Cronometer averages)' : '(your daily targets)'} and your trend moved ${(m.slope * 7 > 0 ? '+' : '') + (m.slope * 7).toFixed(2)} lb/week.${m.fromAvg < 0.5 ? ' Entering your real weekly averages makes this sharper.' : ''}</p><p>Weekly averages cover ${m.avgDays} of ${m.days} days (${esc(weekTxt(dstr(m.start)))} to ${esc(weekTxt(dstr(m.end)))}).</p><p>Maintenance = average intake minus the change in your trend weight (3,500 kcal a pound).</p>`];
+  } else if (est) {
+    const c = startTargets(est, last.t);
+    h += `<div class="grid2"><div class="stat"><div class="v">${est.kcal}</div><div class="k">Starting estimate</div></div><div class="stat"><div class="v">${c.avg}</div><div class="k">${ph ? esc(PHASES[ph.type].name) : 'Maintain'} daily avg</div></div></div>
+      <div class="grid2 mt"><div class="stat"><div class="v">${c.train}</div><div class="k">Training days</div></div><div class="stat"><div class="v">${c.rest}</div><div class="k">Rest days</div></div></div>
+      <div class="small mt">Estimated from your stats until about 2 weeks of weigh-ins give your real number ${info('start')}</div>
+      <div class="row mt" style="flex-wrap:wrap"><button class="btn sm primary" data-act="startUse">Use as my targets</button><button class="btn sm" data-act="statsOpen">Your stats</button></div>`;
+  } else h += `<div class="sub">About 2 weeks of weigh-ins work out your real maintenance. Add your stats for a starting estimate now.</div><button class="btn sm primary mt" data-act="statsOpen">Add your stats</button>`;
   h += `<div class="row mt" style="flex-wrap:wrap"><button class="btn sm" data-act="intakeAdd">+ Weekly Cronometer average</button><button class="btn sm" data-act="weeksOpen">Weekly averages (${S.body.intake.length})</button><button class="btn sm" data-act="targetsEdit">Daily targets</button></div></div>`;
 
   h += `<h3>Abs estimate</h3><div class="card">`;
@@ -1985,7 +2132,8 @@ function viewBody() {
       const weeks = Math.log(ar.hi / last.t) / Math.log(1 - lossRate);
       h += `<div class="small mt">${(Math.round((last.t - ar.hi) * 10) / 10).toFixed(1)} lb to the top of the range. At ${(lossRate * 100).toFixed(2)}% a week that is about <b>${Math.ceil(weeks)} weeks</b> of cutting (around ${esc(fmtDate(Date.now() + weeks * 7 * DAY, {month:'short', year:'numeric'}))}), not counting maintenance breaks.</div>`;
     }
-    h += `<div class="small mt">Based on ${ar.bf.src === 'scale' ? 'your last ' + ar.bf.n + ' scale reading' + (ar.bf.n > 1 ? 's' : '') : 'the body fat % you entered'} (${ar.bf.bf.toFixed(1)}%) and a goal of ${B.goal.bfLow}-${B.goal.bfHigh}%. Scale body fat is a rough number, so treat this as a range. ${B.waist.length ? '' : 'A weekly waist measurement is the best check of how close you are.'}</div>`;
+    infoDyn.abs = ['How the abs range is worked out', `<p>Based on ${ar.bf.src === 'scale' ? 'your last ' + ar.bf.n + ' scale reading' + (ar.bf.n > 1 ? 's' : '') : 'the body fat % you entered'} (${ar.bf.bf.toFixed(1)}%) and a goal of ${B.goal.bfLow}-${B.goal.bfHigh}%.</p><p>Lean mass stays the same; the range is the weight where that lean mass is ${B.goal.bfLow} to ${B.goal.bfHigh}% body fat.</p><p>Scale body fat is a rough number, so treat this as a range. ${B.waist.length ? '' : 'A weekly waist measurement is the best check of how close you are.'}</p>`];
+    h += `<div class="small mt">How this is worked out ${info('abs')}</div>`;
   } else h += `<div class="small">Add your scale's body fat % to a weigh-in (or set one under Goal) and this estimates the weight where abs usually show and how long it takes at your pace.</div>`;
   h += `<button class="btn sm mt" data-act="goalEdit">Goal</button></div>`;
 
@@ -2043,7 +2191,7 @@ function bodyChart(tr) {
   svg += `<text x="${pl}" y="${H - 3}">${esc(fmtDate(dts(dstr(start)), {month:'short', day:'numeric'}))}</text><text x="${W - pr}" y="${H - 3}" text-anchor="end">${esc(fmtDate(dts(dstr(end)), {month:'short', day:'numeric'}))}</text>`;
   svg += pts.map(p => `<circle cx="${x(p.n).toFixed(1)}" cy="${y(p.lb).toFixed(1)}" r="2" fill="#9a9ca3" opacity=".75"/>`).join('');
   svg += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + x(p.n).toFixed(1) + ' ' + y(p.t).toFixed(1)).join(' ')}" fill="none" stroke="#d2551a" stroke-width="2.2"/></svg>`;
-  return svg + `<div class="small">Dots are scale readings; the line is your trend. Shading shows each phase.</div>`;
+  return svg + `<div class="small">How to read this chart ${info('chart')}</div>`;
 }
 
 /* ---------- Body sheets ---------- */
@@ -2291,6 +2439,7 @@ const HELP = [
   ['How accessory weights are picked', `<p>Accessories use a rep range like 3 x 8-10. When every set reaches the top of the range, the next workout adds one weight step and shows <b>Go up</b>. If your last session used a very different rep range, the weight is estimated from that set. On straight 5x5 style programs, missing reps twice at the same weight drops it about 10% (<b>Reset</b>). On deload weeks accessories are cut to half the sets (switch in Settings).</p>`],
   ['Programs and templates', `<p>In <b>Program</b>, tap <b>Use</b> to switch programs; each program remembers its own week and day. <b>+ Add program</b> lists your own programs (HulkFit Plan A v2, Plan B v2, Bodybuilder 5/3/1, GreySkull) and well known programs (5/3/1 Boring But Big, First Set Last, GZCLP, PHUL and more) set up for your equipment. Your history and training maxes carry over.</p><p>Tap any exercise in a program to change how it is progressed: rep range, 5/3/1 wave, First Set Last, a fixed % of training max, last set AMRAP, warmups, weight step, order, or remove it. To change an exercise for one day only, use <b>Swap</b> on the Workout screen.</p>`],
   ['Plates and bars', `<p>Each barbell set shows the plates to load per side using only plates you own (Settings, Plates you own). Deadlifts and rows load as much bumper weight as fits, then steel. Each set keeps the plates already on the bar and adds to them, so you are not stripping the bar between sets. Cable exercises show the plates to stack on the pulley's loading pin, which starts at 0, per side or as a single stack (Settings, Pulley pin plates). The weight you log is the total. Tap the bar button on an exercise to change how it is loaded (barbell, hex, EZ, pulley pin, another bar weight, or no plates), for this workout only or always; suggested weights round to what you can load. Dumbbell weights round to 5 lb PowerBlock steps. Default bar weights are in Settings.</p>`],
+  ['Info buttons', `<p>Tap the small <b>i</b> next to any section for what it means and how it is worked out. Anything with an orange border, an underline, a ▾ or a › can be tapped.</p>`],
   ['Body tab', `<p>Log your morning weight (and body fat from your scale if you like). The trend line smooths out water swings. Pick a phase (cut, maintain, lean gain, recomp) and the app shows if you are on pace, your real maintenance calories after about 2 weeks, training and rest day calorie targets, and an abs weight range estimate. Weekly Cronometer averages make the calorie estimate sharper. <b>Weekly averages</b> lists every week you saved, lets you edit or delete it, and says whether it counts toward your maintenance estimate (up to 21 days ending at your last weigh-in). <b>Import file</b> reads Arboleaf's Excel export, a Cronometer daily nutrition or biometrics export, or any CSV or Excel file with dates and weights, and shows a preview before adding anything. Readings from noon on are skipped unless you turn that off. A weekly waist measurement is optional but the best check on fat loss.</p><p><b>Eating out</b> (right under the weigh-in on the Body tab) is your restaurant guide for Frisco and Plano. Tap <b>Find a meal</b> for top picks under a fat limit, search a place or food, or open a restaurant for its tested meals, tips and everything on file. Each item shows four tiles: calories, protein, fat and carbs, each with its share of today (training or rest day). Fat turns gold when one meal uses over 40% of your 65 g. <b>Lean score</b> = grams of protein ÷ calories × 100, so a 350 kcal wrap with 42 g protein scores 12.0. 10 or more is very lean, 7 to 10 is good, under 7 means more of the calories come from fat or carbs. Tap an item for exactly what to order, what it comes with, whether sauce is counted, its Lean score math, what pairs well and the source. Tap ☆ to keep a food in Favorites at the top of Find a meal. It updates every week and works offline once loaded.</p>`],
   ['Form videos', `<p>Open an exercise (tap its name) and tap <b>Watch form video</b>; it plays inside the app. If YouTube asks you to sign in or prove you are not a bot, tap <b>Open in the YouTube app</b> instead. If it has none yet, tap <b>Find a form video on YouTube</b>; when you find a good one, copy its link, tap <b>Edit exercise</b> and paste it so it is saved.</p>`],
   ['Backup, restore and merge', `<p>Everything is stored on this phone only. <b>Settings, Back up now</b> saves a file you can keep in Google Drive. The app reminds you when workouts are not backed up. <b>Restore</b> asks whether to <b>Merge</b> (adds anything new, never removes) or <b>Replace</b> (wipes this phone and uses the file). Use Merge unless you are moving to a new phone.</p><p>After each workout the app asks to back up; pick Google Drive in the share menu. Clearing Chrome's <b>Cookies and site data</b> deletes your workouts, so when clearing Chrome tick only <b>Cached images and files</b>. If the app ever cannot read your data, it says so and saves nothing until you choose what to do.</p>`],
@@ -2566,9 +2715,13 @@ const actions = {
   clearMain: el => { const p = S.programs[editProgId]; p.days[+el.dataset.di].main = null; progChanged(p); },
   swapToday: el => { const e = L.ex[+el.dataset.ei]; pickExercise('Swap ' + exName(e.ex) + ' today', id => { e.ex = id; if (e.kind === 'reps') { delete e.bar; delete e.rest; delete e.ii; e.swapped = true; const sg = suggestLoad({ex:id, sets:e.sets.length, min:e.min, max:e.max}, S.exercises[id]); e.up = sg.up; e.sets.forEach(x => { if (!x.done) { x.tw = sg.w; x.w = sg.w; } }); } touchLive(true); render(); toast('Swapped for today only.'); }); },
   swapItem: el => { const p = S.programs[editProgId], it = p.days[+el.dataset.di].items[+el.dataset.ii]; pickExercise('Replace ' + exName(it.ex), id => { it.ex = id; progChanged(p); }); },
-  bwSave: () => bodySave(),
+  info: el => infoSheet(el.dataset.k),
+  wiToggle: () => { wiOpen = !wiIsOpen(); render(); },
+  statsOpen: () => statsSheet(),
+  startUse: () => startUseTargets(),
+  bwSave: () => { wiOpen = null; bodySave(); },
   eatOpen: () => eatOpen(),
-  bwEdit: el => { bodyLogDate = el.dataset.d; render(); window.scrollTo(0, 0); },
+  bwEdit: el => { bodyLogDate = el.dataset.d; wiOpen = true; render(); window.scrollTo(0, 0); },
   bwDel: el => { if (!confirm('Delete the weigh-in on ' + el.dataset.d + '?')) return; guard.allow = true; S.body.weights = S.body.weights.filter(w => w.d !== el.dataset.d); save(); render(); },
   bwAll: () => { bodyShowAll = true; render(); },
   phaseSet: () => phaseSheet(),
@@ -2734,7 +2887,7 @@ document.addEventListener('change', e => {
 window.addEventListener('pagehide', () => { if (S) save(true); });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') { if (S) save(true); }
-  else { tickRest(); if (rest.missed) { rest.missed = false; if (rest.notified) toast('Rest done. Next set.'); else restDone(); } clearRestNote(); if (S && S.live) keepAwake(true); }
+  else { tickRest(); if (rest.missed) { rest.missed = false; if (rest.notified) toast('Rest done. Next set.'); else restDone(); restShowDone(); restPulse(); } else if (rest.end) restPulse(); clearRestNote(); if (S && S.live) keepAwake(true); }
 });
 
 /* ---------- boot ---------- */

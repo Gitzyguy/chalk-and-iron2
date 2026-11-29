@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
 
-Version 3.8.2
+Version 3.9.0
 
 ## What it does
 
@@ -85,6 +85,13 @@ The version number is shown in Settings and at the end of the help guide. Downlo
 
 ## Version history
 
+- **3.9.0**
+  - Feels more like an app: anything you can tap now looks tappable (orange border, underline, ▾ or ›), and long explanations moved behind small **i** buttons.
+  - Rest timer: a bigger banner with the time left and your next set (exercise, set, weight and reps). Coming back to the app makes it pulse; if rest ended while you were away it stays up in green until you check the next set.
+  - Last session chips: sets that missed their reps show in red, AMRAP sets that beat the target in green.
+  - Bar button on each exercise reads "Bar: 45 lb ▾"; the bar weight box is first when it opens.
+  - Body tab: the weigh-in folds into one line once today is logged (tap to open it any time).
+  - Starting calorie estimate: add your stats (sex, age, height) and the app estimates maintenance and daily targets until 2 weeks of weigh-ins give the real number, with a Use as my targets button.
 - **3.8.2**
   - Favorites: tap ☆ on any food or meal in Eating out. Favorites show first in Find a meal, the Eating out bar shows how many you have, and they are saved in your backups.
   - Lean score explained: each item's details show its own math (protein ÷ calories × 100), and a How it's calculated button explains the scale.
