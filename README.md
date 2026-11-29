@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
 
-Version 3.9.0
+Version 3.9.1
 
 ## What it does
 
@@ -85,6 +85,11 @@ The version number is shown in Settings and at the end of the help guide. Downlo
 
 ## Version history
 
+- **3.9.1**
+  - Deload week accessories are now a choice in Settings: Half the reps (same sets), Half the sets, or Full workload. Your old setting carries over (it halved the sets); pick Half the reps if that is how you deload.
+  - Fixed: a deload week no longer raises (or drops) an accessory weight, and the week after a deload picks up from your last full week instead of the light deload numbers.
+  - Deload week shows a clear note at the top of the Workout screen.
+  - Upcoming: a button on the Workout screen shows your next workouts for the rest of the cycle, with main lift weights from your training maxes and accessory sets, reps and weights.
 - **3.9.0**
   - Feels more like an app: anything you can tap now looks tappable (orange border, underline, ▾ or ›), and long explanations moved behind small **i** buttons.
   - Rest timer: a bigger banner with the time left and your next set (exercise, set, weight and reps). Coming back to the app makes it pulse; if rest ended while you were away it stays up in green until you check the next set.

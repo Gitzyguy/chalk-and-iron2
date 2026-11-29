@@ -218,6 +218,10 @@ h3 .info{margin-left:8px;transform:translateY(-1px)}
 .lastcap{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .chiprow{display:flex;flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;scrollbar-width:none;margin-top:2px}
 .chiprow::-webkit-scrollbar{display:none}.chiprow .hs{flex:0 0 auto}
+.uprow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.uprow .t{font-weight:600;font-size:14.5px;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uprow .v{font-size:13.5px;color:var(--dim);text-align:right;white-space:nowrap}.uprow .v b{color:var(--text)}
+.upcard{padding:12px 14px}
 .fold{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:2px 0;text-align:left}
 .fold .grow{flex:1;min-width:0}.fold .chev{color:var(--rust);font-size:18px;font-weight:800;border:1px solid var(--accent-line);border-radius:8px;padding:2px 9px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
@@ -251,7 +255,7 @@ body.resting .toast{bottom:calc(236px + var(--safe-b))}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.9.0';
+const APP_VERSION = '3.9.1';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
@@ -327,7 +331,7 @@ function defaultSettings() {
     pin: {'45':4,'35':2,'25':2,'10':2,'5':4,'2.5':2},
     pinSides: 2, notify: false,
     rest: {warm:60, warmLast:90, between:60, main:{easy:90, hard:180, fail:300}, acc:{easy:45, hard:60, fail:90}, def:'easy'},
-    warmups: true, deloadAcc: true, awake: true, sound: true, round: 5, lastBackup: null, askBackup: true, eatFav: [],
+    warmups: true, deloadAcc: true, deloadStyle: 'sets', awake: true, sound: true, round: 5, lastBackup: null, askBackup: true, eatFav: [],
     lockDone: true, autoNext: true, focus: true, volume: 'loud'
   };
 }
@@ -369,6 +373,9 @@ function normalize(st) {
   if (!out.settings.plates || !out.settings.plates.iron) out.settings.plates = defaultSettings().plates;
   if (!st || !st.settings || !st.settings.pin) out.settings.pin = Object.assign({}, out.settings.plates.iron);
   /* 3.5: rest timer starts on Easy by default (older versions saved Hard) */
+  /* 3.9.1: deload accessories become a choice. Keep what the old switch did: off stays off, on halves the sets. */
+  if (!out.settings.mig391) { if (!(st && st.settings && st.settings.deloadStyle)) out.settings.deloadStyle = out.settings.deloadAcc === false ? 'off' : 'sets'; out.settings.mig391 = 1; }
+  if (!['reps', 'sets', 'off'].includes(out.settings.deloadStyle)) out.settings.deloadStyle = 'sets';
   if (!out.settings.mig35) { if (out.settings.rest.def === 'hard') out.settings.rest.def = 'easy'; out.settings.mig35 = 1; }
   /* 3.7.0 wrongly moved accessory Easy rest from 45 to 60 seconds; put it back if that is where it still is */
   if (!out.settings.mig371) { if (out.settings.mig37 && out.settings.rest.acc.easy === 60) out.settings.rest.acc.easy = 45; out.settings.mig371 = 1; }
@@ -404,10 +411,12 @@ function createExercise(name, equip) {
   S.exercises[id] = {id, name:name.trim(), equip:equip || 'dumbbell', inc:DEFAULT_INC[equip || 'dumbbell'], floor:false, notes:'', video:''};
   return S.exercises[id];
 }
-/* every logged set for an exercise, newest session first */
-function exHistory(exId) {
+/* 3.9.1: a 5/3/1 deload session (week 4) is light on purpose, so it never drives progression */
+const isDeloadSession = s => !!(s.deload || s.week === 3);
+/* every logged set for an exercise, newest session first (skipDeload: leave out deload weeks) */
+function exHistory(exId, skipDeload) {
   const out = [];
-  for (const s of S.sessions) for (const e of s.ex) if (e.ex === exId) {
+  for (const s of S.sessions) if (!(skipDeload && isDeloadSession(s))) for (const e of s.ex) if (e.ex === exId) {
     const work = e.sets.filter(x => !x.warm);
     if (work.length) out.push({session:s, sets:work});
   }
@@ -857,13 +866,14 @@ function rampWarmups(ex, work) {
    Straight-set programs with an AMRAP last set reset about 10% after missing reps two sessions in a row. */
 function suggestion(item) {
   const ex = S.exercises[item.ex];
-  const hist = exHistory(item.ex), last = hist[0];
+  const hist = exHistory(item.ex, true), last = hist[0];
   if (item.next) return {w:item.next, up:false, last, set:true};
   if (!last) return {w:item.start != null ? item.start : null, up:false, last:null};
   const inc = item.inc != null ? item.inc : ex && ex.inc != null ? ex.inc : DEFAULT_INC[ex ? ex.equip : 'dumbbell'];
   const step = inc > 0 ? inc : 2.5;
   const w = Math.max(...last.sets.map(s => s.w || 0));
   const top = last.sets.filter(s => (s.w || 0) === w);
+  if (item.deload) return {w:w || (item.start != null ? item.start : null), up:false, last};   // deload week: same weight, no go up or reset
   const avgR = top.reduce((a, s) => a + s.r, 0) / top.length;
   if (w > 0 && (avgR > item.max + 3 || avgR < item.min - 3)) {
     const best = Math.max(...last.sets.map(s => e1rm(s.w, s.r)));
@@ -917,11 +927,13 @@ function buildEntries(p, d, week) {
       ex.push({...own(it), ex:it.ex, kind:type, main:false, supp:true, pct, min:it.max, max:it.max, sets});
       continue;
     }
-    const sg = suggestLoad(it, exo);
-    const n = deload && S.settings.deloadAcc ? Math.max(1, Math.ceil(it.sets / 2)) : it.sets;
+    const sg = suggestLoad(deload ? Object.assign({}, it, {deload:true}) : it, exo);
+    const ds = S.settings.deloadStyle, half = deload && ds === 'reps';
+    const n = deload && ds === 'sets' ? Math.max(1, Math.ceil(it.sets / 2)) : it.sets;
+    const mx = half ? Math.max(1, Math.ceil(it.max / 2)) : it.max, mn = half ? Math.max(1, Math.ceil(it.min / 2)) : it.min;
     const sets = it.warm ? rampWarmups(exo, sg.w).map(liveSet) : [];
-    for (let i = 0; i < n; i++) sets.push(liveSet({lbl:String(i + 1), tw:sg.w, tr:it.max, trMin:it.min, amrap:!!it.amrap && i === n - 1}));
-    ex.push({...own(it), ex:it.ex, kind:'reps', main:!!it.warm, min:it.min, max:it.max, up:sg.up, reset:sg.reset, est:sg.est, sets, cut:n < it.sets});
+    for (let i = 0; i < n; i++) sets.push(liveSet({lbl:String(i + 1), tw:sg.w, tr:mx, trMin:mn, amrap:!!it.amrap && i === n - 1}));
+    ex.push({...own(it), ex:it.ex, kind:'reps', main:!!it.warm, min:mn, max:mx, up:sg.up, reset:sg.reset, est:sg.est, sets, cut:n < it.sets, half});
   }
   return ex;
 }
@@ -1118,6 +1130,8 @@ const INFO = {
   data: ['Your data', '<p>Everything is stored on this phone only. Keep a backup file somewhere safe; Google Drive works.</p><p>Clearing Chrome\'s <b>Cookies and site data</b> deletes everything here. When clearing Chrome, tick only <b>Cached images and files</b>.</p>'],
   tm: ['Training maxes', '<p>Weights for the main lifts come from these. After each cycle the app suggests raising them if you hit your AMRAP reps.</p><p>Programs without training maxes use your last session instead. To change one, tap the exercise below and set <b>Next workout weight</b>, or type the weight in set 1 on the Workout screen.</p>'],
   last: ['Your last session', '<p>The sets you did last time at this exercise.</p><p><b style="color:#ff8a7e">Red</b>: fewer reps than the target. <b style="color:#8fd4a2">Green</b>: an AMRAP set that beat its target. <b style="color:var(--gold)">Gold</b>: an AMRAP set that hit it.</p>'],
+  deload: ['Deload week', '<p>Week 4 of a 5/3/1 cycle is a deload: the main lift drops to 40, 50 and 60% for fives, and accessories get lighter so fatigue clears while you keep your strength.</p><p>A good deload cuts the total reps by roughly half for one week. <b>Half the reps</b> keeps every set at about half the reps, <b>Half the sets</b> keeps the reps and drops half the sets. Both cut the same amount; pick the one you prefer in Settings.</p><p>Weights stay where they were: a deload week never makes a weight go up or down, and the week after picks up from your last full week.</p>'],
+  upcoming: ['Upcoming workouts', '<p>Main lift weights come from your current training maxes. Accessory weights come from your last full session, so they can go up as you hit your reps.</p><p>Nothing here changes your plan; use Change to jump to a different day.</p>'],
   bar: ['Bar and plates', '<p>Plates and suggested weights use this bar, rounded to weights you can actually load.</p><p>Default bar weights and pulley pin plates are in Settings.</p>']
 };
 const infoDyn = {};   // explanations built while drawing a screen (calories, abs)
@@ -1136,9 +1150,10 @@ function viewToday() {
   const wv = p.wave ? WAVE[ps.week] : null;
   let h = topbar(`<span class="pill">${esc(p.name)}</span>`);
   h += backupBanner();
-  h += `<div class="card"><div class="between"><div><div class="eyebrow">${wv ? esc(wv.name + ' · ' + wv.scheme + ' · Cycle ' + ps.cycle) : 'Day ' + (ps.day + 1) + ' of ' + p.days.length}</div>
+  h += `<div class="card"><div class="eyebrow" style="white-space:nowrap">${wv ? esc(wv.name + ' · ' + wv.scheme + ' · Cycle ' + ps.cycle) : 'Day ' + (ps.day + 1) + ' of ' + p.days.length}</div><div class="between"><div>
     <h1>${esc(d.name)}</h1><div class="sub">${L.started ? 'Started ' + new Date(L.started).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) : 'Not started'}</div></div>
-    <button class="btn sm" data-act="pickDay">Change</button></div>`;
+    <div class="row"><button class="btn sm" data-act="upcoming">Upcoming</button><button class="btn sm" data-act="pickDay">Change</button></div></div>`;
+  if (isDeload(p, ps.week)) h += `<div class="banner mt" style="margin-bottom:4px"><div class="grow"><b>Deload week:</b> ${({reps:'accessories at half the reps', sets:'accessories at half the sets', off:'accessories at full workload'})[S.settings.deloadStyle]}, main lift light. Weights hold.</div>${info('deload')}</div>`;
   const main = L.ex.find(e => e.main);
   if (main) {
     const top = main.sets.filter(s => !s.warm).slice(-1)[0];
@@ -1223,7 +1238,7 @@ function exerciseCard(e, ei, p, nx) {
   } else {
     const nWork = e.sets.filter(x => !x.warm).length;
     const noW = ex.equip !== 'bodyweight' && e.sets.some(x => !x.warm && !x.tw);
-    h += `<div class="meta">${nWork} × ${e.min === e.max ? e.max : e.min + '-' + e.max} reps${e.sets.some(x => x.amrap) ? ', last set as many as you can' : ''}${e.up ? ' · hit the top of the range last time, so the weight goes up' : ''}${e.cut ? ' · deload week: half the sets' : ''}${e.reset ? ' · missed reps twice at this weight, so it drops about 10%' : ''}${e.est ? ' · weight estimated from your last session at a different rep range' : ''}${noW ? ' · <b style="color:var(--gold)">no weight on file yet: type it in set 1 and the other sets fill in</b>' : ''}</div>${lastLine(e.ex)}`;
+    h += `<div class="meta">${nWork} × ${e.min === e.max ? e.max : e.min + '-' + e.max} reps${e.sets.some(x => x.amrap) ? ', last set as many as you can' : ''}${e.up ? ' · hit the top of the range last time, so the weight goes up' : ''}${e.cut ? ' · deload week: half the sets' : e.half ? ' · deload week: half the reps' : ''}${e.reset ? ' · missed reps twice at this weight, so it drops about 10%' : ''}${e.est ? ' · weight estimated from your last session at a different rep range' : ''}${noW ? ' · <b style="color:var(--gold)">no weight on file yet: type it in set 1 and the other sets fill in</b>' : ''}</div>${lastLine(e.ex)}`;
   }
   const chain = plateChain(e, ex), lock = S.settings.lockDone;
   e.sets.forEach((s, si) => {
@@ -1374,7 +1389,7 @@ function viewSettings() {
     <div class="field"><label>Start the timer on</label><select class="num" data-in="restDef">${['easy', 'hard', 'fail'].map(t => `<option value="${t}" ${rs.def === t ? 'selected' : ''}>${t[0].toUpperCase() + t.slice(1)}</option>`).join('')}</select></div></div></div>`;
   h += `<h3>Workout</h3><div class="card">
     ${swRow('warmups', 'Warmup sets', '40/50/60% of training max before main lifts (skipped on deload).')}
-    ${swRow('deloadAcc', 'Lighter accessories on deload', 'Deload week (5/3/1 week 4) cuts accessory sets in half.')}
+    <div class="toggle"><div><b>Deload week ${info('deload')}</b><div class="small">Accessories in week 4</div></div><select data-in="deloadStyle" class="num" style="width:150px;font-size:15px">${[['reps', 'Half the reps'], ['sets', 'Half the sets'], ['off', 'Full workload']].map(([v, l]) => `<option value="${v}" ${st.deloadStyle === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     ${swRow('awake', 'Keep screen on', 'Screen stays awake while a workout is in progress.')}
     ${swRow('sound', 'Beep when rest is done', 'Phone also vibrates. Uses your media volume. If the screen was locked, it beeps when you come back to the app.')}
     <div class="toggle"><div><b>Beep volume</b><div class="small">Turn the phone's media volume up too.</div></div><div class="row"><select data-in="volume" class="num" style="width:96px">${['normal', 'loud', 'max'].map(v => `<option ${st.volume === v ? 'selected' : ''} value="${v}">${v[0].toUpperCase() + v.slice(1)}</option>`).join('')}</select><button class="btn sm" data-act="testBeep">Test</button></div></div>
@@ -1512,6 +1527,39 @@ function pickExercise(title, cb) {
     setTimeout(() => q.focus(), 50);
   });
 }
+/* Upcoming (3.9.1): the next workouts from where you are, read only. Rest of this cycle, at least 4. */
+function upcomingList(p, ps) {
+  const out = []; let w = ps.week, d = ps.day, cyc = ps.cycle;
+  const step = () => { d++; if (d >= p.days.length) { d = 0; if (p.wave) { w++; if (w >= WAVE.length) { w = 0; cyc++; } } else cyc++; } };
+  step();
+  const want = p.wave ? null : Math.max(4, p.days.length);
+  for (let i = 0; i < 20; i++) {
+    if (p.wave ? (out.length >= 4 && cyc !== ps.cycle) : out.length >= want) break;
+    out.push({w, d, cyc}); step();
+  }
+  return out;
+}
+function upcomingLine(e) {
+  const ex = S.exercises[e.ex], nm = esc(exShort(e)), work = e.sets.filter(s => !s.warm), wu = e.sets.length - work.length;
+  const reps = s => s.amrap ? s.tr + '+' : (s.trMin && s.trMin !== s.tr ? s.trMin + '-' + s.tr : s.tr);
+  let v;
+  if (e.kind === 'main' || e.kind === '531') v = work.map(s => `<b>${fmtW(s.tw)}</b>×${reps(s)}`).join(' · ');
+  else if (e.kind === 'fsl' || e.kind === 'bbb') v = `${work.length} × ${work[0] ? reps(work[0]) : ''}${work[0] && work[0].tw ? ' at <b>' + fmtW(work[0].tw) + '</b>' : ''}`;
+  else v = `${work.length} × ${e.min === e.max ? e.max : e.min + '-' + e.max}${work[0] && work[0].tw ? ' · <b>' + fmtW(work[0].tw) + '</b> lb' : (ex && ex.equip === 'bodyweight' ? ' · bodyweight' : '')}`;
+  return `<div class="uprow"><div class="t">${nm}</div><div class="v mono">${v}</div></div>`;
+}
+function upcomingSheet() {
+  const p = prog(), ps = pos(); if (!p) return;
+  const list = upcomingList(p, ps);
+  let h = `<div class="hd"><h2>Upcoming</h2><button class="x" data-act="close">✕</button></div><p class="sub">Your next ${list.length} workouts ${info('upcoming')}</p>`;
+  let lastCyc = ps.cycle;
+  list.forEach(u => {
+    if (u.cyc !== lastCyc) { h += `<h3>${p.wave ? 'Cycle ' + u.cyc : 'Next round'}</h3>`; lastCyc = u.cyc; }
+    const wv = p.wave ? WAVE[u.w] : null, entries = buildEntries(p, p.days[u.d], u.w);
+    h += `<div class="card upcard"><div class="eyebrow">${wv ? esc(wv.name + ' · ' + wv.scheme) : 'Day ' + (u.d + 1) + ' of ' + p.days.length}${wv && wv.deload ? ' · lighter' : ''}</div><h2 style="margin:2px 0 8px">${esc(p.days[u.d].name)}</h2>${entries.map(upcomingLine).join('')}</div>`;
+  });
+  sheet(h);
+}
 function pickDaySheet() {
   const p = prog(), ps = pos();
   let wk = ps.week, dy = ps.day;
@@ -1631,7 +1679,7 @@ function exOptsSheet(ei) {
         let n = Math.min(12, int('#xoSets', 3));
         if (al) {
           it.sets = n; it.min = min; it.max = max;
-          if (kind === 'reps') { const inc = num(q('#xoInc').value); it.inc = inc != null ? inc : undefined; if (isDeload(p, pos().week) && S.settings.deloadAcc) n = Math.max(1, Math.ceil(n / 2)); }
+          if (kind === 'reps') { const inc = num(q('#xoInc').value); it.inc = inc != null ? inc : undefined; if (isDeload(p, pos().week) && S.settings.deloadStyle === 'sets') n = Math.max(1, Math.ceil(n / 2)); }
         }
         const moved = min !== e.min || max !== e.max, work = () => e.sets.filter(x => !x.warm);
         const amrap = work().some(x => x.amrap);
@@ -2439,8 +2487,8 @@ const HELP = [
   ['Getting around', `<p><b>Workout</b> is today's session. <b>History</b> lists every workout and every exercise with charts. <b>Body</b> tracks weight, phases and calories. <b>Program</b> is where you pick and edit programs. <b>Settings</b> has plates, bars, timers, backup and updates. The <b>?</b> at the top opens this guide from any screen.</p>`],
   ['Logging a workout', `<p>Weights are filled in for you. Do the set, then tap the check box. If you did different weight or reps, change the boxes first (you can also fix them after checking). Tap <b>&minus;</b> or <b>+</b> beside the reps to change them by one without typing. Sets marked <b>AMRAP</b> mean as many reps as you can: type what you got.</p><p>Checking a set starts the rest timer at the bottom on <b>Easy</b> (by default 1:00 between warmups, 1:30 after the last warmup, 1:30 after main sets, 0:45 after accessory sets and 1:00 when you move to a different exercise, whatever the effort); tap <b>Hard</b> or <b>Fail</b> if the set was harder (times are in Settings; 0 turns one off), or +30 / Skip. If you got fewer reps than the target, it switches to Fail by itself. Checked sets lock so they cannot change by accident; tap <b>Edit</b> under a set to change it. The screen scrolls to the next set for you. The app shows one exercise at a time: when its last set is checked it moves to the next exercise. Tap a name in the row at the top (or the buttons under the card) to go back or skip ahead, or <b>Show all</b> to see the whole day; <b>Back to</b> returns you to the set you are on. <b>Options</b> on a card changes its sets, reps and rest times, for this workout or always. The main lift's warmups and work sets are on the same card. Turn this off in Settings, Workout. If you lock your phone or switch apps during rest, it beeps when you come back; turn on <b>Notify me in other apps</b> in Settings for a notification (it can be late). Typing a weight in one set fills it into the sets after it. Tap an exercise name to see its full history. When you are done tap <b>Finish workout</b>; only checked sets are saved. You can close the app mid-workout and pick up where you left off.</p>`],
   ['Training max (TM)', `<p>5/3/1 weights come from a training max, usually 90% of your true 1 rep max. Change it with the <b>training max button</b> in the top card of the Workout screen, the link under the main lift, or in <b>Program</b>. You can type a 1 rep max instead and it uses 90%.</p><p>Changing it updates every set you have not checked yet today, plus all future weeks. After week 4 of each cycle the app suggests new maxes: a lift goes up only if you logged its AMRAP sets and hit the target reps on every one. Skipped lifts hold.</p>`],
-  ['Weeks, days and cycles', `<p>5/3/1 runs 4 weeks: 5s, 3s, 5/3/1 and a deload. Finishing a workout moves you to the next day. Tap <b>Change</b> on the Workout screen to jump to any week, day or cycle, for example to skip a deload or redo a missed day.</p>`],
-  ['How accessory weights are picked', `<p>Accessories use a rep range like 3 x 8-10. When every set reaches the top of the range, the next workout adds one weight step and shows <b>Go up</b>. If your last session used a very different rep range, the weight is estimated from that set. On straight 5x5 style programs, missing reps twice at the same weight drops it about 10% (<b>Reset</b>). On deload weeks accessories are cut to half the sets (switch in Settings).</p>`],
+  ['Weeks, days and cycles', `<p>5/3/1 runs 4 weeks: 5s, 3s, 5/3/1 and a deload. Finishing a workout moves you to the next day. Tap <b>Change</b> on the Workout screen to jump to any week, day or cycle, for example to skip a deload or redo a missed day.</p><p>Tap <b>Upcoming</b> on the Workout screen to see your next workouts with their sets and weights. In the deload week (week 4) accessories get lighter: half the reps, half the sets or full, as you choose in Settings.</p>`],
+  ['How accessory weights are picked', `<p>Accessories use a rep range like 3 x 8-10. When every set reaches the top of the range, the next workout adds one weight step and shows <b>Go up</b>. If your last session used a very different rep range, the weight is estimated from that set. On straight 5x5 style programs, missing reps twice at the same weight drops it about 10% (<b>Reset</b>). On deload weeks accessories are cut to half the sets (switch in Settings).</p><p>Deload weeks never change a weight: the deload keeps last time's weight, and the week after picks up from your last full week.</p>`],
   ['Programs and templates', `<p>In <b>Program</b>, tap <b>Use</b> to switch programs; each program remembers its own week and day. <b>+ Add program</b> lists your own programs (HulkFit Plan A v2, Plan B v2, Bodybuilder 5/3/1, GreySkull) and well known programs (5/3/1 Boring But Big, First Set Last, GZCLP, PHUL and more) set up for your equipment. Your history and training maxes carry over.</p><p>Tap any exercise in a program to change how it is progressed: rep range, 5/3/1 wave, First Set Last, a fixed % of training max, last set AMRAP, warmups, weight step, order, or remove it. To change an exercise for one day only, use <b>Swap</b> on the Workout screen.</p>`],
   ['Plates and bars', `<p>Each barbell set shows the plates to load per side using only plates you own (Settings, Plates you own). Deadlifts and rows load as much bumper weight as fits, then steel. Each set keeps the plates already on the bar and adds to them, so you are not stripping the bar between sets. Cable exercises show the plates to stack on the pulley's loading pin, which starts at 0, per side or as a single stack (Settings, Pulley pin plates). The weight you log is the total. Tap the bar button on an exercise to change how it is loaded (barbell, hex, EZ, pulley pin, another bar weight, or no plates), for this workout only or always; suggested weights round to what you can load. Dumbbell weights round to 5 lb PowerBlock steps. Default bar weights are in Settings.</p>`],
   ['Info buttons', `<p>Tap the small <b>i</b> next to any section for what it means and how it is worked out. Anything with an orange border, an underline, a ▾ or a › can be tapped.</p>`],
@@ -2583,7 +2631,7 @@ function saveWorkout() {
   const ex = L.ex.map(e => ({ex:e.ex, sets:e.sets.filter(s => s.done).map(s => Object.assign({w:s.w != null ? s.w : (s.tw || 0), r:s.r != null ? s.r : (s.tr || 0), t:s.tr || 0, amrap:!!s.amrap, warm:!!s.warm}, s.eff ? {e:s.eff} : {}))})).filter(e => e.sets.length);
   if (!ex.length && !confirm('Nothing is checked off. Skip this day without logging?')) return;
   if (ex.length) {
-    S.sessions.unshift({id:uid('s'), date:L.started || Date.now(), programId:p.id, program:p.name, day:p.days[ps.day].name, week:p.wave ? ps.week : null, cycle:ps.cycle,
+    S.sessions.unshift({id:uid('s'), date:L.started || Date.now(), programId:p.id, program:p.name, day:p.days[ps.day].name, week:p.wave ? ps.week : null, cycle:ps.cycle, ...(isDeload(p, ps.week) ? {deload:true} : {}),
       dur:L.started ? Math.max(1, Math.round((Date.now() - L.started) / 60000)) : null, note:(L.note || '').trim(), ex});
     S.sessions.sort((a, b) => b.date - a.date);
     S.dirtySinceBackup = (S.dirtySinceBackup || 0) + 1;
@@ -2608,6 +2656,7 @@ const actions = {
   seg: el => { histSeg = el.dataset.s; render(); },
   more: () => { histLimit += 60; render(); },
   pickDay: () => pickDaySheet(),
+  upcoming: () => upcomingSheet(),
   openEx: el => openExercise(el.dataset.ex),
   editEx: el => { closeSheet(); openEditExercise(el.dataset.ex); },
   flip: el => el.classList.toggle('on'),
@@ -2869,6 +2918,7 @@ const inputs = {
   pinSides: el => { S.settings.pinSides = +el.value; if (S.live) { if (liveStarted(S.live)) snapPins(S.live); else S.live = null; } save(); },
   restDef: el => { S.settings.rest.def = el.value; save(); },
   volume: el => { S.settings.volume = el.value; save(); },
+  deloadStyle: el => { S.settings.deloadStyle = el.value; if (S.live && !liveStarted(S.live)) S.live = null; save(); },
   round: el => { S.settings.round = +el.value; if (S.live && !liveStarted(S.live)) S.live = null; save(); },
   sw: el => { const s = S.sessions.find(x => x.id === el.dataset.sid); const v = num(el.value); if (s && v != null) { s.ex[+el.dataset.ei].sets[+el.dataset.si].w = v; save(); } },
   sr: el => { const s = S.sessions.find(x => x.id === el.dataset.sid); const v = parseInt(el.value); if (s && v >= 0) { s.ex[+el.dataset.ei].sets[+el.dataset.si].r = v; save(); } }
