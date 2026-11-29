@@ -89,7 +89,8 @@ The version number is shown in Settings and at the end of the help guide. Downlo
   - Feels more like an app: anything you can tap now looks tappable (orange border, underline, ▾ or ›), and long explanations moved behind small **i** buttons.
   - Rest timer: a bigger banner with the time left and your next set (exercise, set, weight and reps). Coming back to the app makes it pulse; if rest ended while you were away it stays up in green until you check the next set.
   - Last session chips: sets that missed their reps show in red, AMRAP sets that beat the target in green.
-  - Bar button on each exercise reads "Bar: 45 lb ▾"; the bar weight box is first when it opens.
+  - Bar button on each exercise reads "Bar: 45 lb ▾" and sits next to the exercise name; the bar weight box is first when it opens.
+  - Top of each exercise: the training max is centered on its own line, and your last session sits on one centered line below it.
   - Body tab: the weigh-in folds into one line once today is logged (tap to open it any time).
   - Starting calorie estimate: add your stats (sex, age, height) and the app estimates maintenance and daily targets until 2 weeks of weigh-ins give the real number, with a Use as my targets button.
 - **3.8.2**
