@@ -212,6 +212,12 @@ h3 .info{margin-left:8px;transform:translateY(-1px)}
 .infobody{line-height:1.6;font-size:15px;color:var(--text)}.infobody p{margin:0 0 10px}
 .hs.miss{border-color:var(--red);background:var(--red-dim);color:#e08a80}.hs.miss b{color:#ff8a7e}
 .hs.hit{border-color:var(--green);background:var(--green-dim)}.hs.hit b{color:#8fd4a2}
+/* exercise card top (3.9.0): training max and last session each on their own centered line */
+.excenter{text-align:center;margin:4px 0 2px}
+.hist-sets.lastblk{margin:6px 0 8px}
+.lastcap{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.chiprow{display:flex;flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;scrollbar-width:none;margin-top:2px}
+.chiprow::-webkit-scrollbar{display:none}.chiprow .hs{flex:0 0 auto}
 .fold{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:2px 0;text-align:left}
 .fold .grow{flex:1;min-width:0}.fold .chev{color:var(--rust);font-size:18px;font-weight:800;border:1px solid var(--accent-line);border-radius:8px;padding:2px 9px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
@@ -1204,22 +1210,20 @@ function plateVis(c) {
 }
 function exerciseCard(e, ei, p, nx) {
   const ex = S.exercises[e.ex] || {name:'Unknown', equip:'dumbbell'};
-  let h = `<div class="card"><div class="between"><button class="exname" data-act="openEx" data-ex="${esc(e.ex)}">${esc(ex.name)}</button>`;
-  if (e.main) h += `<span class="tag">Main</span>`;
-  else if (e.up) h += `<span class="tag up">Go up</span>`;
-  else if (e.reset) h += `<span class="tag gold">Reset</span>`;
-  h += `</div>`;
   const rg = rigOf(ex, e);
   const barBtn = ex.equip === 'bodyweight' && ex.bar == null && e.bar == null ? '' : `<button class="chipbtn" data-act="pickBar" data-ex="${esc(e.ex)}" data-ei="${ei}">${rg ? (rg.mode === 'pin' ? (rg.m === 2 ? 'Pulley pin, per side' : 'Pulley pin, single') : 'Bar: ' + fmtW(rg.base) + ' lb') : 'No plates'}${e.bar != null ? ' (today)' : ''}</button>`;
-  const tmLink = () => { const tm = p.tm[e.ex]; return `<button class="link" data-act="editTm" data-ex="${esc(e.ex)}">${tm ? 'Training max ' + fmtW(tm) + ' lb · change' : 'Set training max'}</button>`; };
+  const tmLink = () => { const tm = p.tm[e.ex]; return `<div class="excenter"><button class="link" data-act="editTm" data-ex="${esc(e.ex)}">${tm ? 'Training max ' + fmtW(tm) + ' lb · change' : 'Set training max'}</button></div>`; };
+  /* header: name, then the bar chip and the tag on the right */
+  const tag = e.main ? `<span class="tag">Main</span>` : e.up ? `<span class="tag up">Go up</span>` : e.reset ? `<span class="tag gold">Reset</span>` : '';
+  let h = `<div class="card"><div class="between"><button class="exname" data-act="openEx" data-ex="${esc(e.ex)}">${esc(ex.name)}</button><div class="row">${barBtn}${tag}</div></div>`;
   if (e.kind === 'main' || e.kind === '531') {
-    h += `<div class="meta">${tmLink()}${barBtn}${lastLine(e.ex)}</div>`;
+    h += tmLink() + lastLine(e.ex);
   } else if (e.kind === 'fsl' || e.kind === 'bbb') {
-    h += `<div class="meta">${e.sets.length} × ${e.max} at ${Math.round(e.pct * 100)}% of training max (${e.kind === 'fsl' ? 'First Set Last' : 'supplemental'}) · ${tmLink()}${barBtn}</div>`;
+    h += `<div class="meta">${e.sets.length} × ${e.max} at ${Math.round(e.pct * 100)}% of training max (${e.kind === 'fsl' ? 'First Set Last' : 'supplemental'})</div>${tmLink()}`;
   } else {
     const nWork = e.sets.filter(x => !x.warm).length;
     const noW = ex.equip !== 'bodyweight' && e.sets.some(x => !x.warm && !x.tw);
-    h += `<div class="meta">${nWork} × ${e.min === e.max ? e.max : e.min + '-' + e.max} reps${e.sets.some(x => x.amrap) ? ', last set as many as you can' : ''}${e.up ? ' · hit the top of the range last time, so the weight goes up' : ''}${e.cut ? ' · deload week: half the sets' : ''}${e.reset ? ' · missed reps twice at this weight, so it drops about 10%' : ''}${e.est ? ' · weight estimated from your last session at a different rep range' : ''}${noW ? ' · <b style="color:var(--gold)">no weight on file yet: type it in set 1 and the other sets fill in</b>' : ''}${barBtn}${lastLine(e.ex)}</div>`;
+    h += `<div class="meta">${nWork} × ${e.min === e.max ? e.max : e.min + '-' + e.max} reps${e.sets.some(x => x.amrap) ? ', last set as many as you can' : ''}${e.up ? ' · hit the top of the range last time, so the weight goes up' : ''}${e.cut ? ' · deload week: half the sets' : ''}${e.reset ? ' · missed reps twice at this weight, so it drops about 10%' : ''}${e.est ? ' · weight estimated from your last session at a different rep range' : ''}${noW ? ' · <b style="color:var(--gold)">no weight on file yet: type it in set 1 and the other sets fill in</b>' : ''}</div>${lastLine(e.ex)}`;
   }
   const chain = plateChain(e, ex), lock = S.settings.lockDone;
   e.sets.forEach((s, si) => {
@@ -1244,7 +1248,7 @@ const setChips = (sets, opts) => sets.map(s => `<span class="hs ${setCls(s)}">${
 function lastLine(exId) {
   const l = lastPerformance(exId);
   if (!l) return '';
-  return `<div class="hist-sets"><span style="font-size:13px">Last (${esc(fmtShort(l.session.date))})${info('last')}:</span> ${setChips(l.sets)}</div>`;
+  return `<div class="hist-sets lastblk"><div class="lastcap">Last · ${esc(fmtShort(l.session.date))}${info('last')}</div><div class="chiprow">${setChips(l.sets)}</div></div>`;
 }
 function backupBanner() {
   const st = S.settings, n = S.dirtySinceBackup || 0;
