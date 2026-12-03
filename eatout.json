@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "updated": "2026-12-03",
- "sheetRevision": 51,
+ "sheetRevision": 52,
  "targets": {
   "protein": 200,
   "fat": 65
@@ -470,6 +470,22 @@
    "avoid": "Cinnamon Churro Pizza (950 kcal, 30 g fat), Ooey Gooey Cheesebread (1,760 kcal, 83 g fat).",
    "tip": "Pizza by the slice keeps it lean: Margherita (100 kcal, 4 g protein per slice on 1 of 8).",
    "source": "https://www.nutritionix.com/pieology/menu/premium?desktop="
+  },
+  {
+   "name": "Denny's",
+   "type": "Usual",
+   "data": "Official",
+   "avoid": "Bourbon Chicken Sizzlin’ Skillet (840 kcal, 35 g fat), Crazy Spicy Sizzlin’ Skillet (1,040 kcal, 69 g fat).",
+   "tip": "Grilled Seasoned Chicken Breast (200 kcal, 29 g protein, 9 g fat) with a side of your choice.",
+   "source": "https://dennys.com/sites/default/files/2025-12/391600_OCT25_MENU_Core%20Nutrition%20Guide_V4_R2R.pdf"
+  },
+  {
+   "name": "Tropical Smoothie Cafe",
+   "type": "Fast food",
+   "data": "Official",
+   "avoid": "Supergreen Caesar Chicken Wrap (750 kcal, 39 g fat), Baja Chicken Wrap (760 kcal, 30 g fat).",
+   "tip": "Baja Chicken Bowl (470 kcal, 35 g protein, 20 g fat) or Chicken Pesto Flatbread (490 kcal, 26 g protein, 22 g fat).",
+   "source": "https://www.tropicalsmoothiecafe.com/nutrition/nutrition-guide.pdf"
   }
  ],
  "items": [
@@ -3770,6 +3786,57 @@
    "verified": "No",
    "sauce": "Yes",
    "comes": "One slice of an 8-slice pie (Margherita)."
+  },
+  {
+   "type": "Chicken",
+   "restaurant": "Denny's",
+   "item": "Grilled Seasoned Chicken Breast",
+   "order": "Single grilled breast as listed, no sides",
+   "kcal": 200,
+   "p": 29,
+   "f": 9,
+   "c": 1,
+   "data": "Official",
+   "source": "https://dennys.com/sites/default/files/2025-12/391600_OCT25_MENU_Core%20Nutrition%20Guide_V4_R2R.pdf",
+   "notes": "Denny's Core Nutrition Guide (Oct 2025), as cited by TableMacros and SimpleMacros. Sodium 820 mg, 75 mg cholesterol. Sides are separate.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "Grilled seasoned chicken breast only; sides and dinner bread are separate."
+  },
+  {
+   "type": "Chicken",
+   "restaurant": "Tropical Smoothie Cafe",
+   "item": "Chicken Pesto Flatbread",
+   "order": "Flatbread as built",
+   "kcal": 490,
+   "p": 26,
+   "f": 22,
+   "c": 46,
+   "data": "Official",
+   "source": "https://www.tropicalsmoothiecafe.com/nutrition/nutrition-guide.pdf",
+   "notes": "Tropical Smoothie Cafe Health & Nutrition Guide, dated 05/14/26. Sodium 1220 mg. Macros verified against calories.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "Flatbread with chicken and pesto as built (per the guide)."
+  },
+  {
+   "type": "Bowls",
+   "restaurant": "Tropical Smoothie Cafe",
+   "item": "Baja Chicken Bowl",
+   "order": "Bowl with chicken, as built",
+   "kcal": 470,
+   "p": 35,
+   "f": 20,
+   "c": 36,
+   "data": "Official",
+   "source": "https://www.tropicalsmoothiecafe.com/nutrition/nutrition-guide.pdf",
+   "notes": "Tropical Smoothie Cafe Health & Nutrition Guide, dated 05/14/26. Sodium 1410 mg. Macros verified against calories.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "Bowl with chicken, as built (per the guide)."
   }
  ],
  "meals": [
