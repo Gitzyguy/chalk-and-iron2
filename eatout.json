@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "updated": "2026-12-03",
- "sheetRevision": 40,
+ "sheetRevision": 42,
  "targets": {
   "protein": 200,
   "fat": 65
