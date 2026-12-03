@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "updated": "2026-12-03",
- "sheetRevision": 50,
+ "sheetRevision": 51,
  "targets": {
   "protein": 200,
   "fat": 65
@@ -446,6 +446,30 @@
    "avoid": "Chicken Parm Melt (1,180 kcal, 59 g fat), BLT Sandwich (890 kcal, 62 g fat), Nashville Hot Chicken Sandwich (950 kcal, 62 g fat).",
    "tip": "Grilled Classic Chicken Sandwich (410 kcal, 27 g protein, 19 g fat). Fries are separate.",
    "source": "https://besly.co/restaurants/buffalo-wild-wings-nutrition"
+  },
+  {
+   "name": "Popeyes",
+   "type": "Fast food",
+   "data": "Official",
+   "avoid": "Chicken Sandwich (700 kcal, 42 g fat), Honey Chicken Biscuit (730 kcal, 41 g fat).",
+   "tip": "Blackened Tenders, 5 pc (280 kcal, 47 g protein, 9 g fat). The 3 pc is 170 kcal.",
+   "source": "https://plk-use1-prod.sites.rbictg.com/nutrition/PLK_Nutrition.pdf"
+  },
+  {
+   "name": "Arby's",
+   "type": "Fast food",
+   "data": "Official",
+   "avoid": "Turkey Ranch & Bacon Sandwich (800 kcal, 36 g fat), Double Roast Beef (510 kcal, 24 g fat).",
+   "tip": "Classic Roast Beef (360 kcal, 23 g protein, 14 g fat).",
+   "source": "https://assets.ctfassets.net/30q5w5l98nbx/7tnKsXR1Kif6Uc7NiDwDmn/f1032e4b9027b7e61be6a93a911c0bf2/Arbys_Nutritional_and_Allergen_SEPT_2026.pdf"
+  },
+  {
+   "name": "Pieology",
+   "type": "Fast food",
+   "data": "Official",
+   "avoid": "Cinnamon Churro Pizza (950 kcal, 30 g fat), Ooey Gooey Cheesebread (1,760 kcal, 83 g fat).",
+   "tip": "Pizza by the slice keeps it lean: Margherita (100 kcal, 4 g protein per slice on 1 of 8).",
+   "source": "https://www.nutritionix.com/pieology/menu/premium?desktop="
   }
  ],
  "items": [
@@ -3695,6 +3719,57 @@
    "verified": "No",
    "sauce": "Not stated",
    "comes": "Grilled chicken breast, pickles and mayo on a challah bun. Fries are separate."
+  },
+  {
+   "type": "Chicken",
+   "restaurant": "Popeyes",
+   "item": "Blackened Tenders (5 pc)",
+   "order": "5 blackened tenders as served",
+   "kcal": 280,
+   "p": 47,
+   "f": 9,
+   "c": 4,
+   "data": "Official",
+   "source": "https://plk-use1-prod.sites.rbictg.com/nutrition/PLK_Nutrition.pdf",
+   "notes": "Popeyes USA Nutrition Guide, Nov 2026 (linked from popeyes.com). Sodium 1430 mg. 3 pc is 170 kcal, 28 g protein.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "Blackened tenders only; sides are separate."
+  },
+  {
+   "type": "Burgers & sandwiches",
+   "restaurant": "Arby's",
+   "item": "Classic Roast Beef",
+   "order": "Classic Roast Beef as built",
+   "kcal": 360,
+   "p": 23,
+   "f": 14,
+   "c": 37,
+   "data": "Official",
+   "source": "https://assets.ctfassets.net/30q5w5l98nbx/7tnKsXR1Kif6Uc7NiDwDmn/f1032e4b9027b7e61be6a93a911c0bf2/Arbys_Nutritional_and_Allergen_SEPT_2026.pdf",
+   "notes": "Arby's Nutrition and Allergen Information (U.S.), effective August 2026. Sodium 970 mg.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "Roast beef on a bun as built; no sides."
+  },
+  {
+   "type": "Pizza",
+   "restaurant": "Pieology",
+   "item": "Margherita Pizza (1 slice)",
+   "order": "1 of 8 slices, Margherita",
+   "kcal": 100,
+   "p": 4,
+   "f": 4,
+   "c": 13,
+   "data": "Official",
+   "source": "https://www.nutritionix.com/pieology/menu/premium?desktop=",
+   "notes": "Pieology Nutrition Portal, Interactive Nutrition Menu (hosted by Nutritionix for Pieology). Estimate per Pieology: within 10% of actual. Sodium 220 mg. Values are for U.S. locations.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Yes",
+   "comes": "One slice of an 8-slice pie (Margherita)."
   }
  ],
  "meals": [
