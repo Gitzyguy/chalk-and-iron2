@@ -374,6 +374,14 @@
    "avoid": "Cajun Filet Club (690 kcal, 40 g fat), Bo's Chicken Sandwich (670 kcal, 36 g protein, 32 g fat).",
    "tip": "Grilled Chicken Sandwich (570 kcal, 29 g protein, 33 g fat) is the lean option. Grilled Chicken Club is 690 kcal, 46 g protein.",
    "source": "https://bojanglesmenu.org/wp-content/uploads/2025/11/Bojangles-Nutrition-Menu-PDF.pdf"
+  },
+  {
+   "name": "Wingstop",
+   "type": "Fast food",
+   "data": "Official",
+   "avoid": "Chicken Sandwich Lemon Pepper (850 kcal, 50 g fat), Mild (870 kcal, 52 g fat), Garlic Parmesan (890 kcal, 52 g fat), Hot Honey Rub (930 kcal, 51 g fat).",
+   "tip": "Chicken Sandwich Plain (610 kcal, 32 g protein, 24 g fat) is the lean pick. Seasoned Fries Regular (500 kcal) is a lighter side.",
+   "source": "https://www.wingstop.com/nutrition"
   }
  ],
  "items": [
@@ -3470,6 +3478,23 @@
    "verified": "No",
    "sauce": "Not stated",
    "comes": "Grilled chicken breast sandwich as the menu PDF lists it. Toppings not in the snippet."
+  },
+  {
+   "type": "Burgers & sandwiches",
+   "restaurant": "Wingstop",
+   "item": "Chicken Sandwich Plain",
+   "order": "Sandwich as built, plain (no sauce)",
+   "kcal": 610,
+   "p": 32,
+   "f": 24,
+   "c": 66,
+   "data": "Official",
+   "source": "https://s3.amazonaws.com/wingstop.com/assets/static/WSR18-0009-Corporate-NutritionalGuide-JumboWings-HR_OFFICAL.pdf; https://www.wingstop.com/nutrition",
+   "notes": "Wingstop Nutritional Guide (April 2025), read from a copy of the official PDF. Sodium 1720 mg. Plain sandwich; sauced versions are 630 kcal and up.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "None",
+   "comes": "Chicken sandwich with pickles, 1 dip (Wingstop item page)."
   }
  ],
  "meals": [
