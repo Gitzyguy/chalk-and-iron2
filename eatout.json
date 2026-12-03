@@ -392,14 +392,6 @@
    "source": "https://assets.ctfassets.net/zqt8tllj2cy0/229Bgcvw5c0RwcUkhyghXG/d3722a14b4b1dd925316a8936200f5bd/MOES_1906368_Nutrition_Chart_2026_R4.pdf"
   },
   {
-   "name": "Another Broken Egg",
-   "type": "Usual",
-   "data": "Official",
-   "avoid": "Biscuit and Gravy (1,050 kcal, 71 g fat with two scrambled eggs), Bacon Lovers BLT&A (1,390 kcal, 91 g fat), Bacon Cheeseburger (1,360 kcal, 72 g fat).",
-   "tip": "Eggs Benedict (590 kcal, 40 g protein, 22 g fat) is the best protein ratio on the brunch menu. Ask for fruit instead of potatoes or grits.",
-   "source": "https://www.anotherbrokenegg.com/media/k20mnlgw/web-based-nutritional-info-ada-holiday-2025-2.pdf"
-  },
-  {
    "name": "El Pollo Loco",
    "type": "Fast food",
    "data": "Official",
@@ -3536,23 +3528,6 @@
    "verified": "No",
    "sauce": "No",
    "comes": "Built from ingredient portions; add salsa or sour cream separately if used."
-  },
-  {
-   "type": "Breakfast",
-   "restaurant": "Another Broken Egg",
-   "item": "Eggs Benedict (Benedict only)",
-   "order": "Benedict only, as built (no grits or potatoes)",
-   "kcal": 590,
-   "p": 40,
-   "f": 22,
-   "c": 32,
-   "data": "Official",
-   "source": "https://www.anotherbrokenegg.com/media/k20mnlgw/web-based-nutritional-info-ada-holiday-2025-2.pdf",
-   "notes": "ABE Web-Based Nutritional Info (Holiday 2025 PDF, Traditional Classics). Sodium 2300 mg. Sides are extra. Read from search snippet.",
-   "checked": "2026-12-03",
-   "verified": "No",
-   "sauce": "Yes",
-   "comes": "Grilled ham, poached eggs, hollandaise, English muffin (ABE traditional menu description)."
   },
   {
    "type": "Chicken",
