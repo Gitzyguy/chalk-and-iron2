@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "updated": "2026-12-03",
- "sheetRevision": 48,
+ "sheetRevision": 49,
  "targets": {
   "protein": 200,
   "fat": 65
@@ -438,6 +438,14 @@
    "avoid": "Lemon Parmesan Chicken (1,030 kcal, 63 g fat), Fiesta Lime Chicken (1,190 kcal, 62 g fat), Hand-Battered Fish & Chips (1,470 kcal, 95 g fat).",
    "tip": "Grilled Chicken Breast (560 kcal, 49 g protein, 22 g fat, sides included) is the lean entree.",
    "source": "https://www.applebees.com/-/media/applebees2/files/applebees-nutrition-FAQ102925.pdf"
+  },
+  {
+   "name": "Buffalo Wild Wings",
+   "type": "Fast food",
+   "data": "Third-party",
+   "avoid": "Chicken Parm Melt (1,180 kcal, 59 g fat), BLT Sandwich (890 kcal, 62 g fat), Nashville Hot Chicken Sandwich (950 kcal, 62 g fat).",
+   "tip": "Grilled Classic Chicken Sandwich (410 kcal, 27 g protein, 19 g fat). Fries are separate.",
+   "source": "https://besly.co/restaurants/buffalo-wild-wings-nutrition"
   }
  ],
  "items": [
@@ -3670,6 +3678,23 @@
    "verified": "No",
    "sauce": "Not stated",
    "comes": "Grilled chicken breast with choice of two sides (Applebee's menu)."
+  },
+  {
+   "type": "Chicken",
+   "restaurant": "Buffalo Wild Wings",
+   "item": "Grilled Classic Chicken Sandwich",
+   "order": "Sandwich as listed, no fries",
+   "kcal": 410,
+   "p": 27,
+   "f": 19,
+   "c": 34,
+   "data": "Third-party",
+   "source": "https://besly.co/restaurants/buffalo-wild-wings-nutrition; https://www.zolthealth.com/nutrition/buffalo-wild-wings-nutrition-calculator/sandwiches",
+   "notes": "Values match Buffalo Wild Wings' Nutrition Guide (valid Aug 18 to Nov 17, 2026) as copied by two third-party sites. Official PDF not opened directly. Sodium 1170 mg. Fries are separate.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "Grilled chicken breast, pickles and mayo on a challah bun. Fries are separate."
   }
  ],
  "meals": [
