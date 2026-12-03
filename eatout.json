@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "updated": "2026-12-03",
- "sheetRevision": 52,
+ "sheetRevision": 53,
  "targets": {
   "protein": 200,
   "fat": 65
@@ -486,6 +486,30 @@
    "avoid": "Supergreen Caesar Chicken Wrap (750 kcal, 39 g fat), Baja Chicken Wrap (760 kcal, 30 g fat).",
    "tip": "Baja Chicken Bowl (470 kcal, 35 g protein, 20 g fat) or Chicken Pesto Flatbread (490 kcal, 26 g protein, 22 g fat).",
    "source": "https://www.tropicalsmoothiecafe.com/nutrition/nutrition-guide.pdf"
+  },
+  {
+   "name": "Del Taco",
+   "type": "Fast food",
+   "data": "Official",
+   "avoid": "Epic Grilled Chicken Cali Bacon Burrito (1,020 kcal, 60 g fat), Crispy Chicken Big Fat Taco (440 kcal, 23 g fat).",
+   "tip": "Grilled Chicken Taco (210 kcal, 11 g protein, 12 g fat). Street tacos are leaner still.",
+   "source": "https://www.deltaco.com/files/pdf/2026/nutritional-09-2026.pdf"
+  },
+  {
+   "name": "Carl's Jr.",
+   "type": "Fast food",
+   "data": "Official",
+   "avoid": "Charbroiled Chicken Club Sandwich (690 kcal, 38 g fat), Hand-Breaded Chicken Sandwich (660 kcal, 37 g fat).",
+   "tip": "Charbroiled BBQ Chicken Sandwich (440 kcal, 35 g protein, 13 g fat).",
+   "source": "https://www.carlsjr.com/getContentAsset/86ac3f5e-5c97-4a18-9e27-7a6d62a9148f/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/cj-25w5-sys_np-dig-1120x3000_r0.pdf?language=en-US"
+  },
+  {
+   "name": "Blaze Pizza",
+   "type": "Fast food",
+   "data": "Third-party",
+   "avoid": "Meat Eater 11-inch slice (190 kcal) and the Large slices of Chicken Rosso and Meat Eater (320 to 340 kcal each).",
+   "tip": "BBQ Chkn 11-inch, one of six slices (140 kcal, 7 g protein, 5 g fat).",
+   "source": "https://www.eatminmax.com/blaze-pizza"
   }
  ],
  "items": [
@@ -3837,6 +3861,57 @@
    "verified": "No",
    "sauce": "Not stated",
    "comes": "Bowl with chicken, as built (per the guide)."
+  },
+  {
+   "type": "Mexican",
+   "restaurant": "Del Taco",
+   "item": "Grilled Chicken Taco",
+   "order": "Single grilled chicken taco as built",
+   "kcal": 210,
+   "p": 11,
+   "f": 12,
+   "c": 15,
+   "data": "Official",
+   "source": "https://www.deltaco.com/files/pdf/2026/nutritional-09-2026.pdf",
+   "notes": "Del Taco Menu Items Nutritional List, September 2026. Sodium 510 mg. Macros verified against calories.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Yes",
+   "comes": "One taco: grilled chicken, shredded lettuce, cheddar, house sauce (per Del Taco)."
+  },
+  {
+   "type": "Burgers & sandwiches",
+   "restaurant": "Carl's Jr.",
+   "item": "Charbroiled BBQ Chicken Sandwich",
+   "order": "Sandwich as built",
+   "kcal": 440,
+   "p": 35,
+   "f": 13,
+   "c": 48,
+   "data": "Official",
+   "source": "https://www.carlsjr.com/getContentAsset/86ac3f5e-5c97-4a18-9e27-7a6d62a9148f/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/cj-25w5-sys_np-dig-1120x3000_r0.pdf?language=en-US",
+   "notes": "Carl's Jr. Nutritional Information (25W5), current as of June 24, 2025. Sodium 1310 mg. Serving 275 g.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Yes",
+   "comes": "Charbroiled chicken breast, lettuce, tomato and BBQ sauce on toasted sourdough."
+  },
+  {
+   "type": "Pizza",
+   "restaurant": "Blaze Pizza",
+   "item": "BBQ Chkn Pizza (11\" slice)",
+   "order": "1 of 6 slices, 11-inch BBQ Chkn",
+   "kcal": 140,
+   "p": 7,
+   "f": 5,
+   "c": 17,
+   "data": "Third-party",
+   "source": "https://www.eatminmax.com/blaze-pizza; https://foodfacto.com/restaurant-nutrition/blaze-pizza",
+   "notes": "Blaze Pizza's official nutrition table (Nutritionix-hosted), read via two copies. Calories and protein agree in both copies. Carbs differ slightly between copies (16 to 17 g), so 17 is used. Per slice.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Yes",
+   "comes": "One of six slices of an 11-inch BBQ Chkn pizza."
   }
  ],
  "meals": [
