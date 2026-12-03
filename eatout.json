@@ -382,6 +382,30 @@
    "avoid": "Chicken Sandwich Lemon Pepper (850 kcal, 50 g fat), Mild (870 kcal, 52 g fat), Garlic Parmesan (890 kcal, 52 g fat), Hot Honey Rub (930 kcal, 51 g fat).",
    "tip": "Chicken Sandwich Plain (610 kcal, 32 g protein, 24 g fat) is the lean pick. Seasoned Fries Regular (500 kcal) is a lighter side.",
    "source": "https://www.wingstop.com/nutrition"
+  },
+  {
+   "name": "Moe's Southwest Grill",
+   "type": "Fast food",
+   "data": "Mixed",
+   "avoid": "Tortilla chips bowl (1,050 kcal, 54 g fat), queso bowl (750 kcal, 59 g fat), 12 in burrito with steak and queso (about 950 kcal).",
+   "tip": "Double White Meat Chicken Bowl (about 650 kcal, 52 g protein, 21 g fat) is the lean pick. Skip rice for a lower-carb bowl.",
+   "source": "https://assets.ctfassets.net/zqt8tllj2cy0/229Bgcvw5c0RwcUkhyghXG/d3722a14b4b1dd925316a8936200f5bd/MOES_1906368_Nutrition_Chart_2026_R4.pdf"
+  },
+  {
+   "name": "Another Broken Egg",
+   "type": "Usual",
+   "data": "Official",
+   "avoid": "Biscuit and Gravy (1,050 kcal, 71 g fat with two scrambled eggs), Bacon Lovers BLT&A (1,390 kcal, 91 g fat), Bacon Cheeseburger (1,360 kcal, 72 g fat).",
+   "tip": "Eggs Benedict (590 kcal, 40 g protein, 22 g fat) is the best protein ratio on the brunch menu. Ask for fruit instead of potatoes or grits.",
+   "source": "https://www.anotherbrokenegg.com/media/k20mnlgw/web-based-nutritional-info-ada-holiday-2025-2.pdf"
+  },
+  {
+   "name": "El Pollo Loco",
+   "type": "Fast food",
+   "data": "Official",
+   "avoid": "Chicken Thigh (200 kcal per 3.1 oz, 12 g fat, 21 g protein) is fine, but the sides and tortillas add fat quickly.",
+   "tip": "Fire-Grilled Chicken Breast (200 kcal, 34 g protein, 8 g fat, 0 g carbs) is the lean pick.",
+   "source": "https://www.elpolloloco.com/content/pdfs/epl_web_nutrition_guide_mod_5_2026_hr-2.pdf"
   }
  ],
  "items": [
@@ -3495,6 +3519,57 @@
    "verified": "No",
    "sauce": "None",
    "comes": "Chicken sandwich with pickles, 1 dip (Wingstop item page)."
+  },
+  {
+   "type": "Bowls",
+   "restaurant": "Moe's Southwest Grill",
+   "item": "Double White Meat Chicken Bowl (seasoned rice cup, Oaxaca cheese)",
+   "order": "Bowl with double white meat chicken, seasoned rice cup portion, Oaxaca cheese; no beans",
+   "kcal": 650,
+   "p": 52,
+   "f": 21,
+   "c": 62,
+   "data": "Mixed",
+   "source": "https://assets.ctfassets.net/zqt8tllj2cy0/229Bgcvw5c0RwcUkhyghXG/d3722a14b4b1dd925316a8936200f5bd/MOES_1906368_Nutrition_Chart_2026_R4.pdf",
+   "notes": "Built by adding Moe's official 2026 chart rows (R4): White Meat Chicken Double 220/36P/6F/6C, Seasoned Rice cup 300/6P/6F/54C, Oaxaca Cheese 130/10P/9F/2C. Moe's publishes no finished-bowl total. Sauce not included.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "No",
+   "comes": "Built from ingredient portions; add salsa or sour cream separately if used."
+  },
+  {
+   "type": "Breakfast",
+   "restaurant": "Another Broken Egg",
+   "item": "Eggs Benedict (Benedict only)",
+   "order": "Benedict only, as built (no grits or potatoes)",
+   "kcal": 590,
+   "p": 40,
+   "f": 22,
+   "c": 32,
+   "data": "Official",
+   "source": "https://www.anotherbrokenegg.com/media/k20mnlgw/web-based-nutritional-info-ada-holiday-2025-2.pdf",
+   "notes": "ABE Web-Based Nutritional Info (Holiday 2025 PDF, Traditional Classics). Sodium 2300 mg. Sides are extra. Read from search snippet.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Yes",
+   "comes": "Grilled ham, poached eggs, hollandaise, English muffin (ABE traditional menu description)."
+  },
+  {
+   "type": "Chicken",
+   "restaurant": "El Pollo Loco",
+   "item": "Fire-Grilled Chicken Breast (4.3 oz)",
+   "order": "Chicken breast, as served",
+   "kcal": 200,
+   "p": 34,
+   "f": 8,
+   "c": 0,
+   "data": "Official",
+   "source": "https://www.elpolloloco.com/content/pdfs/epl_web_nutrition_guide_mod_5_2026_hr-2.pdf",
+   "notes": "El Pollo Loco Nutrition Guide M5 2026 (valid Sept 2026). Sodium 820 mg, 120 mg cholesterol. Read from search snippet.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "None",
+   "comes": "Fire-grilled chicken breast, marinated in citrus, garlic and spices (El Pollo Loco item page)."
   }
  ],
  "meals": [
