@@ -398,6 +398,14 @@
    "avoid": "Chicken Thigh (200 kcal per 3.1 oz, 12 g fat, 21 g protein) is fine, but the sides and tortillas add fat quickly.",
    "tip": "Fire-Grilled Chicken Breast (200 kcal, 34 g protein, 8 g fat, 0 g carbs) is the lean pick.",
    "source": "https://www.elpolloloco.com/content/pdfs/epl_web_nutrition_guide_mod_5_2026_hr-2.pdf"
+  },
+  {
+   "name": "Dickey's Barbecue Pit",
+   "type": "Fast food",
+   "data": "Official",
+   "avoid": "Ranch Hand, Crispy Chicken (850 kcal, 55 g fat), Wild Westerner Sandwich (870 kcal, 50 g fat), Saturday Deal Chopped Brisket (750 kcal, 39 g fat).",
+   "tip": "Classic Sandwich, Smoked Chicken (370 kcal, 26 g protein, 11 g fat). Skip the cheese: adding it is 240 kcal more.",
+   "source": "https://www.nutritionix.com/dickeys-barbecue-pit/menu/premium?desktop=&sort=sodium.desc"
   }
  ],
  "items": [
@@ -3545,6 +3553,23 @@
    "verified": "No",
    "sauce": "None",
    "comes": "Fire-grilled chicken breast, marinated in citrus, garlic and spices (El Pollo Loco item page)."
+  },
+  {
+   "type": "Burgers & sandwiches",
+   "restaurant": "Dickey's Barbecue Pit",
+   "item": "Classic Sandwich, Smoked Chicken",
+   "order": "Sandwich as built, smoked chicken, no cheese",
+   "kcal": 370,
+   "p": 26,
+   "f": 11,
+   "c": 41,
+   "data": "Official",
+   "source": "https://www.nutritionix.com/dickeys-barbecue-pit/menu/premium?desktop=&sort=sodium.desc; https://foodfacto.com/restaurant-nutrition/dickeys-barbecue-pit-nutrition",
+   "notes": "Dickey's Nutrition Portal, last updated July 15 2025. Sodium 1030 mg. Dickey's 2026 Menu-at-a-Glance shows a different calorie range for smoked chicken (220 to 800 per pound), so the portal row may be out of date.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "Smoked chicken on a bun (Dickey's Menu-at-a-Glance)."
   }
  ],
  "meals": [
