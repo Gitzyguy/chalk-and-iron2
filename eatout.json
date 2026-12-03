@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "updated": "2026-12-03",
- "sheetRevision": 55,
+ "sheetRevision": 57,
  "targets": {
   "protein": 200,
   "fat": 65
@@ -550,6 +550,30 @@
    "avoid": "Chicken Thigh (Original 347 kcal, 24 g fat), COB Sandwich (810 kcal, 55 g fat).",
    "tip": "Breast, Original (421 kcal, 42 g protein, 22 g fat) per piece. Fried, so portion carefully.",
    "source": "https://churchschickenmenu.us/nutritional-facts.html"
+  },
+  {
+   "name": "P.F. Chang's",
+   "type": "Usual",
+   "data": "Official",
+   "avoid": "Kung Pao Chicken (1,040 kcal, 68 g fat in the PDF), Crispy Honey Chicken (1,380 kcal, 82 g fat).",
+   "tip": "Chang's Chicken Lettuce Wraps half order (440 kcal, 19 g protein, 23 g fat). Full order is 660 kcal.",
+   "source": "https://www.pfchangs.com/docs/default-source/pdf/pfc-national-menu-nutrition-holiday-2026.pdf"
+  },
+  {
+   "name": "Pei Wei",
+   "type": "Usual",
+   "data": "Mixed",
+   "avoid": "Firecracker Chicken (1,090 kcal, 60 g fat per portion in the 2022 guide), Sesame Chicken (640 kcal per serving, 37 g fat).",
+   "tip": "Grilled Bourbon Chicken: 390 kcal per serving on the nutrition page, 810 kcal per full portion in the 2022 guide. Ask how many servings you are counting.",
+   "source": "https://www.peiwei.com/nutritional-information/"
+  },
+  {
+   "name": "Cook Out",
+   "type": "Fast food",
+   "data": "Official",
+   "avoid": "Chicken Strips (3) (660 kcal, 33 g fat, 2,130 mg sodium), Cheese-Style Spicy Chicken (634 kcal, 1,942 mg sodium).",
+   "tip": "Char-Grilled Chicken Breast Sandwich (377 kcal, 25 g protein, 17 g fat). Original Style is 393 kcal and 25 g protein.",
+   "source": "https://cookout.com/wp-content/uploads/Cook-Out-Nutrition1.pdf"
   }
  ],
  "items": [
@@ -4037,6 +4061,57 @@
    "verified": "No",
    "sauce": "Not stated",
    "comes": "One fried Original breast piece only; sides are separate."
+  },
+  {
+   "type": "Asian",
+   "restaurant": "P.F. Chang's",
+   "item": "Chang's Chicken Lettuce Wraps (half order)",
+   "order": "Half order, as built",
+   "kcal": 440,
+   "p": 19,
+   "f": 23,
+   "c": 38,
+   "data": "Official",
+   "source": "https://www.pfchangs.com/docs/default-source/pdf/pfc-national-menu-nutrition-holiday-2026.pdf",
+   "notes": "P.F. Chang's National Menu Nutrition, Holiday 2026 PDF, half order row. Full order is 660 kcal, 38 g protein, 26 g fat, 66 g carbs. Sodium 1170 mg for the half order. The PDF lists serving counts that conflict with the to-go page, so the half order is used as the single-serving figure.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Yes",
+   "comes": "Minced chicken with mushrooms and water chestnuts in savory sauce, crispy rice sticks and lettuce cups."
+  },
+  {
+   "type": "Asian",
+   "restaurant": "Pei Wei",
+   "item": "Grilled Bourbon Chicken (full portion)",
+   "order": "Entree as built, no rice",
+   "kcal": 810,
+   "p": 50,
+   "f": 25,
+   "c": 90,
+   "data": "Mixed",
+   "source": "https://www.peiwei.com/wp-content/uploads/Pei-Wei-Nutrition-Guide-2022-MASTER-11.10.22-4.pdf; https://www.peiwei.com/nutritional-information/",
+   "notes": "Pei Wei Nutrition Guide 2022 (official, 11.10.22) full-portion row: 810 kcal, 50 g protein, 25 g fat, 90 g carbs, 4790 mg sodium. Pei Wei's nutritional information page lists the same item as 2 servings per portion at 390 kcal, 28 g protein, 15 g fat, 32 g carbs per serving. Calories per serving and per portion differ, so the full portion is used here. Guide is dated 2022.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Yes",
+   "comes": "Grilled chicken tossed in sweet and savory bourbon sauce (Pei Wei menu)."
+  },
+  {
+   "type": "Burgers & sandwiches",
+   "restaurant": "Cook Out",
+   "item": "Char-Grilled Chicken Breast Sandwich",
+   "order": "Plain char-grilled breast sandwich",
+   "kcal": 377,
+   "p": 25,
+   "f": 17,
+   "c": 29,
+   "data": "Official",
+   "source": "https://cookout.com/wp-content/uploads/Cook-Out-Nutrition1.pdf",
+   "notes": "Cook Out Nutrition Facts (official PDF), Char-Grilled Chicken Breast row, serving 6.67 oz (189.2 g). Sodium 575 mg, sat fat 3 g, sugar 5 g. Cook Out publishes a serving for each style as its own sandwich; style-add rows (Cajun, Club) are not used.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "Plain char-grilled chicken breast sandwich. Toppings are not listed in the source."
   }
  ],
  "meals": [
