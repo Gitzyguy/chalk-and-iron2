@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "updated": "2026-12-03",
- "sheetRevision": 34,
+ "sheetRevision": 36,
  "targets": {
   "protein": 200,
   "fat": 65
@@ -334,6 +334,30 @@
    "avoid": "Greek Chicken Marinara (800 cal, 35 g fat), Chicken Rollups (610 cal, 22 g fat, 54 g carbs), Spinach Rollups and Steak Rollups.",
    "tip": "Protein Power Plate (510 cal, 43 g protein, 30 g fat) is the best entree. Add Chicken with grilled onions for more protein.",
    "source": "https://www.justdietnow.com/restaurants/zoes-kitchen.html"
+  },
+  {
+   "name": "Culver's",
+   "type": "Fast food",
+   "data": "Official",
+   "avoid": "Only the Grilled Chicken Sandwich is verified so far. Other Culver's items are not in the guide yet.",
+   "tip": "Grilled Chicken Sandwich, no cheese: 480 kcal, 36 g protein, 19 g fat.",
+   "source": "https://www.culvers.com/menu/chicken/grilled-chicken"
+  },
+  {
+   "name": "Potbelly",
+   "type": "Fast food",
+   "data": "Official",
+   "avoid": "Mama's Meatball (920 kcal, 48 g fat), Fireball and Lucky 7 (1,020 kcal each in Originals).",
+   "tip": "Skinny Grilled Chicken & Cheddar (380 kcal, 33 g protein, 9 g fat) is the leanest high-protein pick. Originals version is 570 kcal, 50 g protein.",
+   "source": "https://www.potbelly.com/nutrition-calculator"
+  },
+  {
+   "name": "Jimmy John's",
+   "type": "Fast food",
+   "data": "Official",
+   "avoid": "Spicy East Coast Italian on 8 in French (1,020 kcal, 54 g fat, 3,440 mg sodium).",
+   "tip": "#4 Turkey Tom on 8 in French (480 kcal, 23 g protein, 19 g fat). Item page says 470 kcal; the guide says 480.",
+   "source": "https://resources.jimmyjohns.com/downloadable-files/NutritionGuide.pdf"
   }
  ],
  "items": [
@@ -3328,6 +3352,74 @@
    "verified": "No",
    "sauce": "None",
    "comes": "Single add-on"
+  },
+  {
+   "type": "Burgers & sandwiches",
+   "restaurant": "Culver's",
+   "item": "Grilled Chicken Sandwich",
+   "order": "Grilled Chicken Sandwich as served, no cheese",
+   "kcal": 480,
+   "p": 36,
+   "f": 19,
+   "c": 40,
+   "data": "Official",
+   "source": "https://www.culvers.com/menu/chicken/grilled-chicken; https://restaurant.nutritionix.com/culvers/label/item/661255",
+   "notes": "Sodium 1280 mg. Calories from the Culver's item page; protein, fat and carbs from the Culver's Nutritionix label linked there.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Yes",
+   "comes": "Lightly toasted buttered brioche bun, grilled chicken breast, lettuce, tomato, mayo, dill pickles, no cheese (Culver's item page)."
+  },
+  {
+   "type": "Burgers & sandwiches",
+   "restaurant": "Potbelly",
+   "item": "Grilled Chicken & Cheddar (Originals)",
+   "order": "Default bread, as built",
+   "kcal": 570,
+   "p": 50,
+   "f": 14,
+   "c": 62,
+   "data": "Official",
+   "source": "https://www.potbelly.com/nutrition-calculator; https://nutritionx.us/wp-content/uploads/2026/03/Potbelly-Nutrition-PDF.pdf",
+   "notes": "Potbelly's Nov 12 2026 nutrition menu, read from a third-party copy. Sodium 1130 mg. Values rounded; handcrafted sandwiches vary.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "Default bread, grilled chicken and cheddar. Toppings are not listed in the source."
+  },
+  {
+   "type": "Burgers & sandwiches",
+   "restaurant": "Potbelly",
+   "item": "Grilled Chicken & Cheddar (Skinnys)",
+   "order": "Default bread, as built",
+   "kcal": 380,
+   "p": 33,
+   "f": 9,
+   "c": 46,
+   "data": "Official",
+   "source": "https://foodfacto.com/restaurant-nutrition/potbelly-nutrition; https://www.potbelly.com/nutrition-calculator",
+   "notes": "Skinny size. Potbelly's Nov 12 2026 nutrition menu, read from a third-party copy. Sodium 760 mg.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "Default bread, grilled chicken and cheddar. Toppings are not listed in the source."
+  },
+  {
+   "type": "Burgers & sandwiches",
+   "restaurant": "Jimmy John's",
+   "item": "#4 Turkey Tom (8 in French)",
+   "order": "Sandwich as built, regular French bread",
+   "kcal": 480,
+   "p": 23,
+   "f": 19,
+   "c": 48,
+   "data": "Official",
+   "source": "https://resources.jimmyjohns.com/downloadable-files/NutritionGuide.pdf; https://jimyjohnmenu.com/wp-content/uploads/2026/02/Jimmy-Johns-Nutrition-Guide.pdf",
+   "notes": "CONFLICT: jimmyjohns.com item page says 470 cal; the official guide says 480. Using the guide. Sodium 1160 mg.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Yes",
+   "comes": "Turkey, lettuce, tomato and Hellmann's mayo on 8 in French bread (Jimmy John's item page)."
   }
  ],
  "meals": [
