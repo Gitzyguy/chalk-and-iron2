@@ -406,6 +406,22 @@
    "avoid": "Ranch Hand, Crispy Chicken (850 kcal, 55 g fat), Wild Westerner Sandwich (870 kcal, 50 g fat), Saturday Deal Chopped Brisket (750 kcal, 39 g fat).",
    "tip": "Classic Sandwich, Smoked Chicken (370 kcal, 26 g protein, 11 g fat). Skip the cheese: adding it is 240 kcal more.",
    "source": "https://www.nutritionix.com/dickeys-barbecue-pit/menu/premium?desktop=&sort=sodium.desc"
+  },
+  {
+   "name": "Mooyah",
+   "type": "Fast food",
+   "data": "Official",
+   "avoid": "The MDC double cheeseburger (885 kcal, 53 g fat), Double Diablo (1,050 kcal, 70 g fat).",
+   "tip": "MOOYAH Burger (495 kcal, 26 g protein, 26 g fat) is the base. Double Beef 1/2 lb patty alone is 410 kcal, 40 g protein.",
+   "source": "https://momentummenu.app/f/mooyah/mooyah-burger"
+  },
+  {
+   "name": "Einstein Bros. Bagels",
+   "type": "Usual",
+   "data": "Official",
+   "avoid": "Pork Sausage & Cheddar Egg Sandwich, Classic 2 (660 kcal, 33 g fat), Turkey, Bacon & Avocado on Plain Bagel (640 kcal, 28 g fat).",
+   "tip": "Turkey & Cheddar on Plain Bagel (540 kcal, 29 g protein, 20 g fat). Most Einstein Bros. items are on the 2026 guide.",
+   "source": "https://www.einsteinbros.com/wp-content/uploads/2026/08/EBB-Nutrition-Guide-Master-MN-2026-Holiday.pdf"
   }
  ],
  "items": [
@@ -3570,6 +3586,40 @@
    "verified": "No",
    "sauce": "Not stated",
    "comes": "Smoked chicken on a bun (Dickey's Menu-at-a-Glance)."
+  },
+  {
+   "type": "Burgers & sandwiches",
+   "restaurant": "Mooyah",
+   "item": "MOOYAH Burger (single 1/4 lb)",
+   "order": "Single burger as built, potato bun",
+   "kcal": 495,
+   "p": 26,
+   "f": 26,
+   "c": 40,
+   "data": "Official",
+   "source": "https://momentummenu.app/f/mooyah/mooyah-burger; https://foods.fatsecret.com/calories-nutrition/mooyah",
+   "notes": "Mooyah Burgers, Fries and Shakes nutrition PDF (September 2023), read from copies. Sodium 630 mg. Mooyah's site lists the menu, not macros.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Yes",
+   "comes": "Single Certified Angus Beef patty, lettuce, tomato, pickles, potato bun (Mooyah item listing)."
+  },
+  {
+   "type": "Breakfast",
+   "restaurant": "Einstein Bros. Bagels",
+   "item": "Turkey & Cheddar on Plain Bagel",
+   "order": "Sandwich as built on plain bagel",
+   "kcal": 540,
+   "p": 29,
+   "f": 20,
+   "c": 68,
+   "data": "Official",
+   "source": "https://www.einsteinbros.com/wp-content/uploads/2026/08/EBB-Nutrition-Guide-Master-MN-2026-Holiday.pdf",
+   "notes": "Einstein Bros. Nutrition Guide (2026 Holiday edition), 10.4 oz (295 g). Sodium 1440 mg, 60 mg cholesterol. Read from search snippet.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "Roasted turkey and cheddar on plain bagel (Einstein Bros. item listing)."
   }
  ],
  "meals": [
