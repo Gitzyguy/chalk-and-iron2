@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "updated": "2026-12-03",
- "sheetRevision": 54,
+ "sheetRevision": 55,
  "targets": {
   "protein": 200,
   "fat": 65
@@ -526,6 +526,30 @@
    "avoid": "Carnivore (1,121 kcal) and Mad Dog 11-inch (980 kcal, 43 g fat).",
    "tip": "Calexico 11-inch (860 kcal, 50 g protein, 28 g fat). Calorie counts for custom builds vary a lot by toppings.",
    "source": "https://modmenu.app/modpizza-nutrition-calories"
+  },
+  {
+   "name": "Habit Burger",
+   "type": "Fast food",
+   "data": "Third-party",
+   "avoid": "Santa Barbara Char (1,070 to 1,210 kcal, 69 g fat), Crispy Chicken Sandwich (1,030 kcal, 60 g fat).",
+   "tip": "Grilled Chicken Sandwich on wheat (550 kcal, 40 g protein, 26 g fat). Ahi Tuna Filet on seeded bun is 430 kcal.",
+   "source": "https://vegknowledge.com/eating-out/habit-burger-nutrition/"
+  },
+  {
+   "name": "Papa John's",
+   "type": "Fast food",
+   "data": "Official",
+   "avoid": "Epic Stuffed Crust cheese slice (360 kcal, 14 g fat, per the cheese page row).",
+   "tip": "Cheese Pizza, Medium, 1 slice (210 kcal, 8 g protein, 7 g fat). Thin Crust is 210 kcal too.",
+   "source": "https://www.papajohns.com/company/nutritional-details/cheese.html"
+  },
+  {
+   "name": "Church's Texas Chicken",
+   "type": "Fast food",
+   "data": "Third-party",
+   "avoid": "Chicken Thigh (Original 347 kcal, 24 g fat), COB Sandwich (810 kcal, 55 g fat).",
+   "tip": "Breast, Original (421 kcal, 42 g protein, 22 g fat) per piece. Fried, so portion carefully.",
+   "source": "https://churchschickenmenu.us/nutritional-facts.html"
   }
  ],
  "items": [
@@ -3962,6 +3986,57 @@
    "verified": "No",
    "sauce": "Yes",
    "comes": "Whole pizza with the Calexico toppings; sides are separate."
+  },
+  {
+   "type": "Burgers & sandwiches",
+   "restaurant": "Habit Burger",
+   "item": "Grilled Chicken Sandwich",
+   "order": "Chargrilled chicken on wheat bun, as built",
+   "kcal": 550,
+   "p": 40,
+   "f": 26,
+   "c": 42,
+   "data": "Third-party",
+   "source": "https://vegknowledge.com/eating-out/habit-burger-nutrition/; https://www.eatminmax.com/the-habit",
+   "notes": "Habit's nutrition chart (June 2026 supplier data), read via two copies. Calories, protein, fat and carbs agree in both. Sodium 1380 mg per one copy. One copy shows 19 g fat, which does not match its calories, so it is not used.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Yes",
+   "comes": "Chargrilled chicken, melted cheese, caramelized onions, lettuce, tomato, BBQ sauce and mayo on a toasted wheat bun."
+  },
+  {
+   "type": "Pizza",
+   "restaurant": "Papa John's",
+   "item": "Cheese Pizza (Medium, 1 slice)",
+   "order": "1 slice, Medium, Original Crust",
+   "kcal": 210,
+   "p": 8,
+   "f": 7,
+   "c": 27,
+   "data": "Official",
+   "source": "https://www.papajohns.com/company/nutritional-details/cheese.html",
+   "notes": "Papa John's US nutritional details, Cheese Pizza, Original Crust, Medium (1 of 8 slices). Sodium 520 mg for the Medium slice on the cheese pizza page. Thin Crust is 210 kcal, 8 g protein, 11 g fat.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Yes",
+   "comes": "One slice of a Medium cheese pizza."
+  },
+  {
+   "type": "Chicken",
+   "restaurant": "Church's Texas Chicken",
+   "item": "Breast, Original (1 piece)",
+   "order": "1 breast, Original, fried, as served",
+   "kcal": 421,
+   "p": 42,
+   "f": 22,
+   "c": 14,
+   "data": "Third-party",
+   "source": "https://churchschickenmenu.us/nutritional-facts.html",
+   "notes": "Church's Nutrition & Allergen Guide 2026 (document CC-ALT-01066), transcribed by a third-party site. Sodium 984 mg, 5 g saturated fat. Fried chicken.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "One fried Original breast piece only; sides are separate."
   }
  ],
  "meals": [
