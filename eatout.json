@@ -422,6 +422,22 @@
    "avoid": "Pork Sausage & Cheddar Egg Sandwich, Classic 2 (660 kcal, 33 g fat), Turkey, Bacon & Avocado on Plain Bagel (640 kcal, 28 g fat).",
    "tip": "Turkey & Cheddar on Plain Bagel (540 kcal, 29 g protein, 20 g fat). Most Einstein Bros. items are on the 2026 guide.",
    "source": "https://www.einsteinbros.com/wp-content/uploads/2026/08/EBB-Nutrition-Guide-Master-MN-2026-Holiday.pdf"
+  },
+  {
+   "name": "Cracker Barrel",
+   "type": "Usual",
+   "data": "Official",
+   "avoid": "Country Fried Steak (720 kcal, 40 g fat), Southern Fried Chicken (690 kcal, 38 g fat).",
+   "tip": "Grilled Chicken Tenders, 6 tenders (320 kcal, 57 g protein, 8 g fat). Pick simple sides and skip the biscuit.",
+   "source": "https://foodfacto.com/restaurant-nutrition/cracker-barrel-nutrition"
+  },
+  {
+   "name": "Applebee's",
+   "type": "Usual",
+   "data": "Official",
+   "avoid": "Lemon Parmesan Chicken (1,030 kcal, 63 g fat), Fiesta Lime Chicken (1,190 kcal, 62 g fat), Hand-Battered Fish & Chips (1,470 kcal, 95 g fat).",
+   "tip": "Grilled Chicken Breast (560 kcal, 49 g protein, 22 g fat, sides included) is the lean entree.",
+   "source": "https://www.applebees.com/-/media/applebees2/files/applebees-nutrition-FAQ102925.pdf"
   }
  ],
  "items": [
@@ -3620,6 +3636,40 @@
    "verified": "No",
    "sauce": "Not stated",
    "comes": "Roasted turkey and cheddar on plain bagel (Einstein Bros. item listing)."
+  },
+  {
+   "type": "Chicken",
+   "restaurant": "Cracker Barrel",
+   "item": "Grilled Chicken Tenders (6 tenders)",
+   "order": "Entree, 6 tenders, as served (sides extra)",
+   "kcal": 320,
+   "p": 57,
+   "f": 8,
+   "c": 6,
+   "data": "Official",
+   "source": "https://foodfacto.com/restaurant-nutrition/cracker-barrel-nutrition; https://nutritionx.us/wp-content/uploads/2026/03/Cracker-Barrel-Nutrition-PDF.pdf",
+   "notes": "Cracker Barrel dine-in Nutritional Facts guide (applicable 10/22/24), read from copies. Sodium 730 mg. Sides and bread are separate.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "None",
+   "comes": "Grilled chicken tenders only; sides and bread are separate lines on the guide."
+  },
+  {
+   "type": "Chicken",
+   "restaurant": "Applebee's",
+   "item": "Grilled Chicken Breast",
+   "order": "Entree with its two included sides",
+   "kcal": 560,
+   "p": 49,
+   "f": 22,
+   "c": 43,
+   "data": "Official",
+   "source": "https://www.applebees.com/en/menu/chicken/grilled-chicken-breast; https://www.applebees.com/-/media/applebees2/files/applebees-nutrition-FAQ102925.pdf",
+   "notes": "Applebee's Interactive Nutrition Menu (Oct 2025 onward). Entree values include the sides listed on the menu. Sodium 1800 mg, 160 mg cholesterol.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "Grilled chicken breast with choice of two sides (Applebee's menu)."
   }
  ],
  "meals": [
