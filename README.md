@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
 
-Version 3.9.1
+Version 3.9.2
 
 ## What it does
 
@@ -85,6 +85,8 @@ The version number is shown in Settings and at the end of the help guide. Downlo
 
 ## Version history
 
+- **3.9.2**
+  - Eating out: 6 new restaurants (Salata, Panera Bread, Texas Roadhouse, Sweetgreen, Qdoba, Zoës Kitchen) and 18 new items. Updated from the Eat Out Macro Guide Sheet (revision 34).
 - **3.9.1**
   - Deload week accessories are now a choice in Settings: Half the reps (same sets), Half the sets, or Full workload. Your old setting carries over (it halved the sets); pick Half the reps if that is how you deload.
   - Fixed: a deload week no longer raises (or drops) an accessory weight, and the week after a deload picks up from your last full week instead of the light deload numbers.
