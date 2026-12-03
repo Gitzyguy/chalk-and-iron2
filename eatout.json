@@ -358,6 +358,22 @@
    "avoid": "Spicy East Coast Italian on 8 in French (1,020 kcal, 54 g fat, 3,440 mg sodium).",
    "tip": "#4 Turkey Tom on 8 in French (480 kcal, 23 g protein, 19 g fat). Item page says 470 kcal; the guide says 480.",
    "source": "https://resources.jimmyjohns.com/downloadable-files/NutritionGuide.pdf"
+  },
+  {
+   "name": "Zaxby's",
+   "type": "Fast food",
+   "data": "Official",
+   "avoid": "Kickin' Chicken Sandwich Only (690 kcal, 39 g fat), Nibblerz Only (960 kcal, 56 g fat), Chicken Finger Plate (1,110 kcal).",
+   "tip": "Grilled Chicken Sandwich Only (470 kcal, 38 g protein, 20 g fat) is the best ratio on the menu.",
+   "source": "https://www.zaxbys.com/uploads/ZAX_NAI_Guide_Digital_1e4273148d.pdf"
+  },
+  {
+   "name": "Bojangles",
+   "type": "Fast food",
+   "data": "Official",
+   "avoid": "Cajun Filet Club (690 kcal, 40 g fat), Bo's Chicken Sandwich (670 kcal, 36 g protein, 32 g fat).",
+   "tip": "Grilled Chicken Sandwich (570 kcal, 29 g protein, 33 g fat) is the lean option. Grilled Chicken Club is 690 kcal, 46 g protein.",
+   "source": "https://bojanglesmenu.org/wp-content/uploads/2025/11/Bojangles-Nutrition-Menu-PDF.pdf"
   }
  ],
  "items": [
@@ -3420,6 +3436,40 @@
    "verified": "No",
    "sauce": "Yes",
    "comes": "Turkey, lettuce, tomato and Hellmann's mayo on 8 in French bread (Jimmy John's item page)."
+  },
+  {
+   "type": "Burgers & sandwiches",
+   "restaurant": "Zaxby's",
+   "item": "Grilled Chicken Sandwich Only",
+   "order": "Sandwich only, as built",
+   "kcal": 470,
+   "p": 38,
+   "f": 20,
+   "c": 35,
+   "data": "Official",
+   "source": "https://www.zaxbys.com/uploads/ZAX_NAI_Guide_Digital_1e4273148d.pdf",
+   "notes": "Zaxby's Nutrition and Allergen Guide, revised May 2024 (read from search snippet, not the full PDF). Sodium 1440 mg. An older 2022 trifold printed 480 kcal, 21 g fat; the newer guide is used.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "Grilled chicken breast sandwich, sauce and toppings not listed in the snippet."
+  },
+  {
+   "type": "Burgers & sandwiches",
+   "restaurant": "Bojangles",
+   "item": "Grilled Chicken Sandwich",
+   "order": "Sandwich only, as built",
+   "kcal": 570,
+   "p": 29,
+   "f": 33,
+   "c": 36,
+   "data": "Official",
+   "source": "https://bojanglesmenu.org/wp-content/uploads/2025/11/Bojangles-Nutrition-Menu-PDF.pdf",
+   "notes": "Bojangles 2025 nutrition menu PDF, read from a third-party host (company-owned stores only). Sodium 1350 mg. Matches a Bojangles nutrition copy at 570 kcal.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "Grilled chicken breast sandwich as the menu PDF lists it. Toppings not in the snippet."
   }
  ],
  "meals": [
