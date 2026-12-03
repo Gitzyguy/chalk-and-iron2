@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "updated": "2026-12-03",
- "sheetRevision": 53,
+ "sheetRevision": 54,
  "targets": {
   "protein": 200,
   "fat": 65
@@ -510,6 +510,22 @@
    "avoid": "Meat Eater 11-inch slice (190 kcal) and the Large slices of Chicken Rosso and Meat Eater (320 to 340 kcal each).",
    "tip": "BBQ Chkn 11-inch, one of six slices (140 kcal, 7 g protein, 5 g fat).",
    "source": "https://www.eatminmax.com/blaze-pizza"
+  },
+  {
+   "name": "KFC",
+   "type": "Fast food",
+   "data": "Third-party",
+   "avoid": "Original Recipe Breast (390 kcal, 21 g fat), Extra Crispy Breast (530 kcal, 35 g fat).",
+   "tip": "Kentucky Grilled Chicken Breast (210 kcal, 38 g protein, 7 g fat). Not at all locations.",
+   "source": "https://nutritionx.us/wp-content/uploads/2026/03/KFC-Nutrition-PDF.pdf"
+  },
+  {
+   "name": "MOD Pizza",
+   "type": "Fast food",
+   "data": "Third-party",
+   "avoid": "Carnivore (1,121 kcal) and Mad Dog 11-inch (980 kcal, 43 g fat).",
+   "tip": "Calexico 11-inch (860 kcal, 50 g protein, 28 g fat). Calorie counts for custom builds vary a lot by toppings.",
+   "source": "https://modmenu.app/modpizza-nutrition-calories"
   }
  ],
  "items": [
@@ -3912,6 +3928,40 @@
    "verified": "No",
    "sauce": "Yes",
    "comes": "One of six slices of an 11-inch BBQ Chkn pizza."
+  },
+  {
+   "type": "Chicken",
+   "restaurant": "KFC",
+   "item": "Kentucky Grilled Chicken Breast",
+   "order": "Breast as served, no sides",
+   "kcal": 210,
+   "p": 38,
+   "f": 7,
+   "c": 0,
+   "data": "Third-party",
+   "source": "https://nutritionx.us/wp-content/uploads/2026/03/KFC-Nutrition-PDF.pdf; https://www.prufapp.com/restaurants/kentucky-fried-chicken/menu/fcf0cef3-8d02-4652-85d0-9851f960be25",
+   "notes": "KFC US nutrition guide, read via two copies (both 210 kcal, 38 g protein, 7 g fat). Sodium 710 mg, 130 mg cholesterol. Not offered at all locations.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "Grilled chicken breast only; sides are separate."
+  },
+  {
+   "type": "Pizza",
+   "restaurant": "MOD Pizza",
+   "item": "Calexico Pizza (11-inch)",
+   "order": "Whole 11-inch Calexico, standard crust",
+   "kcal": 860,
+   "p": 50,
+   "f": 28,
+   "c": 95,
+   "data": "Third-party",
+   "source": "https://modmenu.app/modpizza-nutrition-calories; https://www.nutritionsolver.com/restaurants/mod-pizza-calories-calculator/",
+   "notes": "MOD Pizza published figures, read via two third-party copies. Calories, protein, fat and carbs agree. Sodium disagrees (2050 vs 3230 mg), so it is not listed. Whole pizza, not a slice.",
+   "checked": "2026-12-03",
+   "verified": "No",
+   "sauce": "Yes",
+   "comes": "Whole pizza with the Calexico toppings; sides are separate."
   }
  ],
  "meals": [
