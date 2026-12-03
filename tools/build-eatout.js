@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Builds eatout.json (the app's Eating out guide) from the Eat Out Macro Guide Sheet.
-   Inputs are readCells results from the Claude Docs connector, saved as JSON files:
+   Inputs are readCells results from the Eat Out Macro Guide Sheet, saved as JSON files:
      Items A1:R<last>, Meals A1:M<last>, Restaurants A1:F<last>, and optionally How it works A11:E13.
    Usage: node tools/build-eatout.js items.json meals.json restaurants.json [howitworks.json] > eatout.json
    Plain Node, no dependencies. */
