@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "updated": "2026-12-05",
- "sheetRevision": 58,
+ "sheetRevision": 59,
  "targets": {
   "protein": 200,
   "fat": 65
@@ -4180,6 +4180,57 @@
    "verified": "No",
    "sauce": "None",
    "comes": "Lettuce, shrimp, quinoa, pita chips."
+  },
+  {
+   "type": "Bowls",
+   "restaurant": "Salata",
+   "item": "Double Chipotle Shrimp Quinoa Bowl with pita chips (built)",
+   "order": "Small Salata mix, chipotle shrimp x2 (add extra), quinoa, baked pita chips. Fat-free sun-dried tomato dressing.",
+   "kcal": 370,
+   "p": 46,
+   "f": 1.5,
+   "c": 41,
+   "data": "Mixed",
+   "source": "https://www.salata.com/wp-content/uploads/2026/07/Nutrition-Guide_10-25-trifold-sm.pdf; https://www.salata.com/by-the-bunch/one-salad-many-ways-protein-focused-plant-forward-or-balanced/",
+   "notes": "Built from Salata component values (guide last modified 10-2025): Salata mix small (40 cal, 8 g carbs, 3 g protein), chipotle shrimp 2 x 4 oz (160 cal, 0 g fat, 0 g carbs, 36 g protein), quinoa 4 oz (70 cal, 1 g fat, 12 g carbs, 2 g protein), baked pita chips (100 cal, 0.5 g fat, 21 g carbs, 5 g protein). Dressing not included. Sodium about 735 mg. Extra protein is an added charge; Salata's May 2026 blog says you can add extra chicken or double up on shrimp.",
+   "checked": "2026-12-05",
+   "verified": "No",
+   "sauce": "None",
+   "comes": "Lettuce, double shrimp, quinoa, pita chips."
+  },
+  {
+   "type": "Bowls",
+   "restaurant": "Salata",
+   "item": "Turkey and Chipotle Shrimp Quinoa Bowl with pita chips (built)",
+   "order": "Small Salata mix, smoked turkey plus chipotle shrimp (add extra), quinoa, baked pita chips. Fat-free sun-dried tomato dressing.",
+   "kcal": 400,
+   "p": 48,
+   "f": 3.5,
+   "c": 43,
+   "data": "Mixed",
+   "source": "https://www.salata.com/wp-content/uploads/2026/07/Nutrition-Guide_10-25-trifold-sm.pdf; https://www.salata.com/by-the-bunch/one-salad-many-ways-protein-focused-plant-forward-or-balanced/",
+   "notes": "Built from Salata component values (guide last modified 10-2025): Salata mix small (40 cal, 8 g carbs, 3 g protein), smoked turkey 4 oz (110 cal, 2 g fat, 2 g carbs, 20 g protein), chipotle shrimp 4 oz (80 cal, 18 g protein), quinoa 4 oz (70 cal, 1 g fat, 12 g carbs, 2 g protein), baked pita chips (100 cal, 0.5 g fat, 21 g carbs, 5 g protein). Dressing not included. Sodium about 1195 mg. Extra protein is an added charge; Salata's May 2026 blog says you can add extra chicken or double up on shrimp.",
+   "checked": "2026-12-05",
+   "verified": "No",
+   "sauce": "None",
+   "comes": "Lettuce, turkey, shrimp, quinoa, pita chips."
+  },
+  {
+   "type": "Burgers & sandwiches",
+   "restaurant": "Salata",
+   "item": "Turkey and Chipotle Shrimp Wrap (whole wheat)",
+   "order": "Whole wheat tortilla, smoked turkey plus chipotle shrimp (add extra). Fat-free sun-dried tomato dressing if you want one.",
+   "kcal": 470,
+   "p": 46,
+   "f": 10,
+   "c": 50,
+   "data": "Mixed",
+   "source": "https://www.salata.com/wp-content/uploads/2026/07/Nutrition-Guide_10-25-trifold-sm.pdf; https://www.salata.com/by-the-bunch/one-salad-many-ways-protein-focused-plant-forward-or-balanced/",
+   "notes": "Built from Salata component values (guide last modified 10-2025): whole wheat 12 in tortilla (280 cal, 8 g fat, 48 g carbs, 8 g protein), smoked turkey 4 oz (110 cal, 2 g fat, 2 g carbs, 20 g protein), chipotle shrimp 4 oz (80 cal, 18 g protein). Sodium about 1650 mg. Veggies and dressing not included. Extra protein is an added charge; Salata's May 2026 blog says you can add extra chicken or double up on shrimp.",
+   "checked": "2026-12-05",
+   "verified": "No",
+   "sauce": "None",
+   "comes": "Tortilla, turkey and shrimp; add veggies at the line."
   }
  ],
  "meals": [
