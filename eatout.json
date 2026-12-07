@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated": "2026-12-05",
- "sheetRevision": 59,
+ "updated": "2026-12-06",
+ "sheetRevision": 61,
  "targets": {
   "protein": 200,
   "fat": 65
@@ -162,9 +162,9 @@
   {
    "name": "Burger King",
    "type": "Fast food",
-   "data": "Official via NutriScan",
+   "data": "Third-party",
    "avoid": "Bacon King (1,260 kcal, 84 g fat), Triple Whopper, Original Chicken Sandwich.",
-   "tip": "Flame-Grilled Chicken Sandwich is the only good ratio.",
+   "tip": "No grilled chicken on the US menu (all chicken is breaded and fried). The plain Hamburger (260 kcal, 14 g protein) is the lightest option, but protein is low.",
    "source": "https://nutriscan.app/calculators/burgerking-nutrition-calculator"
   },
   {
@@ -1872,33 +1872,16 @@
   {
    "type": "Burgers & sandwiches",
    "restaurant": "Burger King",
-   "item": "Flame-Grilled Chicken Sandwich",
-   "order": "Say \"Flame-Grilled Chicken Sandwich\" and order it as it comes.",
-   "kcal": 410,
-   "p": 35,
-   "f": 15,
-   "c": 43,
-   "data": "Official",
-   "source": "https://nutriscan.app/calculators/burgerking-nutrition-calculator",
-   "notes": "Standard recipe, so its usual sauce is in the numbers.",
-   "checked": "2026-11-25",
-   "verified": "No",
-   "sauce": "Yes",
-   "comes": "Not listed by the source."
-  },
-  {
-   "type": "Burgers & sandwiches",
-   "restaurant": "Burger King",
    "item": "Hamburger",
    "order": "Say \"Hamburger\" and order it as it comes.",
    "kcal": 260,
    "p": 14,
    "f": 10,
    "c": 29,
-   "data": "Official",
+   "data": "Third-party",
    "source": "https://nutriscan.app/calculators/burgerking-nutrition-calculator",
-   "notes": "Standard recipe, so its usual sauce is in the numbers.",
-   "checked": "2026-11-25",
+   "notes": "Standard recipe, so its usual sauce is in the numbers. From a third-party calculator, not bk.com; other third-party sites list 250 kcal and 13 g protein.",
+   "checked": "2026-12-06",
    "verified": "No",
    "sauce": "Yes",
    "comes": "Not listed by the source."
