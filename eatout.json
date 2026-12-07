@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "updated": "2026-12-06",
- "sheetRevision": 62,
+ "sheetRevision": 63,
  "targets": {
   "protein": 200,
   "fat": 65
@@ -5236,35 +5236,35 @@
   {
    "restaurant": "Burger King",
    "rank": "1",
-   "order": "Flame-Grilled Chicken Sandwich.",
-   "kcal": 410,
-   "p": 35,
-   "f": 15,
-   "c": 43,
-   "data": "Official (chain guide via NutriScan, Oct 2026)",
-   "notes": ""
+   "order": "Double Cheeseburger + 8 Pc. Chicken Fries.",
+   "kcal": 680,
+   "p": 40,
+   "f": 37,
+   "c": 47,
+   "data": "Official (bk.com Nutrition Explorer, Dec 2026)",
+   "notes": "Dipping sauce not counted. BK has no grilled chicken on the US menu."
   },
   {
    "restaurant": "Burger King",
    "rank": "2",
-   "order": "2 Flame-Grilled Chicken Sandwiches.",
-   "kcal": 820,
-   "p": 70,
-   "f": 30,
-   "c": 86,
-   "data": "Official (chain guide via NutriScan, Oct 2026)",
-   "notes": ""
+   "order": "Double Cheeseburger.",
+   "kcal": 460,
+   "p": 27,
+   "f": 25,
+   "c": 31,
+   "data": "Official (bk.com Nutrition Explorer, Dec 2026)",
+   "notes": "Light option; low protein on its own."
   },
   {
    "restaurant": "Burger King",
    "rank": "3",
-   "order": "Flame-Grilled Chicken Sandwich + Hamburger.",
-   "kcal": 670,
-   "p": 49,
-   "f": 25,
-   "c": 72,
-   "data": "Official (chain guide via NutriScan, Oct 2026)",
-   "notes": ""
+   "order": "12 Pc. Chicken Fries + Honey Mustard Royal Crispy Wrap.",
+   "kcal": 630,
+   "p": 35,
+   "f": 32,
+   "c": 55,
+   "data": "Official (bk.com Nutrition Explorer, Dec 2026)",
+   "notes": "Dipping sauce not counted."
   },
   {
    "restaurant": "First Watch",
