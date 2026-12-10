@@ -96,6 +96,7 @@ The version number is shown in Settings and at the end of the help guide. Downlo
   - Settings: the Load the pin choice no longer cuts off its text.
   - Data safety: a cut pace in an edited or foreign backup that is not one of the three choices is snapped to the nearest one, instead of giving targets of minus thousands of calories.
   - Eating out: 28 more tested meals, one for each place that had none and can reach 30 g protein, built only from that place's items in the guide (for example El Pollo Loco 2 fire-grilled breasts, 68 g protein for 400 kcal). Sheet revision 66.
+  - History: a workout's top set no longer repeats the exercise name when it matches the day ("Top set 170×8+"), and deload workouts are marked.
   - Tests: browser tests now live in `tests/`; run them all with `node tests/run-all.js`.
   - Tools: check-eatout.js fails on duplicate meal ranks or a place with no items and warns on missing costs; new eatout-report.js lists gaps for the next guide update.
 - **3.9.3**

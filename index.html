@@ -1308,8 +1308,9 @@ function viewHistory() {
     S.sessions.slice(0, histLimit).forEach(s => {
       const sets = s.ex.reduce((n, e) => n + e.sets.filter(x => !x.warm).length, 0);
       const f = s.ex[0], top = f ? f.sets.filter(x => !x.warm).reduce((a, x) => (x.w || 0) > (a ? a.w || 0 : -1) ? x : a, null) : null;
-      const topTxt = top && top.w ? `<div class="s"><span style="color:var(--text)">${esc(exName(f.ex))}</span> <span class="hl">${fmtW(top.w)}×${top.r}${top.amrap ? '+' : ''}</span></div>` : '';
-      h += `<button class="it" data-act="openSession" data-id="${esc(s.id)}"><div class="grow"><div class="t">${esc(s.day)}</div>${topTxt}<div class="s">${esc(fmtShort(s.date))} · ${esc(s.program)} · ${sets} sets${s.dur ? ' · ' + s.dur + ' min' : ''}</div></div></button>`;
+      const nm = exName(f.ex), same = nm.toLowerCase().includes(String(s.day).toLowerCase()) || String(s.day).toLowerCase().includes(nm.toLowerCase());   // 3.9.4: no "Deadlift / Deadlift 170x8"
+      const topTxt = top && top.w ? `<div class="s">${same ? 'Top set' : `<span style="color:var(--text)">${esc(nm)}</span>`} <span class="hl">${fmtW(top.w)}×${top.r}${top.amrap ? '+' : ''}</span></div>` : '';
+      h += `<button class="it" data-act="openSession" data-id="${esc(s.id)}"><div class="grow"><div class="t">${esc(s.day)}</div>${topTxt}<div class="s">${esc(fmtShort(s.date))} · ${esc(s.program)} · ${sets} sets${s.dur ? ' · ' + s.dur + ' min' : ''}${isDeloadSession(s) ? ' · deload' : ''}</div></div></button>`;
     });
     h += `</div>`;
     if (S.sessions.length > histLimit) h += `<button class="btn block" data-act="more">Show more</button>`;
