@@ -25,6 +25,8 @@ const names = new Set((d.restaurants || []).map(r => r.name));
   if (!['Usual', 'Fast food'].includes(r.type)) bad.push(`${r.name}: type "${r.type}"`);
   if (!/^https:\/\//.test(r.source || '')) bad.push(`${r.name}: source must be an https link`);
 });
+/* Est. cost: "$12-15" or "$4", a Dallas-area estimate before tax and tip. Blank is allowed. */
+const costOk = (x, where) => { if (x.cost && !/^\$\d+(-\d+)?$/.test(x.cost)) bad.push(`${where}: cost "${x.cost}" (use $12-15 or $4)`); };
 const macros = (x, where) => {
   for (const k of ['kcal', 'p', 'f', 'c']) if (!isNum(x[k])) bad.push(`${where}: ${k} is not a number`);
   if (isNum(x.kcal) && isNum(x.p) && isNum(x.f) && isNum(x.c) && x.kcal > 0) {
@@ -42,13 +44,13 @@ const macros = (x, where) => {
   if (!['Yes', 'No'].includes(x.verified)) bad.push(`${w}: verified "${x.verified}"`);
   if (x.checked != null && !/^\d{4}-\d{2}-\d{2}$/.test(x.checked)) bad.push(`${w}: checked "${x.checked}"`);
   if (!/^https:\/\//.test(x.source || '')) bad.push(`${w}: source must be an https link`);
-  macros(x, w);
+  macros(x, w); costOk(x, w);
 });
 (d.meals || []).forEach((x, i) => {
   const w = `meal ${i + 2} (${x.restaurant})`;
   if (!names.has(x.restaurant)) bad.push(`${w}: restaurant not in restaurants`);
   if (!x.order) bad.push(`${w}: no order text`);
-  macros(x, w);
+  macros(x, w); costOk(x, w);
 });
 
 const thin = (d.items || []).filter(x => (x.order || '').length < 25).map(x => `${x.restaurant} | ${x.item}`);
