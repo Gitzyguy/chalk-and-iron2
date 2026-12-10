@@ -1367,7 +1367,7 @@ function viewProgram() {
     h += `<div class="card daycard"><div class="hdr"><input class="dayin" data-in="dayName" data-di="${di}" value="${esc(d.name)}">
       <button class="ib" data-act="dayUp" data-di="${di}" aria-label="move up">↑</button><button class="ib" data-act="delDay" data-di="${di}" aria-label="delete day">✕</button></div>
       ${p.wave || d.main ? `<div class="field"><label>Main lift (5/3/1 wave)</label><div class="row"><button class="btn" style="justify-content:flex-start;flex:1" data-act="pickMain" data-di="${di}">${d.main ? esc(exName(d.main)) : 'None'}</button>${d.main ? `<button class="ib" data-act="clearMain" data-di="${di}" aria-label="clear">✕</button>` : ''}</div></div>` : ''}
-      <div class="edhead"><span>Exercise (tap for options)</span><span>Sets</span><span>Min</span><span>Max</span><span></span></div>`;
+      ${d.items.length ? '<div class="edhead"><span>Exercise (tap for options)</span><span>Sets</span><span>Min</span><span>Max</span><span></span></div>' : ''}`;
     d.items.forEach((it, ii) => {
       const tl = ({'531':'5/3/1 wave', fsl:'First Set Last', bbb:Math.round((it.pct || .5) * 100) + '% of TM'}[it.type] || (it.amrap ? 'last set AMRAP' : '')) + (it.next ? ' · next ' + fmtW(it.next) + ' lb' : '');
       h += `<div class="edrow"><button class="nm" data-act="itemOpts" data-di="${di}" data-ii="${ii}">${esc(exName(it.ex))}${tl ? `<span class="small" style="display:block">${esc(tl)}</span>` : ''}</button>
