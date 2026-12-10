@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
 
-Version 3.9.3
+Version 3.9.4
 
 ## What it does
 
@@ -85,6 +85,12 @@ The version number is shown in Settings and at the end of the help guide. Downlo
 
 ## Version history
 
+- **3.9.4**
+  - Find a meal: Top picks now starts with Best meals (complete tested orders, at least 35 g protein) before Best single items, so a 130 kcal side no longer tops the list.
+  - Find a meal: price chips (Any price, Under $12, Under $18) next to the fat limit.
+  - Search matches every word you type across the place, name, type and order text, finds tested meals too, and ignores plurals (tacos finds taco).
+  - Places list shows how many tested meals a place has and its best main with its price tier (never a side or add-on).
+  - Tools: check-eatout.js fails on duplicate meal ranks or a place with no items and warns on missing costs; new eatout-report.js lists gaps for the next guide update.
 - **3.9.3**
   - Workout: when your last session was a deload, the exercise card shows your last full week instead and notes the deload. New line under it: best AMRAP set of the last 8 weeks and heaviest set ever.
   - Eating out: every item and meal shows an estimated cost ($, $$ or $$$ with a dollar range, before tax and tip), plus a Lowest cost sort. Map on each restaurant opens the nearest location to Main and Preston, Frisco.
