@@ -93,6 +93,7 @@ The version number is shown in Settings and at the end of the help guide. Downlo
   - Workout: on an AMRAP day, a line under your bests says how many reps at today's weight beat your 8-week best (for example "To beat it today 170×10"). Best and heaviest phrases no longer break across lines.
   - Settings: the Load the pin choice no longer cuts off its text.
   - Data safety: a cut pace in an edited or foreign backup that is not one of the three choices is snapped to the nearest one, instead of giving targets of minus thousands of calories.
+  - Eating out: 28 more tested meals, one for each place that had none and can reach 30 g protein, built only from that place's items in the guide (for example El Pollo Loco 2 fire-grilled breasts, 68 g protein for 400 kcal). Sheet revision 66.
   - Tools: check-eatout.js fails on duplicate meal ranks or a place with no items and warns on missing costs; new eatout-report.js lists gaps for the next guide update.
 - **3.9.3**
   - Workout: when your last session was a deload, the exercise card shows your last full week instead and notes the deload. New line under it: best AMRAP set of the last 8 weeks and heaviest set ever.
