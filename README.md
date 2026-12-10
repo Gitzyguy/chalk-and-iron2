@@ -100,6 +100,7 @@ The version number is shown in Settings and at the end of the help guide. Downlo
   - Rest timer: the next-set line no longer says BW (bodyweight) for a weighted exercise that has no weight on file yet; it shows "? × 12-15", like the set rows.
   - Program: a day with no extra exercises no longer shows an empty table header.
   - Tests: browser tests now live in `tests/`; run them all with `node tests/run-all.js`. A new test logs a workout, backs up, erases, restores and merges, and checks nothing is lost.
+  - Eating out: 15 items rechecked against their sources (Hopdoddy, 54th Street, First Watch, Shake Shack, Freebirds, Wings Over, Panda Express). Two changed: Wings Over 5 grilled tenders 450 to 485 kcal, Freebirds Chicken Bowl 520 to 515 kcal; the meals built from them are updated. Sheet revision 67.
   - Tools: check-eatout.js fails on duplicate meal ranks or a place with no items and warns on missing costs; new eatout-report.js lists gaps for the next guide update.
 - **3.9.3**
   - Workout: when your last session was a deload, the exercise card shows your last full week instead and notes the deload. New line under it: best AMRAP set of the last 8 weeks and heaviest set ever.
