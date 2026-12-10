@@ -988,7 +988,9 @@ function restNextHtml() {
   if (!n) return 'Last set done. Finish the workout when you are ready.';
   const e = L.ex[n.ei], s = e.sets[n.si], w = s.w != null ? s.w : s.tw;
   const reps = s.amrap ? s.tr + '+' : (s.trMin && s.trMin !== s.tr ? s.trMin + '-' + s.tr : s.tr);
-  return `Next: ${esc(exShort(e))} · set ${esc(s.lbl)} · <b>${w ? fmtW(w) + ' lb' : 'BW'} × ${reps}</b>`;
+  /* 3.9.4: BW only for bodyweight moves; a weighted move with no weight yet says so instead of looking like bodyweight */
+  const bw = (S.exercises[e.ex] || {}).equip === 'bodyweight';
+  return `Next: ${esc(exShort(e))} · set ${esc(s.lbl)} · <b>${w ? fmtW(w) + ' lb × ' + reps : (bw ? 'BW' : '?') + ' × ' + reps}</b>`;
 }
 function restShow() {
   $('#rest').classList.add('show'); $('#rest').classList.remove('done'); document.body.classList.add('resting');
