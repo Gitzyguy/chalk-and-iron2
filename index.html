@@ -257,7 +257,7 @@ body.resting .toast{bottom:calc(236px + var(--safe-b))}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.9.3';
+const APP_VERSION = '3.9.4';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
@@ -1934,7 +1934,7 @@ function phaseNudge(ph, tr, pct) {
    It lives in memory only and never goes into S, so it needs no migration. The service worker
    saves a copy for offline use. */
 let EAT = null, eatErr = null, eatLoading = null;
-const eatUi = {q:'', rest:null, kind:'all', sort:'ratio', cap:20};
+const eatUi = {q:'', rest:null, kind:'all', sort:'ratio', cap:20, budget:0};
 function loadEatOut() {
   if (EAT) return Promise.resolve(EAT);
   if (eatLoading) return eatLoading;
@@ -1953,6 +1953,12 @@ function eatToday() { const t = S.body.targets, train = t.days.includes(new Date
 const eatRatio = x => x.kcal ? x.p / x.kcal * 100 : 0;
 /* 3.9.3: estimated price ("$12-15", Dallas area, before tax and tip) and a $ to $$$ tier from its middle. */
 const eatPrice = x => { const m = /^\$(\d+)(?:-(\d+))?$/.exec(x.cost || ''); return m ? (+m[1] + +(m[2] || m[1])) / 2 : null; };
+const eatHi = x => { const m = /^\$(\d+)(?:-(\d+))?$/.exec(x.cost || ''); return m ? +(m[2] || m[1]) : null; };
+/* 3.9.4: budget chip. A price we do not know never hides a food. */
+const eatInBudget = x => !eatUi.budget || eatHi(x) == null || eatHi(x) <= eatUi.budget;
+/* Search: every word must appear somewhere in the place, name, type or order text; a trailing s is ignored so tacos finds taco. */
+const eatWords = q => q.toLowerCase().split(/[^a-z0-9']+/).filter(Boolean).map(w => w.length > 3 ? w.replace(/(es|s)$/, '') : w);
+const eatMatch = (x, ws) => { const t = [x.restaurant, x.item, x.type, x.order].join(' ').toLowerCase(); return ws.every(w => t.includes(w)); };
 const eatTier = x => { const v = eatPrice(x); return v == null ? '' : v <= 10 ? '$' : v <= 18 ? '$$' : '$$$'; };
 /* No store locations on file, so the map opens the chain near Main St and Preston Rd, Frisco and lets Maps find the nearest. */
 const EAT_FROM = 'Main St and Preston Rd, Frisco, TX';
@@ -2006,6 +2012,14 @@ function eatRow(x, n, opts) {
   h += sec('Data', `${esc(x.data || '')}${x.verified === 'Yes' ? ', checked on the chain\'s own site' : ''}${x.checked ? ' · checked ' + esc(fmtDate(dts(x.checked))) : ''}${/^https:\/\//.test(src) ? ` · <a href="${esc(src)}" target="_blank" rel="noopener" style="color:var(--rust)">Source</a>` : ''}`);
   return h + `</div></div>`;
 }
+/* One place in a list: tested meals, item count, best main (not a side or add-on) and its price tier. */
+function placeRow(r) {
+  const its = EAT.items.filter(x => x.restaurant === r.name), nm = EAT.meals.filter(x => x.restaurant === r.name).length;
+  const mains = its.filter(x => x.type !== 'Sides, add-ons & drinks' && !/add-on/i.test(x.item));
+  const best = (mains.length ? mains : its).slice().sort((a, b) => eatRatio(b) - eatRatio(a))[0];
+  const bits = [nm ? nm + ' tested meal' + (nm > 1 ? 's' : '') : '', its.length + ' item' + (its.length > 1 ? 's' : ''), best ? 'best: ' + best.item + (best.cost ? ' (' + eatTier(best) + ')' : '') : ''].filter(Boolean);
+  return `<button class="it" data-eat="rest" data-v="${esc(r.name)}"><div class="grow"><div class="t">${esc(r.name)}</div><div class="s">${esc(bits.join(' · '))}</div></div></button>`;
+}
 function eatView() {
   const T = eatT();
   let n = 0, h = '';
@@ -2027,10 +2041,15 @@ function eatView() {
   }
   const q = eatUi.q.trim().toLowerCase();
   if (q) {
-    const places = EAT.restaurants.filter(r => r.name.toLowerCase().includes(q));
-    const items = EAT.items.filter(x => (x.item + ' ' + x.restaurant + ' ' + x.type).toLowerCase().includes(q)).sort(sortFn).slice(0, 40);
-    if (places.length) h += `<div class="card list">${places.map(r => `<button class="it" data-eat="rest" data-v="${esc(r.name)}"><div class="grow"><div class="t">${esc(r.name)}</div><div class="s">${esc(r.type)}</div></div></button>`).join('')}</div>`;
-    h += sortChips + (items.length ? `<div class="eatList">${items.map(x => eatRow(x, n++, {rest:true})).join('')}</div>` : '<div class="empty">Nothing matches. Try a restaurant name or a food like chicken.</div>');
+    const ws = eatWords(q);
+    const places = EAT.restaurants.filter(r => ws.every(w => r.name.toLowerCase().includes(w)));
+    const meals = EAT.meals.filter(x => eatMatch(x, ws)).sort(sortFn).slice(0, 15);
+    const items = EAT.items.filter(x => eatMatch(x, ws)).sort(sortFn).slice(0, 40);
+    if (places.length) h += `<div class="card list">${places.map(placeRow).join('')}</div>`;
+    h += sortChips;
+    if (meals.length) h += `<h3>Tested meals</h3><div class="eatList">${meals.map(x => eatRow(x, n++, {rest:true})).join('')}</div>`;
+    if (items.length) h += `${meals.length ? '<h3>Items</h3>' : ''}<div class="eatList">${items.map(x => eatRow(x, n++, {rest:true})).join('')}</div>`;
+    if (!meals.length && !items.length && !places.length) h += '<div class="empty">Nothing matches. Try a restaurant name or a food like chicken.</div>';
     return h;
   }
   const kinds = [['all', 'All'], ['Usual', 'Usual'], ['Fast food', 'Fast food']];
@@ -2043,15 +2062,20 @@ function eatView() {
   if (favFound.length) h += `<div class="eatList">${favFound.map(x => eatRow(x, n++, {rest:true})).join('')}</div>`;
   else if (!favGone) h += `<div class="small">Tap ☆ on any food to keep it here.</div>`;
   if (favGone) h += `<div class="small mt">${favGone} favorite${favGone > 1 ? 's are' : ' is'} no longer in the guide. <button class="link" data-eat="favclean">Remove ${favGone > 1 ? 'them' : 'it'}</button></div>`;
-  const top = EAT.items.filter(x => x.type !== 'Sides, add-ons & drinks' && x.f <= eatUi.cap && x.p >= 25 && inKind(x.restaurant)).sort(sortFn).slice(0, 12);
-  h += `<h3>Top picks</h3><div class="small">Meals with at least 25 g protein and at most ${eatUi.cap} g fat (your day is ${T.f} g).</div>
-    <div class="chips mt">${[15, 20, 25].map(c => `<button class="chip ${eatUi.cap === c ? 'on' : ''}" data-eat="cap" data-v="${c}">${c} g fat</button>`).join('')}</div>${sortChips}
-    ${eatLegend()}<div class="eatList">${top.length ? top.map(x => eatRow(x, n++, {rest:true})).join('') : '<div class="small">Nothing under this cap yet.</div>'}</div>`;
+  /* 3.9.4: whole tested meals first (a full order), then single items. Fat cap was per item; for a meal it is 1.5 times that. */
+  const mCap = Math.round(eatUi.cap * 1.5);
+  const bestMeals = EAT.meals.filter(x => x.f <= mCap && x.p >= 35 && inKind(x.restaurant) && eatInBudget(x)).sort(sortFn).slice(0, 10);
+  const top = EAT.items.filter(x => x.type !== 'Sides, add-ons & drinks' && x.f <= eatUi.cap && x.p >= 25 && inKind(x.restaurant) && eatInBudget(x)).sort(sortFn).slice(0, 12);
+  h += `<h3>Top picks</h3>
+    <div class="chips mt">${[15, 20, 25].map(c => `<button class="chip ${eatUi.cap === c ? 'on' : ''}" data-eat="cap" data-v="${c}">${c} g fat</button>`).join('')}</div>
+    <div class="chips mt">${[[0, 'Any price'], [12, 'Under $12'], [18, 'Under $18']].map(([v, l]) => `<button class="chip ${eatUi.budget === v ? 'on' : ''}" data-eat="budget" data-v="${v}">${l}</button>`).join('')}</div>${sortChips}
+    ${eatLegend()}
+    <h3>Best meals</h3><div class="small">Complete orders with at least 35 g protein and at most ${mCap} g fat${eatUi.budget ? ', $' + eatUi.budget + ' or less' : ''}.</div>
+    <div class="eatList">${bestMeals.length ? bestMeals.map(x => eatRow(x, n++, {rest:true})).join('') : '<div class="small">No tested meal fits. Try a higher fat limit or price.</div>'}</div>
+    <h3>Best single items</h3><div class="small">One item with at least 25 g protein and at most ${eatUi.cap} g fat. Add a side or a second item to make a meal.</div>
+    <div class="eatList">${top.length ? top.map(x => eatRow(x, n++, {rest:true})).join('') : '<div class="small">Nothing under this cap yet.</div>'}</div>`;
   const places = EAT.restaurants.filter(r => inKind(r.name)).sort((a, b) => a.name.localeCompare(b.name));
-  h += `<h3>Places</h3><div class="card list">${places.map(r => {
-    const its = EAT.items.filter(x => x.restaurant === r.name), best = its.slice().sort((a, b) => eatRatio(b) - eatRatio(a))[0];
-    return `<button class="it" data-eat="rest" data-v="${esc(r.name)}"><div class="grow"><div class="t">${esc(r.name)}</div><div class="s">${its.length} items${best ? ' · best: ' + esc(best.item) : ''}</div></div></button>`;
-  }).join('')}</div>`;
+  h += `<h3>Places</h3><div class="card list">${places.map(placeRow).join('')}</div>`;
   return h;
 }
 function eatOpen() {
@@ -2089,6 +2113,7 @@ function eatOpen() {
       else if (k === 'kind') eatUi.kind = v;
       else if (k === 'sort') eatUi.sort = v;
       else if (k === 'cap') eatUi.cap = +v;
+      else if (k === 'budget') eatUi.budget = +v;
       draw();
       if (k === 'rest' || k === 'back') bg.querySelector('.sheet').scrollTop = 0;
     });
@@ -2520,7 +2545,7 @@ const HELP = [
   ['Programs and templates', `<p>In <b>Program</b>, tap <b>Use</b> to switch programs; each program remembers its own week and day. <b>+ Add program</b> lists your own programs (HulkFit Plan A v2, Plan B v2, Bodybuilder 5/3/1, GreySkull) and well known programs (5/3/1 Boring But Big, First Set Last, GZCLP, PHUL and more) set up for your equipment. Your history and training maxes carry over.</p><p>Tap any exercise in a program to change how it is progressed: rep range, 5/3/1 wave, First Set Last, a fixed % of training max, last set AMRAP, warmups, weight step, order, or remove it. To change an exercise for one day only, use <b>Swap</b> on the Workout screen.</p>`],
   ['Plates and bars', `<p>Each barbell set shows the plates to load per side using only plates you own (Settings, Plates you own). Deadlifts and rows load as much bumper weight as fits, then steel. Each set keeps the plates already on the bar and adds to them, so you are not stripping the bar between sets. Cable exercises show the plates to stack on the pulley's loading pin, which starts at 0, per side or as a single stack (Settings, Pulley pin plates). The weight you log is the total. Tap the bar button on an exercise to change how it is loaded (barbell, hex, EZ, pulley pin, another bar weight, or no plates), for this workout only or always; suggested weights round to what you can load. Dumbbell weights round to 5 lb PowerBlock steps. Default bar weights are in Settings.</p>`],
   ['Info buttons', `<p>Tap the small <b>i</b> next to any section for what it means and how it is worked out. Anything with an orange border, an underline, a ▾ or a › can be tapped.</p>`],
-  ['Body tab', `<p>Log your morning weight (and body fat from your scale if you like). The trend line smooths out water swings. Pick a phase (cut, maintain, lean gain, recomp) and the app shows if you are on pace, your real maintenance calories after about 2 weeks, training and rest day calorie targets, and an abs weight range estimate. Weekly Cronometer averages make the calorie estimate sharper. <b>Weekly averages</b> lists every week you saved, lets you edit or delete it, and says whether it counts toward your maintenance estimate (up to 21 days ending at your last weigh-in). <b>Import file</b> reads Arboleaf's Excel export, a Cronometer daily nutrition or biometrics export, or any CSV or Excel file with dates and weights, and shows a preview before adding anything. Readings from noon on are skipped unless you turn that off. A weekly waist measurement is optional but the best check on fat loss.</p><p><b>Eating out</b> (right under the weigh-in on the Body tab) is your restaurant guide for Frisco and Plano. Tap <b>Find a meal</b> for top picks under a fat limit, search a place or food, or open a restaurant for its tested meals, tips and everything on file. Each item shows four tiles: calories, protein, fat and carbs, each with its share of today (training or rest day). Fat turns gold when one meal uses over 40% of your 65 g. <b>Lean score</b> = grams of protein ÷ calories × 100, so a 350 kcal wrap with 42 g protein scores 12.0. 10 or more is very lean, 7 to 10 is good, under 7 means more of the calories come from fat or carbs. Tap an item for exactly what to order, what it comes with, whether sauce is counted, its Lean score math, what pairs well and the source. Each item also shows an estimated cost before tax and tip, as $ (about $10 or less), $$ (up to about $18) or $$$ (more), with the dollar range; sort by <b>Lowest cost</b> to see the cheapest first. Orders with double meat or two entrees cost more, and the estimate includes that. <b>Map</b> on a restaurant (or <b>Where</b> in an item's details) opens Maps for the nearest one to Main &amp; Preston, Frisco. Tap ☆ to keep a food in Favorites at the top of Find a meal. It updates every week and works offline once loaded.</p>`],
+  ['Body tab', `<p>Log your morning weight (and body fat from your scale if you like). The trend line smooths out water swings. Pick a phase (cut, maintain, lean gain, recomp) and the app shows if you are on pace, your real maintenance calories after about 2 weeks, training and rest day calorie targets, and an abs weight range estimate. Weekly Cronometer averages make the calorie estimate sharper. <b>Weekly averages</b> lists every week you saved, lets you edit or delete it, and says whether it counts toward your maintenance estimate (up to 21 days ending at your last weigh-in). <b>Import file</b> reads Arboleaf's Excel export, a Cronometer daily nutrition or biometrics export, or any CSV or Excel file with dates and weights, and shows a preview before adding anything. Readings from noon on are skipped unless you turn that off. A weekly waist measurement is optional but the best check on fat loss.</p><p><b>Eating out</b> (right under the weigh-in on the Body tab) is your restaurant guide for Frisco and Plano. Tap <b>Find a meal</b> for top picks: <b>Best meals</b> are complete tested orders, <b>Best single items</b> are one item to build around. Set a fat limit and a price (Any, Under $12, Under $18). Search a place or food (every word you type must match, and plurals work, so tacos finds taco), or open a restaurant for its tested meals, tips and everything on file. Each item shows four tiles: calories, protein, fat and carbs, each with its share of today (training or rest day). Fat turns gold when one meal uses over 40% of your 65 g. <b>Lean score</b> = grams of protein ÷ calories × 100, so a 350 kcal wrap with 42 g protein scores 12.0. 10 or more is very lean, 7 to 10 is good, under 7 means more of the calories come from fat or carbs. Tap an item for exactly what to order, what it comes with, whether sauce is counted, its Lean score math, what pairs well and the source. Each item also shows an estimated cost before tax and tip, as $ (about $10 or less), $$ (up to about $18) or $$$ (more), with the dollar range; sort by <b>Lowest cost</b> to see the cheapest first. Orders with double meat or two entrees cost more, and the estimate includes that. <b>Map</b> on a restaurant (or <b>Where</b> in an item's details) opens Maps for the nearest one to Main &amp; Preston, Frisco. Tap ☆ to keep a food in Favorites at the top of Find a meal. It updates every week and works offline once loaded.</p>`],
   ['Form videos', `<p>Open an exercise (tap its name) and tap <b>Watch form video</b>; it plays inside the app. If YouTube asks you to sign in or prove you are not a bot, tap <b>Open in the YouTube app</b> instead. If it has none yet, tap <b>Find a form video on YouTube</b>; when you find a good one, copy its link, tap <b>Edit exercise</b> and paste it so it is saved.</p>`],
   ['Backup, restore and merge', `<p>Everything is stored on this phone only. <b>Settings, Back up now</b> saves a file you can keep in Google Drive. The app reminds you when workouts are not backed up. <b>Restore</b> asks whether to <b>Merge</b> (adds anything new, never removes) or <b>Replace</b> (wipes this phone and uses the file). Use Merge unless you are moving to a new phone.</p><p>After each workout the app asks to back up; pick Google Drive in the share menu. Clearing Chrome's <b>Cookies and site data</b> deletes your workouts, so when clearing Chrome tick only <b>Cached images and files</b>. If the app ever cannot read your data, it says so and saves nothing until you choose what to do.</p>`],
   ['Updates', `<p>Tap <b>Check for updates</b> in Settings. If a newer version is online, the app updates and reloads; your data is not touched. You need internet for this, but workouts work fully offline.</p>`],
