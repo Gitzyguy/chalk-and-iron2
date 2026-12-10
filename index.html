@@ -216,7 +216,7 @@ h3 .info{margin-left:8px;transform:translateY(-1px)}
 .excenter{text-align:center;margin:4px 0 2px}
 .hist-sets.lastblk{margin:6px 0 8px}
 .lastnote,.lastbest{text-align:center;font-size:12.5px;color:var(--dim);margin-top:3px}
-.lastbest b{color:var(--text);font-family:var(--mono);font-weight:600}.lastbest .dot{margin:0 7px}
+.lastbest .nw{white-space:nowrap}.lastbest b{color:var(--text);font-family:var(--mono);font-weight:600}.lastbest .dot{margin:0 7px}
 .lastcap{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .chiprow{display:flex;flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;scrollbar-width:none;margin-top:2px}
 .chiprow::-webkit-scrollbar{display:none}.chiprow .hs{flex:0 0 auto}
@@ -257,7 +257,7 @@ body.resting .toast{bottom:calc(236px + var(--safe-b))}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.9.3';
+const APP_VERSION = '3.9.4';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
@@ -385,6 +385,9 @@ function normalize(st) {
   out.body = Object.assign(defaultBody(), bd);
   out.body.profile = Object.assign(defaultBody().profile, bd.profile && typeof bd.profile === 'object' ? bd.profile : {});   // 3.9.0: stats for the starting estimate
   ['weights', 'waist', 'intake', 'phases'].forEach(k => { if (!Array.isArray(out.body[k])) out.body[k] = []; });
+  /* 3.9.4: a cut pace from an edited or foreign backup that is not one of the three choices (0.5 instead of 0.005, say)
+     would give targets of minus thousands of calories. Snap it to the nearest choice. */
+  out.body.phases.forEach(ph => { if (ph && ph.type === 'cut' && ph.pace != null && !CUT_PACE[ph.pace]) { const v = +ph.pace, ks = Object.keys(CUT_PACE).map(Number); ph.pace = isFinite(v) && v > 0 && v < 0.05 ? ks.reduce((a, k) => Math.abs(k - v) < Math.abs(a - v) ? k : a, ks[0]) : 0.005; } });
   out.body.targets = Object.assign(defaultBody().targets, bd.targets || {});
   out.body.goal = Object.assign(defaultBody().goal, bd.goal || {});
   out.exercises = out.exercises || {}; out.programs = out.programs || {}; out.pos = out.pos || {};
@@ -985,7 +988,9 @@ function restNextHtml() {
   if (!n) return 'Last set done. Finish the workout when you are ready.';
   const e = L.ex[n.ei], s = e.sets[n.si], w = s.w != null ? s.w : s.tw;
   const reps = s.amrap ? s.tr + '+' : (s.trMin && s.trMin !== s.tr ? s.trMin + '-' + s.tr : s.tr);
-  return `Next: ${esc(exShort(e))} · set ${esc(s.lbl)} · <b>${w ? fmtW(w) + ' lb' : 'BW'} × ${reps}</b>`;
+  /* 3.9.4: BW only for bodyweight moves; a weighted move with no weight yet says so instead of looking like bodyweight */
+  const bw = (S.exercises[e.ex] || {}).equip === 'bodyweight';
+  return `Next: ${esc(exShort(e))} · set ${esc(s.lbl)} · <b>${w ? fmtW(w) + ' lb × ' + reps : (bw ? 'BW' : '?') + ' × ' + reps}</b>`;
 }
 function restShow() {
   $('#rest').classList.add('show'); $('#rest').classList.remove('done'); document.body.classList.add('resting');
@@ -1131,7 +1136,7 @@ const INFO = {
   rest: ['Rest timer', '<p>After each set, tap Easy, Hard or Fail on the timer and the rest changes to match. An AMRAP set short of its target starts on Fail.</p><p>Set a time to 0 to turn that timer off.</p><p>If you leave the app, the banner shows the time left when you come back, and turns green when rest is done.</p>'],
   data: ['Your data', '<p>Everything is stored on this phone only. Keep a backup file somewhere safe; Google Drive works.</p><p>Clearing Chrome\'s <b>Cookies and site data</b> deletes everything here. When clearing Chrome, tick only <b>Cached images and files</b>.</p>'],
   tm: ['Training maxes', '<p>Weights for the main lifts come from these. After each cycle the app suggests raising them if you hit your AMRAP reps.</p><p>Programs without training maxes use your last session instead. To change one, tap the exercise below and set <b>Next workout weight</b>, or type the weight in set 1 on the Workout screen.</p>'],
-  last: ['Your last session', '<p>The sets you did last time at this exercise. If last time was a deload, it shows your last full week instead, since deload weights say little about your strength.</p><p><b>Best AMRAP, 8 wk</b>: your strongest as-many-as-you-can set in the last 8 weeks, judged by estimated max so a 5s week and a 1s week compare fairly. <b>Heaviest</b>: the most weight you have ever done on it, with the most reps at that weight.</p><p><b style="color:#ff8a7e">Red</b>: fewer reps than the target. <b style="color:#8fd4a2">Green</b>: an AMRAP set that beat its target. <b style="color:var(--gold)">Gold</b>: an AMRAP set that hit it.</p>'],
+  last: ['Your last session', '<p>The sets you did last time at this exercise. If last time was a deload, it shows your last full week instead, since deload weights say little about your strength.</p><p><b>Best AMRAP, 8 wk</b>: your strongest as-many-as-you-can set in the last 8 weeks, judged by estimated max so a 5s week and a 1s week compare fairly. <b>Heaviest</b>: the most weight you have ever done on it, with the most reps at that weight.</p><p><b>To beat it today</b>: on a day with an AMRAP set, the reps at today\'s weight that would top that 8-week best.</p><p><b style="color:#ff8a7e">Red</b>: fewer reps than the target. <b style="color:#8fd4a2">Green</b>: an AMRAP set that beat its target. <b style="color:var(--gold)">Gold</b>: an AMRAP set that hit it.</p>'],
   deload: ['Deload week', '<p>Week 4 of a 5/3/1 cycle is a deload: the main lift drops to 40, 50 and 60% for fives, and accessories get lighter so fatigue clears while you keep your strength.</p><p>A good deload cuts the total reps by roughly half for one week. <b>Half the reps</b> keeps every set at about half the reps, <b>Half the sets</b> keeps the reps and drops half the sets. Both cut the same amount; pick the one you prefer in Settings.</p><p>Weights stay where they were: a deload week never makes a weight go up or down, and the week after picks up from your last full week.</p>'],
   upcoming: ['Upcoming workouts', '<p>Main lift weights come from your current training maxes. Accessory weights come from your last full session, so they can go up as you hit your reps.</p><p>Nothing here changes your plan; use Change to jump to a different day.</p>'],
   bar: ['Bar and plates', '<p>Plates and suggested weights use this bar, rounded to weights you can actually load.</p><p>Default bar weights and pulley pin plates are in Settings.</p>']
@@ -1234,13 +1239,13 @@ function exerciseCard(e, ei, p, nx) {
   const tag = e.main ? `<span class="tag">Main</span>` : e.up ? `<span class="tag up">Go up</span>` : e.reset ? `<span class="tag gold">Reset</span>` : '';
   let h = `<div class="card"><div class="between"><button class="exname" data-act="openEx" data-ex="${esc(e.ex)}">${esc(ex.name)}</button><div class="row">${barBtn}${tag}</div></div>`;
   if (e.kind === 'main' || e.kind === '531') {
-    h += tmLink() + lastLine(e.ex);
+    h += tmLink() + lastLine(e.ex, e);
   } else if (e.kind === 'fsl' || e.kind === 'bbb') {
     h += `<div class="meta">${e.sets.length} × ${e.max} at ${Math.round(e.pct * 100)}% of training max (${e.kind === 'fsl' ? 'First Set Last' : 'supplemental'})</div>${tmLink()}`;
   } else {
     const nWork = e.sets.filter(x => !x.warm).length;
     const noW = ex.equip !== 'bodyweight' && e.sets.some(x => !x.warm && !x.tw);
-    h += `<div class="meta">${nWork} × ${e.min === e.max ? e.max : e.min + '-' + e.max} reps${e.sets.some(x => x.amrap) ? ', last set as many as you can' : ''}${e.up ? ' · hit the top of the range last time, so the weight goes up' : ''}${e.cut ? ' · deload week: half the sets' : e.half ? ' · deload week: half the reps' : ''}${e.reset ? ' · missed reps twice at this weight, so it drops about 10%' : ''}${e.est ? ' · weight estimated from your last session at a different rep range' : ''}${noW ? ' · <b style="color:var(--gold)">no weight on file yet: type it in set 1 and the other sets fill in</b>' : ''}</div>${lastLine(e.ex)}`;
+    h += `<div class="meta">${nWork} × ${e.min === e.max ? e.max : e.min + '-' + e.max} reps${e.sets.some(x => x.amrap) ? ', last set as many as you can' : ''}${e.up ? ' · hit the top of the range last time, so the weight goes up' : ''}${e.cut ? ' · deload week: half the sets' : e.half ? ' · deload week: half the reps' : ''}${e.reset ? ' · missed reps twice at this weight, so it drops about 10%' : ''}${e.est ? ' · weight estimated from your last session at a different rep range' : ''}${noW ? ' · <b style="color:var(--gold)">no weight on file yet: type it in set 1 and the other sets fill in</b>' : ''}</div>${lastLine(e.ex, e)}`;
   }
   const chain = plateChain(e, ex), lock = S.settings.lockDone;
   e.sets.forEach((s, si) => {
@@ -1273,16 +1278,20 @@ function exBests(hist) {
   }
   return {amrap, heavy};
 }
-function lastLine(exId) {
+function lastLine(exId, e) {
   const hist = exHistory(exId);
   if (!hist.length) return '';
   const dl = isDeloadSession(hist[0].session), full = dl ? hist.find(h => !isDeloadSession(h.session)) : null, l = full || hist[0];
   const cap = full ? 'Last full week' : dl ? 'Last · deload' : 'Last';
   const note = full ? `<div class="lastnote">Deload ${esc(fmtShort(hist[0].session.date))} not counted</div>` : '';
   const b = exBests(hist), bits = [];
+  let beat = '';
   if (b.amrap) bits.push(`Best AMRAP, 8 wk <b>${fmtW(b.amrap.w)}×${b.amrap.r}</b>`);
   if (b.heavy) bits.push(`Heaviest <b>${fmtW(b.heavy.w)}×${b.heavy.r}</b>`);
-  return `<div class="hist-sets lastblk"><div class="lastcap">${cap} · ${esc(fmtShort(l.session.date))}${info('last')}</div><div class="chiprow">${setChips(l.sets)}</div>${note}${bits.length ? `<div class="lastbest">${bits.join('<span class="dot">·</span>')}</div>` : ''}</div>`;
+  /* 3.9.4: reps on today's AMRAP set that beat the 8-week best estimated max */
+  const am = e && e.sets && e.sets.find(x => x.amrap && !x.warm && (x.w || x.tw));
+  if (b.amrap && am) { const w = am.w || am.tw, best = e1rm(b.amrap.w, b.amrap.r), need = [...Array(20)].map((_, i) => i + 1).find(r => e1rm(w, r) > best); if (need) beat = `<div class="lastbest">To beat it today <b>${fmtW(w)}×${need}</b></div>`; }
+  return `<div class="hist-sets lastblk"><div class="lastcap">${cap} · ${esc(fmtShort(l.session.date))}${info('last')}</div><div class="chiprow">${setChips(l.sets)}</div>${note}${bits.length ? `<div class="lastbest">${bits.map(x => `<span class="nw">${x}</span>`).join('<span class="dot">·</span>')}</div>` : ''}${beat}</div>`;
 }
 function backupBanner() {
   const st = S.settings, n = S.dirtySinceBackup || 0;
@@ -1301,8 +1310,9 @@ function viewHistory() {
     S.sessions.slice(0, histLimit).forEach(s => {
       const sets = s.ex.reduce((n, e) => n + e.sets.filter(x => !x.warm).length, 0);
       const f = s.ex[0], top = f ? f.sets.filter(x => !x.warm).reduce((a, x) => (x.w || 0) > (a ? a.w || 0 : -1) ? x : a, null) : null;
-      const topTxt = top && top.w ? `<div class="s"><span style="color:var(--text)">${esc(exName(f.ex))}</span> <span class="hl">${fmtW(top.w)}×${top.r}${top.amrap ? '+' : ''}</span></div>` : '';
-      h += `<button class="it" data-act="openSession" data-id="${esc(s.id)}"><div class="grow"><div class="t">${esc(s.day)}</div>${topTxt}<div class="s">${esc(fmtShort(s.date))} · ${esc(s.program)} · ${sets} sets${s.dur ? ' · ' + s.dur + ' min' : ''}</div></div></button>`;
+      const nm = exName(f.ex), same = nm.toLowerCase().includes(String(s.day).toLowerCase()) || String(s.day).toLowerCase().includes(nm.toLowerCase());   // 3.9.4: no "Deadlift / Deadlift 170x8"
+      const topTxt = top && top.w ? `<div class="s">${same ? 'Top set' : `<span style="color:var(--text)">${esc(nm)}</span>`} <span class="hl">${fmtW(top.w)}×${top.r}${top.amrap ? '+' : ''}</span></div>` : '';
+      h += `<button class="it" data-act="openSession" data-id="${esc(s.id)}"><div class="grow"><div class="t">${esc(s.day)}</div>${topTxt}<div class="s">${esc(fmtShort(s.date))} · ${esc(s.program)} · ${sets} sets${s.dur ? ' · ' + s.dur + ' min' : ''}${isDeloadSession(s) ? ' · deload' : ''}</div></div></button>`;
     });
     h += `</div>`;
     if (S.sessions.length > histLimit) h += `<button class="btn block" data-act="more">Show more</button>`;
@@ -1359,7 +1369,7 @@ function viewProgram() {
     h += `<div class="card daycard"><div class="hdr"><input class="dayin" data-in="dayName" data-di="${di}" value="${esc(d.name)}">
       <button class="ib" data-act="dayUp" data-di="${di}" aria-label="move up">↑</button><button class="ib" data-act="delDay" data-di="${di}" aria-label="delete day">✕</button></div>
       ${p.wave || d.main ? `<div class="field"><label>Main lift (5/3/1 wave)</label><div class="row"><button class="btn" style="justify-content:flex-start;flex:1" data-act="pickMain" data-di="${di}">${d.main ? esc(exName(d.main)) : 'None'}</button>${d.main ? `<button class="ib" data-act="clearMain" data-di="${di}" aria-label="clear">✕</button>` : ''}</div></div>` : ''}
-      <div class="edhead"><span>Exercise (tap for options)</span><span>Sets</span><span>Min</span><span>Max</span><span></span></div>`;
+      ${d.items.length ? '<div class="edhead"><span>Exercise (tap for options)</span><span>Sets</span><span>Min</span><span>Max</span><span></span></div>' : ''}`;
     d.items.forEach((it, ii) => {
       const tl = ({'531':'5/3/1 wave', fsl:'First Set Last', bbb:Math.round((it.pct || .5) * 100) + '% of TM'}[it.type] || (it.amrap ? 'last set AMRAP' : '')) + (it.next ? ' · next ' + fmtW(it.next) + ' lb' : '');
       h += `<div class="edrow"><button class="nm" data-act="itemOpts" data-di="${di}" data-ii="${ii}">${esc(exName(it.ex))}${tl ? `<span class="small" style="display:block">${esc(tl)}</span>` : ''}</button>
@@ -1394,7 +1404,7 @@ function viewSettings() {
     h += `</div>`;
   }
   h += `</div><h3>Pulley pin plates${info('pin')}</h3><div class="card">
-    <div class="toggle"><div><b>Load the pin</b><div class="small">Change one exercise with the pin button on its card.</div></div><select data-in="pinSides" class="num" style="width:110px"><option value="2" ${st.pinSides !== 1 ? 'selected' : ''}>Per side</option><option value="1" ${st.pinSides === 1 ? 'selected' : ''}>Single</option></select></div><div class="plategrid">`;
+    <div class="toggle"><div><b>Load the pin</b><div class="small">Change one exercise with the pin button on its card.</div></div><select data-in="pinSides" class="num" style="width:150px;font-size:15px"><option value="2" ${st.pinSides !== 1 ? 'selected' : ''}>Per side</option><option value="1" ${st.pinSides === 1 ? 'selected' : ''}>Single</option></select></div><div class="plategrid">`;
   Object.keys(st.pin).sort((a, b) => b - a).forEach(w => { h += `<div class="field"><label>${fmtW(+w)} lb</label><input class="num" type="number" inputmode="numeric" data-in="pinPlate" data-w="${w}" value="${st.pin[w]}"></div>`; });
   h += `</div><h3>Default bars${info('bar')}</h3><div class="card grid3">${['barbell', 'hex', 'ez'].map(k => `<div class="field"><label>${EQUIP[k]}</label><input class="num" type="number" inputmode="decimal" data-in="bar" data-k="${k}" value="${st.bars[k]}"></div>`).join('')}</div>`;
   const rs = st.rest, rin = (k, t) => `<input class="num" type="number" inputmode="numeric" data-in="rest" data-k="${k}" data-t="${t}" value="${rs[k][t]}">`;
@@ -1934,7 +1944,7 @@ function phaseNudge(ph, tr, pct) {
    It lives in memory only and never goes into S, so it needs no migration. The service worker
    saves a copy for offline use. */
 let EAT = null, eatErr = null, eatLoading = null;
-const eatUi = {q:'', rest:null, kind:'all', sort:'ratio', cap:20};
+const eatUi = {q:'', rest:null, kind:'all', sort:'ratio', cap:20, budget:0};
 function loadEatOut() {
   if (EAT) return Promise.resolve(EAT);
   if (eatLoading) return eatLoading;
@@ -1953,6 +1963,12 @@ function eatToday() { const t = S.body.targets, train = t.days.includes(new Date
 const eatRatio = x => x.kcal ? x.p / x.kcal * 100 : 0;
 /* 3.9.3: estimated price ("$12-15", Dallas area, before tax and tip) and a $ to $$$ tier from its middle. */
 const eatPrice = x => { const m = /^\$(\d+)(?:-(\d+))?$/.exec(x.cost || ''); return m ? (+m[1] + +(m[2] || m[1])) / 2 : null; };
+const eatHi = x => { const m = /^\$(\d+)(?:-(\d+))?$/.exec(x.cost || ''); return m ? +(m[2] || m[1]) : null; };
+/* 3.9.4: budget chip. A price we do not know never hides a food. */
+const eatInBudget = x => !eatUi.budget || eatHi(x) == null || eatHi(x) <= eatUi.budget;
+/* Search: every word must appear somewhere in the place, name, type or order text; a trailing s is ignored so tacos finds taco. */
+const eatWords = q => q.toLowerCase().split(/[^a-z0-9']+/).filter(Boolean).map(w => w.length > 3 ? w.replace(/(es|s)$/, '') : w);
+const eatMatch = (x, ws) => { const t = [x.restaurant, x.item, x.type, x.order].join(' ').toLowerCase(); return ws.every(w => t.includes(w)); };
 const eatTier = x => { const v = eatPrice(x); return v == null ? '' : v <= 10 ? '$' : v <= 18 ? '$$' : '$$$'; };
 /* No store locations on file, so the map opens the chain near Main St and Preston Rd, Frisco and lets Maps find the nearest. */
 const EAT_FROM = 'Main St and Preston Rd, Frisco, TX';
@@ -2006,6 +2022,14 @@ function eatRow(x, n, opts) {
   h += sec('Data', `${esc(x.data || '')}${x.verified === 'Yes' ? ', checked on the chain\'s own site' : ''}${x.checked ? ' · checked ' + esc(fmtDate(dts(x.checked))) : ''}${/^https:\/\//.test(src) ? ` · <a href="${esc(src)}" target="_blank" rel="noopener" style="color:var(--rust)">Source</a>` : ''}`);
   return h + `</div></div>`;
 }
+/* One place in a list: tested meals, item count, best main (not a side or add-on) and its price tier. */
+function placeRow(r) {
+  const its = EAT.items.filter(x => x.restaurant === r.name), nm = EAT.meals.filter(x => x.restaurant === r.name).length;
+  const mains = its.filter(x => x.type !== 'Sides, add-ons & drinks' && !/add-on/i.test(x.item));
+  const best = (mains.length ? mains : its).slice().sort((a, b) => eatRatio(b) - eatRatio(a))[0];
+  const bits = [nm ? nm + ' tested meal' + (nm > 1 ? 's' : '') : '', its.length + ' item' + (its.length > 1 ? 's' : ''), best ? 'best: ' + best.item + (best.cost ? ' (' + eatTier(best) + ')' : '') : ''].filter(Boolean);
+  return `<button class="it" data-eat="rest" data-v="${esc(r.name)}"><div class="grow"><div class="t">${esc(r.name)}</div><div class="s">${esc(bits.join(' · '))}</div></div></button>`;
+}
 function eatView() {
   const T = eatT();
   let n = 0, h = '';
@@ -2027,10 +2051,15 @@ function eatView() {
   }
   const q = eatUi.q.trim().toLowerCase();
   if (q) {
-    const places = EAT.restaurants.filter(r => r.name.toLowerCase().includes(q));
-    const items = EAT.items.filter(x => (x.item + ' ' + x.restaurant + ' ' + x.type).toLowerCase().includes(q)).sort(sortFn).slice(0, 40);
-    if (places.length) h += `<div class="card list">${places.map(r => `<button class="it" data-eat="rest" data-v="${esc(r.name)}"><div class="grow"><div class="t">${esc(r.name)}</div><div class="s">${esc(r.type)}</div></div></button>`).join('')}</div>`;
-    h += sortChips + (items.length ? `<div class="eatList">${items.map(x => eatRow(x, n++, {rest:true})).join('')}</div>` : '<div class="empty">Nothing matches. Try a restaurant name or a food like chicken.</div>');
+    const ws = eatWords(q);
+    const places = EAT.restaurants.filter(r => ws.every(w => r.name.toLowerCase().includes(w)));
+    const meals = EAT.meals.filter(x => eatMatch(x, ws)).sort(sortFn).slice(0, 15);
+    const items = EAT.items.filter(x => eatMatch(x, ws)).sort(sortFn).slice(0, 40);
+    if (places.length) h += `<div class="card list">${places.map(placeRow).join('')}</div>`;
+    h += sortChips;
+    if (meals.length) h += `<h3>Tested meals</h3><div class="eatList">${meals.map(x => eatRow(x, n++, {rest:true})).join('')}</div>`;
+    if (items.length) h += `${meals.length ? '<h3>Items</h3>' : ''}<div class="eatList">${items.map(x => eatRow(x, n++, {rest:true})).join('')}</div>`;
+    if (!meals.length && !items.length && !places.length) h += '<div class="empty">Nothing matches. Try a restaurant name or a food like chicken.</div>';
     return h;
   }
   const kinds = [['all', 'All'], ['Usual', 'Usual'], ['Fast food', 'Fast food']];
@@ -2043,15 +2072,20 @@ function eatView() {
   if (favFound.length) h += `<div class="eatList">${favFound.map(x => eatRow(x, n++, {rest:true})).join('')}</div>`;
   else if (!favGone) h += `<div class="small">Tap ☆ on any food to keep it here.</div>`;
   if (favGone) h += `<div class="small mt">${favGone} favorite${favGone > 1 ? 's are' : ' is'} no longer in the guide. <button class="link" data-eat="favclean">Remove ${favGone > 1 ? 'them' : 'it'}</button></div>`;
-  const top = EAT.items.filter(x => x.type !== 'Sides, add-ons & drinks' && x.f <= eatUi.cap && x.p >= 25 && inKind(x.restaurant)).sort(sortFn).slice(0, 12);
-  h += `<h3>Top picks</h3><div class="small">Meals with at least 25 g protein and at most ${eatUi.cap} g fat (your day is ${T.f} g).</div>
-    <div class="chips mt">${[15, 20, 25].map(c => `<button class="chip ${eatUi.cap === c ? 'on' : ''}" data-eat="cap" data-v="${c}">${c} g fat</button>`).join('')}</div>${sortChips}
-    ${eatLegend()}<div class="eatList">${top.length ? top.map(x => eatRow(x, n++, {rest:true})).join('') : '<div class="small">Nothing under this cap yet.</div>'}</div>`;
+  /* 3.9.4: whole tested meals first (a full order), then single items. Fat cap was per item; for a meal it is 1.5 times that. */
+  const mCap = Math.round(eatUi.cap * 1.5);
+  const bestMeals = EAT.meals.filter(x => x.f <= mCap && x.p >= 35 && inKind(x.restaurant) && eatInBudget(x)).sort(sortFn).slice(0, 10);
+  const top = EAT.items.filter(x => x.type !== 'Sides, add-ons & drinks' && x.f <= eatUi.cap && x.p >= 25 && inKind(x.restaurant) && eatInBudget(x)).sort(sortFn).slice(0, 12);
+  h += `<h3>Top picks</h3>
+    <div class="chips mt">${[15, 20, 25].map(c => `<button class="chip ${eatUi.cap === c ? 'on' : ''}" data-eat="cap" data-v="${c}">${c} g fat</button>`).join('')}</div>
+    <div class="chips mt">${[[0, 'Any price'], [12, 'Under $12'], [18, 'Under $18']].map(([v, l]) => `<button class="chip ${eatUi.budget === v ? 'on' : ''}" data-eat="budget" data-v="${v}">${l}</button>`).join('')}</div>${sortChips}
+    ${eatLegend()}
+    <h3>Best meals</h3><div class="small">Complete orders with at least 35 g protein and at most ${mCap} g fat${eatUi.budget ? ', $' + eatUi.budget + ' or less' : ''}.</div>
+    <div class="eatList">${bestMeals.length ? bestMeals.map(x => eatRow(x, n++, {rest:true})).join('') : '<div class="small">No tested meal fits. Try a higher fat limit or price.</div>'}</div>
+    <h3>Best single items</h3><div class="small">One item with at least 25 g protein and at most ${eatUi.cap} g fat. Add a side or a second item to make a meal.</div>
+    <div class="eatList">${top.length ? top.map(x => eatRow(x, n++, {rest:true})).join('') : '<div class="small">Nothing under this cap yet.</div>'}</div>`;
   const places = EAT.restaurants.filter(r => inKind(r.name)).sort((a, b) => a.name.localeCompare(b.name));
-  h += `<h3>Places</h3><div class="card list">${places.map(r => {
-    const its = EAT.items.filter(x => x.restaurant === r.name), best = its.slice().sort((a, b) => eatRatio(b) - eatRatio(a))[0];
-    return `<button class="it" data-eat="rest" data-v="${esc(r.name)}"><div class="grow"><div class="t">${esc(r.name)}</div><div class="s">${its.length} items${best ? ' · best: ' + esc(best.item) : ''}</div></div></button>`;
-  }).join('')}</div>`;
+  h += `<h3>Places</h3><div class="card list">${places.map(placeRow).join('')}</div>`;
   return h;
 }
 function eatOpen() {
@@ -2089,6 +2123,7 @@ function eatOpen() {
       else if (k === 'kind') eatUi.kind = v;
       else if (k === 'sort') eatUi.sort = v;
       else if (k === 'cap') eatUi.cap = +v;
+      else if (k === 'budget') eatUi.budget = +v;
       draw();
       if (k === 'rest' || k === 'back') bg.querySelector('.sheet').scrollTop = 0;
     });
@@ -2520,7 +2555,7 @@ const HELP = [
   ['Programs and templates', `<p>In <b>Program</b>, tap <b>Use</b> to switch programs; each program remembers its own week and day. <b>+ Add program</b> lists your own programs (HulkFit Plan A v2, Plan B v2, Bodybuilder 5/3/1, GreySkull) and well known programs (5/3/1 Boring But Big, First Set Last, GZCLP, PHUL and more) set up for your equipment. Your history and training maxes carry over.</p><p>Tap any exercise in a program to change how it is progressed: rep range, 5/3/1 wave, First Set Last, a fixed % of training max, last set AMRAP, warmups, weight step, order, or remove it. To change an exercise for one day only, use <b>Swap</b> on the Workout screen.</p>`],
   ['Plates and bars', `<p>Each barbell set shows the plates to load per side using only plates you own (Settings, Plates you own). Deadlifts and rows load as much bumper weight as fits, then steel. Each set keeps the plates already on the bar and adds to them, so you are not stripping the bar between sets. Cable exercises show the plates to stack on the pulley's loading pin, which starts at 0, per side or as a single stack (Settings, Pulley pin plates). The weight you log is the total. Tap the bar button on an exercise to change how it is loaded (barbell, hex, EZ, pulley pin, another bar weight, or no plates), for this workout only or always; suggested weights round to what you can load. Dumbbell weights round to 5 lb PowerBlock steps. Default bar weights are in Settings.</p>`],
   ['Info buttons', `<p>Tap the small <b>i</b> next to any section for what it means and how it is worked out. Anything with an orange border, an underline, a ▾ or a › can be tapped.</p>`],
-  ['Body tab', `<p>Log your morning weight (and body fat from your scale if you like). The trend line smooths out water swings. Pick a phase (cut, maintain, lean gain, recomp) and the app shows if you are on pace, your real maintenance calories after about 2 weeks, training and rest day calorie targets, and an abs weight range estimate. Weekly Cronometer averages make the calorie estimate sharper. <b>Weekly averages</b> lists every week you saved, lets you edit or delete it, and says whether it counts toward your maintenance estimate (up to 21 days ending at your last weigh-in). <b>Import file</b> reads Arboleaf's Excel export, a Cronometer daily nutrition or biometrics export, or any CSV or Excel file with dates and weights, and shows a preview before adding anything. Readings from noon on are skipped unless you turn that off. A weekly waist measurement is optional but the best check on fat loss.</p><p><b>Eating out</b> (right under the weigh-in on the Body tab) is your restaurant guide for Frisco and Plano. Tap <b>Find a meal</b> for top picks under a fat limit, search a place or food, or open a restaurant for its tested meals, tips and everything on file. Each item shows four tiles: calories, protein, fat and carbs, each with its share of today (training or rest day). Fat turns gold when one meal uses over 40% of your 65 g. <b>Lean score</b> = grams of protein ÷ calories × 100, so a 350 kcal wrap with 42 g protein scores 12.0. 10 or more is very lean, 7 to 10 is good, under 7 means more of the calories come from fat or carbs. Tap an item for exactly what to order, what it comes with, whether sauce is counted, its Lean score math, what pairs well and the source. Each item also shows an estimated cost before tax and tip, as $ (about $10 or less), $$ (up to about $18) or $$$ (more), with the dollar range; sort by <b>Lowest cost</b> to see the cheapest first. Orders with double meat or two entrees cost more, and the estimate includes that. <b>Map</b> on a restaurant (or <b>Where</b> in an item's details) opens Maps for the nearest one to Main &amp; Preston, Frisco. Tap ☆ to keep a food in Favorites at the top of Find a meal. It updates every week and works offline once loaded.</p>`],
+  ['Body tab', `<p>Log your morning weight (and body fat from your scale if you like). The trend line smooths out water swings. Pick a phase (cut, maintain, lean gain, recomp) and the app shows if you are on pace, your real maintenance calories after about 2 weeks, training and rest day calorie targets, and an abs weight range estimate. Weekly Cronometer averages make the calorie estimate sharper. <b>Weekly averages</b> lists every week you saved, lets you edit or delete it, and says whether it counts toward your maintenance estimate (up to 21 days ending at your last weigh-in). <b>Import file</b> reads Arboleaf's Excel export, a Cronometer daily nutrition or biometrics export, or any CSV or Excel file with dates and weights, and shows a preview before adding anything. Readings from noon on are skipped unless you turn that off. A weekly waist measurement is optional but the best check on fat loss.</p><p><b>Eating out</b> (right under the weigh-in on the Body tab) is your restaurant guide for Frisco and Plano. Tap <b>Find a meal</b> for top picks: <b>Best meals</b> are complete tested orders, <b>Best single items</b> are one item to build around. Set a fat limit and a price (Any, Under $12, Under $18). Search a place or food (every word you type must match, and plurals work, so tacos finds taco), or open a restaurant for its tested meals, tips and everything on file. Each item shows four tiles: calories, protein, fat and carbs, each with its share of today (training or rest day). Fat turns gold when one meal uses over 40% of your 65 g. <b>Lean score</b> = grams of protein ÷ calories × 100, so a 350 kcal wrap with 42 g protein scores 12.0. 10 or more is very lean, 7 to 10 is good, under 7 means more of the calories come from fat or carbs. Tap an item for exactly what to order, what it comes with, whether sauce is counted, its Lean score math, what pairs well and the source. Each item also shows an estimated cost before tax and tip, as $ (about $10 or less), $$ (up to about $18) or $$$ (more), with the dollar range; sort by <b>Lowest cost</b> to see the cheapest first. Orders with double meat or two entrees cost more, and the estimate includes that. <b>Map</b> on a restaurant (or <b>Where</b> in an item's details) opens Maps for the nearest one to Main &amp; Preston, Frisco. Tap ☆ to keep a food in Favorites at the top of Find a meal. It updates every week and works offline once loaded.</p>`],
   ['Form videos', `<p>Open an exercise (tap its name) and tap <b>Watch form video</b>; it plays inside the app. If YouTube asks you to sign in or prove you are not a bot, tap <b>Open in the YouTube app</b> instead. If it has none yet, tap <b>Find a form video on YouTube</b>; when you find a good one, copy its link, tap <b>Edit exercise</b> and paste it so it is saved.</p>`],
   ['Backup, restore and merge', `<p>Everything is stored on this phone only. <b>Settings, Back up now</b> saves a file you can keep in Google Drive. The app reminds you when workouts are not backed up. <b>Restore</b> asks whether to <b>Merge</b> (adds anything new, never removes) or <b>Replace</b> (wipes this phone and uses the file). Use Merge unless you are moving to a new phone.</p><p>After each workout the app asks to back up; pick Google Drive in the share menu. Clearing Chrome's <b>Cookies and site data</b> deletes your workouts, so when clearing Chrome tick only <b>Cached images and files</b>. If the app ever cannot read your data, it says so and saves nothing until you choose what to do.</p>`],
   ['Updates', `<p>Tap <b>Check for updates</b> in Settings. If a newer version is online, the app updates and reloads; your data is not touched. You need internet for this, but workouts work fully offline.</p>`],

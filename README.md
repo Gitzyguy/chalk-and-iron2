@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
 
-Version 3.9.3
+Version 3.9.4
 
 ## What it does
 
@@ -38,10 +38,12 @@ Version 3.9.3
 | `sw.js` | Offline support and updates |
 | `eatout.json` | The eating out guide's data, rebuilt each week from the Sheet |
 | `tools/build-eatout.js`, `tools/check-eatout.js` | Build `eatout.json` from the Sheet and check it before it is published (not used by the app) |
+| `tools/eatout-report.js` | Lists gaps in the guide for the next update: places with no tested meals, missing costs, items never rechecked |
+| `tests/` | Browser tests: `node tests/run-all.js` (needs Node and Playwright with Chromium; not used by the app) |
 | `icon-192.png`, `icon-512.png`, `maskable-512.png` | App icons |
 | `README.md` | This guide |
 
-Every file must sit at the top level of the repository. If the icons are missing, Chrome says the app cannot be installed.
+Every app file must sit at the top level of the repository (`tools/` and `tests/` are only for updates). If the icons are missing, Chrome says the app cannot be installed.
 
 ## First install (GitHub Pages)
 
@@ -85,6 +87,21 @@ The version number is shown in Settings and at the end of the help guide. Downlo
 
 ## Version history
 
+- **3.9.4**
+  - Find a meal: Top picks now starts with Best meals (complete tested orders, at least 35 g protein) before Best single items, so a 130 kcal side no longer tops the list.
+  - Find a meal: price chips (Any price, Under $12, Under $18) next to the fat limit.
+  - Search matches every word you type across the place, name, type and order text, finds tested meals too, and ignores plurals (tacos finds taco).
+  - Places list shows how many tested meals a place has and its best main with its price tier (never a side or add-on).
+  - Workout: on an AMRAP day, a line under your bests says how many reps at today's weight beat your 8-week best (for example "To beat it today 170×10"). Best and heaviest phrases no longer break across lines.
+  - Settings: the Load the pin choice no longer cuts off its text.
+  - Data safety: a cut pace in an edited or foreign backup that is not one of the three choices is snapped to the nearest one, instead of giving targets of minus thousands of calories.
+  - Eating out: 28 more tested meals, one for each place that had none and can reach 30 g protein, built only from that place's items in the guide (for example El Pollo Loco 2 fire-grilled breasts, 68 g protein for 400 kcal). Sheet revision 66.
+  - History: a workout's top set no longer repeats the exercise name when it matches the day ("Top set 170×8+"), and deload workouts are marked.
+  - Rest timer: the next-set line no longer says BW (bodyweight) for a weighted exercise that has no weight on file yet; it shows "? × 12-15", like the set rows.
+  - Program: a day with no extra exercises no longer shows an empty table header.
+  - Tests: browser tests now live in `tests/`; run them all with `node tests/run-all.js`. A new test logs a workout, backs up, erases, restores and merges, and checks nothing is lost.
+  - Eating out: 15 items rechecked against their sources (Hopdoddy, 54th Street, First Watch, Shake Shack, Freebirds, Wings Over, Panda Express). Two changed: Wings Over 5 grilled tenders 450 to 485 kcal, Freebirds Chicken Bowl 520 to 515 kcal; the meals built from them are updated. Sheet revision 67.
+  - Tools: check-eatout.js fails on duplicate meal ranks or a place with no items and warns on missing costs; new eatout-report.js lists gaps for the next guide update.
 - **3.9.3**
   - Workout: when your last session was a deload, the exercise card shows your last full week instead and notes the deload. New line under it: best AMRAP set of the last 8 weeks and heaviest set ever.
   - Eating out: every item and meal shows an estimated cost ($, $$ or $$$ with a dollar range, before tax and tip), plus a Lowest cost sort. Map on each restaurant opens the nearest location to Main and Preston, Frisco.
