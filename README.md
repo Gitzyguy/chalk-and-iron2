@@ -90,6 +90,9 @@ The version number is shown in Settings and at the end of the help guide. Downlo
   - Find a meal: price chips (Any price, Under $12, Under $18) next to the fat limit.
   - Search matches every word you type across the place, name, type and order text, finds tested meals too, and ignores plurals (tacos finds taco).
   - Places list shows how many tested meals a place has and its best main with its price tier (never a side or add-on).
+  - Workout: on an AMRAP day, a line under your bests says how many reps at today's weight beat your 8-week best (for example "To beat it today 170×10"). Best and heaviest phrases no longer break across lines.
+  - Settings: the Load the pin choice no longer cuts off its text.
+  - Data safety: a cut pace in an edited or foreign backup that is not one of the three choices is snapped to the nearest one, instead of giving targets of minus thousands of calories.
   - Tools: check-eatout.js fails on duplicate meal ranks or a place with no items and warns on missing costs; new eatout-report.js lists gaps for the next guide update.
 - **3.9.3**
   - Workout: when your last session was a deload, the exercise card shows your last full week instead and notes the deload. New line under it: best AMRAP set of the last 8 weeks and heaviest set ever.

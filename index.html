@@ -216,7 +216,7 @@ h3 .info{margin-left:8px;transform:translateY(-1px)}
 .excenter{text-align:center;margin:4px 0 2px}
 .hist-sets.lastblk{margin:6px 0 8px}
 .lastnote,.lastbest{text-align:center;font-size:12.5px;color:var(--dim);margin-top:3px}
-.lastbest b{color:var(--text);font-family:var(--mono);font-weight:600}.lastbest .dot{margin:0 7px}
+.lastbest .nw{white-space:nowrap}.lastbest b{color:var(--text);font-family:var(--mono);font-weight:600}.lastbest .dot{margin:0 7px}
 .lastcap{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .chiprow{display:flex;flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;scrollbar-width:none;margin-top:2px}
 .chiprow::-webkit-scrollbar{display:none}.chiprow .hs{flex:0 0 auto}
@@ -385,6 +385,9 @@ function normalize(st) {
   out.body = Object.assign(defaultBody(), bd);
   out.body.profile = Object.assign(defaultBody().profile, bd.profile && typeof bd.profile === 'object' ? bd.profile : {});   // 3.9.0: stats for the starting estimate
   ['weights', 'waist', 'intake', 'phases'].forEach(k => { if (!Array.isArray(out.body[k])) out.body[k] = []; });
+  /* 3.9.4: a cut pace from an edited or foreign backup that is not one of the three choices (0.5 instead of 0.005, say)
+     would give targets of minus thousands of calories. Snap it to the nearest choice. */
+  out.body.phases.forEach(ph => { if (ph && ph.type === 'cut' && ph.pace != null && !CUT_PACE[ph.pace]) { const v = +ph.pace, ks = Object.keys(CUT_PACE).map(Number); ph.pace = isFinite(v) && v > 0 && v < 0.05 ? ks.reduce((a, k) => Math.abs(k - v) < Math.abs(a - v) ? k : a, ks[0]) : 0.005; } });
   out.body.targets = Object.assign(defaultBody().targets, bd.targets || {});
   out.body.goal = Object.assign(defaultBody().goal, bd.goal || {});
   out.exercises = out.exercises || {}; out.programs = out.programs || {}; out.pos = out.pos || {};
@@ -1131,7 +1134,7 @@ const INFO = {
   rest: ['Rest timer', '<p>After each set, tap Easy, Hard or Fail on the timer and the rest changes to match. An AMRAP set short of its target starts on Fail.</p><p>Set a time to 0 to turn that timer off.</p><p>If you leave the app, the banner shows the time left when you come back, and turns green when rest is done.</p>'],
   data: ['Your data', '<p>Everything is stored on this phone only. Keep a backup file somewhere safe; Google Drive works.</p><p>Clearing Chrome\'s <b>Cookies and site data</b> deletes everything here. When clearing Chrome, tick only <b>Cached images and files</b>.</p>'],
   tm: ['Training maxes', '<p>Weights for the main lifts come from these. After each cycle the app suggests raising them if you hit your AMRAP reps.</p><p>Programs without training maxes use your last session instead. To change one, tap the exercise below and set <b>Next workout weight</b>, or type the weight in set 1 on the Workout screen.</p>'],
-  last: ['Your last session', '<p>The sets you did last time at this exercise. If last time was a deload, it shows your last full week instead, since deload weights say little about your strength.</p><p><b>Best AMRAP, 8 wk</b>: your strongest as-many-as-you-can set in the last 8 weeks, judged by estimated max so a 5s week and a 1s week compare fairly. <b>Heaviest</b>: the most weight you have ever done on it, with the most reps at that weight.</p><p><b style="color:#ff8a7e">Red</b>: fewer reps than the target. <b style="color:#8fd4a2">Green</b>: an AMRAP set that beat its target. <b style="color:var(--gold)">Gold</b>: an AMRAP set that hit it.</p>'],
+  last: ['Your last session', '<p>The sets you did last time at this exercise. If last time was a deload, it shows your last full week instead, since deload weights say little about your strength.</p><p><b>Best AMRAP, 8 wk</b>: your strongest as-many-as-you-can set in the last 8 weeks, judged by estimated max so a 5s week and a 1s week compare fairly. <b>Heaviest</b>: the most weight you have ever done on it, with the most reps at that weight.</p><p><b>To beat it today</b>: on a day with an AMRAP set, the reps at today\'s weight that would top that 8-week best.</p><p><b style="color:#ff8a7e">Red</b>: fewer reps than the target. <b style="color:#8fd4a2">Green</b>: an AMRAP set that beat its target. <b style="color:var(--gold)">Gold</b>: an AMRAP set that hit it.</p>'],
   deload: ['Deload week', '<p>Week 4 of a 5/3/1 cycle is a deload: the main lift drops to 40, 50 and 60% for fives, and accessories get lighter so fatigue clears while you keep your strength.</p><p>A good deload cuts the total reps by roughly half for one week. <b>Half the reps</b> keeps every set at about half the reps, <b>Half the sets</b> keeps the reps and drops half the sets. Both cut the same amount; pick the one you prefer in Settings.</p><p>Weights stay where they were: a deload week never makes a weight go up or down, and the week after picks up from your last full week.</p>'],
   upcoming: ['Upcoming workouts', '<p>Main lift weights come from your current training maxes. Accessory weights come from your last full session, so they can go up as you hit your reps.</p><p>Nothing here changes your plan; use Change to jump to a different day.</p>'],
   bar: ['Bar and plates', '<p>Plates and suggested weights use this bar, rounded to weights you can actually load.</p><p>Default bar weights and pulley pin plates are in Settings.</p>']
@@ -1234,13 +1237,13 @@ function exerciseCard(e, ei, p, nx) {
   const tag = e.main ? `<span class="tag">Main</span>` : e.up ? `<span class="tag up">Go up</span>` : e.reset ? `<span class="tag gold">Reset</span>` : '';
   let h = `<div class="card"><div class="between"><button class="exname" data-act="openEx" data-ex="${esc(e.ex)}">${esc(ex.name)}</button><div class="row">${barBtn}${tag}</div></div>`;
   if (e.kind === 'main' || e.kind === '531') {
-    h += tmLink() + lastLine(e.ex);
+    h += tmLink() + lastLine(e.ex, e);
   } else if (e.kind === 'fsl' || e.kind === 'bbb') {
     h += `<div class="meta">${e.sets.length} × ${e.max} at ${Math.round(e.pct * 100)}% of training max (${e.kind === 'fsl' ? 'First Set Last' : 'supplemental'})</div>${tmLink()}`;
   } else {
     const nWork = e.sets.filter(x => !x.warm).length;
     const noW = ex.equip !== 'bodyweight' && e.sets.some(x => !x.warm && !x.tw);
-    h += `<div class="meta">${nWork} × ${e.min === e.max ? e.max : e.min + '-' + e.max} reps${e.sets.some(x => x.amrap) ? ', last set as many as you can' : ''}${e.up ? ' · hit the top of the range last time, so the weight goes up' : ''}${e.cut ? ' · deload week: half the sets' : e.half ? ' · deload week: half the reps' : ''}${e.reset ? ' · missed reps twice at this weight, so it drops about 10%' : ''}${e.est ? ' · weight estimated from your last session at a different rep range' : ''}${noW ? ' · <b style="color:var(--gold)">no weight on file yet: type it in set 1 and the other sets fill in</b>' : ''}</div>${lastLine(e.ex)}`;
+    h += `<div class="meta">${nWork} × ${e.min === e.max ? e.max : e.min + '-' + e.max} reps${e.sets.some(x => x.amrap) ? ', last set as many as you can' : ''}${e.up ? ' · hit the top of the range last time, so the weight goes up' : ''}${e.cut ? ' · deload week: half the sets' : e.half ? ' · deload week: half the reps' : ''}${e.reset ? ' · missed reps twice at this weight, so it drops about 10%' : ''}${e.est ? ' · weight estimated from your last session at a different rep range' : ''}${noW ? ' · <b style="color:var(--gold)">no weight on file yet: type it in set 1 and the other sets fill in</b>' : ''}</div>${lastLine(e.ex, e)}`;
   }
   const chain = plateChain(e, ex), lock = S.settings.lockDone;
   e.sets.forEach((s, si) => {
@@ -1273,16 +1276,20 @@ function exBests(hist) {
   }
   return {amrap, heavy};
 }
-function lastLine(exId) {
+function lastLine(exId, e) {
   const hist = exHistory(exId);
   if (!hist.length) return '';
   const dl = isDeloadSession(hist[0].session), full = dl ? hist.find(h => !isDeloadSession(h.session)) : null, l = full || hist[0];
   const cap = full ? 'Last full week' : dl ? 'Last · deload' : 'Last';
   const note = full ? `<div class="lastnote">Deload ${esc(fmtShort(hist[0].session.date))} not counted</div>` : '';
   const b = exBests(hist), bits = [];
+  let beat = '';
   if (b.amrap) bits.push(`Best AMRAP, 8 wk <b>${fmtW(b.amrap.w)}×${b.amrap.r}</b>`);
   if (b.heavy) bits.push(`Heaviest <b>${fmtW(b.heavy.w)}×${b.heavy.r}</b>`);
-  return `<div class="hist-sets lastblk"><div class="lastcap">${cap} · ${esc(fmtShort(l.session.date))}${info('last')}</div><div class="chiprow">${setChips(l.sets)}</div>${note}${bits.length ? `<div class="lastbest">${bits.join('<span class="dot">·</span>')}</div>` : ''}</div>`;
+  /* 3.9.4: reps on today's AMRAP set that beat the 8-week best estimated max */
+  const am = e && e.sets && e.sets.find(x => x.amrap && !x.warm && (x.w || x.tw));
+  if (b.amrap && am) { const w = am.w || am.tw, best = e1rm(b.amrap.w, b.amrap.r), need = [...Array(20)].map((_, i) => i + 1).find(r => e1rm(w, r) > best); if (need) beat = `<div class="lastbest">To beat it today <b>${fmtW(w)}×${need}</b></div>`; }
+  return `<div class="hist-sets lastblk"><div class="lastcap">${cap} · ${esc(fmtShort(l.session.date))}${info('last')}</div><div class="chiprow">${setChips(l.sets)}</div>${note}${bits.length ? `<div class="lastbest">${bits.map(x => `<span class="nw">${x}</span>`).join('<span class="dot">·</span>')}</div>` : ''}${beat}</div>`;
 }
 function backupBanner() {
   const st = S.settings, n = S.dirtySinceBackup || 0;
@@ -1394,7 +1401,7 @@ function viewSettings() {
     h += `</div>`;
   }
   h += `</div><h3>Pulley pin plates${info('pin')}</h3><div class="card">
-    <div class="toggle"><div><b>Load the pin</b><div class="small">Change one exercise with the pin button on its card.</div></div><select data-in="pinSides" class="num" style="width:110px"><option value="2" ${st.pinSides !== 1 ? 'selected' : ''}>Per side</option><option value="1" ${st.pinSides === 1 ? 'selected' : ''}>Single</option></select></div><div class="plategrid">`;
+    <div class="toggle"><div><b>Load the pin</b><div class="small">Change one exercise with the pin button on its card.</div></div><select data-in="pinSides" class="num" style="width:150px;font-size:15px"><option value="2" ${st.pinSides !== 1 ? 'selected' : ''}>Per side</option><option value="1" ${st.pinSides === 1 ? 'selected' : ''}>Single</option></select></div><div class="plategrid">`;
   Object.keys(st.pin).sort((a, b) => b - a).forEach(w => { h += `<div class="field"><label>${fmtW(+w)} lb</label><input class="num" type="number" inputmode="numeric" data-in="pinPlate" data-w="${w}" value="${st.pin[w]}"></div>`; });
   h += `</div><h3>Default bars${info('bar')}</h3><div class="card grid3">${['barbell', 'hex', 'ez'].map(k => `<div class="field"><label>${EQUIP[k]}</label><input class="num" type="number" inputmode="decimal" data-in="bar" data-k="${k}" value="${st.bars[k]}"></div>`).join('')}</div>`;
   const rs = st.rest, rin = (k, t) => `<input class="num" type="number" inputmode="numeric" data-in="rest" data-k="${k}" data-t="${t}" value="${rs[k][t]}">`;
