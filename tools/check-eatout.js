@@ -53,6 +53,12 @@ const macros = (x, where) => {
   macros(x, w); costOk(x, w);
 });
 
+const rk = {};
+(d.meals || []).forEach(m => { const k = m.restaurant + ' rank ' + m.rank; if (rk[k]) bad.push(`meals: two meals for ${k}`); rk[k] = 1; });
+for (const r of d.restaurants || []) if (!(d.items || []).some(x => x.restaurant === r.name)) bad.push(`${r.name}: no items`);
+
+const noCost = (d.items || []).concat(d.meals || []).filter(x => !x.cost).map(x => `${x.restaurant} | ${x.item || x.order}`);
+if (noCost.length) console.warn(`Warning: ${noCost.length} item(s) or meal(s) have no Est. cost:\n- ` + noCost.join('\n- '));
 const thin = (d.items || []).filter(x => (x.order || '').length < 25).map(x => `${x.restaurant} | ${x.item}`);
 if (thin.length) console.warn(`Warning: ${thin.length} item(s) have short How to order text (under 25 characters):\n- ` + thin.join('\n- '));
 
