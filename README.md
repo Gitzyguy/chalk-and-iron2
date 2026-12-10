@@ -89,6 +89,7 @@ The version number is shown in Settings and at the end of the help guide. Downlo
   - Workout: when your last session was a deload, the exercise card shows your last full week instead and notes the deload. New line under it: best AMRAP set of the last 8 weeks and heaviest set ever.
   - Eating out: every item and meal shows an estimated cost ($, $$ or $$$ with a dollar range, before tax and tip), plus a Lowest cost sort. Map on each restaurant opens the nearest location to Main and Preston, Frisco.
   - Eating out: 3 more tested meals from the Sheet (Taco Cabana, Fuzzy's Taco Shop, Golden Chick). Sheet revision 64, which adds the Est. cost column.
+  - Eating out: 99 Ranch Market (roast meat counter, hot deli and store picks: 13 items, 3 meals) and Golden Chick Nashville Hot tenders (2 meals). All estimates, since neither publishes these numbers. Sheet revision 65.
 - **3.9.2**
   - Eating out: 6 new restaurants (Salata, Panera Bread, Texas Roadhouse, Sweetgreen, Qdoba, Zoës Kitchen) and 18 new items. Updated from the Eat Out Macro Guide Sheet (revision 34).
 - **3.9.1**
