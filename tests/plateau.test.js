@@ -1,0 +1,70 @@
+// 3.10.0: plateau check and milestones.
+const {chromium, devices} = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path');
+const REPO = path.resolve(__dirname, '..'), SP = require('os').tmpdir();
+const srv = http.createServer((q, s) => {
+  const f = path.join(REPO, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html'));
+  if (!fs.existsSync(f)) { s.writeHead(404); return s.end(); }
+  s.writeHead(200, {'content-type': {'.html':'text/html', '.js':'text/javascript', '.json':'application/json'}[path.extname(f)] || 'application/octet-stream'}); fs.createReadStream(f).pipe(s);
+});
+let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' : 'FAIL ') + m); };
+(async () => {
+  await new Promise(r => srv.listen(8807, r));
+  const b = await chromium.launch(), c = await b.newContext({...devices['Pixel 7'], deviceScaleFactor: 1, serviceWorkers: 'block'});
+  const p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept());
+  await p.goto('http://localhost:8807/'); await p.waitForTimeout(600);
+  await p.click('text=Start a basic 5/3/1 program'); await p.waitForTimeout(300);
+  const ids = await p.evaluate(() => {
+    const s = CI.state, pr = s.programs[s.active], D = 864e5, now = Date.now();
+    const id = n => pr.days.find(d => exName(d.main) === n).main;
+    const bench = id('Bench Press'), squat = id('Squat'), dead = id('Deadlift'), ohp = id('Overhead Press');
+    pr.tm[bench] = 215; pr.tm[squat] = 240; pr.tm[dead] = 300; pr.tm[ohp] = 100;
+    const ses = [];
+    const add = (ex, days, w, r, t) => ses.push({id: 's' + ses.length, date: now - days * D, program: '5/3/1', programId: s.active, day: 'x', week: 0, cycle: 1, ex: [{ex, sets: [{w: w * .8, r: 5, t: 5}, {w, r, t, amrap: true}]}]});
+    // bench: flat around 245-248 e1RM, barely beating targets -> stalled, TM 215 = ~87%
+    [[10, 205, 6, 3], [30, 195, 8, 5], [45, 215, 3, 1], [70, 200, 7, 3], [90, 190, 9, 5], [105, 210, 4, 1]].forEach(a => add(bench, ...a));
+    // squat: climbing
+    [[10, 260, 6, 3], [30, 250, 8, 5], [70, 230, 6, 3], [90, 220, 8, 5]].forEach(a => add(squat, ...a));
+    // deadlift: missed targets -> reset
+    [[10, 285, 2, 3], [30, 270, 4, 5], [70, 270, 5, 3], [90, 255, 8, 5]].forEach(a => add(dead, ...a));
+    s.sessions = ses.sort((a, b) => b.date - a.date);
+    s.settings.focus = false; s.settings.askBackup = false; s.live = null; save(true); render();
+    return {bench, squat, dead, ohp};
+  });
+  const rep = await p.evaluate(() => Object.fromEntries(plateauReport(prog()).map(r => [r.name, r.verdict])));
+  console.log('  verdicts:', JSON.stringify(rep));
+  ok(rep['Bench Press'] === 'stall', 'bench is stalled');
+  ok(rep['Squat'] === 'up', 'squat is climbing');
+  ok(rep['Deadlift'] === 'reset', 'deadlift needs a reset');
+  ok(rep['Overhead Press'] === 'few', 'press has no data');
+  await p.click('nav >> text=Workout'); await p.waitForTimeout(300);
+  const ban = await p.$eval('[data-act=plateau]', e => e.innerText);
+  ok(/Deadlift and Bench Press need a change/.test(ban), 'Workout banner names the lifts (' + ban.trim() + ')');
+  await p.click('[data-act=plateau]'); await p.waitForTimeout(400);
+  const txt = await p.$eval('.sheet-bg:last-child', e => e.innerText);
+  ok(/First Set Last 5x5/.test(txt) && /twice a week/.test(txt), 'suggests FSL and twice a week for bench');
+  await p.screenshot({path: SP + '/s310_plateau.png', fullPage: true});
+  const dlBtn = await p.$(`[data-act=plSetTm][data-ex="${ids.dead}"]`);
+  ok(!!dlBtn, 'offers a deadlift TM reset button');
+  await dlBtn.click(); await p.waitForTimeout(300);
+  ok(await p.evaluate(d => prog().tm[d], ids.dead) === 260, "deadlift TM reset to 85% of the 306 e1RM (270x4) -> 260");
+  await p.click('[data-act=plateau]'); await p.waitForTimeout(300);
+  await p.click('[data-act=addFsl]'); await p.waitForTimeout(300);
+  const fsl = await p.evaluate(() => prog().days.filter(d => d.items.some(i => i.type === 'fsl' && i.ex === d.main)).map(d => exName(d.main)));
+  ok(fsl.includes('Bench Press') && fsl.length === 4, 'FSL 5x5 added after each main lift (' + fsl.join(', ') + ')');
+
+  // milestones
+  const ms = await p.evaluate(b => {
+    const r = [];
+    const e = {ex: b}, mk = w => ({w, r: 1, t: 1, done: true});
+    r.push(newMilestone(e, mk(220)), newMilestone(e, mk(225)), newMilestone(e, mk(275)));
+    return r;
+  }, ids.bench);
+  ok(ms[0] === null && ms[1] === 225 && ms[2] === 275, 'milestone fires only past the heaviest so far (215): ' + JSON.stringify(ms));
+  await p.evaluate(b => openExercise(b), ids.bench); await p.waitForTimeout(400);
+  const row = await p.$eval('.sheet-bg:last-child', e => e.innerText);
+  ok(/Milestones/.test(row) && /✓ 185/.test(row) && /next 225 \(2 plates\), 10 lb to go/.test(row), 'history page lists milestones and the next one');
+  await p.screenshot({path: SP + '/s310_ms.png'});
+  ok(!errs.length, 'no page errors ' + errs.join('; '));
+  await b.close(); srv.close(); process.exit(fails ? 1 : 0);
+})();
