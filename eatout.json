@@ -614,6 +614,14 @@
    "avoid": "Roast duck skin and crispy pork belly (siu yuk), orange chicken, sweet and sour, anything fried, fish balls and fish cakes (mostly starch), Chinese-style jerky, drinkable yogurts.",
    "tip": "Get the roast meats skin off: soy sauce chicken breast is the leanest. Fresh sashimi packs are in the refrigerated case by the seafood counter, near the sushi trays. Frozen sashimi-grade blocks are in the frozen seafood aisle. No published deli nutrition, so every number here is an estimate.",
    "source": "https://www.99ranch.com"
+  },
+  {
+   "name": "La Hacienda Ranch",
+   "type": "Usual",
+   "data": "Estimate",
+   "avoid": "Chips and salsa, queso, chimichangas, enchilada plates, flour tortillas, the rice and refried beans, sour cream and cheese on the fajita plate.",
+   "tip": "Fajitas are the lean play. Ask for corn tortillas, extra pico and grilled vegetables, and leave off the rice, beans, sour cream and cheese. No published nutrition, so every number here is an estimate.",
+   "source": "https://www.opentable.com/r/la-hacienda-ranch-frisco"
   }
  ],
  "items": [
@@ -5098,6 +5106,60 @@
    "verified": "No",
    "sauce": "Yes",
    "comes": "Not listed by the source."
+  },
+  {
+   "type": "Mexican",
+   "restaurant": "La Hacienda Ranch",
+   "data": "Estimate",
+   "source": "https://www.opentable.com/r/la-hacienda-ranch-frisco",
+   "checked": null,
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "Fajitas usually come sizzling with grilled onions and peppers, plus tortillas, rice, beans, sour cream, guacamole and cheese. Only what is in How to order is counted.",
+   "item": "Shrimp fajitas, corn tortillas",
+   "order": "Say \"shrimp fajitas with corn tortillas, extra pico and grilled vegetables, no rice, beans, sour cream or cheese\".",
+   "kcal": 500,
+   "p": 50,
+   "f": 14,
+   "c": 45,
+   "cost": "$18-24",
+   "notes": "Estimate: no published nutrition. Lean score about 10."
+  },
+  {
+   "type": "Mexican",
+   "restaurant": "La Hacienda Ranch",
+   "data": "Estimate",
+   "source": "https://www.opentable.com/r/la-hacienda-ranch-frisco",
+   "checked": null,
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "Fajitas usually come sizzling with grilled onions and peppers, plus tortillas, rice, beans, sour cream, guacamole and cheese. Only what is in How to order is counted.",
+   "item": "Chicken fajitas (about 8 oz), corn tortillas",
+   "order": "Say \"chicken fajitas with corn tortillas, extra pico and grilled vegetables, no rice, beans, sour cream or cheese\".",
+   "kcal": 600,
+   "p": 64,
+   "f": 18,
+   "c": 50,
+   "cost": "$17-22",
+   "notes": "Estimate: no published nutrition. Assumes about 8 oz of chicken. Lean score about 10.5."
+  },
+  {
+   "type": "Mexican",
+   "restaurant": "La Hacienda Ranch",
+   "data": "Estimate",
+   "source": "https://www.opentable.com/r/la-hacienda-ranch-frisco",
+   "checked": null,
+   "verified": "No",
+   "sauce": "Not stated",
+   "comes": "Fajitas usually come sizzling with grilled onions and peppers, plus tortillas, rice, beans, sour cream, guacamole and cheese. Only what is in How to order is counted.",
+   "item": "Skirt steak fajitas, corn tortillas",
+   "order": "Say \"skirt steak fajitas with corn tortillas, extra pico and grilled vegetables, no rice, beans, sour cream or cheese\".",
+   "kcal": 800,
+   "p": 58,
+   "f": 40,
+   "c": 50,
+   "cost": "$22-28",
+   "notes": "Estimate: no published nutrition. Skirt steak is fatty, so this uses a lot of the day's fat. Lean score about 7."
   }
  ],
  "meals": [
@@ -6504,6 +6566,42 @@
    "cost": "$8-10",
    "data": "Official",
    "notes": "Built from the guide items: Chicken Tenders (4 pc). Sides or sauce are not counted."
+  },
+  {
+   "restaurant": "La Hacienda Ranch",
+   "rank": "1",
+   "order": "Shrimp fajitas + corn tortillas + pico + grilled vegetables. No rice, beans, sour cream or cheese.",
+   "kcal": 500,
+   "p": 50,
+   "f": 14,
+   "c": 45,
+   "cost": "$18-24",
+   "data": "Estimate",
+   "notes": "Leanest pick."
+  },
+  {
+   "restaurant": "La Hacienda Ranch",
+   "rank": "2",
+   "order": "Chicken fajitas (about 8 oz) + corn tortillas + pico + grilled vegetables. No rice, beans, sour cream or cheese.",
+   "kcal": 600,
+   "p": 64,
+   "f": 18,
+   "c": 50,
+   "cost": "$17-22",
+   "data": "Estimate",
+   "notes": "Most protein."
+  },
+  {
+   "restaurant": "La Hacienda Ranch",
+   "rank": "3",
+   "order": "Skirt steak fajitas + corn tortillas + pico + grilled vegetables. No rice, beans, sour cream or cheese.",
+   "kcal": 800,
+   "p": 58,
+   "f": 40,
+   "c": 50,
+   "cost": "$22-28",
+   "data": "Estimate",
+   "notes": "About 60% of a 65 g fat day. Save it for a day with fat to spare."
   }
  ]
 }

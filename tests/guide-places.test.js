@@ -1,4 +1,4 @@
-// 99 Ranch Market and Golden Chick Nashville Hot show up in the app.
+// 99 Ranch Market, Golden Chick Nashville Hot and La Hacienda Ranch show up in the app.
 const {chromium, devices} = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const REPO = require('path').resolve(__dirname, '..');
@@ -25,6 +25,12 @@ let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' 
   await p.click('[data-eat=rest][data-v="Golden Chick"]'); await p.waitForTimeout(300);
   const g = await p.textContent('#eatRes');
   ok(/3 Nashville Hot tenders \+ green beans/.test(g) && /Nashville Hot Tender \(1\)/.test(g), 'Golden Chick Nashville Hot meals and item');
+  await p.click('[data-eat=back]'); await p.waitForTimeout(200);
+  await p.fill('#eatQ', 'hacienda'); await p.waitForTimeout(400);
+  const h = await p.textContent('#eatRes');
+  ok(/La Hacienda Ranch/.test(h) && /fajitas/i.test(h), 'search "hacienda" finds La Hacienda Ranch fajitas');
+  await p.fill('#eatQ', 'shrimp fajitas'); await p.waitForTimeout(400);
+  ok(/La Hacienda Ranch/.test(await p.textContent('#eatRes')), 'search "shrimp fajitas" finds La Hacienda Ranch');
   ok(!errs.length, 'no page errors ' + errs.join('; '));
   await b.close(); srv.close(); console.log(fails ? fails + ' FAILED' : 'ALL PASSED'); process.exit(fails ? 1 : 0);
 })();
