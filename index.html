@@ -1623,20 +1623,34 @@ function finishSheet() {
     <p class="sub">${done} working set${done === 1 ? '' : 's'} checked off${mins != null ? ' · ' + mins + ' min' : ''}. Only checked sets are saved. ${done ? '' : '<b style="color:var(--gold)">Nothing is checked off yet.</b>'}</p>
     <button class="btn primary block" data-act="saveWorkout">Save and go to next day</button>`);
 }
+/* 3.10.0: a missed AMRAP target means the training max is too heavy right now. Offer the standard fix: 10% lower. */
+function missSheet(p, missed, after) {
+  const rows = missed.map(m => ({ex:m.ex, x:m.x, now:p.tm[m.ex], to:plRound(p.tm[m.ex] * 0.9)}));
+  sheet(`<div class="hd"><h2>Missed the target</h2><button class="x" data-act="close">✕</button></div>
+    ${rows.map(r => `<p style="line-height:1.5"><b>${esc(exName(r.ex))}</b>: ${fmtW(r.x.w)} × ${r.x.r}, target was ${r.x.t}+. The training max (${fmtW(r.now)}) is heavier than you are right now.</p>`).join('')}
+    <p class="small" style="line-height:1.5">The standard 5/3/1 fix: drop it 10% and keep going. You build back past it in a few cycles, with sets you can actually hit.</p>
+    <button class="btn primary block" id="msLower">Lower to ${rows.map(r => fmtW(r.to)).join(', ')}</button>
+    <button class="btn block mt" id="msKeep">Keep it this time</button>`, bg => {
+    const done = () => { closeSheet(bg); if (after) setTimeout(after, 300); };
+    bg.querySelector('#msLower').addEventListener('click', () => { rows.forEach(r => { p.tm[r.ex] = r.to; }); save(); render(); toast('Training max lowered.'); done(); });
+    bg.querySelector('#msKeep').addEventListener('click', done);
+  });
+}
 function tmReviewSheet(p, cycle) {
   const mains = tmLifts(p), ph = currentPhase(), cut = !!ph && ph.type === 'cut';
   const rows = mains.map(m => {
     const amraps = [];
     S.sessions.filter(s => s.programId === p.id && s.cycle === cycle).forEach(s => s.ex.filter(e => e.ex === m).forEach(e => e.sets.filter(x => x.amrap).forEach(x => amraps.push(x))));
-    const pass = amraps.length > 0 && amraps.every(x => x.r >= x.t);   // nothing logged = hold, not a pass
+    /* nothing logged = hold, not a pass. 3.10.0: on a cut, each AMRAP has to beat its target by 3 reps */
+    const pass = amraps.length > 0 && amraps.every(x => x.r >= x.t + (cut ? 3 : 0));
     const inc = p.tmInc[m] != null ? p.tmInc[m] : 5;
-    const sug = (p.tm[m] || 0) + (pass && !cut ? inc : 0);   // 3.10.0: a cut holds by default
-    return {m, pass, sug, n:amraps.length, inc};
+    const sug = (p.tm[m] || 0) + (pass ? inc : 0);
+    return {m, pass, sug, n:amraps.length};
   });
   sheet(`<div class="hd"><h2>Cycle ${cycle} done</h2><button class="x" data-act="close">✕</button></div>
     <p class="sub">Suggested training maxes for the next cycle. A lift goes up only if you logged its AMRAP sets this cycle and hit the target reps on every one; otherwise it holds.</p>
-    ${cut ? `<div class="banner"><div class="grow"><b>You are in a cut, so every lift holds.</b> Raising the training max while eating less often makes the next cycle feel like a grind. This is a cautious default, not a hard rule: studies find a deficit slows muscle gain more than strength. If you beat every AMRAP target by 3 or more reps, type in the higher number.</div></div>` : ''}
-    ${rows.map(r => `<div class="grid2"><div class="field"><label>${esc(exName(r.m))} ${r.pass ? (cut ? '(hit reps, hold on a cut: +' + fmtW(r.inc) + ' if easy)' : '(hit reps)') : r.n ? '(missed reps, hold)' : '(no AMRAP sets logged, hold)'}</label><input class="num" type="number" inputmode="decimal" step="any" data-tmnew="${esc(r.m)}" value="${fmtW(r.sug)}"></div><div class="small" style="align-self:center">was ${fmtW(p.tm[r.m] || 0)}</div></div>`).join('')}
+    ${cut ? `<div class="banner"><div class="grow"><b>You are in a cut:</b> a lift goes up only if every AMRAP beat its target by 3 or more reps, so the next cycle doesn't start heavier than you can handle.</div></div>` : ''}
+    ${rows.map(r => `<div class="grid2"><div class="field"><label>${esc(exName(r.m))} ${r.pass ? '(hit reps)' : r.n && cut ? '(not 3+ over target, hold)' : r.n ? '(missed reps, hold)' : '(no AMRAP sets logged, hold)'}</label><input class="num" type="number" inputmode="decimal" step="any" data-tmnew="${esc(r.m)}" value="${fmtW(r.sug)}"></div><div class="small" style="align-self:center">was ${fmtW(p.tm[r.m] || 0)}</div></div>`).join('')}
     <button class="btn primary block" id="tmSave">Save training maxes</button>
     <button class="btn block mt" data-act="plateau">Plateau check</button>`, bg => {
     bg.querySelector('#tmSave').addEventListener('click', () => {
@@ -2879,7 +2893,9 @@ function saveWorkout() {
   save(true); closeSheet(); render();
   toast(ex.length ? 'Workout saved.' : 'Day skipped.');
   const review = cycleDone ? () => tmReviewSheet(p, finishedCycle) : null;
-  if (ex.length && S.settings.askBackup) setTimeout(() => backupAskSheet(review), 400);
+  const missed = p.wave ? ex.filter(e => p.tm[e.ex] && waveLifts(p).includes(e.ex)).map(e => ({ex:e.ex, x:e.sets.find(x => x.amrap && x.t && x.r < x.t)})).filter(m => m.x) : [];
+  if (missed.length) setTimeout(() => missSheet(p, missed, review), 400);
+  else if (ex.length && S.settings.askBackup) setTimeout(() => backupAskSheet(review), 400);
   else if (review) setTimeout(review, 400);
 }
 

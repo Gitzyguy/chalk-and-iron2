@@ -68,16 +68,26 @@ let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' 
   // cycle review holds on a cut
   const rv = await p.evaluate(b => {
     const pr = prog(), s = CI.state;
-    s.sessions.unshift({id: 'cyc', date: Date.now(), program: '5/3/1', programId: pr.id, day: 'x', week: 2, cycle: 7, ex: [{ex: b, sets: [{w: 200, r: 5, t: 1, amrap: true}]}]});
+    s.sessions.unshift({id: 'cyc', date: Date.now(), program: '5/3/1', programId: pr.id, day: 'x', week: 2, cycle: 7, ex: [{ex: b, sets: [{w: 200, r: 3, t: 1, amrap: true}]}]});
     const was = pr.tm[b];
     s.body.phases = [{type: 'cut', start: '2026-10-01', pace: .005}]; tmReviewSheet(pr, 7);
     const cutV = +document.querySelector(`[data-tmnew="${b}"]`).value, txt = document.querySelector('.sheet-bg:last-child').innerText;
     closeSheet(); s.body.phases = [{type: 'maintain', start: '2026-10-01'}]; tmReviewSheet(pr, 7);
     const mV = +document.querySelector(`[data-tmnew="${b}"]`).value; closeSheet();
-    return {was, cutV, mV, note: /in a cut, so every lift holds/.test(txt)};
+    return {was, cutV, mV, note: /You are in a cut/.test(txt)};
   }, ids.bench);
-  ok(rv.cutV === rv.was && rv.note, 'cut: cycle review holds the TM and says why');
+  ok(rv.cutV === rv.was && rv.note, 'cut: hitting target by less than 3 reps holds the TM');
   ok(rv.mV === rv.was + 5, 'maintain: cycle review still adds 5');
+  // missed AMRAP: offered a 10% drop right after saving
+  await p.evaluate(() => document.querySelectorAll('.sheet-bg').forEach(x => x.remove()));
+  await p.evaluate(() => { const pr = prog(), s = CI.state; s.body.phases = []; s.pos[pr.id] = {week: 0, day: pr.days.findIndex(d => exName(d.main) === 'Bench Press'), cycle: 8}; s.live = null; s.settings.askBackup = false; save(true); render(); });
+  await p.click('nav >> text=Workout'); await p.waitForTimeout(300);
+  await p.evaluate(b => { const e = L.ex.find(x => x.ex === b); e.sets.forEach(x => { x.done = true; x.w = x.tw; x.r = x.amrap ? 3 : x.tr; }); L.started = Date.now(); save(true); }, ids.bench);
+  const tmB = await p.evaluate(b => prog().tm[b], ids.bench);
+  await p.evaluate(() => saveWorkout()); await p.waitForTimeout(800);
+  ok(/Missed the target/.test(await p.$eval('.sheet-bg:last-child', e => e.innerText)), 'missed AMRAP opens the training max question');
+  await p.click('#msLower'); await p.waitForTimeout(300);
+  ok(await p.evaluate(b => prog().tm[b], ids.bench) === Math.round(tmB * .9 / 5) * 5, 'Lower drops it 10% (' + tmB + ')');
   ok(!errs.length, 'no page errors ' + errs.join('; '));
   await b.close(); srv.close(); process.exit(fails ? 1 : 0);
 })();
