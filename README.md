@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
 
-Version 3.9.4
+Version 3.10.0
 
 ## What it does
 
@@ -11,6 +11,7 @@ Version 3.9.4
   - Shows the plates to load per side, using only plates you own.
   - Rest timer that adjusts to how hard the set felt (Easy, Hard, Fail), warmup sets, AMRAP sets.
   - Change your training max mid-workout and the remaining sets update.
+  - Celebrates wins: a PR tag and a short note when a set beats your best reps at that weight, your heaviest weight or your best estimated max; when every set hits the top of the range it says the weight goes up next time; when the weight holds it tells you if you did more reps or more volume than last time. Saving a workout shows today's PRs and your weeks in a row. Turn it off in Settings.
 - **Programs**
   - Your own programs: HulkFit Plan A v2, HulkFit Plan B v2, Bodybuilder 5/3/1 No Leg Press, GreySkull LP Phraks.
   - 10 templates: 5/3/1 Boring But Big, 5/3/1 First Set Last, 5/3/1 Triumvirate, 5/3/1 for Beginners, GZCLP, 5x5 Linear, PHUL, Upper/Lower Hypertrophy, Bodybuilding Split, Push/Pull/Legs.
@@ -86,6 +87,12 @@ The version number is shown in Settings and at the end of the help guide. Downlo
 | Rest timer quiet with screen off | The app keeps the screen on during workouts (Settings). A web app cannot sound alerts reliably when the phone is locked. |
 
 ## Version history
+
+- **3.10.0**
+  - Workout: a gold **PR** tag and a short note when a checked set is a rep PR (more reps than ever at that weight or heavier), your heaviest weight ever, or your best estimated max ever.
+  - Workout: when an accessory's last set is checked and every set hit the top of the range, a note says so and gives next time's weight ("Every set hit 10. Next time: 55 lb"). If the weight holds, it says when you did more reps or more total volume than last time; 5/3/1 lifts compare with the same week last cycle.
+  - Finish: the finish sheet and the save note count today's PRs, and the save note shows how many weeks in a row you have trained.
+  - Settings, Workout: **Celebrate PRs and progress** turns these off.
 
 - **3.9.4**
   - Find a meal: Top picks now starts with Best meals (complete tested orders, at least 35 g protein) before Best single items, so a 130 kcal side no longer tops the list.
