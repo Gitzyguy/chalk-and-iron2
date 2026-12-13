@@ -1625,10 +1625,13 @@ function finishSheet() {
 }
 /* 3.10.0: a missed AMRAP target means the training max is too heavy right now. Offer the standard fix: 10% lower. */
 function missSheet(p, missed, after) {
-  const rows = missed.map(m => ({ex:m.ex, x:m.x, now:p.tm[m.ex], to:plRound(p.tm[m.ex] * 0.9)}));
+  /* the lower of 10% off, or 85% of the best estimated max from AMRAP sets in the last 8 weeks (today's included):
+     a training max far above your current strength needs more than 10% */
+  const best = ex => { let b = 0; for (const s of S.sessions) if (s.date >= Date.now() - 56 * DAY && !isDeloadSession(s)) for (const e of s.ex) if (e.ex === ex) for (const x of e.sets) if (x.amrap && x.w > 0 && x.r > 0) b = Math.max(b, e1rm(x.w, x.r)); return b; };
+  const rows = missed.map(m => { const b = best(m.ex), tenPct = plRound(p.tm[m.ex] * 0.9); return {ex:m.ex, x:m.x, now:p.tm[m.ex], best:b, to:b ? Math.min(tenPct, plRound(b * 0.85)) : tenPct}; });
   sheet(`<div class="hd"><h2>Missed the target</h2><button class="x" data-act="close">✕</button></div>
     ${rows.map(r => `<p style="line-height:1.5"><b>${esc(exName(r.ex))}</b>: ${fmtW(r.x.w)} × ${r.x.r}, target was ${r.x.t}+. The training max (${fmtW(r.now)}) is heavier than you are right now.</p>`).join('')}
-    <p class="small" style="line-height:1.5">The standard 5/3/1 fix: drop it 10% and keep going. You build back past it in a few cycles, with sets you can actually hit.</p>
+    <p class="small" style="line-height:1.5">The standard 5/3/1 fix: set the training max to about 85% of your current estimated max${rows.some(r => r.best) ? ' (' + rows.filter(r => r.best).map(r => esc(exName(r.ex)) + ' ' + Math.round(r.best)).join(', ') + ')' : ''}, or at least 10% lower, and keep going. You build back past it in a few cycles, with sets you can actually hit.</p>
     <button class="btn primary block" id="msLower">Lower to ${rows.map(r => fmtW(r.to)).join(', ')}</button>
     <button class="btn block mt" id="msKeep">Keep it this time</button>`, bg => {
     const done = () => { closeSheet(bg); if (after) setTimeout(after, 300); };
