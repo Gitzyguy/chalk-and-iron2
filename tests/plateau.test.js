@@ -65,6 +65,19 @@ let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' 
   const row = await p.$eval('.sheet-bg:last-child', e => e.innerText);
   ok(/Milestones/.test(row) && /✓ 185/.test(row) && /next 225 \(2 plates\), 10 lb to go/.test(row), 'history page lists milestones and the next one');
   await p.screenshot({path: SP + '/s310_ms.png'});
+  // cycle review holds on a cut
+  const rv = await p.evaluate(b => {
+    const pr = prog(), s = CI.state;
+    s.sessions.unshift({id: 'cyc', date: Date.now(), program: '5/3/1', programId: pr.id, day: 'x', week: 2, cycle: 7, ex: [{ex: b, sets: [{w: 200, r: 5, t: 1, amrap: true}]}]});
+    const was = pr.tm[b];
+    s.body.phases = [{type: 'cut', start: '2026-10-01', pace: .005}]; tmReviewSheet(pr, 7);
+    const cutV = +document.querySelector(`[data-tmnew="${b}"]`).value, txt = document.querySelector('.sheet-bg:last-child').innerText;
+    closeSheet(); s.body.phases = [{type: 'maintain', start: '2026-10-01'}]; tmReviewSheet(pr, 7);
+    const mV = +document.querySelector(`[data-tmnew="${b}"]`).value; closeSheet();
+    return {was, cutV, mV, note: /in a cut, so every lift holds/.test(txt)};
+  }, ids.bench);
+  ok(rv.cutV === rv.was && rv.note, 'cut: cycle review holds the TM and says why');
+  ok(rv.mV === rv.was + 5, 'maintain: cycle review still adds 5');
   ok(!errs.length, 'no page errors ' + errs.join('; '));
   await b.close(); srv.close(); process.exit(fails ? 1 : 0);
 })();

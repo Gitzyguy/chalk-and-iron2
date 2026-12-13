@@ -1624,18 +1624,19 @@ function finishSheet() {
     <button class="btn primary block" data-act="saveWorkout">Save and go to next day</button>`);
 }
 function tmReviewSheet(p, cycle) {
-  const mains = tmLifts(p);
+  const mains = tmLifts(p), ph = currentPhase(), cut = !!ph && ph.type === 'cut';
   const rows = mains.map(m => {
     const amraps = [];
     S.sessions.filter(s => s.programId === p.id && s.cycle === cycle).forEach(s => s.ex.filter(e => e.ex === m).forEach(e => e.sets.filter(x => x.amrap).forEach(x => amraps.push(x))));
     const pass = amraps.length > 0 && amraps.every(x => x.r >= x.t);   // nothing logged = hold, not a pass
     const inc = p.tmInc[m] != null ? p.tmInc[m] : 5;
-    const sug = (p.tm[m] || 0) + (pass ? inc : 0);
-    return {m, pass, sug, n:amraps.length};
+    const sug = (p.tm[m] || 0) + (pass && !cut ? inc : 0);   // 3.10.0: a cut holds by default
+    return {m, pass, sug, n:amraps.length, inc};
   });
   sheet(`<div class="hd"><h2>Cycle ${cycle} done</h2><button class="x" data-act="close">✕</button></div>
     <p class="sub">Suggested training maxes for the next cycle. A lift goes up only if you logged its AMRAP sets this cycle and hit the target reps on every one; otherwise it holds.</p>
-    ${rows.map(r => `<div class="grid2"><div class="field"><label>${esc(exName(r.m))} ${r.pass ? '(hit reps)' : r.n ? '(missed reps, hold)' : '(no AMRAP sets logged, hold)'}</label><input class="num" type="number" inputmode="decimal" step="any" data-tmnew="${esc(r.m)}" value="${fmtW(r.sug)}"></div><div class="small" style="align-self:center">was ${fmtW(p.tm[r.m] || 0)}</div></div>`).join('')}
+    ${cut ? `<div class="banner"><div class="grow"><b>You are in a cut, so every lift holds.</b> Raising the training max while eating less often makes the next cycle feel like a grind. This is a cautious default, not a hard rule: studies find a deficit slows muscle gain more than strength. If you beat every AMRAP target by 3 or more reps, type in the higher number.</div></div>` : ''}
+    ${rows.map(r => `<div class="grid2"><div class="field"><label>${esc(exName(r.m))} ${r.pass ? (cut ? '(hit reps, hold on a cut: +' + fmtW(r.inc) + ' if easy)' : '(hit reps)') : r.n ? '(missed reps, hold)' : '(no AMRAP sets logged, hold)'}</label><input class="num" type="number" inputmode="decimal" step="any" data-tmnew="${esc(r.m)}" value="${fmtW(r.sug)}"></div><div class="small" style="align-self:center">was ${fmtW(p.tm[r.m] || 0)}</div></div>`).join('')}
     <button class="btn primary block" id="tmSave">Save training maxes</button>
     <button class="btn block mt" data-act="plateau">Plateau check</button>`, bg => {
     bg.querySelector('#tmSave').addEventListener('click', () => {
@@ -1703,7 +1704,7 @@ function liftCheck(p, exId) {
     return out;
   }
   if (cut) {
-    out.verdict = 'cut'; out.head = `Holding (${pct} in 8 weeks) while you cut. Keeping strength in a deficit is the goal; real gains come back at maintenance or a lean gain.`;
+    out.verdict = 'cut'; out.head = `Holding (${pct} in 8 weeks) while you cut. Holding is fine here. If the cut is steep (over about 1% of bodyweight a week), easing it is the change most likely to help.`;
     out.tips.push('Keep the training max where it is until the cut ends.');
     return out;
   }
@@ -1742,7 +1743,7 @@ function plateauSheet() {
     if (resets.length) steps.push(`Fix the training max on ${resets.map(r => esc(r.name)).join(', ')} (buttons below). That alone often breaks the stall.`);
     if (noVol.length) steps.push(`Add First Set Last 5x5 after ${noVol.length === 1 ? esc(noVol[0].name) : 'each stalled main lift'}. Your program has no extra main-lift sets, so this is the biggest change you can make.`);
     if (stuck.length && !noVol.length) steps.push('You already do extra sets, so give it 2 more cycles; if still flat, reset the training max 10%.');
-    if (ph && ph.type === 'cut') steps.push('You are cutting: expect strength to hold, not climb. Judge progress after the cut.');
+    if (ph && ph.type === 'cut') steps.push('You are cutting. Strength can still creep up on a cut, but holding is fine. If the cut is steep, ease it before changing the program.');
     plan = steps.length ? '<ol style="margin:6px 0 0 18px;padding:0">' + steps.map(s => `<li style="margin-bottom:6px">${s}</li>`).join('') + '</ol>' : 'Nothing urgent.';
   }
   let h = `<div class="hd"><h2>Plateau check</h2><button class="x" data-act="close">✕</button></div>
