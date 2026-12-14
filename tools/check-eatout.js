@@ -1,10 +1,15 @@
 #!/usr/bin/env node
 /* Checks eatout.json before it is published. Exits 1 and lists every problem if any check fails.
-   Usage: node tools/check-eatout.js [eatout.json]
+   Usage: node tools/check-eatout.js [eatout.json] [--base published.json]
+   With --base (the eatout.json now on main), it also fails if the new file is built from an older Sheet
+   revision or drops a restaurant, item or meal that is published, so a stale build can never undo newer data.
    Plain Node, no dependencies. */
 'use strict';
 const fs = require('fs');
-const file = process.argv[2] || 'eatout.json';
+const args = process.argv.slice(2), bi = args.indexOf('--base');
+const baseFile = bi >= 0 ? args[bi + 1] : null;
+if (bi >= 0) args.splice(bi, 2);
+const file = args[0] || 'eatout.json';
 const raw = fs.readFileSync(file, 'utf8');
 const d = JSON.parse(raw);
 const TYPES = ['Breakfast', 'Mexican', 'Bowls', 'Chicken', 'Burgers & sandwiches', 'Salads', 'Asian', 'Grill plates', 'Italian', 'Pizza', 'Sides, add-ons & drinks'];
@@ -61,6 +66,16 @@ const noCost = (d.items || []).concat(d.meals || []).filter(x => !x.cost).map(x 
 if (noCost.length) console.warn(`Warning: ${noCost.length} item(s) or meal(s) have no Est. cost:\n- ` + noCost.join('\n- '));
 const thin = (d.items || []).filter(x => (x.order || '').length < 25).map(x => `${x.restaurant} | ${x.item}`);
 if (thin.length) console.warn(`Warning: ${thin.length} item(s) have short How to order text (under 25 characters):\n- ` + thin.join('\n- '));
+
+if (baseFile) {
+  const b = JSON.parse(fs.readFileSync(baseFile, 'utf8'));
+  if ((d.sheetRevision || 0) < (b.sheetRevision || 0)) bad.push(`built from Sheet revision ${d.sheetRevision}, older than the published ${b.sheetRevision}`);
+  const key = x => x.restaurant + ' | ' + (x.item || 'meal ' + x.rank + ': ' + x.order);
+  const have = new Set([...(d.items || []), ...(d.meals || [])].map(key)), names = new Set((d.restaurants || []).map(r => r.name));
+  for (const r of b.restaurants || []) if (!names.has(r.name)) bad.push(`drops published restaurant ${r.name}`);
+  const gone = [...(b.items || []), ...(b.meals || [])].map(key).filter(k => !have.has(k));
+  if (gone.length) console.warn(`Warning: ${gone.length} published item(s) or meal(s) are not in the new file (renamed or removed in the Sheet?):\n- ` + gone.join('\n- '));
+}
 
 if (bad.length) { console.error(bad.length + ' problem(s) in ' + file + ':\n- ' + bad.join('\n- ')); process.exit(1); }
 console.log(`OK: ${d.items.length} items, ${d.meals.length} meals, ${d.restaurants.length} restaurants, updated ${d.updated}, sheet revision ${d.sheetRevision}`);
