@@ -1,0 +1,15 @@
+# Publishing the eating out guide
+
+The Eat Out Macro Guide Sheet is the only place guide data is added or changed: the weekly sweep, the weekly picks chat, or any chat Z asks. The app's `eatout.json` is always rebuilt from the whole Sheet; nobody edits it by hand or patches it.
+
+One publisher, the Chalk & Iron Claude Code session that has push access to this repo, runs daily:
+
+1. Read the Sheet's revision (readSheets). Compare it with `sheetRevision` in `eatout.json` on origin/main. If they match, stop: nothing to publish.
+2. If an open pull request already changes `eatout.json`, rebuild on that same branch (reset it to origin/main first). Never open a second guide pull request, and never base one pull request on another.
+3. Read Items A1:S<last>, Meals A1:N<last>, Restaurants A1:F<last> and How it works A11:E13 in full, and save each result to a file.
+4. `node tools/build-eatout.js items.json meals.json restaurants.json howitworks.json > eatout.json`
+5. `git show origin/main:eatout.json > published.json`, then `node tools/check-eatout.js eatout.json --base published.json`. This fails if the build is from an older Sheet revision or drops a published restaurant, so a stale build can never undo newer data. Never publish a failing file.
+6. `node tests/run-all.js` must pass.
+7. Commit only `eatout.json` as Gitzyguy, branch `eatout-YYYY-MM-DD` from origin/main, push, and open the pull request against main. The pull request lists what changed (places, items and meals added, changed or removed).
+
+Sessions that cannot push (the scheduled sweep runs without repo access) only edit the Sheet; the publisher picks the change up within a day.

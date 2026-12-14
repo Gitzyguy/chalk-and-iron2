@@ -45,6 +45,7 @@ Version 3.11.2
 | `sw.js` | Offline support and updates |
 | `eatout.json` | The eating out guide's data, rebuilt each week from the Sheet |
 | `tools/build-eatout.js`, `tools/check-eatout.js` | Build `eatout.json` from the Sheet and check it before it is published (not used by the app) |
+| `tools/publish-eatout.md` | How guide changes get from the Sheet to the app: one publisher rebuilds the whole file from the Sheet, so nothing gets stranded |
 | `tools/eatout-report.js` | Lists gaps in the guide for the next update: places with no tested meals, missing costs, items never rechecked |
 | `tests/` | Browser tests: `node tests/run-all.js` (needs Node and Playwright with Chromium; not used by the app) |
 | `icon-192.png`, `icon-512.png`, `maskable-512.png` | App icons |
