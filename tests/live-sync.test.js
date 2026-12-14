@@ -42,6 +42,21 @@ let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' 
   await p.selectOption('[data-fday="2"]', 'off'); await p.waitForTimeout(150);
   await p.click('#fslGo'); await p.waitForTimeout(300);
   ok(await names() === 'Bench Press|Cable Fly|Rear Delt DB Raise|Skull Crushers', 'removing FSL restores Cable Fly in the live workout: ' + await names());
+  // a workout started on an older version (no plan saved) with FSL added to the program back then:
+  // opening it catches up. Shoulders day, OHP logged, Arnold Press replaced by FSL.
+  await p.evaluate(() => {
+    const s = CI.state, pr = prog(); s.pos[pr.id] = {week: 0, day: 0, cycle: 1}; s.live = null; L = null; render();
+    const lv = buildLive(); lv.ex[0].sets.forEach(x => { x.done = true; x.w = x.tw; x.r = x.tr; }); delete lv.plan; lv.started = Date.now(); s.live = lv; L = lv;
+    const d = pr.days[0], ri = d.items.findIndex(i => exName(i.ex) === 'Arnold Press');
+    d.fslSwap = {it: d.items[ri], ii: ri}; d.items.splice(ri, 1); d.items.unshift({ex: d.main, sets: 3, min: 5, max: 5, type: 'fsl'});
+    save(true);
+  });
+  await p.waitForTimeout(500);   // storage writes are async
+  await p.reload(); await p.waitForTimeout(700);
+  await p.click('nav >> text=Workout'); await p.waitForTimeout(400);
+  ok(await names() === 'Overhead Press|Overhead Press FSL|Cable Lateral Raise|Incline DB Curl|Overhead Tricep Extension (Rope)', 'older workout catches up on open: ' + await names());
+  ok(await p.evaluate(() => L.ex[0].sets.every(x => x.done)), 'logged press sets kept');
+  ok(await p.evaluate(() => !!CI.state.live.plan), 'plan now saved');
   ok(!errs.length, 'no page errors ' + errs.join('; '));
   await b.close(); srv.close(); process.exit(fails ? 1 : 0);
 })();
