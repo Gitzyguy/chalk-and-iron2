@@ -258,7 +258,7 @@ body.resting .toast{bottom:calc(236px + var(--safe-b))}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.11.1';
+const APP_VERSION = '3.11.2';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
@@ -948,7 +948,12 @@ function buildLive() {
   const ps = pos();
   if (ps.day >= p.days.length) ps.day = 0;
   const key = liveKey(p, ps);
-  if (S.live && S.live.key === key) { if (!S.live.pin371) snapPins(S.live); return S.live; }
+  if (S.live && S.live.key === key) {
+    if (!S.live.pin371) snapPins(S.live);
+    /* 3.11.2: catch up with program changes made while this workout was open, or on an older version */
+    if (!S.live.plan || S.live.plan.join() !== buildEntries(p, p.days[ps.day], ps.week).map(entKey).join()) { if (syncLive(p)) { save(); setTimeout(() => toast('Today\'s workout updated to match your program.'), 300); } }
+    return S.live;
+  }
   const ex = buildEntries(p, p.days[ps.day], ps.week);
   return {key, pin371:true, programId:p.id, started:null, ex, plan:ex.map(entKey), note:''};
 }
@@ -3289,9 +3294,12 @@ function progChanged(p, noRender) {
    you logged sets on them. Everything else, including today-only swaps and removals, stays. */
 const entKey = e => e.ex + ':' + (e.kind || 'reps');
 function syncLive(p) {
-  const ps = pos(), d = p.days[ps.day], lv = S.live; if (!d || lv.key !== liveKey(p, ps)) return;
+  const ps = pos(), d = p.days[ps.day], lv = S.live; if (!d || lv.key !== liveKey(p, ps)) return false;
   const fresh = buildEntries(p, d, ps.week), now = fresh.map(entKey);
+  /* a workout started before 3.11.1 has no record of the plan it began with. Treat what is on screen
+     as that plan, except training-max work (First Set Last and the like) added since, which is new. */
   const before = lv.plan || lv.ex.filter(e => !e.swapped).map(entKey);
+  if (now.join() === before.join()) { lv.plan = now; return false; }
   const touched = e => e.sets.some(x => x.done || x.r != null);
   const gone = before.filter(k => !now.includes(k));
   let ex = lv.ex.filter(e => e.swapped || touched(e) || !gone.includes(entKey(e)));
@@ -3304,6 +3312,7 @@ function syncLive(p) {
   ex.forEach(e => { const j = now.indexOf(entKey(e)); if (j >= 0 && !e.swapped) e.ii = fresh[j].ii; });
   lv.ex = ex; lv.plan = now; focus.ei = null;
   if (L && L.key === lv.key) L = lv;
+  return true;
 }
 
 const inputs = {
