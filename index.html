@@ -258,7 +258,7 @@ body.resting .toast{bottom:calc(236px + var(--safe-b))}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.11.0';
+const APP_VERSION = '3.11.1';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
@@ -949,7 +949,8 @@ function buildLive() {
   if (ps.day >= p.days.length) ps.day = 0;
   const key = liveKey(p, ps);
   if (S.live && S.live.key === key) { if (!S.live.pin371) snapPins(S.live); return S.live; }
-  return {key, pin371:true, programId:p.id, started:null, ex:buildEntries(p, p.days[ps.day], ps.week), note:''};
+  const ex = buildEntries(p, p.days[ps.day], ps.week);
+  return {key, pin371:true, programId:p.id, started:null, ex, plan:ex.map(entKey), note:''};
 }
 function liveStarted(L) { return L.ex.some(e => e.sets.some(s => s.done || s.r != null)); }
 let L = null; // current live session object (persisted to S.live once touched)
@@ -3280,7 +3281,29 @@ function itemSheet(p, di, ii) {
 }
 function progChanged(p, noRender) {
   if (p.id === S.active && S.live && !liveStarted(S.live)) S.live = null;
+  else if (p.id === S.active && S.live) syncLive(p);
   save(); if (!noRender) render();
+}
+/* 3.11.1: a program change reaches a workout already in progress. Only what changed in the
+   program is applied: exercises added to the day appear, exercises taken off the day go unless
+   you logged sets on them. Everything else, including today-only swaps and removals, stays. */
+const entKey = e => e.ex + ':' + (e.kind || 'reps');
+function syncLive(p) {
+  const ps = pos(), d = p.days[ps.day], lv = S.live; if (!d || lv.key !== liveKey(p, ps)) return;
+  const fresh = buildEntries(p, d, ps.week), now = fresh.map(entKey);
+  const before = lv.plan || lv.ex.filter(e => !e.swapped).map(entKey);
+  const touched = e => e.sets.some(x => x.done || x.r != null);
+  const gone = before.filter(k => !now.includes(k));
+  let ex = lv.ex.filter(e => e.swapped || touched(e) || !gone.includes(entKey(e)));
+  fresh.forEach((e, i) => {
+    if (before.includes(now[i])) return;
+    /* put it after the entry that comes before it in the program, or first */
+    const prev = now.slice(0, i).reverse().map(k => ex.findIndex(x => entKey(x) === k)).find(j => j >= 0);
+    ex.splice(prev == null ? 0 : prev + 1, 0, e);
+  });
+  ex.forEach(e => { const j = now.indexOf(entKey(e)); if (j >= 0 && !e.swapped) e.ii = fresh[j].ii; });
+  lv.ex = ex; lv.plan = now; focus.ei = null;
+  if (L && L.key === lv.key) L = lv;
 }
 
 const inputs = {
