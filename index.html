@@ -1138,7 +1138,7 @@ const INFO = {
   tm: ['Training maxes', '<p>Weights for the main lifts come from these. After each cycle the app suggests raising them if you hit your AMRAP reps.</p><p>Programs without training maxes use your last session instead. To change one, tap the exercise below and set <b>Next workout weight</b>, or type the weight in set 1 on the Workout screen.</p>'],
   last: ['Your last session', '<p>The sets you did last time at this exercise. If last time was a deload, it shows your last full week instead, since deload weights say little about your strength.</p><p><b>Best AMRAP, 8 wk</b>: your strongest as-many-as-you-can set in the last 8 weeks, judged by estimated max so a 5s week and a 1s week compare fairly. <b>Heaviest</b>: the most weight you have ever done on it, with the most reps at that weight.</p><p><b>To beat it today</b>: on a day with an AMRAP set, the reps at today\'s weight that would top that 8-week best.</p><p><b style="color:#ff8a7e">Red</b>: fewer reps than the target. <b style="color:#8fd4a2">Green</b>: an AMRAP set that beat its target. <b style="color:var(--gold)">Gold</b>: an AMRAP set that hit it.</p>'],
   deload: ['Deload week', '<p>Week 4 of a 5/3/1 cycle is a deload: the main lift drops to 40, 50 and 60% for fives, and accessories get lighter so fatigue clears while you keep your strength.</p><p>A good deload cuts the total reps by roughly half for one week. <b>Half the reps</b> keeps every set at about half the reps, <b>Half the sets</b> keeps the reps and drops half the sets. Both cut the same amount; pick the one you prefer in Settings.</p><p>Weights stay where they were: a deload week never makes a weight go up or down, and the week after picks up from your last full week.</p>'],
-  fsl: ['First Set Last', '<p>Extra sets of the main lift at the weight of the first work set that week: 65% of training max in week 1, 70% in week 2, 75% in week 3. A standard 5/3/1 add-on for more practice at the main lifts without heavy weights.</p><p><b>3 × 5</b> suits a cut or a busy week; <b>5 × 5</b> is the classic. <b>Remove one per day</b> swaps out an accessory so the workout stays the same length; removing First Set Last later puts those accessories back.</p><p>Skipped on deload weeks.</p>'],
+  fsl: ['First Set Last', '<p>Extra sets of the main lift at the weight of the first work set that week: 65% of training max in week 1, 70% in week 2, 75% in week 3. A standard 5/3/1 add-on for more practice at the main lifts without heavy weights.</p><p><b>3 × 5</b> suits a cut or a busy week; <b>5 × 5</b> is the classic. Turn it on for any days you like. On each day you can keep all accessories or replace one; the recommended one repeats that day\'s main movement. Removing First Set Last from a day puts its accessory back.</p><p>Skipped on deload weeks.</p>'],
   plateau: ['Plateau check', '<p>For each main lift it takes your best estimated max from AMRAP (+) sets in the last 8 weeks (two cycles) and compares it with the 8 weeks before. Deload weeks are left out.</p><p><b>Climbing</b>: up more than 2%. <b>Stalled</b>: within a few percent. <b>Reset</b>: you missed AMRAP targets, or your training max is over about 92% of your estimated max, so the weights are too heavy to progress on. <b>TM light</b>: you beat the targets by 5 or more reps and the training max is under 80%.</p><p>The standard 5/3/1 fixes, in order: get the training max right (about 85% of your estimated max), add main-lift volume (First Set Last 5x5), train the lift twice a week, and eat enough. During a cut, holding strength counts as success.</p><p>Nothing changes until you tap a button.</p>'],
   upcoming: ['Upcoming workouts', '<p>Main lift weights come from your current training maxes. Accessory weights come from your last full session, so they can go up as you hit your reps.</p><p>Nothing here changes your plan; use Change to jump to a different day.</p>'],
   bar: ['Bar and plates', '<p>Plates and suggested weights use this bar, rounded to weights you can actually load.</p><p>Default bar weights and pulley pin plates are in Settings.</p>']
@@ -1799,44 +1799,55 @@ const fslDays = p => p.days.map((d, di) => ({d, di})).filter(x => x.d.main);
 function fslSheet() {
   const p = prog();
   if (!p || !p.wave) return sheet(`<div class="hd"><h2>First Set Last</h2><button class="x" data-act="close">✕</button></div><p class="sub">First Set Last needs a 5/3/1 program with main lifts. Turn on the 5/3/1 wave for this program first.</p>`);
-  const days = fslDays(p), has = days.filter(x => x.d.items.some(it => isFslFor(x.d, it)));
-  const cur = has.length ? has[0].d.items.find(it => isFslFor(has[0].d, it)).sets : 3;
+  const days = fslDays(p), fslOf = d => d.items.find(it => isFslFor(d, it));
   const accOf = d => d.items.map((it, ii) => ({it, ii})).filter(x => !TM_TYPES[x.it.type] && x.it.type !== '531');
-  let n = cur, mode = 'add';
+  const on = days.find(x => fslOf(x.d));
+  let n = on ? fslOf(on.d).sets : 3;
+  /* per day: 'keep' / 'off' when it has First Set Last; 'none' / 'add' / 'r:<item index>' when it does not */
+  const pick = {}; days.forEach(x => { pick[x.di] = fslOf(x.d) ? 'keep' : 'none'; });
+  const rec = x => { const pk = fslPick(x.d, accOf(x.d)); return pk ? 'r:' + pk.ii : 'add'; };
+  const row = x => {
+    const d = x.d, head = `${esc(d.name)} · ${esc(exName(d.main))}`;
+    if (fslOf(d)) return `<div class="field"><label>${head}</label><select data-fday="${x.di}"><option value="keep" ${pick[x.di] === 'keep' ? 'selected' : ''}>First Set Last on</option><option value="off" ${pick[x.di] === 'off' ? 'selected' : ''}>Remove it${d.fslSwap ? ', bring back ' + esc(exName(d.fslSwap.it.ex)) : ''}</option></select></div>`;
+    const acc = accOf(d), pk = fslPick(d, acc), v = pick[x.di];
+    const opt = (val, txt) => `<option value="${val}" ${v === val ? 'selected' : ''}>${txt}</option>`;
+    const reps = (pk ? [acc.find(a => a.ii === pk.ii)] : []).concat(acc.filter(a => !pk || a.ii !== pk.ii));
+    return `<div class="field"><label>${head}</label><select data-fday="${x.di}">${opt('none', 'No First Set Last')}${reps.map(a => opt('r:' + a.ii, 'Add, replacing ' + esc(exName(a.it.ex)) + (pk && pk.ii === a.ii ? ' (recommended)' : ''))).join('')}${opt('add', 'Add, keep all accessories')}</select>
+      ${pk && v === 'r:' + pk.ii ? `<div class="small" style="margin-top:4px;color:var(--dim)">${esc(exName(d.items[pk.ii].ex))} is ${pk.why}, which First Set Last now covers.</div>` : ''}</div>`;
+  };
   const draw = () => `<div class="hd"><h2>First Set Last</h2><button class="x" data-act="close">✕</button></div>
-    <p class="sub">Right after the main lift, repeat the first work set's weight (65, 70 or 75% of training max, by week) for sets of 5. More practice at the main lifts at a weight you can recover from. Skipped on deload weeks. ${info('fsl')}</p>
+    <p class="sub">Right after the main lift, repeat the first work set's weight (65, 70 or 75% of training max, by week) for sets of 5. Skipped on deload weeks. ${info('fsl')}</p>
     <div class="field"><label>Sets of 5</label><div class="seg">${[3, 5].map(k => `<button class="${n === k ? 'on' : ''}" data-fn="${k}">${k} × 5${k === 3 ? ' (cut)' : ''}</button>`).join('')}</div></div>
-    ${has.length < days.length ? `<div class="field"><label>Your accessories</label><div class="seg"><button class="${mode === 'add' ? 'on' : ''}" data-fm="add">Keep all, just add</button><button class="${mode === 'swap' ? 'on' : ''}" data-fm="swap">Remove one per day</button></div></div>
-    ${mode === 'swap' ? `<div class="small" style="margin:-4px 0 10px">Recommended: the accessory that repeats the day's main movement, since First Set Last now covers it.</div>` + days.filter(x => !has.includes(x)).map(x => { const acc = accOf(x.d), pk = fslPick(x.d, acc); return `<div class="field"><label>${esc(x.d.name)}: ${esc(exName(x.d.main))} FSL replaces</label><select data-fday="${x.di}">${acc.map(a => `<option value="${a.ii}" ${pk && pk.ii === a.ii ? 'selected' : ''}>${esc(exName(a.it.ex))}${pk && pk.ii === a.ii ? ' (recommended)' : ''}</option>`).join('')}<option value="-1">Nothing, keep all</option></select>${pk ? `<div class="small" style="margin-top:4px;color:var(--dim)">${esc(exName(x.d.items[pk.ii].ex))} is ${pk.why}.</div>` : ''}</div>`; }).join('') : `<div class="small" style="margin:-4px 0 10px">Adds about ${n === 3 ? '10' : '15'} minutes a workout.</div>`}` : ''}
-    <button class="btn primary block mt" id="fslGo">${has.length === days.length ? 'Save' : has.length ? 'Add to the other days' : 'Add First Set Last'}</button>
-    ${has.length ? `<button class="btn block mt" id="fslOff">Remove First Set Last${days.some(x => x.d.fslSwap) ? ' and bring back the accessories' : ''}</button>` : ''}`;
+    <div class="small" style="margin:-4px 0 10px">Pick the days. Replacing the recommended accessory keeps the workout about the same length.</div>
+    ${days.map(row).join('')}
+    ${days.some(x => !fslOf(x.d)) ? `<button class="btn sm" id="fslAll" style="margin-bottom:8px">Recommended swap on every day</button>` : ''}
+    <button class="btn primary block mt" id="fslGo">Save</button>`;
   sheet(draw(), bg => {
+    const redraw = () => { bg.querySelector('.sheet').innerHTML = '<div class="grab"></div>' + draw(); wire(); };
     const wire = () => {
       bg.querySelectorAll('[data-fn]').forEach(b => b.addEventListener('click', () => { n = +b.dataset.fn; redraw(); }));
-      bg.querySelectorAll('[data-fm]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.fm; redraw(); }));
+      bg.querySelectorAll('[data-fday]').forEach(sel => sel.addEventListener('change', () => { pick[sel.dataset.fday] = sel.value; redraw(); }));
+      const all = bg.querySelector('#fslAll'); if (all) all.addEventListener('click', () => { days.forEach(x => { if (!fslOf(x.d)) pick[x.di] = rec(x); }); redraw(); });
       bg.querySelector('#fslGo').addEventListener('click', () => {
-        let added = 0, removed = [];
-        days.forEach(({d, di}) => {
-          const f = d.items.find(it => isFslFor(d, it));
-          if (f) { f.sets = n; f.min = f.max = 5; return; }
-          const sel = bg.querySelector(`[data-fday="${di}"]`), ri = mode === 'swap' && sel ? +sel.value : -1;
-          if (ri >= 0) { d.fslSwap = {it:d.items[ri], ii:ri}; removed.push(exName(d.items[ri].ex)); d.items.splice(ri, 1); }
-          d.items.unshift({ex:d.main, sets:n, min:5, max:5, type:'fsl'}); added++;
+        const added = [], removed = [], swapped = [];
+        days.forEach(x => {
+          const d = x.d, v = pick[x.di], f = fslOf(d);
+          if (f && v === 'keep') { f.sets = n; f.min = f.max = 5; return; }
+          if (f && v === 'off') {
+            d.items = d.items.filter(it => it !== f);
+            if (d.fslSwap) { const {it, ii} = d.fslSwap; if (!d.items.some(y => y.ex === it.ex)) d.items.splice(Math.min(ii, d.items.length), 0, it); delete d.fslSwap; }
+            removed.push(d.name); return;
+          }
+          if (f || v === 'none') return;
+          if (v.startsWith('r:')) { const ri = +v.slice(2); d.fslSwap = {it:d.items[ri], ii:ri}; swapped.push(exName(d.items[ri].ex)); d.items.splice(ri, 1); }
+          d.items.unshift({ex:d.main, sets:n, min:5, max:5, type:'fsl'}); added.push(d.name);
           if (p.tmInc[d.main] == null) p.tmInc[d.main] = /dead|squat/i.test(exName(d.main)) ? 10 : 5;
         });
         closeSheet(bg); progChanged(p);
-        toast(added ? `First Set Last ${n}×5 added${removed.length ? ', replacing ' + removed.join(', ') : ''}.` : `First Set Last set to ${n}×5.`, 3200);
-      });
-      const off = bg.querySelector('#fslOff');
-      if (off) off.addEventListener('click', () => {
-        days.forEach(({d}) => {
-          d.items = d.items.filter(it => !isFslFor(d, it));
-          if (d.fslSwap) { const {it, ii} = d.fslSwap; if (!d.items.some(x => x.ex === it.ex)) d.items.splice(Math.min(ii, d.items.length), 0, it); delete d.fslSwap; }
-        });
-        closeSheet(bg); progChanged(p); toast('First Set Last removed.');
+        const msg = [added.length ? `First Set Last ${n}×5 on ${added.join(', ')}${swapped.length ? ' (replaces ' + swapped.join(', ') + ')' : ''}` : '', removed.length ? 'removed from ' + removed.join(', ') : ''].filter(Boolean).join('; ');
+        toast(msg ? msg + '.' : 'Saved.', 3400);
       });
     };
-    const redraw = () => { const keep = {}; bg.querySelectorAll('[data-fday]').forEach(x => keep[x.dataset.fday] = x.value); bg.querySelector('.sheet').innerHTML = '<div class="grab"></div>' + draw(); Object.entries(keep).forEach(([k, v]) => { const x = bg.querySelector(`[data-fday="${k}"]`); if (x) x.value = v; }); wire(); };
     wire();
   });
 }
