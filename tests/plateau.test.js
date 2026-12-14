@@ -48,10 +48,29 @@ let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' 
   ok(!!dlBtn, 'offers a deadlift TM reset button');
   await dlBtn.click(); await p.waitForTimeout(300);
   ok(await p.evaluate(d => prog().tm[d], ids.dead) === 260, "deadlift TM reset to 85% of the 306 e1RM (270x4) -> 260");
-  await p.click('[data-act=plateau]'); await p.waitForTimeout(300);
-  await p.click('[data-act=addFsl]'); await p.waitForTimeout(300);
-  const fsl = await p.evaluate(() => prog().days.filter(d => d.items.some(i => i.type === 'fsl' && i.ex === d.main)).map(d => exName(d.main)));
-  ok(fsl.includes('Bench Press') && fsl.length === 4, 'FSL 5x5 added after each main lift (' + fsl.join(', ') + ')');
+  // First Set Last on Plan B v2: swap mode removes one accessory per day, remove brings it back
+  await p.evaluate(() => { document.querySelectorAll('.sheet-bg').forEach(x => x.remove()); const t = MY_PROGRAMS.find(t => t.id === 'my_planb'), pr = installTemplate(t); const s = CI.state; Object.assign(pr.tm, prog().tm); s.active = pr.id; save(true); render(); });
+  await p.click('nav >> text=Program'); await p.waitForTimeout(300);
+  ok(/First Set Last: off/.test(await p.$eval('[data-act=fsl]', e => e.innerText)), 'Program screen shows First Set Last off');
+  await p.click('[data-act=fsl]'); await p.waitForTimeout(300);
+  await p.click('[data-fm=swap]'); await p.waitForTimeout(100);
+  const opts = await p.$$eval('[data-fday]', ss => ss.map(x => x.options[x.selectedIndex].text));
+  ok(opts.join() === 'Arnold Press (recommended),Cable Pull-Through (recommended),Cable Fly (recommended),Bulgarian Split Squat (recommended)', 'recommends the overlapping accessory per day (' + opts.join(', ') + ')');
+  await p.click('[data-fn="3"]'); await p.waitForTimeout(100);
+  ok(await p.$eval('[data-fday] >> nth=1', e => e.options[e.selectedIndex].text) === 'Cable Pull-Through (recommended)', 'choice survives changing sets');
+  await p.screenshot({path: SP + '/s310_fsl.png'});
+  await p.click('#fslGo'); await p.waitForTimeout(300);
+  const after = await p.evaluate(() => prog().days.map(d => d.items.map(i => exName(i.ex) + (i.type === 'fsl' ? ' FSL' + i.sets : '')).join('|')));
+  ok(after.every(d => / FSL3$/.test(d.split('|')[0])), 'FSL 3x5 first on every day');
+  ok(!after[0].includes('Arnold Press') && !after[1].includes('Cable Pull-Through') && !after[2].includes('Cable Fly') && !after[3].includes('Bulgarian') && after[1].includes('Cable Row'), 'chosen accessories removed (' + after[1] + ')');
+  await p.click('[data-act=fsl]'); await p.waitForTimeout(300);
+  await p.click('#fslOff'); await p.waitForTimeout(300);
+  const back = await p.evaluate(() => prog().days.map(d => d.items.map(i => exName(i.ex)).join('|')));
+  ok(back[0].startsWith('Arnold Press') && back[1] === 'Cable Row|Chinups|Cable Pull-Through|Ab Wheel' && !back.join().includes('FSL'), 'removing FSL restores the accessories in place');
+  await p.click('[data-act=fsl]'); await p.waitForTimeout(300);
+  await p.click('#fslGo'); await p.waitForTimeout(300);
+  const add = await p.evaluate(() => prog().days.map(d => d.items.length));
+  ok(add.join() === '5,5,5,5', 'Keep all, just add: 4 accessories + FSL each day');
 
   // milestones
   const ms = await p.evaluate(b => {
