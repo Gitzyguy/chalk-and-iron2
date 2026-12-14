@@ -1,4 +1,4 @@
-// 3.10.0: plateau check and milestones.
+// 3.11.0: plateau check and milestones.
 const {chromium, devices} = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const REPO = path.resolve(__dirname, '..'), SP = require('os').tmpdir();
