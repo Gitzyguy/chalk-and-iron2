@@ -21,10 +21,11 @@ let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' 
     const row = ids[0], curl = ids[1], D = 864e5, now = Date.now();
     s.exercises[row].inc = 5; s.exercises[curl].inc = 5;
     pr.days[0].items = [{ex:row, sets:3, min:8, max:10}, {ex:curl, sets:3, min:10, max:12}];
-    s.sessions = [{id:'a', date:now - 3 * D, program:'5/3/1', programId:s.active, day:'Press', week:0, cycle:1, ex:[
+    // 7 and 21 days back: always last week and three weeks back, so the streak is 2 whatever day the test runs
+    s.sessions = [{id:'a', date:now - 7 * D, program:'5/3/1', programId:s.active, day:'Press', week:0, cycle:1, ex:[
       {ex:row, sets:[{w:50, r:10, t:10}, {w:50, r:10, t:10}, {w:50, r:9, t:10}]},
       {ex:curl, sets:[{w:30, r:10, t:12}, {w:30, r:10, t:12}, {w:30, r:10, t:12}]}]},
-      {id:'b', date:now - 10 * D, program:'5/3/1', programId:s.active, day:'Press', week:0, cycle:1, ex:[{ex:row, sets:[{w:45, r:10, t:10}]}]}];
+      {id:'b', date:now - 21 * D, program:'5/3/1', programId:s.active, day:'Press', week:0, cycle:1, ex:[{ex:row, sets:[{w:45, r:10, t:10}]}]}];
     s.settings.focus = false; s.settings.askBackup = false; s.settings.autoNext = false; s.pos[s.active] = {week:0, day:0, cycle:2}; s.live = null; save(true); render();
     window._ids = {row, curl};
   });
