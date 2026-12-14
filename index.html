@@ -258,7 +258,7 @@ body.resting .toast{bottom:calc(236px + var(--safe-b))}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.10.0';
+const APP_VERSION = '3.11.0';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
@@ -334,7 +334,7 @@ function defaultSettings() {
     pin: {'45':4,'35':2,'25':2,'10':2,'5':4,'2.5':2},
     pinSides: 2, notify: false,
     rest: {warm:60, warmLast:90, between:60, main:{easy:90, hard:180, fail:300}, acc:{easy:45, hard:60, fail:90}, def:'easy'},
-    warmups: true, deloadAcc: true, deloadStyle: 'sets', awake: true, sound: true, round: 5, lastBackup: null, askBackup: true, eatFav: [],
+    warmups: true, deloadAcc: true, deloadStyle: 'sets', awake: true, sound: true, msSound: true, round: 5, lastBackup: null, askBackup: true, eatFav: [],
     lockDone: true, autoNext: true, focus: true, volume: 'loud', cheer: true
   };
 }
@@ -1139,6 +1139,8 @@ const INFO = {
   tm: ['Training maxes', '<p>Weights for the main lifts come from these. After each cycle the app suggests raising them if you hit your AMRAP reps.</p><p>Programs without training maxes use your last session instead. To change one, tap the exercise below and set <b>Next workout weight</b>, or type the weight in set 1 on the Workout screen.</p>'],
   last: ['Your last session', '<p>The sets you did last time at this exercise. If last time was a deload, it shows your last full week instead, since deload weights say little about your strength.</p><p><b>Best AMRAP, 8 wk</b>: your strongest as-many-as-you-can set in the last 8 weeks, judged by estimated max so a 5s week and a 1s week compare fairly. <b>Heaviest</b>: the most weight you have ever done on it, with the most reps at that weight.</p><p><b>To beat it today</b>: on a day with an AMRAP set, the reps at today\'s weight that would top that 8-week best.</p><p><b style="color:#ff8a7e">Red</b>: fewer reps than the target. <b style="color:#8fd4a2">Green</b>: an AMRAP set that beat its target. <b style="color:var(--gold)">Gold</b>: an AMRAP set that hit it.</p>'],
   deload: ['Deload week', '<p>Week 4 of a 5/3/1 cycle is a deload: the main lift drops to 40, 50 and 60% for fives, and accessories get lighter so fatigue clears while you keep your strength.</p><p>A good deload cuts the total reps by roughly half for one week. <b>Half the reps</b> keeps every set at about half the reps, <b>Half the sets</b> keeps the reps and drops half the sets. Both cut the same amount; pick the one you prefer in Settings.</p><p>Weights stay where they were: a deload week never makes a weight go up or down, and the week after picks up from your last full week.</p>'],
+  fsl: ['First Set Last', '<p>Extra sets of the main lift at the weight of the first work set that week: 65% of training max in week 1, 70% in week 2, 75% in week 3. A standard 5/3/1 add-on for more practice at the main lifts without heavy weights.</p><p><b>3 × 5</b> suits a cut or a busy week; <b>5 × 5</b> is the classic. Turn it on for any days you like. On each day you can keep all accessories or replace one; the recommended one repeats that day\'s main movement. Removing First Set Last from a day puts its accessory back.</p><p>Skipped on deload weeks.</p>'],
+  plateau: ['Plateau check', '<p>For each main lift it takes your best estimated max from AMRAP (+) sets in the last 8 weeks (two cycles) and compares it with the 8 weeks before. Deload weeks are left out.</p><p><b>Climbing</b>: up more than 2%. <b>Stalled</b>: within a few percent. <b>Reset</b>: you missed AMRAP targets, or your training max is over about 92% of your estimated max, so the weights are too heavy to progress on. <b>TM light</b>: you beat the targets by 5 or more reps and the training max is under 80%.</p><p>The standard 5/3/1 fixes, in order: get the training max right (about 85% of your estimated max), add main-lift volume (First Set Last 5x5), train the lift twice a week, and eat enough. During a cut, holding strength counts as success.</p><p>Nothing changes until you tap a button.</p>'],
   upcoming: ['Upcoming workouts', '<p>Main lift weights come from your current training maxes. Accessory weights come from your last full session, so they can go up as you hit your reps.</p><p>Nothing here changes your plan; use Change to jump to a different day.</p>'],
   bar: ['Bar and plates', '<p>Plates and suggested weights use this bar, rounded to weights you can actually load.</p><p>Default bar weights and pulley pin plates are in Settings.</p>']
 };
@@ -1158,6 +1160,7 @@ function viewToday() {
   const wv = p.wave ? WAVE[ps.week] : null;
   let h = topbar(`<span class="pill">${esc(p.name)}</span>`);
   h += backupBanner();
+  if (!L.started) h += plateauBanner(p);
   h += `<div class="card"><div class="eyebrow" style="white-space:nowrap">${wv ? esc(wv.name + ' · ' + wv.scheme + ' · Cycle ' + ps.cycle) : 'Day ' + (ps.day + 1) + ' of ' + p.days.length}</div><div class="between"><div>
     <h1>${esc(d.name)}</h1><div class="sub">${L.started ? 'Started ' + new Date(L.started).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) : 'Not started'}</div></div>
     <div class="row"><button class="btn sm" data-act="upcoming">Upcoming</button><button class="btn sm" data-act="pickDay">Change</button></div></div>`;
@@ -1374,6 +1377,7 @@ function backupBanner() {
 function viewHistory() {
   let h = topbar(`<span class="pill">${S.sessions.length} workouts</span>`);
   h += `<div class="seg"><button class="${histSeg === 'workouts' ? 'on' : ''}" data-act="seg" data-s="workouts">Workouts</button><button class="${histSeg === 'exercises' ? 'on' : ''}" data-act="seg" data-s="exercises">Exercises</button></div>`;
+  if (S.sessions.length) h += `<button class="btn block" data-act="plateau" style="margin-bottom:12px">Plateau check: what to change</button>`;
   if (histSeg === 'workouts') {
     if (!S.sessions.length) return h + `<div class="empty">No workouts yet. Finish one and it shows up here.</div>`;
     h += `<div class="card list">`;
@@ -1423,6 +1427,7 @@ function viewProgram() {
 
   h += `<h3>${esc(p.name)}</h3><div class="card"><div class="field"><label>Name</label><input data-in="progName" value="${esc(p.name)}"></div>
     <div class="toggle"><div><b>5/3/1 wave</b><div class="small">Main lifts use training max, 4-week wave, AMRAP top sets, deload.</div></div><button class="sw ${p.wave ? 'on' : ''}" data-act="toggleWave"></button></div></div>`;
+  if (p.wave && p.id === S.active) { const fd = fslDays(p), fh = fd.filter(x => x.d.items.some(it => isFslFor(x.d, it))); h += `<button class="btn block" data-act="fsl" style="margin-bottom:12px">First Set Last: ${fh.length ? (fh.length === fd.length ? 'on' : 'on for ' + fh.length + ' of ' + fd.length + ' days') + ' · change' : 'off · add'}</button>`; }
 
   const mains = tmLifts(p);
   if (mains.length) {
@@ -1490,6 +1495,7 @@ function viewSettings() {
     ${swRow('warmups', 'Warmup sets', '40/50/60% of training max before main lifts (skipped on deload).')}
     <div class="toggle"><div><b>Deload week ${info('deload')}</b><div class="small">Accessories in week 4</div></div><select data-in="deloadStyle" class="num" style="width:150px;font-size:15px">${[['reps', 'Half the reps'], ['sets', 'Half the sets'], ['off', 'Full workload']].map(([v, l]) => `<option value="${v}" ${st.deloadStyle === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     ${swRow('awake', 'Keep screen on', 'Screen stays awake while a workout is in progress.')}
+    ${swRow('msSound', 'Milestone chime', 'A short chime the first time a set reaches a round number on the big four, like 225 on bench or 315 on squat. The list is on each lift\'s history page.')}
     ${swRow('sound', 'Beep when rest is done', 'Phone also vibrates. Uses your media volume. If the screen was locked, it beeps when you come back to the app.')}
     <div class="toggle"><div><b>Beep volume</b><div class="small">Turn the phone's media volume up too.</div></div><div class="row"><select data-in="volume" class="num" style="width:96px">${['normal', 'loud', 'max'].map(v => `<option ${st.volume === v ? 'selected' : ''} value="${v}">${v[0].toUpperCase() + v.slice(1)}</option>`).join('')}</select><button class="btn sm" data-act="testBeep">Test</button></div></div>
     ${swRow('notify', 'Notify me in other apps', 'Shows a phone notification when rest ends while you are in another app. Android can pause web apps, so it may be late.')}
@@ -1551,6 +1557,7 @@ function openExercise(exId) {
     <div class="sub" style="margin-bottom:10px">${EQUIP[ex.equip] || ''}${ex.inc ? ' · +' + ex.inc + ' lb steps' : ''}${ex.floor ? ' · floor lift' : ''} · ${hist.length} sessions</div>`;
   if (pts.length > 1) h += `<div class="card"><div class="eyebrow">${weighted ? 'Estimated 1 rep max' : 'Total reps per session'}</div>${chart(pts.slice(-60))}</div>`;
   if (hist.length) h += `<div class="grid3" style="margin-bottom:12px">${weighted ? `<div class="stat"><div class="v">${Math.round(best.e)}</div><div class="k">Best e1RM</div></div><div class="stat"><div class="v">${fmtW(heavy.w)}</div><div class="k">Heaviest</div></div>` : ''}<div class="stat"><div class="v">${reps.r}</div><div class="k">Most reps</div></div></div>`;
+  h += milestoneRow(exId);
   if (ex.video) h += ytId(ex.video) ? `<button class="btn block" style="margin-bottom:12px" data-act="playVideo" data-ex="${esc(exId)}">Watch form video</button>` : `<a class="btn block" style="margin-bottom:12px;text-decoration:none" href="${esc(ex.video)}" target="_blank" rel="noopener">Watch form video</a>`;
   else h += `<a class="btn block" style="margin-bottom:6px;text-decoration:none" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex.name + ' proper form')}" target="_blank" rel="noopener">Find a form video on YouTube</a><div class="small" style="margin-bottom:12px">Found a good one? Copy its link, then tap Edit exercise below and paste it so it is saved here.</div>`;
   if (ex.notes) h += `<div class="card small" style="white-space:pre-wrap">${esc(ex.notes)}</div>`;
@@ -1690,25 +1697,268 @@ function finishSheet() {
     <p class="sub">${done} working set${done === 1 ? '' : 's'} checked off${mins != null ? ' · ' + mins + ' min' : ''}. Only checked sets are saved. ${done ? '' : '<b style="color:var(--gold)">Nothing is checked off yet.</b>'}</p>${prs ? `<p class="sub" style="color:var(--gold)"><b>${prs} PR${prs === 1 ? '' : 's'} today.</b></p>` : ''}
     <button class="btn primary block" data-act="saveWorkout">Save and go to next day</button>`);
 }
+/* 3.11.0: a missed AMRAP target means the training max is too heavy right now. Offer the standard fix: 10% lower. */
+function missSheet(p, missed, after) {
+  /* the lower of 10% off, or 85% of the best estimated max from AMRAP sets in the last 8 weeks (today's included):
+     a training max far above your current strength needs more than 10% */
+  const best = ex => { let b = 0; for (const s of S.sessions) if (s.date >= Date.now() - 56 * DAY && !isDeloadSession(s)) for (const e of s.ex) if (e.ex === ex) for (const x of e.sets) if (x.amrap && x.w > 0 && x.r > 0) b = Math.max(b, e1rm(x.w, x.r)); return b; };
+  const rows = missed.map(m => { const b = best(m.ex), tenPct = plRound(p.tm[m.ex] * 0.9); return {ex:m.ex, x:m.x, now:p.tm[m.ex], best:b, to:b ? Math.min(tenPct, plRound(b * 0.85)) : tenPct}; });
+  sheet(`<div class="hd"><h2>Missed the target</h2><button class="x" data-act="close">✕</button></div>
+    ${rows.map(r => `<p style="line-height:1.5"><b>${esc(exName(r.ex))}</b>: ${fmtW(r.x.w)} × ${r.x.r}, target was ${r.x.t}+. The training max (${fmtW(r.now)}) is heavier than you are right now.</p>`).join('')}
+    <p class="small" style="line-height:1.5">The standard 5/3/1 fix: set the training max to about 85% of your current estimated max${rows.some(r => r.best) ? ' (' + rows.filter(r => r.best).map(r => esc(exName(r.ex)) + ' ' + Math.round(r.best)).join(', ') + ')' : ''}, or at least 10% lower, and keep going. You build back past it in a few cycles, with sets you can actually hit.</p>
+    <button class="btn primary block" id="msLower">Lower to ${rows.map(r => fmtW(r.to)).join(', ')}</button>
+    <button class="btn block mt" id="msKeep">Keep it this time</button>`, bg => {
+    const done = () => { closeSheet(bg); if (after) setTimeout(after, 300); };
+    bg.querySelector('#msLower').addEventListener('click', () => { rows.forEach(r => { p.tm[r.ex] = r.to; }); save(); render(); toast('Training max lowered.'); done(); });
+    bg.querySelector('#msKeep').addEventListener('click', done);
+  });
+}
 function tmReviewSheet(p, cycle) {
-  const mains = tmLifts(p);
+  const mains = tmLifts(p), ph = currentPhase(), cut = !!ph && ph.type === 'cut';
   const rows = mains.map(m => {
     const amraps = [];
     S.sessions.filter(s => s.programId === p.id && s.cycle === cycle).forEach(s => s.ex.filter(e => e.ex === m).forEach(e => e.sets.filter(x => x.amrap).forEach(x => amraps.push(x))));
-    const pass = amraps.length > 0 && amraps.every(x => x.r >= x.t);   // nothing logged = hold, not a pass
+    /* nothing logged = hold, not a pass. 3.11.0: on a cut, each AMRAP has to beat its target by 3 reps */
+    const pass = amraps.length > 0 && amraps.every(x => x.r >= x.t + (cut ? 3 : 0));
     const inc = p.tmInc[m] != null ? p.tmInc[m] : 5;
     const sug = (p.tm[m] || 0) + (pass ? inc : 0);
     return {m, pass, sug, n:amraps.length};
   });
   sheet(`<div class="hd"><h2>Cycle ${cycle} done</h2><button class="x" data-act="close">✕</button></div>
     <p class="sub">Suggested training maxes for the next cycle. A lift goes up only if you logged its AMRAP sets this cycle and hit the target reps on every one; otherwise it holds.</p>
-    ${rows.map(r => `<div class="grid2"><div class="field"><label>${esc(exName(r.m))} ${r.pass ? '(hit reps)' : r.n ? '(missed reps, hold)' : '(no AMRAP sets logged, hold)'}</label><input class="num" type="number" inputmode="decimal" step="any" data-tmnew="${esc(r.m)}" value="${fmtW(r.sug)}"></div><div class="small" style="align-self:center">was ${fmtW(p.tm[r.m] || 0)}</div></div>`).join('')}
-    <button class="btn primary block" id="tmSave">Save training maxes</button>`, bg => {
+    ${cut ? `<div class="banner"><div class="grow"><b>You are in a cut:</b> a lift goes up only if every AMRAP beat its target by 3 or more reps, so the next cycle doesn't start heavier than you can handle.</div></div>` : ''}
+    ${rows.map(r => `<div class="grid2"><div class="field"><label>${esc(exName(r.m))} ${r.pass ? '(hit reps)' : r.n && cut ? '(not 3+ over target, hold)' : r.n ? '(missed reps, hold)' : '(no AMRAP sets logged, hold)'}</label><input class="num" type="number" inputmode="decimal" step="any" data-tmnew="${esc(r.m)}" value="${fmtW(r.sug)}"></div><div class="small" style="align-self:center">was ${fmtW(p.tm[r.m] || 0)}</div></div>`).join('')}
+    <button class="btn primary block" id="tmSave">Save training maxes</button>
+    <button class="btn block mt" data-act="plateau">Plateau check</button>`, bg => {
     bg.querySelector('#tmSave').addEventListener('click', () => {
       bg.querySelectorAll('[data-tmnew]').forEach(i => { const v = num(i.value); if (v) p.tm[i.dataset.tmnew] = v; });
       save(); closeSheet(bg); render(); toast('Training maxes updated.');
     });
   });
+}
+/* ---------- 3.11.0: plateau check ----------
+   For each main lift, compares the best estimated max from AMRAP sets in the last 8 weeks with the
+   8 weeks before (deload weeks left out), looks at missed AMRAP targets and how heavy the training
+   max is next to that best, then says what to change, if anything. Nothing changes until you tap. */
+const PL_WIN = 56;
+const plRound = v => { const r = S.settings.round || 5; return Math.round(v / r) * r; };
+function plateauLifts(p) {
+  let ls = p ? waveLifts(p) : [];
+  if (!ls.length) {
+    const seen = [];
+    for (const s of S.sessions.slice(0, 200)) for (const e of s.ex) if (!seen.includes(e.ex) && e.sets.some(x => x.amrap && x.w) && /bench|squat|dead|press/i.test(exName(e.ex))) seen.push(e.ex);
+    ls = seen.slice(0, 6);
+  }
+  return ls;
+}
+function liftCheck(p, exId) {
+  const now = Date.now(), am = [];
+  for (const s of S.sessions) if (s.date >= now - 2 * PL_WIN * DAY && !isDeloadSession(s)) for (const e of s.ex) if (e.ex === exId)
+    for (const x of e.sets) if (x.amrap && !x.warm && x.w > 0 && x.r > 0) am.push({d:s.date, w:x.w, r:x.r, t:x.t || 0, e:e1rm(x.w, x.r)});
+  const win = (a, b) => am.filter(x => x.d >= now - b * DAY && x.d < now - a * DAY);
+  const rec = win(0, PL_WIN), pri = win(PL_WIN, 2 * PL_WIN);
+  const top = xs => xs.reduce((m, x) => Math.max(m, x.e), 0);
+  const recent = top(rec), prior = top(pri);
+  const tm = p && p.tm ? p.tm[exId] : null, name = exName(exId);
+  const misses = rec.filter(x => x.t && x.r < x.t).length;
+  const extra = rec.filter(x => x.t).length ? rec.filter(x => x.t).reduce((n, x) => n + x.r - x.t, 0) / rec.filter(x => x.t).length : null;
+  const ratio = tm && recent ? tm / recent : null;
+  const days = p ? p.days.filter(d => d.main === exId || d.items.some(i => i.ex === exId)).length : 0;
+  const volume = !!p && p.days.some(d => d.items.some(i => i.ex === exId && (i.type === 'fsl' || i.type === 'bbb')));
+  const ph = currentPhase(), cut = !!ph && ph.type === 'cut';
+  const out = {exId, name, recent, prior, tm, ratio, misses, extra, days, volume, n:rec.length, change:null, verdict:'few', head:'', tips:[], newTm:null};
+  if (rec.length < 2 || pri.length < 2) {
+    out.head = 'Not enough to judge yet. It needs AMRAP (+) sets from at least 2 cycles in a row, about 16 weeks.';
+    return out;
+  }
+  out.change = (recent - prior) / prior;
+  const pct = (out.change >= 0 ? '+' : '') + Math.round(out.change * 100) + '%';
+  const fix85 = plRound(recent * 0.85);
+  if (out.change > 0.02 && !misses) {
+    out.verdict = 'up'; out.head = `Still climbing: best estimated max ${Math.round(recent)} lb, ${pct} on the 8 weeks before. Change nothing.`;
+    return out;
+  }
+  if (misses || (ratio && ratio > 0.92)) {
+    out.verdict = 'reset'; out.newTm = tm && fix85 < tm ? fix85 : null;
+    out.head = misses
+      ? `Missed the AMRAP target ${misses} time${misses > 1 ? 's' : ''} in 8 weeks. Your training max has outrun your strength.`
+      : `Your training max (${fmtW(tm)}) is ${Math.round(ratio * 100)}% of your best recent estimated max (${Math.round(recent)}). It should be about 85 to 90%.`;
+    if (out.newTm) out.tips.push(`Reset the training max to <b>${fmtW(out.newTm)} lb</b> (85% of ${Math.round(recent)}) and build back up. The lighter weeks let the AMRAP sets run high again, and most people pass their old best within 2 to 3 cycles.`);
+    else out.tips.push('Drop the training max about 10% and build back up.');
+    if (cut) out.tips.push('You are in a cut, so some of this is the deficit. Hold the training max flat until the cut ends instead of raising it.');
+    return out;
+  }
+  if (ratio && ratio < 0.8 && extra != null && extra >= 5) {
+    out.verdict = 'light'; out.newTm = fix85;
+    out.head = `Your AMRAP sets beat the target by ${Math.round(extra)} reps on average, so the training max (${fmtW(tm)}) is light: only ${Math.round(ratio * 100)}% of your estimated max.`;
+    out.tips.push(`Raise it to <b>${fmtW(fix85)} lb</b> so the work sets are heavy enough to drive strength.`);
+    return out;
+  }
+  if (cut) {
+    out.verdict = 'cut'; out.head = `Holding (${pct} in 8 weeks) while you cut. Holding is fine here. If the cut is steep (over about 1% of bodyweight a week), easing it is the change most likely to help.`;
+    out.tips.push('Keep the training max where it is until the cut ends.');
+    return out;
+  }
+  out.verdict = out.change < -0.03 ? 'down' : 'stall';
+  out.head = out.verdict === 'down'
+    ? `Going backward: best estimated max ${Math.round(recent)} lb, ${pct} on the 8 weeks before, with no missed targets.`
+    : `Stalled: best estimated max ${Math.round(recent)} lb, ${pct} on the 8 weeks before.`;
+  if (out.verdict === 'down') out.tips.push('Check sleep, calories and stress first. One deload week, then run the cycle again at the same training max.');
+  if (!volume) out.tips.push(`<b>Add volume.</b> The program does three wave sets of ${esc(name)}, then moves on. Add First Set Last 5x5 after them: same lift, first set\'s weight, 5 sets of 5. Too little practice at the main lift is the most common reason 5/3/1 stalls.`);
+  if (days < 2 && /bench|press/i.test(name)) out.tips.push(`<b>Train it twice a week.</b> ${esc(name)} responds well to frequency. Put a lighter ${esc(name)} (3x8 at about 70% of training max) on a second day, or swap the dumbbell press there for it.`);
+  if (extra != null && extra < 3) out.tips.push(`AMRAP sets only beat the target by ${extra.toFixed(1)} reps, so the training max is close to your limit. Raise it more slowly: ${p && p.tmInc[exId] > 5 ? '5 lb a cycle instead of ' + p.tmInc[exId] : '+5 lb only on cycles where every AMRAP beats its target by 3 or more'}.`);
+  if (out.tips.length < 2) out.tips.push('If two more cycles stay flat, reset the training max 10% and build back up.');
+  return out;
+}
+const PL_ORDER = {reset:0, light:1, down:2, stall:3, cut:4, up:5, few:6};
+function plateauReport(p) { return plateauLifts(p).map(m => liftCheck(p, m)).sort((a, b) => PL_ORDER[a.verdict] - PL_ORDER[b.verdict]); }
+const PL_LABEL = {up:['Climbing', 'var(--green)'], reset:['Reset', '#ff8a7e'], light:['TM light', 'var(--gold)'], cut:['Holding on a cut', 'var(--gold)'], stall:['Stalled', '#ff8a7e'], down:['Going back', '#ff8a7e'], few:['Not enough data', 'var(--dim)']};
+/* One line for the Workout screen, only when something needs a change */
+function plateauBanner(p) {
+  if (!p) return '';
+  const bad = plateauReport(p).filter(r => r.verdict === 'reset' || r.verdict === 'stall' || r.verdict === 'down' || r.verdict === 'light');
+  if (!bad.length) return '';
+  const names = bad.map(r => r.name), list = names.length > 2 ? names.slice(0, -1).join(', ') + ' and ' + names.slice(-1) : names.join(' and ');
+  return `<button class="banner" data-act="plateau" style="width:100%;text-align:left;color:var(--text);font:inherit;font-size:13px"><div class="grow"><b>${esc(list)}</b> ${bad.length > 1 ? 'need' : 'needs'} a change. See what to do ›</div></button>`;
+}
+function plateauSheet() {
+  const p = prog(), rows = plateauReport(p), ph = currentPhase();
+  const stuck = rows.filter(r => r.verdict === 'stall' || r.verdict === 'down'), resets = rows.filter(r => r.verdict === 'reset' || r.verdict === 'light');
+  const noVol = p && p.wave ? stuck.filter(r => !r.volume) : [];
+  let plan = '';
+  if (!rows.length) plan = 'No main lifts with AMRAP sets in this program yet.';
+  else if (rows.every(r => r.verdict === 'few')) plan = 'Not enough history yet. Keep logging your AMRAP (+) sets every week.';
+  else if (rows.every(r => r.verdict === 'up')) plan = 'Everything is still going up. Stay the course.';
+  else {
+    const steps = [];
+    if (resets.length) steps.push(`Fix the training max on ${resets.map(r => esc(r.name)).join(', ')} (buttons below). That alone often breaks the stall.`);
+    if (noVol.length) steps.push(`Add First Set Last 5x5 after ${noVol.length === 1 ? esc(noVol[0].name) : 'each stalled main lift'}. Your program has no extra main-lift sets, so this is the biggest change you can make.`);
+    if (stuck.length && !noVol.length) steps.push('You already do extra sets, so give it 2 more cycles; if still flat, reset the training max 10%.');
+    if (ph && ph.type === 'cut') steps.push('You are cutting. Strength can still creep up on a cut, but holding is fine. If the cut is steep, ease it before changing the program.');
+    plan = steps.length ? '<ol style="margin:6px 0 0 18px;padding:0">' + steps.map(s => `<li style="margin-bottom:6px">${s}</li>`).join('') + '</ol>' : 'Nothing urgent.';
+  }
+  let h = `<div class="hd"><h2>Plateau check</h2><button class="x" data-act="close">✕</button></div>
+    <p class="sub">Best estimated max from your AMRAP sets, last 8 weeks against the 8 weeks before. Deload weeks are left out. ${info('plateau')}</p>
+    <div class="card"><div class="eyebrow">What to do next</div><div style="line-height:1.5">${plan}</div>
+    ${noVol.length ? `<button class="btn primary block mt" data-act="fsl">Add First Set Last</button>` : ''}</div>`;
+  rows.forEach(r => {
+    const [lbl, col] = PL_LABEL[r.verdict];
+    h += `<div class="card"><div class="between"><b>${esc(r.name)}</b><span class="pill" style="color:${col}">${lbl}</span></div>
+      <div class="small mt" style="line-height:1.5">${r.head}</div>
+      ${r.n ? `<div class="small mono mt" style="color:var(--dim)">e1RM ${Math.round(r.recent)}${r.prior ? ' (was ' + Math.round(r.prior) + ')' : ''}${r.tm ? ' · TM ' + fmtW(r.tm) + (r.ratio ? ' = ' + Math.round(r.ratio * 100) + '%' : '') : ''}${r.extra != null ? ' · avg ' + (r.extra >= 0 ? '+' : '') + r.extra.toFixed(1) + ' reps on AMRAPs' : ''}</div>` : ''}
+      ${r.tips.length ? `<ul class="small" style="margin:8px 0 0 18px;padding:0;line-height:1.5">${r.tips.map(t => `<li style="margin-bottom:4px">${t}</li>`).join('')}</ul>` : ''}
+      ${r.newTm && p && p.tm ? `<button class="btn sm mt" data-act="plSetTm" data-ex="${esc(r.exId)}" data-v="${r.newTm}">Set ${esc(r.name)} training max to ${fmtW(r.newTm)}</button>` : ''}</div>`;
+  });
+  sheet(h);
+}
+/* First Set Last on every main lift: add it on top, or swap out one accessory per day.
+   A swapped accessory is kept on the day (d.fslSwap) so removing First Set Last puts it back. */
+const isFslFor = (d, it) => it.type === 'fsl' && it.ex === d.main;
+/* Accessories that train the same movement as each main lift, most overlapping first.
+   With First Set Last on, these are the ones it makes least needed. */
+const FSL_OVERLAP = {
+  'overhead press':{why:'another overhead press', ex:['Arnold Press', 'Dumbbell Shoulder Press', 'Seated DB Press', 'Push Press']},
+  'deadlift':{why:'another hip hinge', ex:['Good Mornings', 'Cable Pull-Through', 'Romanian Deadlift', 'Single Leg RDL (DB)', 'Barbell Hip Thrust']},
+  'bench press':{why:'more chest work on top of bench', ex:['Dumbbell Bench Press', 'Incline DB Press', 'Cable Fly', 'Dumbbell Fly', 'Push Up', 'Dips']},
+  'squat':{why:'more squatting for the quads', ex:['Bulgarian Split Squat', 'Dumbbell Lunges', 'DB Step-Up', 'Goblet Squat', 'Leg Extension']}};
+function fslPick(d, acc) {
+  const o = FSL_OVERLAP[String(exName(d.main)).trim().toLowerCase()];
+  if (!o) return null;
+  for (const n of o.ex) { const a = acc.find(x => exName(x.it.ex).toLowerCase() === n.toLowerCase()); if (a) return {ii:a.ii, why:o.why}; }
+  return null;
+}
+const fslDays = p => p.days.map((d, di) => ({d, di})).filter(x => x.d.main);
+function fslSheet() {
+  const p = prog();
+  if (!p || !p.wave) return sheet(`<div class="hd"><h2>First Set Last</h2><button class="x" data-act="close">✕</button></div><p class="sub">First Set Last needs a 5/3/1 program with main lifts. Turn on the 5/3/1 wave for this program first.</p>`);
+  const days = fslDays(p), fslOf = d => d.items.find(it => isFslFor(d, it));
+  const accOf = d => d.items.map((it, ii) => ({it, ii})).filter(x => !TM_TYPES[x.it.type] && x.it.type !== '531');
+  const on = days.find(x => fslOf(x.d));
+  let n = on ? fslOf(on.d).sets : 3;
+  /* per day: 'keep' / 'off' when it has First Set Last; 'none' / 'add' / 'r:<item index>' when it does not */
+  const pick = {}; days.forEach(x => { pick[x.di] = fslOf(x.d) ? 'keep' : 'none'; });
+  const rec = x => { const pk = fslPick(x.d, accOf(x.d)); return pk ? 'r:' + pk.ii : 'add'; };
+  const row = x => {
+    const d = x.d, head = `${esc(d.name)} · ${esc(exName(d.main))}`;
+    if (fslOf(d)) return `<div class="field"><label>${head}</label><select data-fday="${x.di}"><option value="keep" ${pick[x.di] === 'keep' ? 'selected' : ''}>First Set Last on</option><option value="off" ${pick[x.di] === 'off' ? 'selected' : ''}>Remove it${d.fslSwap ? ', bring back ' + esc(exName(d.fslSwap.it.ex)) : ''}</option></select></div>`;
+    const acc = accOf(d), pk = fslPick(d, acc), v = pick[x.di];
+    const opt = (val, txt) => `<option value="${val}" ${v === val ? 'selected' : ''}>${txt}</option>`;
+    const reps = (pk ? [acc.find(a => a.ii === pk.ii)] : []).concat(acc.filter(a => !pk || a.ii !== pk.ii));
+    return `<div class="field"><label>${head}</label><select data-fday="${x.di}">${opt('none', 'No First Set Last')}${reps.map(a => opt('r:' + a.ii, 'Add, replacing ' + esc(exName(a.it.ex)) + (pk && pk.ii === a.ii ? ' (recommended)' : ''))).join('')}${opt('add', 'Add, keep all accessories')}</select>
+      ${pk && v === 'r:' + pk.ii ? `<div class="small" style="margin-top:4px;color:var(--dim)">${esc(exName(d.items[pk.ii].ex))} is ${pk.why}, which First Set Last now covers.</div>` : ''}</div>`;
+  };
+  const draw = () => `<div class="hd"><h2>First Set Last</h2><button class="x" data-act="close">✕</button></div>
+    <p class="sub">Right after the main lift, repeat the first work set's weight (65, 70 or 75% of training max, by week) for sets of 5. Skipped on deload weeks. ${info('fsl')}</p>
+    <div class="field"><label>Sets of 5</label><div class="seg">${[3, 5].map(k => `<button class="${n === k ? 'on' : ''}" data-fn="${k}">${k} × 5${k === 3 ? ' (cut)' : ''}</button>`).join('')}</div></div>
+    <div class="small" style="margin:-4px 0 10px">Pick the days. Replacing the recommended accessory keeps the workout about the same length.</div>
+    ${days.map(row).join('')}
+    ${days.some(x => !fslOf(x.d)) ? `<button class="btn sm" id="fslAll" style="margin-bottom:8px">Recommended swap on every day</button>` : ''}
+    <button class="btn primary block mt" id="fslGo">Save</button>`;
+  sheet(draw(), bg => {
+    const redraw = () => { bg.querySelector('.sheet').innerHTML = '<div class="grab"></div>' + draw(); wire(); };
+    const wire = () => {
+      bg.querySelectorAll('[data-fn]').forEach(b => b.addEventListener('click', () => { n = +b.dataset.fn; redraw(); }));
+      bg.querySelectorAll('[data-fday]').forEach(sel => sel.addEventListener('change', () => { pick[sel.dataset.fday] = sel.value; redraw(); }));
+      const all = bg.querySelector('#fslAll'); if (all) all.addEventListener('click', () => { days.forEach(x => { if (!fslOf(x.d)) pick[x.di] = rec(x); }); redraw(); });
+      bg.querySelector('#fslGo').addEventListener('click', () => {
+        const added = [], removed = [], swapped = [];
+        days.forEach(x => {
+          const d = x.d, v = pick[x.di], f = fslOf(d);
+          if (f && v === 'keep') { f.sets = n; f.min = f.max = 5; return; }
+          if (f && v === 'off') {
+            d.items = d.items.filter(it => it !== f);
+            if (d.fslSwap) { const {it, ii} = d.fslSwap; if (!d.items.some(y => y.ex === it.ex)) d.items.splice(Math.min(ii, d.items.length), 0, it); delete d.fslSwap; }
+            removed.push(d.name); return;
+          }
+          if (f || v === 'none') return;
+          if (v.startsWith('r:')) { const ri = +v.slice(2); d.fslSwap = {it:d.items[ri], ii:ri}; swapped.push(exName(d.items[ri].ex)); d.items.splice(ri, 1); }
+          d.items.unshift({ex:d.main, sets:n, min:5, max:5, type:'fsl'}); added.push(d.name);
+          if (p.tmInc[d.main] == null) p.tmInc[d.main] = /dead|squat/i.test(exName(d.main)) ? 10 : 5;
+        });
+        closeSheet(bg); progChanged(p);
+        const msg = [added.length ? `First Set Last ${n}×5 on ${added.join(', ')}${swapped.length ? ' (replaces ' + swapped.join(', ') + ')' : ''}` : '', removed.length ? 'removed from ' + removed.join(', ') : ''].filter(Boolean).join('; ');
+        toast(msg ? msg + '.' : 'Saved.', 3400);
+      });
+    };
+    wire();
+  });
+}
+
+/* ---------- 3.11.0: milestones ----------
+   Round numbers on the big four. The first time a logged set reaches one, a short chime plays
+   (Settings > Milestone chime). Shown quietly on each lift's history page. */
+const MILESTONES = {'bench press':[135, 185, 225, 275, 315, 365, 405], 'squat':[135, 225, 315, 365, 405, 495], 'deadlift':[225, 315, 405, 455, 495, 585], 'overhead press':[95, 115, 135, 155, 185, 225]};
+const PLATE_NAMES = {135:'1 plate', 225:'2 plates', 315:'3 plates', 405:'4 plates', 495:'5 plates', 585:'6 plates'};
+const msFor = exId => MILESTONES[String(exName(exId) || '').trim().toLowerCase()] || null;
+function heaviestLogged(exId, skip) {
+  let w = 0;
+  for (const s of S.sessions) for (const e of s.ex) if (e.ex === exId) for (const x of e.sets) if (!x.warm && x.r > 0 && x.w > w) w = x.w;
+  if (L) for (const e of L.ex) if (e.ex === exId) for (const x of e.sets) if (x !== skip && x.done && !x.warm && x.r > 0 && x.w > w) w = x.w;
+  return w;
+}
+/* the milestone a just-checked set reached for the first time, or null */
+function newMilestone(e, s) {
+  const ms = msFor(e.ex); if (!ms || s.warm || !(s.w > 0) || !(s.r > 0) || s.ms) return null;
+  const prev = heaviestLogged(e.ex, s), hit = ms.filter(m => s.w >= m && prev < m);
+  return hit.length ? hit[hit.length - 1] : null;
+}
+function chime() {
+  try {
+    primeAudio();
+    const v = (VOLUME[S.settings.volume] || VOLUME.loud) * .7, t0 = audioCtx.currentTime + .05;
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = t0 + i * .12; o.type = 'triangle'; o.frequency.value = f;
+      o.connect(g); g.connect(audioCtx.destination);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + (i === 3 ? .9 : .35));
+      o.start(t); o.stop(t + 1);
+    });
+  } catch (e) {}
+}
+function milestoneRow(exId) {
+  const ms = msFor(exId); if (!ms) return '';
+  const top = heaviestLogged(exId), next = ms.find(m => m > top);
+  const chips = ms.map(m => `<span class="mono" style="padding:2px 7px;border-radius:9px;border:1px solid var(--line);${top >= m ? 'color:var(--gold)' : m === next ? 'color:var(--text)' : 'color:var(--dim);opacity:.6'}">${top >= m ? '✓ ' : ''}${m}</span>`).join(' ');
+  return `<div class="small" style="margin:-4px 0 12px;line-height:2"><span style="color:var(--dim)">Milestones</span> ${chips}${next ? `<span style="color:var(--dim)"> · next ${next}${PLATE_NAMES[next] ? ' (' + PLATE_NAMES[next] + ')' : ''}, ${fmtW(next - top)} lb to go</span>` : ''}</div>`;
 }
 /* Pick how an exercise is loaded: for this workout only, or always for this exercise. */
 function barSheet(exId, ei) {
@@ -2624,6 +2874,7 @@ const HELP = [
   ['Training max (TM)', `<p>5/3/1 weights come from a training max, usually 90% of your true 1 rep max. Change it with the <b>training max button</b> in the top card of the Workout screen, the link under the main lift, or in <b>Program</b>. You can type a 1 rep max instead and it uses 90%.</p><p>Changing it updates every set you have not checked yet today, plus all future weeks. After week 4 of each cycle the app suggests new maxes: a lift goes up only if you logged its AMRAP sets and hit the target reps on every one. Skipped lifts hold.</p>`],
   ['Weeks, days and cycles', `<p>5/3/1 runs 4 weeks: 5s, 3s, 5/3/1 and a deload. Finishing a workout moves you to the next day. Tap <b>Change</b> on the Workout screen to jump to any week, day or cycle, for example to skip a deload or redo a missed day.</p><p>Tap <b>Upcoming</b> on the Workout screen to see your next workouts with their sets and weights. In the deload week (week 4) accessories get lighter: half the reps, half the sets or full, as you choose in Settings.</p>`],
   ['How accessory weights are picked', `<p>Accessories use a rep range like 3 x 8-10. When every set reaches the top of the range, the next workout adds one weight step and shows <b>Go up</b>. If your last session used a very different rep range, the weight is estimated from that set. On straight 5x5 style programs, missing reps twice at the same weight drops it about 10% (<b>Reset</b>). On deload weeks accessories are cut to half the sets (switch in Settings).</p><p>Deload weeks never change a weight: the deload keeps last time's weight, and the week after picks up from your last full week.</p>`],
+  ['Plateau check and milestones', `<p>When a main lift stops going up, the Workout screen shows a line naming it (before you start). Tap it, or <b>Plateau check</b> in History, to see each main lift's best estimated max from AMRAP sets over the last 8 weeks against the 8 weeks before, and what to change: reset a training max that has got too heavy, add First Set Last 5x5 when the program has no extra main-lift sets, train bench twice a week, or hold steady during a cut. Buttons apply a change; nothing changes until you tap.</p><p><b>Milestones</b>: round numbers on bench, squat, deadlift and overhead press (225 bench, 315 squat and so on). The first time a set reaches one, a short chime plays; turn it off in Settings. Each lift's history page lists them and the next one.</p>`],
   ['Programs and templates', `<p>In <b>Program</b>, tap <b>Use</b> to switch programs; each program remembers its own week and day. <b>+ Add program</b> lists your own programs (HulkFit Plan A v2, Plan B v2, Bodybuilder 5/3/1, GreySkull) and well known programs (5/3/1 Boring But Big, First Set Last, GZCLP, PHUL and more) set up for your equipment. Your history and training maxes carry over.</p><p>Tap any exercise in a program to change how it is progressed: rep range, 5/3/1 wave, First Set Last, a fixed % of training max, last set AMRAP, warmups, weight step, order, or remove it. To change an exercise for one day only, use <b>Swap</b> on the Workout screen.</p>`],
   ['Plates and bars', `<p>Each barbell set shows the plates to load per side using only plates you own (Settings, Plates you own). Deadlifts and rows load as much bumper weight as fits, then steel. Each set keeps the plates already on the bar and adds to them, so you are not stripping the bar between sets. Cable exercises show the plates to stack on the pulley's loading pin, which starts at 0, per side or as a single stack (Settings, Pulley pin plates). The weight you log is the total. Tap the bar button on an exercise to change how it is loaded (barbell, hex, EZ, pulley pin, another bar weight, or no plates), for this workout only or always; suggested weights round to what you can load. Dumbbell weights round to 5 lb PowerBlock steps. Default bar weights are in Settings.</p>`],
   ['Info buttons', `<p>Tap the small <b>i</b> next to any section for what it means and how it is worked out. Anything with an orange border, an underline, a ▾ or a › can be tapped.</p>`],
@@ -2783,7 +3034,9 @@ function saveWorkout() {
   const wks = ex.length && S.settings.cheer ? weekStreak() : 0, bits = [prs ? prs + ' PR' + (prs === 1 ? '' : 's') : '', wks >= 2 ? wks + ' weeks in a row' : ''].filter(Boolean);
   toast(ex.length ? 'Workout saved.' + (bits.length ? '\n' + bits.join(' · ') : '') : 'Day skipped.', bits.length ? 3500 : 2200, !!bits.length);
   const review = cycleDone ? () => tmReviewSheet(p, finishedCycle) : null;
-  if (ex.length && S.settings.askBackup) setTimeout(() => backupAskSheet(review), 400);
+  const missed = p.wave ? ex.filter(e => p.tm[e.ex] && waveLifts(p).includes(e.ex)).map(e => ({ex:e.ex, x:e.sets.find(x => x.amrap && x.t && x.r < x.t)})).filter(m => m.x) : [];
+  if (missed.length) setTimeout(() => missSheet(p, missed, review), 400);
+  else if (ex.length && S.settings.askBackup) setTimeout(() => backupAskSheet(review), 400);
   else if (review) setTimeout(review, 400);
 }
 
@@ -2794,6 +3047,9 @@ const actions = {
   more: () => { histLimit += 60; render(); },
   pickDay: () => pickDaySheet(),
   upcoming: () => upcomingSheet(),
+  plateau: () => plateauSheet(),
+  plSetTm: el => { const p = prog(), v = +el.dataset.v; if (!p || !v) return; p.tm[el.dataset.ex] = v; progChanged(p, true); closeSheet(); render(); toast(exName(el.dataset.ex) + ' training max set to ' + fmtW(v) + ' lb.'); },
+  fsl: () => { closeSheet(); fslSheet(); },
   openEx: el => openExercise(el.dataset.ex),
   editEx: el => { closeSheet(); openEditExercise(el.dataset.ex); },
   flip: el => el.classList.toggle('on'),
@@ -2827,6 +3083,8 @@ const actions = {
       if (pr) { win = prText(s, pr); gold = true; }
       if (s.amrap && s.r != null && s.w && !(pr && pr.est && !pr.heavy && !pr.reps)) win = 'Estimated max ' + Math.round(e1rm(s.w, s.r)) + ' lb' + (pr && pr.est ? ', a new best' : '') + (win ? '\n' + win : '');
       if (exDone(e) && !s.warm && S.settings.cheer) { const x = exWinText(e); if (x) { win = (win ? win + '\n' : '') + x; gold = true; } }
+      const ms = newMilestone(e, s);   // 3.11.0: milestone on the big four, first time only
+      if (ms) { s.ms = ms; if (S.settings.msSound) setTimeout(chime, 300); win = (win ? win + '\n' : '') + 'Milestone: ' + ms + ' ' + exName(e.ex).toLowerCase() + (PLATE_NAMES[ms] ? ' · ' + PLATE_NAMES[ms] : ''); gold = true; }
     }
     let snapped = false;
     if (s.done && S.settings.focus && focus.ei !== 'all') {

@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
 
-Version 3.10.0
+Version 3.11.0
 
 ## What it does
 
@@ -12,6 +12,12 @@ Version 3.10.0
   - Rest timer that adjusts to how hard the set felt (Easy, Hard, Fail), warmup sets, AMRAP sets.
   - Change your training max mid-workout and the remaining sets update.
   - Celebrates wins: a PR tag and a short note when a set beats your best reps at that weight, your heaviest weight or your best estimated max; when every set hits the top of the range it says the weight goes up next time; when the weight holds it tells you if you did more reps or more volume than last time. Saving a workout shows today's PRs and your weeks in a row. Turn it off in Settings.
+- **Plateau check**
+  - Flags main lifts that have stopped going up (Workout screen and History).
+  - Compares your best estimated max from AMRAP sets over the last 8 weeks with the 8 weeks before, and says what to change: reset the training max, add First Set Last, train it twice a week, or hold during a cut. One tap applies it.
+  - Miss a + set and the app offers a lower training max right after the workout. During a cut, a lift goes up at the end of a cycle only if every + set beat its target by 3 or more reps.
+- **First Set Last** (Program screen): 3x5 or 5x5 after the main lift, on the days you pick. Keep all accessories or replace one; the recommended one repeats that day's main movement. Removing it puts the accessory back.
+- **Milestones**: a short chime the first time you hit a round number on bench, squat, deadlift or overhead press (225, 315...). Listed quietly on each lift's history page.
 - **Programs**
   - Your own programs: HulkFit Plan A v2, HulkFit Plan B v2, Bodybuilder 5/3/1 No Leg Press, GreySkull LP Phraks.
   - 10 templates: 5/3/1 Boring But Big, 5/3/1 First Set Last, 5/3/1 Triumvirate, 5/3/1 for Beginners, GZCLP, 5x5 Linear, PHUL, Upper/Lower Hypertrophy, Bodybuilding Split, Push/Pull/Legs.
