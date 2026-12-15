@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
 
-Version 3.11.3
+Version 3.11.4
 
 ## What it does
 
@@ -95,6 +95,8 @@ The version number is shown in Settings and at the end of the help guide. Downlo
 
 ## Version history
 
+- **3.11.4**
+  - Eating out: tested meals keep their short title again, and the full order script shows under Order this meal, the same way items have a name and a How to order. The Meals tab has a new How to order column (O); meals without one show their title as before. Sheet revision 77.
 - **3.11.3**
   - Eating out: every order script now says exactly what to ask for, so nothing is left to interpretation: the exact menu name and size, the bread, sauce and toppings when the source lists them, and what to say no to (sides, dips, cheese, extra sauce). 107 items and 33 tested meals were rewritten; meals built from items now use those items' scripts. No numbers changed. Sheet revision 76.
   - Eating out: a favorite meal is kept when its order wording changes (it moves to that place's meal when the place has one).
