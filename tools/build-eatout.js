@@ -7,8 +7,20 @@
 'use strict';
 const fs = require('fs');
 
+/* A readCells result as saved by the tool: plain JSON, or a list of {type, text} blocks whose text holds the JSON
+   (sometimes after a short notice line). Both are accepted. */
+function load(file) {
+  const raw = fs.readFileSync(file, 'utf8');
+  let j = JSON.parse(raw);
+  if (Array.isArray(j)) {
+    const text = j.map(b => (b && b.text) || '').join('');
+    const at = text.indexOf('{"verdict"') >= 0 ? text.indexOf('{"verdict"') : text.indexOf('{');
+    j = JSON.parse(text.slice(at));
+  }
+  return j;
+}
 function rowsOf(file) {
-  const j = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const j = load(file);
   const v = j.value || j;                       // a whole tool result, or just its value
   if (!v.rows) throw new Error(file + ': no rows (expected a readCells result)');
   return {rev: v.revision, rows: Object.keys(v.rows).map(Number).sort((a, b) => a - b).map(k => v.rows[k])};
