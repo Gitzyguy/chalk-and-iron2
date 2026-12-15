@@ -76,6 +76,7 @@ The version number is shown in Settings and at the end of the help guide. Downlo
 
 - **Where it's stored:** only on your phone, in the browser's storage for this app. The app asks Chrome to protect it from automatic clearing.
 - **Backing up:** after each workout the app asks to back up (pick Google Drive in the share menu). **Settings > Back up now** does the same any time. A backup file is the only copy that survives clearing Chrome's data or losing the phone.
+- **Backup folder:** in **Settings > Your data > Backup folder**, choose a folder once and every backup saves there with no share menu. Pick a folder that your phone copies to the cloud; a folder only on the phone is lost with the phone. Android may ask you to allow the folder again after a restart.
 - **Restoring:**
   - **Merge** adds anything new and never changes or removes what is on the phone.
   - **Replace** wipes the phone and uses the file. Only use Replace when moving to a new phone.
