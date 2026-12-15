@@ -258,7 +258,7 @@ body.resting .toast{bottom:calc(236px + var(--safe-b))}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.11.3';
+const APP_VERSION = '3.11.4';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
@@ -2311,7 +2311,7 @@ const eatHi = x => { const m = /^\$(\d+)(?:-(\d+))?$/.exec(x.cost || ''); return
 const eatInBudget = x => !eatUi.budget || eatHi(x) == null || eatHi(x) <= eatUi.budget;
 /* Search: every word must appear somewhere in the place, name, type or order text; a trailing s is ignored so tacos finds taco. */
 const eatWords = q => q.toLowerCase().split(/[^a-z0-9']+/).filter(Boolean).map(w => w.length > 3 ? w.replace(/(es|s)$/, '') : w);
-const eatMatch = (x, ws) => { const t = [x.restaurant, x.item, x.type, x.order].join(' ').toLowerCase(); return ws.every(w => t.includes(w)); };
+const eatMatch = (x, ws) => { const t = [x.restaurant, x.item, x.type, x.order, x.how].join(' ').toLowerCase(); return ws.every(w => t.includes(w)); };
 const eatTier = x => { const v = eatPrice(x); return v == null ? '' : v <= 10 ? '$' : v <= 18 ? '$$' : '$$$'; };
 /* No store locations on file, so the map opens the chain near Main St and Preston Rd, Frisco and lets Maps find the nearest. */
 const EAT_FROM = 'Main St and Preston Rd, Frisco, TX';
@@ -2350,7 +2350,7 @@ function eatRow(x, n, opts) {
     <div class="eatLean"><span><b>Lean score ${eatRatio(x).toFixed(1)}</b>${esc(sauceTag)}</span>${x.cost ? `<span><span class="eatCost">${eatTier(x)}</span> ${esc(x.cost)}</span>` : ''}<span class="eatMore">Details ▾</span></div></button>
     <div class="eatDetail" id="eatD${n}" hidden>`;
   const sec = (label, body) => `<div class="eatSec"><div class="eatLbl">${label}</div>${body}</div>`;
-  h += sec(meal ? 'Order this meal' : 'Order this', `<div class="eatOrder">${esc(meal ? x.order : (x.order || title))}</div>`);
+  h += sec(meal ? 'Order this meal' : 'Order this', `<div class="eatOrder">${esc(meal ? (x.how || x.order) : (x.order || title))}</div>`);   // 3.11.4: a meal keeps a short title (order) and its script in how
   if (x.comes && !/^(Not listed|Built to order)/.test(x.comes)) h += sec('Comes with', esc(x.comes));
   if (!meal && EAT_SAUCE[x.sauce]) h += sec('Sauce', esc(EAT_SAUCE[x.sauce]));
   const lr = eatRatio(x);
