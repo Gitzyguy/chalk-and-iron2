@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
 
-Version 3.11.2
+Version 3.11.3
 
 ## What it does
 
@@ -95,6 +95,10 @@ The version number is shown in Settings and at the end of the help guide. Downlo
 
 ## Version history
 
+- **3.11.3**
+  - Eating out: every order script now says exactly what to ask for, so nothing is left to interpretation: the exact menu name and size, the bread, sauce and toppings when the source lists them, and what to say no to (sides, dips, cheese, extra sauce). 107 items and 33 tested meals were rewritten; meals built from items now use those items' scripts. No numbers changed. Sheet revision 76.
+  - Eating out: a favorite meal is kept when its order wording changes (it moves to that place's meal when the place has one).
+  - Tools: build-eatout.js reads both shapes of saved Sheet reads.
 - **3.10.0**
   - Workout: a gold **PR** tag and a short note when a checked set is a rep PR (more reps than ever at that weight or heavier), your heaviest weight ever, or your best estimated max ever.
   - Workout: when an accessory's last set is checked and every set hit the top of the range, a note says so and gives next time's weight ("Every set hit 10. Next time: 55 lb"). If the weight holds, it says when you did more reps or more total volume than last time; 5/3/1 lifts compare with the same week last cycle.

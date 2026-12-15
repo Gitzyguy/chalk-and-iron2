@@ -258,7 +258,7 @@ body.resting .toast{bottom:calc(236px + var(--safe-b))}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.11.2';
+const APP_VERSION = '3.11.3';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
@@ -2273,6 +2273,21 @@ function phaseNudge(ph, tr, pct) {
    saves a copy for offline use. */
 let EAT = null, eatErr = null, eatLoading = null;
 const eatUi = {q:'', rest:null, kind:'all', sort:'ratio', cap:20, budget:0};
+/* 3.11.3: a favorite meal is saved by its order text. When the guide rewords that text (clearer order scripts),
+   carry the favorite to the place's meal if the place has only one, so it is not lost. */
+function eatFavCarry(d) {
+  const keyOf = x => x.item ? x.restaurant + '|' + x.item : x.restaurant + '|meal|' + x.order;
+  const all = new Set(d.items.concat(d.meals).map(keyOf)), f = S.settings.eatFav;
+  let moved = false;
+  const next = f.map(k => {
+    const m = /^(.*)\|meal\|/.exec(k);
+    if (!m || all.has(k)) return k;
+    const at = d.meals.filter(x => x.restaurant === m[1]);
+    if (at.length !== 1) return k;
+    moved = true; return keyOf(at[0]);
+  });
+  if (moved) { S.settings.eatFav = [...new Set(next)]; save(); }
+}
 function loadEatOut() {
   if (EAT) return Promise.resolve(EAT);
   if (eatLoading) return eatLoading;
@@ -2280,7 +2295,7 @@ function loadEatOut() {
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(d => {
       if (!d || d.schema !== 1 || !Array.isArray(d.items) || !Array.isArray(d.meals) || !Array.isArray(d.restaurants)) throw new Error('unreadable guide');
-      EAT = d; eatErr = null; return d;
+      EAT = d; eatErr = null; eatFavCarry(d); return d;
     })
     .catch(e => { eatErr = (e && e.message) || 'error'; return null; })
     .then(d => { eatLoading = null; return d; });
