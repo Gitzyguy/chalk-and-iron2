@@ -3,6 +3,7 @@
    Inputs are readCells results from the Eat Out Macro Guide Sheet, saved as JSON files:
      Items A1:S<last>, Meals A1:O<last>, Restaurants A1:F<last>, and optionally How it works A11:E13.
    Usage: node tools/build-eatout.js items.json meals.json restaurants.json [howitworks.json] > eatout.json
+   Any of the first three can be a comma-separated list of reads of the same tab (items1.json,items2.json).
    Plain Node, no dependencies. */
 'use strict';
 const fs = require('fs');
@@ -19,14 +20,25 @@ function load(file) {
   }
   return j;
 }
-function rowsOf(file) {
+/* A tab can come in several reads (a large Items tab is too big for one): pass them comma-separated, in any order. */
+function rowsOf(files) {
+  const parts = String(files).split(',').filter(Boolean).map(f => rowsOf1(f));
+  const rows = {}; let rev = 0;
+  for (const p of parts) { rev = Math.max(rev, p.rev || 0); p.keys.forEach((k, i) => { rows[k] = p.rows[i]; }); }
+  const keys = Object.keys(rows).map(Number).sort((a, b) => a - b);
+  return {rev, rows: keys.map(k => rows[k])};
+}
+function rowsOf1(file) {
   const j = load(file);
   const v = j.value || j;                       // a whole tool result, or just its value
   if (!v.rows) throw new Error(file + ': no rows (expected a readCells result)');
-  return {rev: v.revision, rows: Object.keys(v.rows).map(Number).sort((a, b) => a - b).map(k => v.rows[k])};
+  const keys = Object.keys(v.rows).map(Number).sort((a, b) => a - b);
+  return {rev: v.revision, keys, rows: keys.map(k => v.rows[k])};
 }
 const val = c => (c && typeof c === 'object' && 'value' in c) ? c.value : c;          // formula cells
 const str = c => { const v = val(c); return v == null ? '' : typeof v === 'object' ? (v.date || v.dateTime || v.markdown || '') : String(v).trim(); };
+/* Est. cost is text like "$12-15"; a single price can come back from the Sheet as a currency number, so turn it back into "$N". */
+const cost = c => { const v = val(c); return v && typeof v === 'object' && typeof v.number === 'number' ? '$' + v.number : typeof v === 'number' ? '$' + v : str(c); };
 const num = c => { const v = val(c); const n = typeof v === 'object' && v ? v.number : v; return n === '' || n == null ? null : Number(n); };
 
 const [itemsF, mealsF, restF, howF] = process.argv.slice(2);
@@ -47,13 +59,13 @@ const out = {
     name: str(r[0]), type: str(r[1]), data: str(r[2]), avoid: str(r[3]), tip: str(r[4]), source: str(r[5])})),
   items: I.rows.slice(1).filter(r => str(r[0])).map(r => ({
     type: str(r[0]), restaurant: str(r[1]), item: str(r[2]), order: str(r[3]),
-    kcal: num(r[4]), p: num(r[5]), f: num(r[6]), c: num(r[7]), cost: str(r[18]),
+    kcal: num(r[4]), p: num(r[5]), f: num(r[6]), c: num(r[7]), cost: cost(r[18]),
     data: str(r[10]), source: str(r[11]), notes: str(r[12]),
     checked: str(r[13]) || null, verified: str(r[14]) || 'No', sauce: str(r[15]) || 'Not stated',
     comes: str(r[17]) || ''})),
   meals: M.rows.slice(1).filter(r => str(r[0])).map(r => ({
     restaurant: str(r[0]), rank: str(r[1]), order: str(r[3]),
-    kcal: num(r[4]), p: num(r[5]), f: num(r[6]), c: num(r[7]), cost: str(r[13]),
+    kcal: num(r[4]), p: num(r[5]), f: num(r[6]), c: num(r[7]), cost: cost(r[13]),
     data: str(r[10]), notes: str(r[11]), how: str(r[14])}))
 };
 process.stdout.write(JSON.stringify(out, null, 1) + '\n');
