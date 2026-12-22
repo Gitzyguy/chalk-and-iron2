@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated": "2026-12-21",
- "sheetRevision": 85,
+ "updated": "2026-12-22",
+ "sheetRevision": 87,
  "targets": {
   "protein": 200,
   "fat": 65
@@ -7250,6 +7250,42 @@
    "verified": "No",
    "sauce": "Yes",
    "comes": "Not listed by the source."
+  },
+  {
+   "type": "Sides, add-ons & drinks",
+   "restaurant": "Popeyes",
+   "item": "Mashed Potatoes with Cajun Gravy (regular)",
+   "order": "Say \"regular mashed potatoes with Cajun gravy\". Regular, not large: large is 310 kcal and 14 g fat.",
+   "kcal": 110,
+   "p": 3,
+   "f": 6,
+   "c": 13,
+   "cost": "",
+   "data": "Official",
+   "source": "https://nutriscan.app/calculators/popeyes-nutrition-calculator",
+   "notes": "Popeyes data via NutriScan; matches Nutritionix's Popeyes listing (updated Nov 18, 2026) exactly. Regular size.",
+   "checked": "2026-12-21",
+   "verified": "Yes",
+   "sauce": "Yes",
+   "comes": "Mashed potatoes topped with Cajun gravy (gravy counted)."
+  },
+  {
+   "type": "Sides, add-ons & drinks",
+   "restaurant": "Popeyes",
+   "item": "Cajun Rice (regular)",
+   "order": "Say \"regular Cajun rice\". Regular, not large: large is 780 kcal and 26 g fat.",
+   "kcal": 230,
+   "p": 9,
+   "f": 10,
+   "c": 27,
+   "cost": "",
+   "data": "Official",
+   "source": "https://nutriscan.app/calculators/popeyes-nutrition-calculator",
+   "notes": "Popeyes data via NutriScan; matches Nutritionix's Popeyes listing (updated Nov 18, 2026) exactly. Regular size.",
+   "checked": "2026-12-21",
+   "verified": "Yes",
+   "sauce": "None",
+   "comes": "Cajun rice."
   }
  ],
  "meals": [
@@ -9410,6 +9446,32 @@
    "data": "Estimate",
    "notes": "Guide item (estimate): Shaking beef, salad instead of rice.",
    "how": "Ask for bo luc lac with salad instead of rice."
+  },
+  {
+   "restaurant": "Popeyes",
+   "rank": "2",
+   "order": "Blackened Tenders (5 pc) + regular mashed potatoes with Cajun gravy.",
+   "kcal": 390,
+   "p": 50,
+   "f": 15,
+   "c": 17,
+   "cost": "",
+   "data": "Official",
+   "notes": "Built from the guide items: Blackened Tenders (5 pc), Mashed Potatoes with Cajun Gravy (regular). Dipping sauces not counted.",
+   "how": "Say \"5 piece blackened tenders\" and \"a regular mashed potatoes with Cajun gravy\". Dipping sauces are not counted."
+  },
+  {
+   "restaurant": "Popeyes",
+   "rank": "3",
+   "order": "Blackened Tenders (5 pc) + regular Cajun rice.",
+   "kcal": 510,
+   "p": 56,
+   "f": 19,
+   "c": 31,
+   "cost": "",
+   "data": "Official",
+   "notes": "Built from the guide items: Blackened Tenders (5 pc), Cajun Rice (regular). Dipping sauces not counted.",
+   "how": "Say \"5 piece blackened tenders\" and \"a regular Cajun rice\". Dipping sauces are not counted."
   }
  ]
 }
