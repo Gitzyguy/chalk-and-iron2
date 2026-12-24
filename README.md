@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
 
-Version 3.14.0
+Version 3.15.0
 
 ## What it does
 
@@ -43,6 +43,7 @@ Version 3.14.0
 | `index.html` | The whole app |
 | `manifest.webmanifest` | App name and icons, so Chrome can install it |
 | `sw.js` | Offline support and updates |
+| `food.webmanifest` | Home-screen manifest for Food mode (?food) |
 | `home.json` | Cook at home recipes and foods, built from tools/home-src.js |
 | `eatout.json` | The eating out guide's data, rebuilt each week from the Sheet |
 | `tools/build-eatout.js`, `tools/check-eatout.js` | Build `eatout.json` from the Sheet and check it before it is published (not used by the app) |
@@ -96,6 +97,10 @@ The version number is shown in Settings and at the end of the help guide. Downlo
 | Rest timer quiet with screen off | The app keeps the screen on during workouts (Settings). A web app cannot sound alerts reliably when the phone is locked. |
 
 ## Version history
+
+- **3.15.0**
+  - Food mode: the app opened with ?food (for example https://gitzyguy.github.io/chalk-and-iron2/?food) shows only Eating out and Cook at home, with no workout tabs, as its own home-screen app named C&I Food. It asks for that person's own calorie, protein and fat targets, and every tile uses them. Favorites and targets stay on that phone; it reads the same guide and recipes. The Body tab has a Share link for it.
+  - Cook at home: drumsticks with skin on, next to skin off.
 
 - **3.14.0**
   - Cook at home: 20 more recipes (55 in all, plus 10 grab-and-go foods), including air fryer sweet potato cubes with cinnamon Greek yogurt, egg muffins, white chicken chili, turkey meatballs, Korean-style beef bowls, smoked turkey breast and chicken shawarma bowls.
