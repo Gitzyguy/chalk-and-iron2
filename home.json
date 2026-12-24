@@ -16,7 +16,8 @@
    "ingredients": [
     {
      "name": "Chicken breast, meat only, roasted or grilled",
-     "g": 140
+     "g": 140,
+     "mine": 140
     }
    ]
   },
@@ -33,7 +34,8 @@
    "ingredients": [
     {
      "name": "Tuna, light, canned in water, drained",
-     "g": 113
+     "g": 113,
+     "mine": 113
     }
    ]
   },
@@ -50,7 +52,8 @@
    "ingredients": [
     {
      "name": "Shrimp, cooked",
-     "g": 170
+     "g": 170,
+     "mine": 170
     }
    ]
   },
@@ -67,7 +70,8 @@
    "ingredients": [
     {
      "name": "Greek yogurt, plain, nonfat",
-     "g": 227
+     "g": 227,
+     "mine": 227
     }
    ]
   },
@@ -84,7 +88,8 @@
    "ingredients": [
     {
      "name": "Cottage cheese, 2% milkfat",
-     "g": 226
+     "g": 226,
+     "mine": 226
     }
    ]
   },
@@ -101,7 +106,8 @@
    "ingredients": [
     {
      "name": "Egg, whole, large (50 g each)",
-     "g": 100
+     "g": 100,
+     "mine": 100
     }
    ]
   },
@@ -118,7 +124,8 @@
    "ingredients": [
     {
      "name": "Egg whites (liquid)",
-     "g": 243
+     "g": 243,
+     "mine": 243
     }
    ]
   },
@@ -135,7 +142,8 @@
    "ingredients": [
     {
      "name": "Rice cake, plain (about 9 g each)",
-     "g": 18
+     "g": 18,
+     "mine": 18
     }
    ]
   },
@@ -152,7 +160,8 @@
    "ingredients": [
     {
      "name": "Apple, with skin (medium is about 182 g)",
-     "g": 182
+     "g": 182,
+     "mine": 182
     }
    ]
   },
@@ -169,7 +178,8 @@
    "ingredients": [
     {
      "name": "Banana (medium is about 118 g)",
-     "g": 118
+     "g": 118,
+     "mine": 118
     }
    ]
   }
@@ -198,19 +208,23 @@
    "ingredients": [
     {
      "name": "Chicken breast, boneless skinless, raw",
-     "g": 900
+     "g": 900,
+     "mine": 225
     },
     {
      "name": "White rice, cooked",
-     "g": 632
+     "g": 632,
+     "mine": 158
     },
     {
      "name": "Black beans, cooked or canned and rinsed",
-     "g": 344
+     "g": 344,
+     "mine": 86
     },
     {
      "name": "Salsa, jarred",
-     "g": 128
+     "g": 128,
+     "mine": 32
     }
    ],
    "steps": [
@@ -244,11 +258,13 @@
    "ingredients": [
     {
      "name": "Chicken breast, boneless skinless, raw",
-     "g": 1360
+     "g": 1360,
+     "mine": 227
     },
     {
      "name": "Salsa, jarred",
-     "g": 454
+     "g": 454,
+     "mine": 76
     }
    ],
    "steps": [
@@ -282,23 +298,28 @@
    "ingredients": [
     {
      "name": "Chicken breast, boneless skinless, raw",
-     "g": 900
+     "g": 900,
+     "mine": 225
     },
     {
      "name": "Bell pepper, raw",
-     "g": 450
+     "g": 450,
+     "mine": 113
     },
     {
      "name": "Onion, raw",
-     "g": 220
+     "g": 220,
+     "mine": 55
     },
     {
      "name": "Olive oil (1 tbsp is about 13.5 g)",
-     "g": 20
+     "g": 20,
+     "mine": 5
     },
     {
      "name": "Corn tortilla (6 in is about 26 g)",
-     "g": 312
+     "g": 312,
+     "mine": 78
     }
    ],
    "steps": [
@@ -332,31 +353,38 @@
    "ingredients": [
     {
      "name": "Ground beef 93/7, raw",
-     "g": 454
+     "g": 454,
+     "mine": 114
     },
     {
      "name": "Black beans, cooked or canned and rinsed",
-     "g": 172
+     "g": 172,
+     "mine": 43
     },
     {
      "name": "Onion, raw",
-     "g": 110
+     "g": 110,
+     "mine": 28
     },
     {
      "name": "Corn tortilla (6 in is about 26 g)",
-     "g": 312
+     "g": 312,
+     "mine": 78
     },
     {
      "name": "Romaine lettuce",
-     "g": 100
+     "g": 100,
+     "mine": 25
     },
     {
      "name": "Tomato, raw",
-     "g": 120
+     "g": 120,
+     "mine": 30
     },
     {
      "name": "Salsa, jarred",
-     "g": 128
+     "g": 128,
+     "mine": 32
     }
    ],
    "steps": [
@@ -389,19 +417,23 @@
    "ingredients": [
     {
      "name": "Ground beef 93/7, raw",
-     "g": 680
+     "g": 680,
+     "mine": 136
     },
     {
      "name": "Marinara sauce, jarred",
-     "g": 680
+     "g": 680,
+     "mine": 136
     },
     {
      "name": "Onion, raw",
-     "g": 110
+     "g": 110,
+     "mine": 22
     },
     {
      "name": "Pasta, dry",
-     "g": 340
+     "g": 340,
+     "mine": 68
     }
    ],
    "steps": [
@@ -436,27 +468,33 @@
    "ingredients": [
     {
      "name": "Ground beef 93/7, raw",
-     "g": 907
+     "g": 907,
+     "mine": 151
     },
     {
      "name": "Kidney beans, cooked or canned and rinsed",
-     "g": 430
+     "g": 430,
+     "mine": 72
     },
     {
      "name": "Pinto beans, cooked or canned and rinsed",
-     "g": 430
+     "g": 430,
+     "mine": 72
     },
     {
      "name": "Crushed tomatoes, canned",
-     "g": 794
+     "g": 794,
+     "mine": 132
     },
     {
      "name": "Onion, raw",
-     "g": 220
+     "g": 220,
+     "mine": 37
     },
     {
      "name": "Bell pepper, raw",
-     "g": 150
+     "g": 150,
+     "mine": 25
     }
    ],
    "steps": [
@@ -490,19 +528,23 @@
    "ingredients": [
     {
      "name": "Shrimp, cooked",
-     "g": 340
+     "g": 340,
+     "mine": 170
     },
     {
      "name": "White rice, cooked",
-     "g": 316
+     "g": 316,
+     "mine": 158
     },
     {
      "name": "Olive oil (1 tbsp is about 13.5 g)",
-     "g": 7
+     "g": 7,
+     "mine": 4
     },
     {
      "name": "Broccoli, raw",
-     "g": 300
+     "g": 300,
+     "mine": 150
     }
    ],
    "steps": [
@@ -536,7 +578,8 @@
    "ingredients": [
     {
      "name": "Chicken drumstick, meat only, roasted (skin and bone off)",
-     "g": 560
+     "g": 560,
+     "mine": 140
     }
    ],
    "steps": [
@@ -569,11 +612,13 @@
    "ingredients": [
     {
      "name": "Pork tenderloin, lean, raw",
-     "g": 1000
+     "g": 1000,
+     "mine": 167
     },
     {
      "name": "Barbecue sauce",
-     "g": 60
+     "g": 60,
+     "mine": 10
     }
    ],
    "steps": [
@@ -606,7 +651,8 @@
    "ingredients": [
     {
      "name": "Chicken breast, boneless skinless, raw",
-     "g": 1360
+     "g": 1360,
+     "mine": 227
     }
    ],
    "steps": [
@@ -640,27 +686,33 @@
    "ingredients": [
     {
      "name": "Chicken thigh, boneless skinless, raw",
-     "g": 450
+     "g": 450,
+     "mine": 113
     },
     {
      "name": "Chicken breast, boneless skinless, raw",
-     "g": 450
+     "g": 450,
+     "mine": 113
     },
     {
      "name": "Soy sauce",
-     "g": 60
+     "g": 60,
+     "mine": 15
     },
     {
      "name": "Honey",
-     "g": 40
+     "g": 40,
+     "mine": 10
     },
     {
      "name": "Broccoli, raw",
-     "g": 400
+     "g": 400,
+     "mine": 100
     },
     {
      "name": "White rice, cooked",
-     "g": 632
+     "g": 632,
+     "mine": 158
     }
    ],
    "steps": [
@@ -694,19 +746,23 @@
    "ingredients": [
     {
      "name": "Salmon, Atlantic, farmed, raw",
-     "g": 680
+     "g": 680,
+     "mine": 170
     },
     {
      "name": "Sweet potato, baked with skin",
-     "g": 600
+     "g": 600,
+     "mine": 150
     },
     {
      "name": "Broccoli, raw",
-     "g": 400
+     "g": 400,
+     "mine": 100
     },
     {
      "name": "Olive oil (1 tbsp is about 13.5 g)",
-     "g": 7
+     "g": 7,
+     "mine": 2
     }
    ],
    "steps": [
@@ -739,23 +795,28 @@
    "ingredients": [
     {
      "name": "Ground beef 93/7, raw",
-     "g": 680
+     "g": 680,
+     "mine": 170
     },
     {
      "name": "Hamburger bun (about 52 g)",
-     "g": 208
+     "g": 208,
+     "mine": 52
     },
     {
      "name": "Romaine lettuce",
-     "g": 40
+     "g": 40,
+     "mine": 10
     },
     {
      "name": "Tomato, raw",
-     "g": 120
+     "g": 120,
+     "mine": 30
     },
     {
      "name": "Onion, raw",
-     "g": 40
+     "g": 40,
+     "mine": 10
     }
    ],
    "steps": [
@@ -789,35 +850,43 @@
    "ingredients": [
     {
      "name": "Chicken breast, boneless skinless, raw",
-     "g": 900
+     "g": 900,
+     "mine": 225
     },
     {
      "name": "Broccoli, raw",
-     "g": 300
+     "g": 300,
+     "mine": 75
     },
     {
      "name": "Bell pepper, raw",
-     "g": 300
+     "g": 300,
+     "mine": 75
     },
     {
      "name": "Onion, raw",
-     "g": 110
+     "g": 110,
+     "mine": 28
     },
     {
      "name": "Soy sauce",
-     "g": 45
+     "g": 45,
+     "mine": 11
     },
     {
      "name": "Honey",
-     "g": 20
+     "g": 20,
+     "mine": 5
     },
     {
      "name": "Olive oil (1 tbsp is about 13.5 g)",
-     "g": 14
+     "g": 14,
+     "mine": 4
     },
     {
      "name": "Brown rice, cooked",
-     "g": 632
+     "g": 632,
+     "mine": 158
     }
    ],
    "steps": [
@@ -852,23 +921,28 @@
    "ingredients": [
     {
      "name": "Russet potato, baked with skin",
-     "g": 1000
+     "g": 1000,
+     "mine": 250
     },
     {
      "name": "Chicken breast, meat only, roasted or grilled",
-     "g": 560
+     "g": 560,
+     "mine": 140
     },
     {
      "name": "Greek yogurt, plain, nonfat",
-     "g": 120
+     "g": 120,
+     "mine": 30
     },
     {
      "name": "Salsa, jarred",
-     "g": 128
+     "g": 128,
+     "mine": 32
     },
     {
      "name": "Broccoli, raw",
-     "g": 200
+     "g": 200,
+     "mine": 50
     }
    ],
    "steps": [
@@ -901,19 +975,23 @@
    "ingredients": [
     {
      "name": "Egg, whole, large (50 g each)",
-     "g": 100
+     "g": 100,
+     "mine": 100
     },
     {
      "name": "Egg whites (liquid)",
-     "g": 120
+     "g": 120,
+     "mine": 120
     },
     {
      "name": "Corn tortilla (6 in is about 26 g)",
-     "g": 78
+     "g": 78,
+     "mine": 78
     },
     {
      "name": "Salsa, jarred",
-     "g": 32
+     "g": 32,
+     "mine": 32
     }
    ],
    "steps": [
@@ -945,19 +1023,23 @@
    "ingredients": [
     {
      "name": "Rolled oats, dry",
-     "g": 40
+     "g": 40,
+     "mine": 40
     },
     {
      "name": "Greek yogurt, plain, nonfat",
-     "g": 170
+     "g": 170,
+     "mine": 170
     },
     {
      "name": "Blueberries",
-     "g": 75
+     "g": 75,
+     "mine": 75
     },
     {
      "name": "Honey",
-     "g": 7
+     "g": 7,
+     "mine": 7
     }
    ],
    "steps": [
@@ -989,15 +1071,18 @@
    "ingredients": [
     {
      "name": "Tuna, light, canned in water, drained",
-     "g": 113
+     "g": 113,
+     "mine": 113
     },
     {
      "name": "Rice cake, plain (about 9 g each)",
-     "g": 27
+     "g": 27,
+     "mine": 27
     },
     {
      "name": "Greek yogurt, plain, nonfat",
-     "g": 30
+     "g": 30,
+     "mine": 30
     }
    ],
    "steps": [
@@ -1029,11 +1114,13 @@
    "ingredients": [
     {
      "name": "Cottage cheese, 2% milkfat",
-     "g": 226
+     "g": 226,
+     "mine": 226
     },
     {
      "name": "Strawberries",
-     "g": 150
+     "g": 150,
+     "mine": 150
     }
    ],
    "steps": [
@@ -1064,19 +1151,23 @@
    "ingredients": [
     {
      "name": "Apple, with skin (medium is about 182 g)",
-     "g": 182
+     "g": 182,
+     "mine": 182
     },
     {
      "name": "Peanut butter",
-     "g": 16
+     "g": 16,
+     "mine": 16
     },
     {
      "name": "Greek yogurt, plain, nonfat",
-     "g": 150
+     "g": 150,
+     "mine": 150
     },
     {
      "name": "Honey",
-     "g": 7
+     "g": 7,
+     "mine": 7
     }
    ],
    "steps": [
@@ -1108,19 +1199,23 @@
    "ingredients": [
     {
      "name": "Chicken breast, meat only, roasted or grilled",
-     "g": 170
+     "g": 170,
+     "mine": 170
     },
     {
      "name": "Romaine lettuce",
-     "g": 150
+     "g": 150,
+     "mine": 150
     },
     {
      "name": "Greek yogurt, plain, nonfat",
-     "g": 60
+     "g": 60,
+     "mine": 60
     },
     {
      "name": "Cheddar, shredded",
-     "g": 7
+     "g": 7,
+     "mine": 7
     }
    ],
    "steps": [
@@ -1153,23 +1248,28 @@
    "ingredients": [
     {
      "name": "Shrimp, cooked",
-     "g": 280
+     "g": 280,
+     "mine": 140
     },
     {
      "name": "Corn tortilla (6 in is about 26 g)",
-     "g": 156
+     "g": 156,
+     "mine": 78
     },
     {
      "name": "Cabbage or coleslaw mix, raw",
-     "g": 140
+     "g": 140,
+     "mine": 70
     },
     {
      "name": "Greek yogurt, plain, nonfat",
-     "g": 60
+     "g": 60,
+     "mine": 30
     },
     {
      "name": "Avocado",
-     "g": 50
+     "g": 50,
+     "mine": 25
     }
    ],
    "steps": [
@@ -1179,6 +1279,2378 @@
    ],
    "family": "Double for the family; kids can have fish sticks or chicken in the same tortillas.",
    "mine": "3 tacos."
+  },
+  {
+   "kind": "recipe",
+   "name": "Air fryer sweet potato cubes with cinnamon Greek yogurt",
+   "cat": "Snack",
+   "gear": [
+    "Air fryer"
+   ],
+   "time": "15 min",
+   "serves": 2,
+   "kcal": 325,
+   "p": 21,
+   "f": 4.5,
+   "c": 51.5,
+   "batch": {
+    "kcal": 650,
+    "p": 42,
+    "f": 9,
+    "c": 102.5
+   },
+   "ingredients": [
+    {
+     "name": "Sweet potato, raw (peeled and cubed)",
+     "g": 450,
+     "mine": 225
+    },
+    {
+     "name": "Olive oil (1 tbsp is about 13.5 g)",
+     "g": 7,
+     "mine": 4
+    },
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 340,
+     "mine": 170
+    }
+   ],
+   "steps": [
+    "Heat the air fryer to 400 F. Peel 2 medium sweet potatoes (about 450 g) and cut into 3/4 inch cubes, all the same size.",
+    "Toss with 1/2 tbsp olive oil, 1/2 tsp paprika, 1/2 tsp garlic powder, salt and pepper (or skip the savory spices and use cinnamon).",
+    "Air fry in a single layer 10 to 12 minutes, shaking halfway, until the edges brown and a fork slides in. Two batches if they crowd.",
+    "Stir cinnamon into 3/4 cup plain nonfat Greek yogurt per person and dip, or spoon it over the cubes."
+   ],
+   "family": "Kids like them with a little honey in the yogurt (1 tsp adds 21 kcal, 6 g carbs).",
+   "mine": "Your serving: half the cubes and 170 g yogurt. A carb side that brings its own protein. Recipe idea from healthfulblondie.com (air fryer sweet potato cubes); numbers here use USDA values and less oil than the original."
+  },
+  {
+   "kind": "recipe",
+   "name": "Berry Greek yogurt bowl",
+   "cat": "Breakfast",
+   "gear": [
+    "None"
+   ],
+   "time": "3 min",
+   "serves": 1,
+   "kcal": 280,
+   "p": 26,
+   "f": 2.5,
+   "c": 40.5,
+   "batch": {
+    "kcal": 280,
+    "p": 26,
+    "f": 2.5,
+    "c": 40.5
+   },
+   "ingredients": [
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 227,
+     "mine": 227
+    },
+    {
+     "name": "Blueberries",
+     "g": 75,
+     "mine": 75
+    },
+    {
+     "name": "Strawberries",
+     "g": 75,
+     "mine": 75
+    },
+    {
+     "name": "Rolled oats, dry",
+     "g": 15,
+     "mine": 15
+    },
+    {
+     "name": "Honey",
+     "g": 7,
+     "mine": 7
+    }
+   ],
+   "steps": [
+    "1 cup plain nonfat Greek yogurt in a bowl.",
+    "Top with 1/2 cup blueberries, 1/2 cup sliced strawberries, 2 tbsp dry oats and 1 tsp honey. Cinnamon on top."
+   ],
+   "family": "",
+   "mine": "About 25 g protein for under 300 kcal."
+  },
+  {
+   "kind": "recipe",
+   "name": "Edamame with sea salt",
+   "cat": "Snack",
+   "gear": [
+    "Stovetop"
+   ],
+   "time": "5 min",
+   "serves": 1,
+   "kcal": 190,
+   "p": 18.5,
+   "f": 8,
+   "c": 14,
+   "batch": {
+    "kcal": 190,
+    "p": 18.5,
+    "f": 8,
+    "c": 14
+   },
+   "ingredients": [
+    {
+     "name": "Edamame, shelled, cooked from frozen",
+     "g": 155,
+     "mine": 155
+    }
+   ],
+   "steps": [
+    "Microwave or boil 1 cup shelled frozen edamame (about 155 g) for 4 to 5 minutes.",
+    "Drain and sprinkle with salt."
+   ],
+   "family": "",
+   "mine": "A plant protein snack with 18 g protein."
+  },
+  {
+   "kind": "recipe",
+   "name": "Cottage cheese and pineapple",
+   "cat": "Snack",
+   "gear": [
+    "None"
+   ],
+   "time": "2 min",
+   "serves": 1,
+   "kcal": 245,
+   "p": 25.5,
+   "f": 5.5,
+   "c": 25,
+   "batch": {
+    "kcal": 245,
+    "p": 25.5,
+    "f": 5.5,
+    "c": 25
+   },
+   "ingredients": [
+    {
+     "name": "Cottage cheese, 2% milkfat",
+     "g": 226,
+     "mine": 226
+    },
+    {
+     "name": "Pineapple",
+     "g": 120,
+     "mine": 120
+    }
+   ],
+   "steps": [
+    "One cup 2% cottage cheese with 3/4 cup pineapple chunks."
+   ],
+   "family": "",
+   "mine": "Sweet, cold, 25 g protein."
+  },
+  {
+   "kind": "recipe",
+   "name": "Egg muffins with spinach and peppers (12)",
+   "cat": "Breakfast",
+   "gear": [
+    "Oven"
+   ],
+   "time": "30 min",
+   "serves": 4,
+   "kcal": 255,
+   "p": 28.5,
+   "f": 12,
+   "c": 6,
+   "batch": {
+    "kcal": 1020,
+    "p": 113.5,
+    "f": 49,
+    "c": 23.5
+   },
+   "ingredients": [
+    {
+     "name": "Egg, whole, large (50 g each)",
+     "g": 400,
+     "mine": 100
+    },
+    {
+     "name": "Egg whites (liquid)",
+     "g": 480,
+     "mine": 120
+    },
+    {
+     "name": "Spinach, raw",
+     "g": 60,
+     "mine": 15
+    },
+    {
+     "name": "Bell pepper, raw",
+     "g": 150,
+     "mine": 38
+    },
+    {
+     "name": "Onion, raw",
+     "g": 60,
+     "mine": 15
+    },
+    {
+     "name": "Cheddar, shredded",
+     "g": 28,
+     "mine": 7
+    }
+   ],
+   "steps": [
+    "Heat the oven to 350 F and spray a 12-cup muffin pan.",
+    "Whisk 8 eggs with 2 cups egg whites, salt and pepper.",
+    "Divide chopped spinach, diced pepper and onion between the cups; pour in the eggs; top with 1/4 cup cheddar.",
+    "Bake 20 to 22 minutes until set. Keeps 4 days in the fridge."
+   ],
+   "family": "Grab-and-go breakfast for everyone; kids get 1 or 2.",
+   "mine": "Your serving: 3 muffins."
+  },
+  {
+   "kind": "recipe",
+   "name": "Oat and egg white banana pancakes",
+   "cat": "Breakfast",
+   "gear": [
+    "Stovetop"
+   ],
+   "time": "15 min",
+   "serves": 1,
+   "kcal": 350,
+   "p": 26,
+   "f": 3.5,
+   "c": 55,
+   "batch": {
+    "kcal": 350,
+    "p": 26,
+    "f": 3.5,
+    "c": 55
+   },
+   "ingredients": [
+    {
+     "name": "Rolled oats, dry",
+     "g": 40,
+     "mine": 40
+    },
+    {
+     "name": "Egg whites (liquid)",
+     "g": 180,
+     "mine": 180
+    },
+    {
+     "name": "Banana (medium is about 118 g)",
+     "g": 118,
+     "mine": 118
+    }
+   ],
+   "steps": [
+    "Blend 1/2 cup oats, 3/4 cup egg whites, 1 banana, cinnamon and a pinch of baking powder.",
+    "Cook small pancakes in a sprayed nonstick pan, 2 minutes a side."
+   ],
+   "family": "The kids get theirs with syrup; count it if you use it.",
+   "mine": "Top with Greek yogurt instead of syrup for more protein."
+  },
+  {
+   "kind": "recipe",
+   "name": "Greek yogurt chicken salad lettuce wraps",
+   "cat": "Weeknight dinner",
+   "gear": [
+    "None"
+   ],
+   "time": "10 min",
+   "serves": 2,
+   "kcal": 325,
+   "p": 53.5,
+   "f": 6,
+   "c": 12.5,
+   "batch": {
+    "kcal": 650,
+    "p": 107.5,
+    "f": 12,
+    "c": 25
+   },
+   "ingredients": [
+    {
+     "name": "Chicken breast, meat only, roasted or grilled",
+     "g": 300,
+     "mine": 150
+    },
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 120,
+     "mine": 60
+    },
+    {
+     "name": "Apple, with skin (medium is about 182 g)",
+     "g": 100,
+     "mine": 50
+    },
+    {
+     "name": "Onion, raw",
+     "g": 30,
+     "mine": 15
+    },
+    {
+     "name": "Romaine lettuce",
+     "g": 120,
+     "mine": 60
+    }
+   ],
+   "steps": [
+    "Chop 300 g cooked chicken (your grilled or rotisserie breast).",
+    "Mix with 1/2 cup Greek yogurt, a diced half apple, minced onion, Dijon, lemon, salt and pepper.",
+    "Spoon into romaine leaves."
+   ],
+   "family": "",
+   "mine": "Uses chicken you already cooked."
+  },
+  {
+   "kind": "recipe",
+   "name": "Greek chicken sheet pan with potatoes and zucchini",
+   "cat": "Family dinner",
+   "gear": [
+    "Oven"
+   ],
+   "time": "40 min",
+   "serves": 4,
+   "kcal": 515,
+   "p": 59.5,
+   "f": 11.5,
+   "c": 40.5,
+   "batch": {
+    "kcal": 2055,
+    "p": 237.5,
+    "f": 46,
+    "c": 162.5
+   },
+   "ingredients": [
+    {
+     "name": "Chicken breast, boneless skinless, raw",
+     "g": 900,
+     "mine": 225
+    },
+    {
+     "name": "Russet potato, baked with skin",
+     "g": 600,
+     "mine": 150
+    },
+    {
+     "name": "Zucchini, raw",
+     "g": 400,
+     "mine": 100
+    },
+    {
+     "name": "Onion, raw",
+     "g": 150,
+     "mine": 38
+    },
+    {
+     "name": "Olive oil (1 tbsp is about 13.5 g)",
+     "g": 20,
+     "mine": 5
+    },
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 120,
+     "mine": 30
+    },
+    {
+     "name": "Cucumber",
+     "g": 100,
+     "mine": 25
+    }
+   ],
+   "steps": [
+    "Heat the oven to 425 F. Cut 1.3 lb potatoes into wedges and toss with 1 tbsp oil, oregano, salt; roast 15 minutes.",
+    "Add 2 lb chicken breast in chunks, sliced zucchini and onion tossed with the rest of the oil, lemon, garlic and oregano. Roast 20 minutes more, until 165 F.",
+    "Quick tzatziki: Greek yogurt with grated cucumber, garlic, lemon and salt."
+   ],
+   "family": "Kids get extra potatoes; everyone dips in the tzatziki.",
+   "mine": "A quarter of the pan with tzatziki."
+  },
+  {
+   "kind": "recipe",
+   "name": "Turkey meatballs in marinara",
+   "cat": "Family dinner",
+   "gear": [
+    "Oven"
+   ],
+   "time": "35 min",
+   "serves": 4,
+   "kcal": 410,
+   "p": 38.5,
+   "f": 19.5,
+   "c": 19,
+   "batch": {
+    "kcal": 1630,
+    "p": 154,
+    "f": 78.5,
+    "c": 75
+   },
+   "ingredients": [
+    {
+     "name": "Ground turkey 93/7, raw",
+     "g": 680,
+     "mine": 170
+    },
+    {
+     "name": "Egg, whole, large (50 g each)",
+     "g": 50,
+     "mine": 13
+    },
+    {
+     "name": "Rolled oats, dry",
+     "g": 30,
+     "mine": 8
+    },
+    {
+     "name": "Parmesan, grated",
+     "g": 20,
+     "mine": 5
+    },
+    {
+     "name": "Marinara sauce, jarred",
+     "g": 680,
+     "mine": 170
+    }
+   ],
+   "steps": [
+    "Heat the oven to 400 F. Mix 1.5 lb 93/7 ground turkey, 1 egg, 1/3 cup oats, 3 tbsp parmesan, garlic, Italian seasoning and salt.",
+    "Roll into 20 meatballs on a lined sheet pan. Bake 18 to 20 minutes to 165 F.",
+    "Simmer in a 24 oz jar of marinara 5 minutes."
+   ],
+   "family": "Serve over spaghetti for the kids (count your pasta if you have it) or in rolls.",
+   "mine": "5 meatballs and a quarter of the sauce. Add zucchini noodles or a cup of pasta."
+  },
+  {
+   "kind": "recipe",
+   "name": "Chicken fried rice",
+   "cat": "Weeknight dinner",
+   "gear": [
+    "Stovetop",
+    "Rice cooker"
+   ],
+   "time": "20 min",
+   "serves": 4,
+   "kcal": 550,
+   "p": 50.5,
+   "f": 12,
+   "c": 55.5,
+   "batch": {
+    "kcal": 2200,
+    "p": 202.5,
+    "f": 49,
+    "c": 222
+   },
+   "ingredients": [
+    {
+     "name": "Chicken breast, boneless skinless, raw",
+     "g": 680,
+     "mine": 170
+    },
+    {
+     "name": "White rice, cooked",
+     "g": 632,
+     "mine": 158
+    },
+    {
+     "name": "Egg, whole, large (50 g each)",
+     "g": 150,
+     "mine": 38
+    },
+    {
+     "name": "Green peas, frozen, cooked",
+     "g": 150,
+     "mine": 38
+    },
+    {
+     "name": "Carrots",
+     "g": 100,
+     "mine": 25
+    },
+    {
+     "name": "Onion, raw",
+     "g": 100,
+     "mine": 25
+    },
+    {
+     "name": "Soy sauce",
+     "g": 45,
+     "mine": 11
+    },
+    {
+     "name": "Olive oil (1 tbsp is about 13.5 g)",
+     "g": 14,
+     "mine": 4
+    }
+   ],
+   "steps": [
+    "Best with day-old rice. Cook 1.5 lb diced chicken in 1/2 tbsp oil; set aside.",
+    "Scramble 3 eggs; set aside.",
+    "Stir-fry diced onion, carrots and peas in the rest of the oil 3 minutes; add the rice and fry 3 minutes.",
+    "Stir in the chicken, egg and 3 tbsp soy sauce."
+   ],
+   "family": "Better than takeout and kids love it.",
+   "mine": "A quarter of the pan."
+  },
+  {
+   "kind": "recipe",
+   "name": "White chicken chili",
+   "cat": "Meal prep",
+   "gear": [
+    "Instant Pot",
+    "Slow cooker"
+   ],
+   "time": "40 min",
+   "serves": 6,
+   "kcal": 460,
+   "p": 58.5,
+   "f": 6.5,
+   "c": 42.5,
+   "batch": {
+    "kcal": 2760,
+    "p": 349.5,
+    "f": 37.5,
+    "c": 254.5
+   },
+   "ingredients": [
+    {
+     "name": "Chicken breast, boneless skinless, raw",
+     "g": 1130,
+     "mine": 188
+    },
+    {
+     "name": "Great northern (white) beans, cooked or canned and rinsed",
+     "g": 860,
+     "mine": 143
+    },
+    {
+     "name": "Corn kernels, frozen",
+     "g": 200,
+     "mine": 33
+    },
+    {
+     "name": "Onion, raw",
+     "g": 150,
+     "mine": 25
+    },
+    {
+     "name": "Salsa, jarred",
+     "g": 240,
+     "mine": 40
+    },
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 120,
+     "mine": 20
+    }
+   ],
+   "steps": [
+    "Saute a diced onion. Add 2.5 lb chicken breast, 2 cans great northern beans (rinsed), 1 cup corn, 1 cup salsa verde, 2 cups low-sodium broth, cumin, oregano and salt.",
+    "Pressure cook 12 minutes, natural release 10 minutes. Shred the chicken in the pot.",
+    "Stir in 1/2 cup Greek yogurt off the heat to make it creamy."
+   ],
+   "family": "Kids like a little shredded cheese on top.",
+   "mine": "About 1.5 cups a serving. Freezes well."
+  },
+  {
+   "kind": "recipe",
+   "name": "Air fryer tilapia with rice and green beans",
+   "cat": "Weeknight dinner",
+   "gear": [
+    "Air fryer",
+    "Rice cooker"
+   ],
+   "time": "20 min",
+   "serves": 2,
+   "kcal": 465,
+   "p": 46.5,
+   "f": 7.5,
+   "c": 53.5,
+   "batch": {
+    "kcal": 935,
+    "p": 93.5,
+    "f": 15,
+    "c": 106.5
+   },
+   "ingredients": [
+    {
+     "name": "Tilapia, raw",
+     "g": 400,
+     "mine": 200
+    },
+    {
+     "name": "White rice, cooked",
+     "g": 316,
+     "mine": 158
+    },
+    {
+     "name": "Green beans",
+     "g": 250,
+     "mine": 125
+    },
+    {
+     "name": "Olive oil (1 tbsp is about 13.5 g)",
+     "g": 7,
+     "mine": 4
+    }
+   ],
+   "steps": [
+    "Season 2 tilapia fillets (about 14 oz) with paprika, garlic, lemon pepper and salt; brush with 1/2 tbsp oil.",
+    "Air fry at 400 F for 8 to 10 minutes until it flakes.",
+    "Steam the green beans; serve with 1 cup rice each."
+   ],
+   "family": "A mild white fish kids usually eat.",
+   "mine": "One of the leanest dinners here."
+  },
+  {
+   "kind": "recipe",
+   "name": "Korean-style beef bowls (93/7)",
+   "cat": "Weeknight dinner",
+   "gear": [
+    "Stovetop",
+    "Rice cooker"
+   ],
+   "time": "20 min",
+   "serves": 4,
+   "kcal": 510,
+   "p": 41,
+   "f": 12.5,
+   "c": 55,
+   "batch": {
+    "kcal": 2035,
+    "p": 165,
+    "f": 50,
+    "c": 220
+   },
+   "ingredients": [
+    {
+     "name": "Ground beef 93/7, raw",
+     "g": 680,
+     "mine": 170
+    },
+    {
+     "name": "Soy sauce",
+     "g": 45,
+     "mine": 11
+    },
+    {
+     "name": "Honey",
+     "g": 30,
+     "mine": 8
+    },
+    {
+     "name": "White rice, cooked",
+     "g": 632,
+     "mine": 158
+    },
+    {
+     "name": "Cucumber",
+     "g": 150,
+     "mine": 38
+    },
+    {
+     "name": "Carrots",
+     "g": 100,
+     "mine": 25
+    }
+   ],
+   "steps": [
+    "Brown 1.5 lb 93/7 ground beef with garlic and ginger.",
+    "Stir in 3 tbsp soy sauce, 1.5 tbsp honey and a pinch of red pepper flakes; simmer 2 minutes.",
+    "Serve over 1 cup rice each with sliced cucumber and shredded carrot."
+   ],
+   "family": "Sweet and savory; skip the pepper flakes for the kids.",
+   "mine": "A quarter of the beef."
+  },
+  {
+   "kind": "recipe",
+   "name": "Lighter chicken quesadillas",
+   "cat": "Family dinner",
+   "gear": [
+    "Stovetop"
+   ],
+   "time": "15 min",
+   "serves": 4,
+   "kcal": 395,
+   "p": 43.5,
+   "f": 12,
+   "c": 27,
+   "batch": {
+    "kcal": 1590,
+    "p": 174,
+    "f": 47.5,
+    "c": 107
+   },
+   "ingredients": [
+    {
+     "name": "Chicken breast, meat only, roasted or grilled",
+     "g": 400,
+     "mine": 100
+    },
+    {
+     "name": "Flour tortilla (8 in is about 45 g)",
+     "g": 180,
+     "mine": 45
+    },
+    {
+     "name": "Mozzarella, part-skim, shredded",
+     "g": 56,
+     "mine": 14
+    },
+    {
+     "name": "Cheddar, shredded",
+     "g": 28,
+     "mine": 7
+    },
+    {
+     "name": "Salsa, jarred",
+     "g": 128,
+     "mine": 32
+    },
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 120,
+     "mine": 30
+    }
+   ],
+   "steps": [
+    "On 4 flour tortillas (8 in), spread chopped cooked chicken and a little cheese on half of each.",
+    "Fold and cook in a dry pan 2 to 3 minutes a side until crisp.",
+    "Cut in wedges; salsa and Greek yogurt for dipping."
+   ],
+   "family": "Kids pick these every time.",
+   "mine": "One quesadilla with salsa and yogurt."
+  },
+  {
+   "kind": "recipe",
+   "name": "Grilled chicken kabobs with peppers and onions",
+   "cat": "Family dinner",
+   "gear": [
+    "Grill"
+   ],
+   "time": "30 min",
+   "serves": 4,
+   "kcal": 560,
+   "p": 57,
+   "f": 10,
+   "c": 55.5,
+   "batch": {
+    "kcal": 2230,
+    "p": 227,
+    "f": 41,
+    "c": 221
+   },
+   "ingredients": [
+    {
+     "name": "Chicken breast, boneless skinless, raw",
+     "g": 900,
+     "mine": 225
+    },
+    {
+     "name": "Bell pepper, raw",
+     "g": 300,
+     "mine": 75
+    },
+    {
+     "name": "Onion, raw",
+     "g": 200,
+     "mine": 50
+    },
+    {
+     "name": "Zucchini, raw",
+     "g": 200,
+     "mine": 50
+    },
+    {
+     "name": "Olive oil (1 tbsp is about 13.5 g)",
+     "g": 14,
+     "mine": 4
+    },
+    {
+     "name": "White rice, cooked",
+     "g": 632,
+     "mine": 158
+    }
+   ],
+   "steps": [
+    "Cube 2 lb chicken breast; toss with 1 tbsp oil, lemon, garlic, paprika and salt. Soak wooden skewers 20 minutes.",
+    "Thread with pepper, onion and zucchini.",
+    "Grill over medium-high, turning, 10 to 12 minutes to 165 F. Serve with 1 cup rice each."
+   ],
+   "family": "Let the kids build their own skewers.",
+   "mine": "A quarter of the kabobs."
+  },
+  {
+   "kind": "recipe",
+   "name": "Smoked turkey breast",
+   "cat": "Meal prep",
+   "gear": [
+    "Smoker"
+   ],
+   "time": "3 hr",
+   "serves": 8,
+   "kcal": 255,
+   "p": 53.5,
+   "f": 3.5,
+   "c": 0,
+   "batch": {
+    "kcal": 2050,
+    "p": 426.5,
+    "f": 27,
+    "c": 0
+   },
+   "ingredients": [
+    {
+     "name": "Turkey breast, boneless skinless, raw",
+     "g": 1800,
+     "mine": 225
+    }
+   ],
+   "steps": [
+    "Rub a 4 lb boneless skinless turkey breast with oil-free rub and salt (or brine it overnight).",
+    "Smoke at 250 F until 165 F inside, about 2.5 to 3 hours.",
+    "Rest 15 minutes, then slice thin for sandwiches, salads and bowls."
+   ],
+   "family": "Better and leaner than deli meat for lunches.",
+   "mine": "About 6 oz cooked a serving."
+  },
+  {
+   "kind": "recipe",
+   "name": "Egg roll in a bowl",
+   "cat": "Weeknight dinner",
+   "gear": [
+    "Stovetop"
+   ],
+   "time": "20 min",
+   "serves": 4,
+   "kcal": 465,
+   "p": 38,
+   "f": 14.5,
+   "c": 45,
+   "batch": {
+    "kcal": 1855,
+    "p": 151.5,
+    "f": 59,
+    "c": 181
+   },
+   "ingredients": [
+    {
+     "name": "Ground turkey 93/7, raw",
+     "g": 680,
+     "mine": 170
+    },
+    {
+     "name": "Cabbage or coleslaw mix, raw",
+     "g": 450,
+     "mine": 113
+    },
+    {
+     "name": "Carrots",
+     "g": 100,
+     "mine": 25
+    },
+    {
+     "name": "Onion, raw",
+     "g": 100,
+     "mine": 25
+    },
+    {
+     "name": "Soy sauce",
+     "g": 45,
+     "mine": 11
+    },
+    {
+     "name": "White rice, cooked",
+     "g": 474,
+     "mine": 119
+    }
+   ],
+   "steps": [
+    "Brown 1.5 lb 93/7 ground turkey (or beef) with garlic and ginger.",
+    "Add a 14 oz bag of coleslaw mix, shredded carrot and sliced onion; cook until wilted, 5 minutes.",
+    "Stir in 3 tbsp soy sauce. Serve over 3/4 cup rice each, or skip the rice on a rest day."
+   ],
+   "family": "",
+   "mine": "Skip the rice on a rest day: it drops about 155 kcal and 33 g carbs."
+  },
+  {
+   "kind": "recipe",
+   "name": "Chicken shawarma bowls",
+   "cat": "Meal prep",
+   "gear": [
+    "Oven",
+    "Grill"
+   ],
+   "time": "35 min",
+   "serves": 4,
+   "kcal": 540,
+   "p": 56.5,
+   "f": 11.5,
+   "c": 49,
+   "batch": {
+    "kcal": 2165,
+    "p": 225.5,
+    "f": 46,
+    "c": 195
+   },
+   "ingredients": [
+    {
+     "name": "Chicken thigh, boneless skinless, raw",
+     "g": 450,
+     "mine": 113
+    },
+    {
+     "name": "Chicken breast, boneless skinless, raw",
+     "g": 450,
+     "mine": 113
+    },
+    {
+     "name": "Olive oil (1 tbsp is about 13.5 g)",
+     "g": 14,
+     "mine": 4
+    },
+    {
+     "name": "White rice, cooked",
+     "g": 632,
+     "mine": 158
+    },
+    {
+     "name": "Cucumber",
+     "g": 150,
+     "mine": 38
+    },
+    {
+     "name": "Tomato, raw",
+     "g": 150,
+     "mine": 38
+    },
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 160,
+     "mine": 40
+    }
+   ],
+   "steps": [
+    "Toss 1 lb chicken breast and 1 lb thighs with 1 tbsp oil, lemon, cumin, paprika, turmeric, garlic and salt.",
+    "Roast at 425 F for 20 to 25 minutes, or grill, to 165 F. Slice.",
+    "Bowls: 1 cup rice, chicken, diced cucumber and tomato, and garlic Greek yogurt sauce."
+   ],
+   "family": "Pita for the kids if they want it.",
+   "mine": "A quarter of the chicken."
+  },
+  {
+   "kind": "recipe",
+   "name": "Baked oatmeal cups (12)",
+   "cat": "Breakfast",
+   "gear": [
+    "Oven"
+   ],
+   "time": "30 min",
+   "serves": 4,
+   "kcal": 320,
+   "p": 18.5,
+   "f": 5.5,
+   "c": 50.5,
+   "batch": {
+    "kcal": 1275,
+    "p": 73.5,
+    "f": 22,
+    "c": 203
+   },
+   "ingredients": [
+    {
+     "name": "Rolled oats, dry",
+     "g": 160,
+     "mine": 40
+    },
+    {
+     "name": "Egg, whole, large (50 g each)",
+     "g": 100,
+     "mine": 25
+    },
+    {
+     "name": "Egg whites (liquid)",
+     "g": 120,
+     "mine": 30
+    },
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 227,
+     "mine": 57
+    },
+    {
+     "name": "Banana (medium is about 118 g)",
+     "g": 236,
+     "mine": 59
+    },
+    {
+     "name": "Blueberries",
+     "g": 100,
+     "mine": 25
+    },
+    {
+     "name": "Honey",
+     "g": 20,
+     "mine": 5
+    }
+   ],
+   "steps": [
+    "Heat the oven to 350 F. Mash 2 bananas; whisk in 2 eggs, 1/2 cup egg whites, 1 cup Greek yogurt, 1 tbsp honey, cinnamon and 1 tsp baking powder.",
+    "Stir in 2 cups oats and 2/3 cup blueberries. Fill 12 sprayed muffin cups.",
+    "Bake 20 to 22 minutes."
+   ],
+   "family": "Kids love these warm.",
+   "mine": "Your serving: 3 cups."
+  },
+  {
+   "kind": "recipe",
+   "name": "Grilled chicken pasta salad",
+   "cat": "Meal prep",
+   "gear": [
+    "Grill",
+    "Stovetop"
+   ],
+   "time": "25 min",
+   "serves": 4,
+   "kcal": 470,
+   "p": 55.5,
+   "f": 7.5,
+   "c": 42.5,
+   "batch": {
+    "kcal": 1885,
+    "p": 222,
+    "f": 29.5,
+    "c": 170.5
+   },
+   "ingredients": [
+    {
+     "name": "Chicken breast, meat only, roasted or grilled",
+     "g": 560,
+     "mine": 140
+    },
+    {
+     "name": "Pasta, dry",
+     "g": 200,
+     "mine": 50
+    },
+    {
+     "name": "Cucumber",
+     "g": 150,
+     "mine": 38
+    },
+    {
+     "name": "Tomato, raw",
+     "g": 150,
+     "mine": 38
+    },
+    {
+     "name": "Onion, raw",
+     "g": 50,
+     "mine": 13
+    },
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 120,
+     "mine": 30
+    },
+    {
+     "name": "Parmesan, grated",
+     "g": 20,
+     "mine": 5
+    }
+   ],
+   "steps": [
+    "Cook 7 oz dry pasta; rinse cold.",
+    "Toss with 560 g chopped grilled chicken, diced cucumber, tomato and red onion.",
+    "Dressing: Greek yogurt, lemon, Dijon, garlic, Italian seasoning, salt; stir in with the parmesan. Keeps 3 days."
+   ],
+   "family": "",
+   "mine": "Cold lunch for the week."
+  },
+  {
+   "kind": "plan",
+   "name": "Lighter beef tacos",
+   "cat": "Your 2-week plan",
+   "gear": [
+    "Stovetop"
+   ],
+   "time": "25 min",
+   "kcal": 836,
+   "p": 80,
+   "f": 23,
+   "c": 79,
+   "plates": [
+    {
+     "who": "You",
+     "kcal": 836,
+     "p": 80,
+     "f": 23,
+     "c": 79
+    },
+    {
+     "who": "Mom / adult",
+     "kcal": 662,
+     "p": 51,
+     "f": 24,
+     "c": 63
+    },
+    {
+     "who": "Each kid",
+     "kcal": 433,
+     "p": 37,
+     "f": 15,
+     "c": 38
+    }
+   ],
+   "who": [
+    "You: 40% of the filling, 3 corn tortillas, beans on the side, lettuce, tomato, salsa and a big spoon of Greek yogurt. No cheese.",
+    "Mom / adult: 24% of the filling, 3 tortillas, cheese, avocado.",
+    "Each kid: 18% of the filling each, 2 tortillas (flour is fine: log it from the label), cheese, lettuce. Beans optional."
+   ],
+   "shares": [
+    "Taco filling : you 40% · adult 24% · each kid 18%"
+   ],
+   "household": [
+    {
+     "name": "93/7 ground beef, raw weight",
+     "amount": "680 g (≈ 1½ lb)"
+    },
+    {
+     "name": "Onion",
+     "amount": "150 g (≈ 1 medium onion)"
+    },
+    {
+     "name": "Zucchini",
+     "amount": "200 g (≈ 1 medium zucchini)"
+    },
+    {
+     "name": "Tomato paste",
+     "amount": "32 g (≈ 2 tbsp)"
+    },
+    {
+     "name": "Corn tortilla (6 in)",
+     "amount": "260 g (≈ 10 tortillas)"
+    },
+    {
+     "name": "Black beans, canned, rinsed and drained",
+     "amount": "240 g (≈ 1 15-oz can, drained)"
+    },
+    {
+     "name": "Romaine lettuce",
+     "amount": "100 g (≈ 2¼ cups shredded)"
+    },
+    {
+     "name": "Tomato",
+     "amount": "90 g (≈ ¾ medium tomato)"
+    },
+    {
+     "name": "Salsa (mild)",
+     "amount": "90 g (≈ 5½ tbsp)"
+    },
+    {
+     "name": "Plain nonfat Greek yogurt",
+     "amount": "60 g (≈ 4 tbsp)"
+    },
+    {
+     "name": "Avocado",
+     "amount": "35 g (≈ ¼ medium avocado)"
+    },
+    {
+     "name": "Cheddar, shredded",
+     "amount": "42 g (≈ 6 tbsp)"
+    }
+   ],
+   "also": "Also: Taco seasoning (step 1), ½ tsp salt for the whole batch, ½ cup water, 1 lime.",
+   "steps": [
+    "Mix the taco seasoning: 1 tbsp mild chili powder, 2 tsp cumin, 2 tsp paprika, 1 tsp garlic powder, 1 tsp onion powder, 1 tsp oregano. Check the chili powder label: many blends already contain salt. Make a double batch and keep the rest in a jar.",
+    "Brown the beef in a large skillet over medium-high with no oil, breaking it up, 6 to 7 min. 93/7 gives off very little fat, so there is nothing to drain.",
+    "Add the diced onion and grated zucchini and cook 5 min, until the zucchini liquid is mostly gone.",
+    "Stir in the tomato paste, seasoning, ½ tsp salt and ½ cup water. Simmer 5 min until thick.",
+    "Meanwhile warm the rinsed canned beans and the tortillas.",
+    "Weigh the finished filling in the pan (subtract the pan's weight) and portion by the shares in the plate table."
+   ],
+   "notes": [
+    "What makes it lighter: About a third of the filling is grated zucchini and onion cooked in with the beef. The seasoning is homemade with measured salt instead of a packet, and Greek yogurt replaces sour cream."
+   ],
+   "meta": "Protein: 93/7 ground beef · Total: 25 min · Hands-on: 20 min"
+  },
+  {
+   "kind": "plan",
+   "name": "Chicken burrito bowls",
+   "cat": "Your 2-week plan",
+   "gear": [
+    "Grill",
+    "Air fryer",
+    "Instant Pot"
+   ],
+   "time": "30 min",
+   "kcal": 770,
+   "p": 90,
+   "f": 10,
+   "c": 77,
+   "plates": [
+    {
+     "who": "You",
+     "kcal": 770,
+     "p": 90,
+     "f": 10,
+     "c": 77
+    },
+    {
+     "who": "Mom / adult",
+     "kcal": 703,
+     "p": 58,
+     "f": 17,
+     "c": 80
+    },
+    {
+     "who": "Each kid",
+     "kcal": 462,
+     "p": 37,
+     "f": 9,
+     "c": 58
+    }
+   ],
+   "who": [
+    "You: Double chicken, 120 g rice, beans, corn, salsa, crema, lettuce. No cheese or avocado.",
+    "Mom / adult: Normal chicken, rice, beans, corn, salsa, a little crema, avocado, cheese.",
+    "Each kid: Chicken, rice, corn and cheese. Kids who like burritos can wrap it in a flour tortilla (add from the label)."
+   ],
+   "shares": [],
+   "household": [
+    {
+     "name": "Chicken breast, cooked weight",
+     "amount": "500 g (≈ 1.1 lb)"
+    },
+    {
+     "name": "White rice, cooked",
+     "amount": "530 g (≈ 3¼ cups)"
+    },
+    {
+     "name": "Black beans, canned, rinsed and drained",
+     "amount": "260 g (≈ 1 15-oz can, drained)"
+    },
+    {
+     "name": "Corn kernels (frozen)",
+     "amount": "240 g (≈ 1¾ cups)"
+    },
+    {
+     "name": "Salsa (mild)",
+     "amount": "100 g (≈ 6¼ tbsp)"
+    },
+    {
+     "name": "Plain nonfat Greek yogurt",
+     "amount": "90 g (≈ 6 tbsp)"
+    },
+    {
+     "name": "Romaine lettuce",
+     "amount": "60 g (≈ 1¼ cups shredded)"
+    },
+    {
+     "name": "Avocado",
+     "amount": "40 g (≈ ¼ medium avocado)"
+    },
+    {
+     "name": "Cheddar, shredded",
+     "amount": "42 g (≈ 6 tbsp)"
+    }
+   ],
+   "also": "Also: 1 tbsp taco seasoning for the chicken, ¼ tsp salt, 1 lime, ¼ tsp garlic powder for the crema.",
+   "steps": [
+    "Start the rice first: Instant Pot, rinsed rice and an equal amount of water, 4 min high pressure, 10 min natural release (about 25 min, hands-off). A 90-second microwave rice pouch works on rushed nights; log it from its label.",
+    "Rub about 1½ lb raw chicken breast with the taco seasoning and salt. Grill over medium-high heat 5 to 7 min a side, or air fry at 380°F for 18 to 22 min, until it reads 165°F inside. Thin cutlets cook fastest.",
+    "Warm the rinsed black beans and frozen corn together, 3 to 4 min.",
+    "Stir the garlic powder and half the lime into the Greek yogurt: that is the crema. Squeeze the rest of the lime over the rice.",
+    "Rest the chicken 3 min, slice, and build each bowl on the scale using the amounts in the plate table."
+   ],
+   "notes": [],
+   "meta": "Protein: Chicken breast, grilled or air-fried tonight · Total: 30 min · Hands-on: 15 min"
+  },
+  {
+   "kind": "plan",
+   "name": "Honey-garlic pork tenderloin, roasted broccoli, rice",
+   "cat": "Your 2-week plan",
+   "gear": [
+    "Oven",
+    "Grill"
+   ],
+   "time": "35 min",
+   "kcal": 625,
+   "p": 74,
+   "f": 15,
+   "c": 50,
+   "plates": [
+    {
+     "who": "You",
+     "kcal": 625,
+     "p": 74,
+     "f": 15,
+     "c": 50
+    },
+    {
+     "who": "Mom / adult",
+     "kcal": 537,
+     "p": 48,
+     "f": 10,
+     "c": 64
+    },
+    {
+     "who": "Each kid",
+     "kcal": 396,
+     "p": 33,
+     "f": 7,
+     "c": 50
+    }
+   ],
+   "who": [
+    "You: 250 g sliced pork, a big pile of broccoli, 60 g rice (rest day).",
+    "Mom / adult: 150 g pork, broccoli, rice.",
+    "Each kid: 100 g pork with extra glaze for dipping, rice, broccoli “trees”."
+   ],
+   "shares": [
+    "Honey-garlic glaze : you 42% · adult 25% · each kid 17%",
+    "Roasted broccoli : you 35% · adult 25% · each kid 20%"
+   ],
+   "household": [
+    {
+     "name": "Honey",
+     "amount": "42 g (≈ 2 tbsp)"
+    },
+    {
+     "name": "Garlic",
+     "amount": "12 g (≈ 4 cloves)"
+    },
+    {
+     "name": "Cornstarch",
+     "amount": "4 g (≈ 1½ tsp)"
+    },
+    {
+     "name": "Broccoli",
+     "amount": "680 g (≈ 1.5 lb)"
+    },
+    {
+     "name": "Olive oil",
+     "amount": "13.5 g (≈ 1 tbsp)"
+    },
+    {
+     "name": "Pork tenderloin, cooked weight",
+     "amount": "600 g (≈ 1.3 lb)"
+    },
+    {
+     "name": "White rice, cooked",
+     "amount": "450 g (≈ 2¾ cups)"
+    }
+   ],
+   "also": "Also: 2 tbsp low-sodium soy sauce, 1 tbsp rice vinegar or water, ½ tsp garlic powder, ¼ tsp salt, pepper.",
+   "steps": [
+    "Start the rice first: Instant Pot, rinsed rice and an equal amount of water, 4 min high pressure, 10 min natural release (about 25 min, hands-off). A 90-second microwave rice pouch works on rushed nights; log it from its label.",
+    "Heat the oven to 425°F. Pat the tenderloins dry, rub with garlic powder, ¼ tsp salt and pepper. Toss the broccoli with the oil on a sheet pan.",
+    "Roast the pork 20 to 25 min until it reads 145°F inside; the broccoli goes in at the same time and comes out at 18 to 20 min. On the grill: medium-high, turning every 4 to 5 min, about 20 min.",
+    "While it roasts, whisk the honey, minced garlic, soy sauce, vinegar and cornstarch in a small pan. Simmer 1 to 2 min until glossy.",
+    "Rest the pork 3 min, slice and spoon the glaze over.",
+    "Weigh the cooked pork onto each plate (the glaze is split in the same proportion as the meat)."
+   ],
+   "notes": [
+    "A 2-pack of tenderloin is usually 2 to 2½ lb raw. You need about 600 g cooked; the rest is lunch for you."
+   ],
+   "meta": "Protein: Pork tenderloin · Total: 35 min · Hands-on: 15 min"
+  },
+  {
+   "kind": "plan",
+   "name": "Chicken legs with black-eyed peas, rice and roasted carrots",
+   "cat": "Your 2-week plan",
+   "gear": [
+    "Air fryer",
+    "Grill",
+    "Smoker"
+   ],
+   "time": "40 min",
+   "kcal": 808,
+   "p": 72,
+   "f": 23,
+   "c": 77,
+   "plates": [
+    {
+     "who": "You",
+     "kcal": 808,
+     "p": 72,
+     "f": 23,
+     "c": 77
+    },
+    {
+     "who": "Mom / adult",
+     "kcal": 704,
+     "p": 56,
+     "f": 17,
+     "c": 80
+    },
+    {
+     "who": "Each kid",
+     "kcal": 597,
+     "p": 41,
+     "f": 19,
+     "c": 66
+    }
+   ],
+   "who": [
+    "You: 200 g leg meat, skin off, weighed off the bone. Big scoop of peas, carrots, 60 g rice.",
+    "Mom / adult: 150 g meat skin off (or skin on: log it as “with skin”), peas, carrots, rice.",
+    "Each kid: A drumstick and some thigh with skin (about 110 g meat), rice, carrots. Peas served over the rice."
+   ],
+   "shares": [
+    "Black-eyed peas with peppers and spinach : you 35% · adult 25% · each kid 20%",
+    "Honey-roasted carrots : you 35% · adult 25% · each kid 20%"
+   ],
+   "household": [
+    {
+     "name": "Black-eyed peas, canned, rinsed and drained",
+     "amount": "450 g (≈ 2 15-oz can, draineds)"
+    },
+    {
+     "name": "Onion",
+     "amount": "120 g (≈ ¾ medium onion)"
+    },
+    {
+     "name": "Bell pepper",
+     "amount": "120 g (≈ ¾ large pepper)"
+    },
+    {
+     "name": "Garlic",
+     "amount": "9 g (≈ 3 cloves)"
+    },
+    {
+     "name": "Olive oil",
+     "amount": "13.5 g (≈ 1 tbsp)"
+    },
+    {
+     "name": "Spinach",
+     "amount": "120 g (≈ 4 cups)"
+    },
+    {
+     "name": "Carrots",
+     "amount": "500 g (≈ 1.1 lb)"
+    },
+    {
+     "name": "Honey",
+     "amount": "7 g (≈ 1 tsp)"
+    },
+    {
+     "name": "Chicken leg meat, skin off, cooked weight",
+     "amount": "350 g (≈ 0.8 lb)"
+    },
+    {
+     "name": "White rice, cooked",
+     "amount": "410 g (≈ 2½ cups)"
+    },
+    {
+     "name": "Chicken leg meat with skin, cooked weight",
+     "amount": "220 g (≈ 8 oz)"
+    }
+   ],
+   "also": "Also: ½ cup low-sodium chicken broth, 1 tsp smoked paprika plus 1 tsp for the chicken, 1 tsp garlic powder, ¼ tsp salt, pepper, splash of vinegar.",
+   "steps": [
+    "Season about 3 lb chicken legs (drumsticks and thighs) with smoked paprika, garlic powder, pepper and a pinch of salt.",
+    "Air fryer: 380°F for 25 to 30 min, flipping halfway, until the thickest piece reads at least 165°F (175 to 185°F is more tender for dark meat). Cook in two batches if the basket is crowded. Grill or smoker instead: indirect heat around 400°F, 35 to 45 min.",
+    "Start the rice first: Instant Pot, rinsed rice and an equal amount of water, 4 min high pressure, 10 min natural release (about 25 min, hands-off). A 90-second microwave rice pouch works on rushed nights; log it from its label.",
+    "Oven at 425°F: cut the carrots into sticks, toss with 2 tsp oil and 1 tsp honey, roast 20 to 25 min.",
+    "Skillet: 1 tsp oil over medium, cook diced onion and pepper 5 min. Add garlic for 30 s, then the rinsed black-eyed peas, broth and ¼ tsp salt; simmer 5 min. Stir in the spinach until it wilts, then a splash of vinegar.",
+    "Pull the meat off the bone for your plate and weigh it (skin off). Kids keep the skin on."
+   ],
+   "notes": [],
+   "meta": "Protein: Chicken legs, air-fried or grilled tonight · Total: 40 min · Hands-on: 15 min"
+  },
+  {
+   "kind": "plan",
+   "name": "Lighter spaghetti with jar sauce and veggie meat sauce",
+   "cat": "Your 2-week plan",
+   "gear": [
+    "Stovetop"
+   ],
+   "time": "25 min",
+   "kcal": 806,
+   "p": 69,
+   "f": 25,
+   "c": 74,
+   "plates": [
+    {
+     "who": "You",
+     "kcal": 806,
+     "p": 69,
+     "f": 25,
+     "c": 74
+    },
+    {
+     "who": "Mom / adult",
+     "kcal": 714,
+     "p": 52,
+     "f": 18,
+     "c": 84
+    },
+    {
+     "who": "Each kid",
+     "kcal": 553,
+     "p": 41,
+     "f": 14,
+     "c": 64
+    }
+   ],
+   "who": [
+    "You: 38% of the sauce, 56 g dry pasta (training day), a large romaine salad (log any dressing).",
+    "Mom / adult: 24% of the sauce, 85 g dry pasta (half whole-wheat works well), salad.",
+    "Each kid: 19% of the sauce each, 60 g dry pasta, Parmesan, carrot sticks."
+   ],
+   "shares": [
+    "Meat sauce : you 38% · adult 24% · each kid 19%"
+   ],
+   "household": [
+    {
+     "name": "93/7 ground beef, raw weight",
+     "amount": "680 g (≈ 1½ lb)"
+    },
+    {
+     "name": "Onion",
+     "amount": "150 g (≈ 1 medium onion)"
+    },
+    {
+     "name": "Zucchini",
+     "amount": "200 g (≈ 1 medium zucchini)"
+    },
+    {
+     "name": "Garlic",
+     "amount": "9 g (≈ 3 cloves)"
+    },
+    {
+     "name": "Jarred marinara sauce",
+     "amount": "680 g (≈ 1 24-oz jar)"
+    },
+    {
+     "name": "Spaghetti, dry weight",
+     "amount": "261 g (≈ 9 oz)"
+    },
+    {
+     "name": "Parmesan, grated",
+     "amount": "29 g (≈ 5¾ tbsp)"
+    },
+    {
+     "name": "Romaine lettuce",
+     "amount": "140 g (≈ 3 cups shredded)"
+    },
+    {
+     "name": "Carrots",
+     "amount": "80 g (≈ 1¼ medium carrots)"
+    }
+   ],
+   "also": "Also: 1 tsp Italian seasoning. No extra salt: the jar has plenty.",
+   "steps": [
+    "Put the pasta water on to boil.",
+    "Brown the beef in a large skillet with no oil, 6 to 7 min. Add the diced onion and grated zucchini, cook 4 to 5 min, then the garlic for 30 s.",
+    "Pour in the jar of marinara and the Italian seasoning. Simmer while the pasta cooks, 10 min.",
+    "Cook the spaghetti (weigh the dry pasta per person before it goes in).",
+    "Weigh the finished sauce and portion by the shares in the plate table. Top with Parmesan."
+   ],
+   "notes": [
+    "Jarred sauces vary a lot. A plain marinara is close to the numbers here; olive-oil-heavy jars can have several times the fat. Read the label, and if it differs, log the 680 g of sauce from your jar instead.",
+    "What makes it lighter: Lean 93/7 beef, a jar of marinara instead of a cream or meat-heavy sauce, and a grated zucchini cooked into the sauce so the kids get a vegetable without seeing it. You get your volume from sauce and salad instead of extra pasta."
+   ],
+   "meta": "Protein: 93/7 ground beef · Total: 25 min · Hands-on: 15 min"
+  },
+  {
+   "kind": "plan",
+   "name": "Chicken and veggie stir-fry",
+   "cat": "Your 2-week plan",
+   "gear": [
+    "Stovetop",
+    "Instant Pot"
+   ],
+   "time": "30 min",
+   "kcal": 749,
+   "p": 78,
+   "f": 14,
+   "c": 75,
+   "plates": [
+    {
+     "who": "You",
+     "kcal": 749,
+     "p": 78,
+     "f": 14,
+     "c": 75
+    },
+    {
+     "who": "Mom / adult",
+     "kcal": 530,
+     "p": 45,
+     "f": 9,
+     "c": 66
+    },
+    {
+     "who": "Each kid",
+     "kcal": 410,
+     "p": 32,
+     "f": 6,
+     "c": 56
+    }
+   ],
+   "who": [
+    "You: 220 g chicken, 35% of the vegetables, 150 g rice (training day).",
+    "Mom / adult: 120 g chicken, 25% of the vegetables, rice.",
+    "Each kid: 80 g chicken, 20% of the vegetables (pick out what they won't eat), rice with a little extra sauce."
+   ],
+   "shares": [
+    "Vegetables and sauce : you 35% · adult 25% · each kid 20%"
+   ],
+   "household": [
+    {
+     "name": "Broccoli",
+     "amount": "350 g (≈ 0.8 lb)"
+    },
+    {
+     "name": "Bell pepper",
+     "amount": "240 g (≈ 1½ large peppers)"
+    },
+    {
+     "name": "Carrots",
+     "amount": "150 g (≈ 2½ medium carrots)"
+    },
+    {
+     "name": "Onion",
+     "amount": "150 g (≈ 1 medium onion)"
+    },
+    {
+     "name": "Garlic",
+     "amount": "12 g (≈ 4 cloves)"
+    },
+    {
+     "name": "Olive oil",
+     "amount": "13.5 g (≈ 1 tbsp)"
+    },
+    {
+     "name": "Honey",
+     "amount": "21 g (≈ 1 tbsp)"
+    },
+    {
+     "name": "Cornstarch",
+     "amount": "8 g (≈ 3 tsp)"
+    },
+    {
+     "name": "Chicken breast, cooked weight",
+     "amount": "500 g (≈ 1.1 lb)"
+    },
+    {
+     "name": "White rice, cooked",
+     "amount": "560 g (≈ 3½ cups)"
+    }
+   ],
+   "also": "Also: 3 tbsp low-sodium soy sauce, 1 tbsp rice vinegar, 1 tsp grated fresh ginger (or ½ tsp ground), ½ cup water.",
+   "steps": [
+    "Start the rice first: Instant Pot, rinsed rice and an equal amount of water, 4 min high pressure, 10 min natural release (about 25 min, hands-off). A 90-second microwave rice pouch works on rushed nights; log it from its label.",
+    "Cut about 1½ lb raw chicken breast into bite-size pieces. Heat 1 tsp of the oil in a large skillet over medium-high, cook the chicken 6 to 7 min until no longer pink (165°F). Move it to a bowl on the scale: that's your cooked weight for the plate table.",
+    "Whisk the sauce: soy sauce, honey, vinegar, ginger, garlic, cornstarch and ½ cup water.",
+    "Add the rest of the oil to the pan. Stir-fry carrots and onion 3 min, then broccoli and pepper 3 to 4 min with a splash of water so they steam.",
+    "Pour in the sauce and stir until it thickens, about 1 min. Serve over rice, chicken weighed onto each plate."
+   ],
+   "notes": [],
+   "meta": "Protein: Chicken breast, cooked in the pan tonight · Total: 30 min · Hands-on: 25 min"
+  },
+  {
+   "kind": "plan",
+   "name": "Beef and black bean stuffed peppers",
+   "cat": "Your 2-week plan",
+   "gear": [
+    "Oven"
+   ],
+   "time": "50 min",
+   "kcal": 867,
+   "p": 80,
+   "f": 24,
+   "c": 81,
+   "plates": [
+    {
+     "who": "You",
+     "kcal": 867,
+     "p": 80,
+     "f": 24,
+     "c": 81
+    },
+    {
+     "who": "Mom / adult",
+     "kcal": 586,
+     "p": 52,
+     "f": 18,
+     "c": 53
+    },
+    {
+     "who": "Each kid",
+     "kcal": 501,
+     "p": 42,
+     "f": 15,
+     "c": 50
+    }
+   ],
+   "who": [
+    "You: 3 halves with a light sprinkle of cheese, Greek yogurt on top, big salad.",
+    "Mom / adult: 2 halves, normal cheese, salad.",
+    "Each kid: 1½ halves each with the most cheese, corn on the side. If they won't eat the pepper, scoop the filling into a tortilla."
+   ],
+   "shares": [
+    "Peppers and filling (8 halves) : you 38% · adult 25% · each kid 19%"
+   ],
+   "household": [
+    {
+     "name": "Bell pepper",
+     "amount": "660 g (≈ 4 large peppers)"
+    },
+    {
+     "name": "93/7 ground beef, raw weight",
+     "amount": "680 g (≈ 1½ lb)"
+    },
+    {
+     "name": "White rice, cooked",
+     "amount": "300 g (≈ 2 cups)"
+    },
+    {
+     "name": "Black beans, canned, rinsed and drained",
+     "amount": "200 g (≈ ¾ 15-oz can, drained)"
+    },
+    {
+     "name": "Diced tomatoes, no salt added, canned",
+     "amount": "411 g (≈ 1 14.5-oz can)"
+    },
+    {
+     "name": "Onion",
+     "amount": "120 g (≈ ¾ medium onion)"
+    },
+    {
+     "name": "Garlic",
+     "amount": "9 g (≈ 3 cloves)"
+    },
+    {
+     "name": "Mozzarella, part-skim, shredded",
+     "amount": "108 g (≈ 1 cup)"
+    },
+    {
+     "name": "Romaine lettuce",
+     "amount": "140 g (≈ 3 cups shredded)"
+    },
+    {
+     "name": "Plain nonfat Greek yogurt",
+     "amount": "60 g (≈ 4 tbsp)"
+    },
+    {
+     "name": "Corn kernels (frozen)",
+     "amount": "120 g (≈ ¾ cup)"
+    }
+   ],
+   "also": "Also: Half a batch of taco seasoning, ¼ tsp salt.",
+   "steps": [
+    "Heat the oven to 375°F. Cook 300 g of rice the quick way: 2 microwave pouches, or start the Instant Pot now (½ cup dry rice makes about 300 g).",
+    "Halve 4 large peppers lengthwise and remove seeds. Microwave them covered for 3 min to soften.",
+    "Brown the beef with the diced onion, 7 to 8 min. Add garlic, taco seasoning, ¼ tsp salt, the drained diced tomatoes, rinsed black beans and rice.",
+    "Fill the 8 halves in a baking dish, cover with foil and bake 20 min. Uncover, add the cheese by plate (kids get the most), bake 5 more min.",
+    "Short on time: skip the stuffing. Dice the peppers, cook them in with the beef and serve it as a skillet with the cheese melted on top. Same ingredients, same numbers, 25 min."
+   ],
+   "notes": [],
+   "meta": "Protein: 93/7 ground beef · Total: 50 min · Hands-on: 20 min"
+  },
+  {
+   "kind": "plan",
+   "name": "Shrimp fajitas with a shrimp-free pan for Mom",
+   "cat": "Your 2-week plan",
+   "gear": [
+    "Oven",
+    "Stovetop"
+   ],
+   "time": "30 min",
+   "kcal": 565,
+   "p": 73,
+   "f": 10,
+   "c": 47,
+   "plates": [
+    {
+     "who": "You",
+     "kcal": 565,
+     "p": 73,
+     "f": 10,
+     "c": 47
+    },
+    {
+     "who": "Mom / adult",
+     "kcal": 566,
+     "p": 51,
+     "f": 17,
+     "c": 54
+    },
+    {
+     "who": "Each kid",
+     "kcal": 349,
+     "p": 32,
+     "f": 10,
+     "c": 33
+    }
+   ],
+   "who": [
+    "You: 250 g shrimp, 35% of the peppers and onions, 2 corn tortillas, salsa and Greek yogurt.",
+    "Mom / adult: Mom: 130 g cooked chicken and 25% of the vegetables, both from the shrimp-free sheet pan. 3 tortillas, avocado.",
+    "Each kid: 100 g shrimp each, 20% of the vegetables, 2 tortillas (flour is fine: log from label), cheese."
+   ],
+   "shares": [
+    "Peppers and onions (shrimp-free pan) : you 35% · adult 25% · each kid 20%",
+    "Oil for the shrimp skillet : you 56% · adult 0% · each kid 22%"
+   ],
+   "household": [
+    {
+     "name": "Bell pepper",
+     "amount": "480 g (≈ 3 large peppers)"
+    },
+    {
+     "name": "Onion",
+     "amount": "220 g (≈ 1½ medium onions)"
+    },
+    {
+     "name": "Olive oil",
+     "amount": "18 g (≈ 1¼ tbsp)"
+    },
+    {
+     "name": "Shrimp, cooked weight",
+     "amount": "450 g (≈ 1.0 lb)"
+    },
+    {
+     "name": "Corn tortilla (6 in)",
+     "amount": "234 g (≈ 9 tortillas)"
+    },
+    {
+     "name": "Plain nonfat Greek yogurt",
+     "amount": "90 g (≈ 6 tbsp)"
+    },
+    {
+     "name": "Salsa (mild)",
+     "amount": "90 g (≈ 5½ tbsp)"
+    },
+    {
+     "name": "Chicken breast, cooked weight",
+     "amount": "130 g (≈ 5 oz)"
+    },
+    {
+     "name": "Avocado",
+     "amount": "40 g (≈ ¼ medium avocado)"
+    },
+    {
+     "name": "Cheddar, shredded",
+     "amount": "28 g (≈ 4 tbsp)"
+    }
+   ],
+   "also": "Also: Fajita seasoning: 2 tsp mild chili powder, 1 tsp cumin, 1 tsp paprika, ½ tsp garlic powder, ¼ tsp salt. 1 lime.",
+   "steps": [
+    "Heat the oven to 425°F. Thaw about 1¼ lb frozen shrimp in a colander under cold running water (about 10 min) and pat very dry.",
+    "Sheet pan (no shrimp ever goes on it): slice peppers and onion into strips. Slice about 6 oz raw chicken breast into thin strips for Mom. Toss everything with 1 tbsp oil and two-thirds of the seasoning. Roast 15 to 18 min, until the chicken reads 165°F.",
+    "Shrimp, separately on the stove: 1 tsp oil in a skillet over medium-high, add the shrimp and the rest of the seasoning, cook 2 min a side until pink. Use a separate spoon for the shrimp.",
+    "Serve Mom first: her chicken and vegetables come straight off the sheet pan. Then everyone else takes vegetables from the pan and shrimp from the skillet.",
+    "Squeeze lime over everything. Warm the tortillas."
+   ],
+   "notes": [
+    "A 2-lb bag of frozen raw peeled shrimp: use about 1¼ lb tonight and weigh after cooking. The rest stays frozen. If Mom avoids shrimp because of an allergy rather than taste, cook her plate first and keep separate tongs and towels too."
+   ],
+   "meta": "Protein: Shrimp (skillet) + chicken breast for Mom (sheet pan) · Total: 30 min · Hands-on: 15 min"
+  },
+  {
+   "kind": "plan",
+   "name": "Chicken tortilla soup",
+   "cat": "Your 2-week plan",
+   "gear": [
+    "Instant Pot"
+   ],
+   "time": "40 min",
+   "kcal": 731,
+   "p": 82,
+   "f": 11,
+   "c": 79,
+   "plates": [
+    {
+     "who": "You",
+     "kcal": 731,
+     "p": 82,
+     "f": 11,
+     "c": 79
+    },
+    {
+     "who": "Mom / adult",
+     "kcal": 641,
+     "p": 57,
+     "f": 18,
+     "c": 66
+    },
+    {
+     "who": "Each kid",
+     "kcal": 500,
+     "p": 47,
+     "f": 11,
+     "c": 54
+    }
+   ],
+   "who": [
+    "You: 36% of the soup with Greek yogurt on top. No strips or cheese.",
+    "Mom / adult: 24% of the soup, avocado, cheese, tortilla strips.",
+    "Each kid: 20% of the soup each, cheese, tortilla strips (half a tortilla each)."
+   ],
+   "shares": [
+    "Soup pot : you 36% · adult 24% · each kid 20%"
+   ],
+   "household": [
+    {
+     "name": "Chicken breast, boneless skinless, raw weight",
+     "amount": "680 g (≈ 1½ lb)"
+    },
+    {
+     "name": "Onion",
+     "amount": "200 g (≈ 1¼ medium onions)"
+    },
+    {
+     "name": "Bell pepper",
+     "amount": "150 g (≈ 1 large pepper)"
+    },
+    {
+     "name": "Carrots",
+     "amount": "150 g (≈ 2½ medium carrots)"
+    },
+    {
+     "name": "Garlic",
+     "amount": "12 g (≈ 4 cloves)"
+    },
+    {
+     "name": "Olive oil",
+     "amount": "4.5 g (≈ 1 tsp)"
+    },
+    {
+     "name": "Diced tomatoes, no salt added, canned",
+     "amount": "411 g (≈ 1 14.5-oz can)"
+    },
+    {
+     "name": "Black beans, canned, rinsed and drained",
+     "amount": "480 g (≈ 2 15-oz can, draineds)"
+    },
+    {
+     "name": "Corn kernels (frozen)",
+     "amount": "200 g (≈ 1½ cups)"
+    },
+    {
+     "name": "Plain nonfat Greek yogurt",
+     "amount": "60 g (≈ 4 tbsp)"
+    },
+    {
+     "name": "Avocado",
+     "amount": "40 g (≈ ¼ medium avocado)"
+    },
+    {
+     "name": "Cheddar, shredded",
+     "amount": "42 g (≈ 6 tbsp)"
+    },
+    {
+     "name": "Corn tortilla (6 in)",
+     "amount": "78 g (≈ 3 tortillas)"
+    }
+   ],
+   "also": "Also: 6 cups low-sodium chicken broth, 2 tsp cumin, 1 tsp mild chili powder, 1 tsp oregano, ½ tsp salt, 1 lime.",
+   "steps": [
+    "Instant Pot on Sauté: oil, then diced onion, pepper and carrot for 5 min. Add the garlic and spices for 30 s.",
+    "Add the broth, diced tomatoes with their juice, ½ tsp salt and 1½ lb whole raw chicken breasts. Pressure cook 10 min, quick release. (Stovetop: simmer covered 20 to 25 min.) Check that the chicken reads 165°F.",
+    "Lift out the chicken, shred it with two forks and put it back. Add the rinsed black beans and frozen corn and simmer 3 min on Sauté. Squeeze in the lime.",
+    "Tortilla strips: cut 2 corn tortillas into strips, air fry at 375°F for 4 to 5 min (no oil needed).",
+    "Weigh the whole pot of soup (minus the pot) and ladle by the shares in the plate table."
+   ],
+   "notes": [],
+   "meta": "Protein: Chicken breast, cooked in the soup tonight · Total: 40 min · Hands-on: 15 min"
+  },
+  {
+   "kind": "plan",
+   "name": "Honey-soy salmon, rice, roasted green beans",
+   "cat": "Your 2-week plan",
+   "gear": [
+    "Oven",
+    "Air fryer"
+   ],
+   "time": "30 min",
+   "kcal": 880,
+   "p": 77,
+   "f": 29,
+   "c": 76,
+   "plates": [
+    {
+     "who": "You",
+     "kcal": 880,
+     "p": 77,
+     "f": 29,
+     "c": 76
+    },
+    {
+     "who": "Mom / adult",
+     "kcal": 558,
+     "p": 36,
+     "f": 19,
+     "c": 60
+    },
+    {
+     "who": "Each kid",
+     "kcal": 423,
+     "p": 26,
+     "f": 14,
+     "c": 50
+    }
+   ],
+   "who": [
+    "You: 170 g salmon plus 100 g chicken breast from your own lunch prep (salmon is fatty, so the chicken carries the extra protein), 35% of the green beans, 180 g rice (training day).",
+    "Mom / adult: 130 g salmon, green beans, rice.",
+    "Each kid: 90 g salmon with extra glaze, rice, cucumber, a few green beans."
+   ],
+   "shares": [
+    "Honey-soy glaze : you 35% · adult 27% · each kid 19%",
+    "Roasted green beans : you 35% · adult 25% · each kid 20%"
+   ],
+   "household": [
+    {
+     "name": "Honey",
+     "amount": "32 g (≈ 1½ tbsp)"
+    },
+    {
+     "name": "Garlic",
+     "amount": "6 g (≈ 2 cloves)"
+    },
+    {
+     "name": "Green beans",
+     "amount": "600 g (≈ 1.3 lb)"
+    },
+    {
+     "name": "Olive oil",
+     "amount": "9 g (≈ 2 tsp)"
+    },
+    {
+     "name": "Salmon, cooked weight",
+     "amount": "480 g (≈ 1.1 lb)"
+    },
+    {
+     "name": "Chicken breast, cooked weight",
+     "amount": "100 g (≈ 4 oz)"
+    },
+    {
+     "name": "White rice, cooked",
+     "amount": "570 g (≈ 3½ cups)"
+    },
+    {
+     "name": "Cucumber",
+     "amount": "120 g (≈ 1¼ cup sliced)"
+    }
+   ],
+   "also": "Also: 2 tbsp low-sodium soy sauce, 1 tsp rice vinegar, pepper.",
+   "steps": [
+    "Start the rice first: Instant Pot, rinsed rice and an equal amount of water, 4 min high pressure, 10 min natural release (about 25 min, hands-off). A 90-second microwave rice pouch works on rushed nights; log it from its label.",
+    "Heat the oven to 425°F. Toss the green beans with 2 tsp oil on a sheet pan; roast 15 min.",
+    "Stir together honey, soy sauce, vinegar and minced garlic.",
+    "Put the salmon on a foil-lined pan, brush with half the glaze. Roast 12 to 14 min to 145°F (air fryer: 400°F, 8 to 10 min). Brush with the rest of the glaze at the end.",
+    "Slice cucumbers for the kids."
+   ],
+   "notes": [
+    "This is your highest-fat dinner (about 29 g). Keep lunch lean that day."
+   ],
+   "meta": "Protein: Salmon · Total: 30 min · Hands-on: 10 min"
+  },
+  {
+   "kind": "plan",
+   "name": "Beef mince stew (nyama) with kale and sadza",
+   "cat": "Your 2-week plan",
+   "gear": [
+    "Stovetop"
+   ],
+   "time": "40 min",
+   "kcal": 792,
+   "p": 66,
+   "f": 25,
+   "c": 75,
+   "plates": [
+    {
+     "who": "You, training day",
+     "kcal": 792,
+     "p": 66,
+     "f": 25,
+     "c": 75
+    },
+    {
+     "who": "You, rest day",
+     "kcal": 662,
+     "p": 64,
+     "f": 25,
+     "c": 47
+    },
+    {
+     "who": "Mom / adult",
+     "kcal": 700,
+     "p": 46,
+     "f": 17,
+     "c": 90
+    },
+    {
+     "who": "Each kid",
+     "kcal": 513,
+     "p": 36,
+     "f": 14,
+     "c": 62
+    }
+   ],
+   "who": [
+    "You: 38% of the stew, a big serving of kale, sadza from 60 g dry meal on a training day or 25 g on a rest day.",
+    "Mom / adult: 24% of the stew, kale, sadza from 90 g dry meal.",
+    "Each kid: 19% of the stew each, some kale, sadza from 60 g dry meal. Eating it by hand, rolling the sadza into a ball and scooping, is half the fun."
+   ],
+   "shares": [
+    "Beef stew : you 38% · adult 24% · each kid 19%",
+    "Kale with onion and tomato (muriwo) : you 35% · adult 25% · each kid 20%",
+    "Sadza pot, training night: you 22% · adult 33% · each kid 22% (270 g dry meal in the pot). Rest night: you 11% · adult 38% · each kid 26% (235 g dry meal in the pot)."
+   ],
+   "household": [
+    {
+     "name": "93/7 ground beef, raw weight",
+     "amount": "680 g (≈ 1½ lb)"
+    },
+    {
+     "name": "Onion",
+     "amount": "275 g (≈ 1¾ medium onions)"
+    },
+    {
+     "name": "Tomato",
+     "amount": "490 g (≈ 4 medium tomatos)"
+    },
+    {
+     "name": "Bell pepper",
+     "amount": "120 g (≈ ¾ large pepper)"
+    },
+    {
+     "name": "Garlic",
+     "amount": "9 g (≈ 3 cloves)"
+    },
+    {
+     "name": "Olive oil",
+     "amount": "9 g (≈ 2 tsp)"
+    },
+    {
+     "name": "Kale",
+     "amount": "450 g (≈ 1.0 lb)"
+    },
+    {
+     "name": "Mealie meal (white maize meal), dry",
+     "amount": "270 g (≈ 1¾ cups)"
+    }
+   ],
+   "also": "Also: 1 tsp mild curry powder, 1 tsp paprika, ¾ tsp salt total (½ stew, ¼ greens), ½ cup water. Mild curry powder is the usual Zimbabwean stew spice. Check that yours says mild.",
+   "steps": [
+    "Stew: 1 tsp oil in a large skillet over medium, cook the diced onion and pepper 4 min. Add the beef and brown, breaking it up, 6 to 7 min. Add garlic, curry powder and paprika for 30 s.",
+    "Add the chopped tomatoes (3 medium), ½ tsp salt and ½ cup water. Simmer 15 min, stirring now and then, until the tomatoes break down into a thick gravy.",
+    "Sadza (start 20 min before the relish is done): weigh the dry mealie meal for the whole family (see the plate table). Bring 4 cups of water to a boil in a heavy pot. Stir about ½ cup of the meal into 1 cup cold water, whisk it into the boiling water and cook as a thin porridge, stirring, 5 min; cover and simmer 5 min. Add the rest of the meal a little at a time, stirring hard with a wooden spoon, until it is thick and pulls away from the pot. Cover on low 3 to 4 min, stir once more, then weigh the finished pot and serve by share.",
+    "Muriwo: strip the kale stems and slice the leaves into thin ribbons. 1 tsp oil in a pan, cook the sliced onion 3 min, add the chopped tomato for 2 min, then the kale, ¼ tsp salt and a splash of water. Cover and cook 8 to 10 min until tender.",
+    "Weigh the stew and the greens and serve by the shares in the plate table."
+   ],
+   "notes": [],
+   "meta": "Protein: 93/7 ground beef · Total: 40 min · Hands-on: 25 min"
+  },
+  {
+   "kind": "plan",
+   "name": "Chicken stew (huku) with kale and sadza",
+   "cat": "Your 2-week plan",
+   "gear": [
+    "Stovetop",
+    "Instant Pot"
+   ],
+   "time": "60 min",
+   "kcal": 788,
+   "p": 66,
+   "f": 26,
+   "c": 74,
+   "plates": [
+    {
+     "who": "You, training day",
+     "kcal": 788,
+     "p": 66,
+     "f": 26,
+     "c": 74
+    },
+    {
+     "who": "You, rest day",
+     "kcal": 658,
+     "p": 64,
+     "f": 25,
+     "c": 46
+    },
+    {
+     "who": "Mom / adult",
+     "kcal": 751,
+     "p": 53,
+     "f": 20,
+     "c": 90
+    },
+    {
+     "who": "Each kid",
+     "kcal": 518,
+     "p": 36,
+     "f": 14,
+     "c": 63
+    }
+   ],
+   "who": [
+    "You: 200 g chicken off the bone, 35% of the gravy and kale, sadza from 60 g dry meal (training) or 25 g (rest).",
+    "Mom / adult: 150 g chicken, gravy, kale, sadza from 90 g dry meal.",
+    "Each kid: A drumstick or thigh each (about 100 g meat), gravy, a little kale, sadza from 60 g dry meal."
+   ],
+   "shares": [
+    "Stew gravy : you 35% · adult 25% · each kid 20%",
+    "Kale with onion and tomato (muriwo) : you 35% · adult 25% · each kid 20%",
+    "Sadza pot, training night: you 22% · adult 33% · each kid 22% (270 g dry meal in the pot). Rest night: you 11% · adult 38% · each kid 26% (235 g dry meal in the pot)."
+   ],
+   "household": [
+    {
+     "name": "Onion",
+     "amount": "275 g (≈ 1¾ medium onions)"
+    },
+    {
+     "name": "Tomato",
+     "amount": "490 g (≈ 4 medium tomatos)"
+    },
+    {
+     "name": "Bell pepper",
+     "amount": "120 g (≈ ¾ large pepper)"
+    },
+    {
+     "name": "Garlic",
+     "amount": "9 g (≈ 3 cloves)"
+    },
+    {
+     "name": "Olive oil",
+     "amount": "13.5 g (≈ 1 tbsp)"
+    },
+    {
+     "name": "Kale",
+     "amount": "450 g (≈ 1.0 lb)"
+    },
+    {
+     "name": "Chicken leg meat, skin off, cooked weight",
+     "amount": "550 g (≈ 1.2 lb)"
+    },
+    {
+     "name": "Mealie meal (white maize meal), dry",
+     "amount": "270 g (≈ 1¾ cups)"
+    }
+   ],
+   "also": "Also: 1½ tsp mild curry powder, 1 tsp paprika, ¾ tsp salt total, 1 cup water. Mild curry powder is the usual Zimbabwean stew spice. Check that yours says mild.",
+   "steps": [
+    "Pull the skin off about 3 lb chicken legs (drumsticks and thighs) and season with curry powder, paprika and ½ tsp salt.",
+    "In a heavy pot over medium-high, 2 tsp oil, brown the chicken in two batches, 3 min a side. Add the diced onion and pepper for 3 min, then the garlic.",
+    "Add the chopped tomatoes and 1 cup water, scraping up the browned bits. Put the chicken back, cover and simmer on low 35 to 40 min, turning once, until the chicken is tender and reads at least 165°F and the tomatoes have cooked down into gravy. (Shortcut: do it all in the Instant Pot on Sauté, then pressure cook 12 min with a 5-min natural release.)",
+    "Sadza (start 20 min before the relish is done): weigh the dry mealie meal for the whole family (see the plate table). Bring 4 cups of water to a boil in a heavy pot. Stir about ½ cup of the meal into 1 cup cold water, whisk it into the boiling water and cook as a thin porridge, stirring, 5 min; cover and simmer 5 min. Add the rest of the meal a little at a time, stirring hard with a wooden spoon, until it is thick and pulls away from the pot. Cover on low 3 to 4 min, stir once more, then weigh the finished pot and serve by share.",
+    "Muriwo: strip the kale stems and slice the leaves into thin ribbons. 1 tsp oil in a pan, cook the sliced onion 3 min, add the chopped tomato for 2 min, then the kale, ¼ tsp salt and a splash of water. Cover and cook 8 to 10 min until tender.",
+    "Lift the chicken out, weigh the meat off the bone for each plate, and serve the gravy and greens by share."
+   ],
+   "notes": [],
+   "meta": "Protein: Chicken legs, skin off, stewed tonight · Total: 60 min · Hands-on: 20 min"
+  },
+  {
+   "kind": "plan",
+   "name": "Black-eyed pea stew (nyemba) with peanut-butter kale and sadza",
+   "cat": "Your 2-week plan",
+   "gear": [
+    "Stovetop"
+   ],
+   "time": "35 min",
+   "kcal": 812,
+   "p": 86,
+   "f": 19,
+   "c": 77,
+   "plates": [
+    {
+     "who": "You, training day",
+     "kcal": 812,
+     "p": 86,
+     "f": 19,
+     "c": 77
+    },
+    {
+     "who": "You, rest day",
+     "kcal": 701,
+     "p": 83,
+     "f": 18,
+     "c": 53
+    },
+    {
+     "who": "Mom / adult",
+     "kcal": 712,
+     "p": 30,
+     "f": 11,
+     "c": 127
+    },
+    {
+     "who": "Each kid",
+     "kcal": 518,
+     "p": 23,
+     "f": 9,
+     "c": 91
+    }
+   ],
+   "who": [
+    "You: 200 g of your prepped grilled chicken, 22% of the nyemba, 35% of the kale, sadza from 30 g dry meal on a training day. The peas already carry most of the carbs, so on a rest day skip the sadza (or choose nyama or huku that night).",
+    "Mom / adult: 30% of the nyemba, kale, sadza from 80 g dry meal.",
+    "Each kid: 24% of the nyemba each, a little kale, sadza from 50 g dry meal."
+   ],
+   "shares": [
+    "Nyemba stew : you 22% · adult 30% · each kid 24%",
+    "Kale with peanut butter (muriwo une dovi) : you 35% · adult 25% · each kid 20%",
+    "Sadza pot, training night: you 14% · adult 38% · each kid 24% (210 g dry meal in the pot). Rest night: you 0% · adult 44% · each kid 28% (180 g dry meal in the pot)."
+   ],
+   "household": [
+    {
+     "name": "Black-eyed peas, canned, rinsed and drained",
+     "amount": "720 g (≈ 3 15-oz can, draineds)"
+    },
+    {
+     "name": "Onion",
+     "amount": "225 g (≈ 1½ medium onions)"
+    },
+    {
+     "name": "Tomato",
+     "amount": "490 g (≈ 4 medium tomatos)"
+    },
+    {
+     "name": "Garlic",
+     "amount": "9 g (≈ 3 cloves)"
+    },
+    {
+     "name": "Olive oil",
+     "amount": "9 g (≈ 2 tsp)"
+    },
+    {
+     "name": "Kale",
+     "amount": "450 g (≈ 1.0 lb)"
+    },
+    {
+     "name": "Peanut butter, smooth",
+     "amount": "32 g (≈ 2 tbsp)"
+    },
+    {
+     "name": "Chicken breast, cooked weight",
+     "amount": "200 g (≈ 7 oz)"
+    },
+    {
+     "name": "Mealie meal (white maize meal), dry",
+     "amount": "210 g (≈ 1¼ cups)"
+    }
+   ],
+   "also": "Also: 1 tsp mild curry powder, ½ tsp salt total, ½ cup water. Mild curry powder is the usual Zimbabwean stew spice. Check that yours says mild.",
+   "steps": [
+    "Stew: 2 tsp oil over medium, cook the diced onion 4 min, then garlic and curry powder for 30 s.",
+    "Add the chopped tomatoes and cook 5 min until soft. Add the rinsed black-eyed peas (3 cans), ¼ tsp salt and ½ cup water; simmer 10 min, mashing a few peas to thicken it.",
+    "Sadza (start 20 min before the relish is done): weigh the dry mealie meal for the whole family (see the plate table). Bring 4 cups of water to a boil in a heavy pot. Stir about ½ cup of the meal into 1 cup cold water, whisk it into the boiling water and cook as a thin porridge, stirring, 5 min; cover and simmer 5 min. Add the rest of the meal a little at a time, stirring hard with a wooden spoon, until it is thick and pulls away from the pot. Cover on low 3 to 4 min, stir once more, then weigh the finished pot and serve by share.",
+    "Muriwo une dovi: strip the kale stems and slice the leaves into thin ribbons. Cook the sliced onion in a nonstick pan with a splash of water 3 min, add the chopped tomato 2 min, then the kale, ¼ tsp salt and ½ cup water. Cover and cook 8 to 10 min, then stir in the 2 tbsp peanut butter until creamy.",
+    "Warm 200 g of your grilled chicken for your plate. Weigh the stew and greens and serve by share."
+   ],
+   "notes": [
+    "A meatless night for the family. Mom's plate has about 30 g protein from the peas, kale and sadza. If she wants more, stew a few chicken thighs alongside, or serve a boiled egg."
+   ],
+   "meta": "Protein: Black-eyed peas (meatless for the family); your plate adds your prepped chicken · Total: 35 min · Hands-on: 20 min"
   }
  ]
 }
