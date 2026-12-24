@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "updated": "2026-12-24",
- "source": "USDA FoodData Central (SR Legacy) values per 100 g, summed by weight. Packaged foods vary by brand: check your label.",
+ "source": "USDA reference values per 100 g, summed by weight. Packaged foods vary by brand: check your label.",
  "items": [
   {
    "kind": "item",
@@ -26,9 +26,9 @@
    "name": "Tuna, canned light in water (1 can, drained)",
    "cat": "Grab and go",
    "store": "Any grocery (StarKist, Bumble Bee, store brand)",
-   "how": "One 5 oz can drains to about 4 oz (113 g). Check your label: pouches and albacore differ.",
-   "kcal": 130,
-   "p": 29,
+   "how": "One 5 oz can drains to about 4 oz (113 g). StarKist lists 90 kcal and 20 g protein for a drained can; pouches and albacore differ, so check your label.",
+   "kcal": 95,
+   "p": 22,
    "f": 1,
    "c": 0,
    "ingredients": [
@@ -195,7 +195,7 @@
    "c": 1,
    "ingredients": [
     {
-     "name": "Mozzarella, part-skim, shredded",
+     "name": "String cheese, part-skim (1 stick is 28 g)",
      "g": 28,
      "mine": 28
     }
@@ -206,14 +206,15 @@
    "name": "Beef jerky (1 oz)",
    "cat": "Grab and go",
    "store": "Any grocery or gas station",
-   "how": "Brands vary a lot in sugar and fat; check your label. Higher in fat than it looks.",
-   "kcal": 115,
-   "p": 9.5,
-   "f": 7,
-   "c": 3,
+   "how": "Jack Link's Original numbers. Other brands and flavors change the sugar, so check your label.",
+   "kcal": 80,
+   "p": 10,
+   "f": 1.5,
+   "c": 6,
+   "label": "Jack Link's Original label (1 oz)",
    "ingredients": [
     {
-     "name": "Beef jerky",
+     "name": "Beef jerky (Jack Link's Original label)",
      "g": 28,
      "mine": 28
     }
@@ -242,7 +243,7 @@
    "name": "Skim milk (1 cup)",
    "cat": "Grab and go",
    "store": "Any grocery",
-   "how": "Nonfat milk. Ultra-filtered milks (like Fairlife) have about twice the protein; check the label.",
+   "how": "Nonfat milk. Fairlife fat free has 13 g protein a cup, against 8 g here; it has its own entry.",
    "kcal": 85,
    "p": 8.5,
    "f": 0,
@@ -260,7 +261,7 @@
    "name": "Almonds (1 oz, about 23)",
    "cat": "Grab and go",
    "store": "Any grocery",
-   "how": "Measure them: a handful is often 2 oz.",
+   "how": "Weigh them: it is easy to pour 2 oz.",
    "kcal": 160,
    "p": 6,
    "f": 14,
@@ -362,6 +363,111 @@
      "mine": 128
     }
    ]
+  },
+  {
+   "kind": "item",
+   "name": "Core Power shake, chocolate, 26 g (14 oz)",
+   "cat": "Grab and go",
+   "store": "HEB, Kroger and most groceries",
+   "how": "One bottle. Good right after training.",
+   "kcal": 170,
+   "p": 26,
+   "f": 4.5,
+   "c": 8,
+   "label": "Product label (Fairlife, HEB and Food Lion listings), checked 2026-12-24",
+   "ingredients": []
+  },
+  {
+   "kind": "item",
+   "name": "Core Power Elite shake, chocolate, 42 g (14 oz)",
+   "cat": "Grab and go",
+   "store": "HEB and most groceries",
+   "how": "One bottle: the most protein of any drink here.",
+   "kcal": 230,
+   "p": 42,
+   "f": 3.5,
+   "c": 9,
+   "label": "Product label (HEB and Instacart listings), checked 2026-12-24",
+   "ingredients": []
+  },
+  {
+   "kind": "item",
+   "name": "Premier Protein shake, chocolate (11 oz)",
+   "cat": "Grab and go",
+   "store": "HEB, Kroger and most groceries",
+   "how": "One carton. Keeps in a bag or a desk until you open it.",
+   "kcal": 160,
+   "p": 30,
+   "f": 3,
+   "c": 5,
+   "label": "Product label (HEB, Kroger and Lowes Foods listings), checked 2026-12-24",
+   "ingredients": []
+  },
+  {
+   "kind": "item",
+   "name": "Fairlife fat free milk (1 cup)",
+   "cat": "Grab and go",
+   "store": "HEB and most groceries",
+   "how": "Lactose free, with more protein than regular skim milk. Use it in any shake or oats here.",
+   "kcal": 80,
+   "p": 13,
+   "f": 0,
+   "c": 6,
+   "label": "Product label (HEB and Food Lion listings), checked 2026-12-24",
+   "ingredients": []
+  },
+  {
+   "kind": "item",
+   "name": "Oikos Pro yogurt, vanilla (5.3 oz)",
+   "cat": "Grab and go",
+   "store": "HEB, Kroger, Walmart",
+   "how": "One cup. Some store listings say 140 kcal, so check your cup.",
+   "kcal": 130,
+   "p": 20,
+   "f": 3,
+   "c": 6,
+   "label": "Product label (Food Lion, Stop & Shop and HEB listings), checked 2026-12-24",
+   "ingredients": []
+  },
+  {
+   "kind": "item",
+   "name": "Oikos Triple Zero yogurt, vanilla (5.3 oz)",
+   "cat": "Grab and go",
+   "store": "HEB, Kroger and most groceries",
+   "how": "One cup, no fat and no added sugar.",
+   "kcal": 90,
+   "p": 15,
+   "f": 0,
+   "c": 7,
+   "label": "Product label (HEB, ShopRite and Food Lion listings), checked 2026-12-24",
+   "ingredients": []
+  },
+  {
+   "kind": "item",
+   "name": "Chomps beef stick, original (1.15 oz)",
+   "cat": "Grab and go",
+   "store": "HEB, Kroger and most groceries",
+   "how": "One stick. No carbs, but most of its calories are fat.",
+   "kcal": 100,
+   "p": 10,
+   "f": 7,
+   "c": 0,
+   "label": "Product label (Kroger and HEB listings), checked 2026-12-24",
+   "ingredients": []
+  },
+  {
+   "kind": "item",
+   "name": "Quest bar, chocolate chip cookie dough",
+   "cat": "Grab and go",
+   "store": "Kroger, Target and most groceries",
+   "how": "One 60 g bar. 18 of the 22 g carbs are fiber and sugar alcohol, which add few calories.",
+   "kcal": 190,
+   "p": 21,
+   "f": 9,
+   "c": 22,
+   "label": "Product label (Target and Kroger listings), checked 2026-12-24",
+   "fib": 18,
+   "ingredients": []
   }
  ],
  "recipes": [
@@ -410,7 +516,7 @@
    "steps": [
     "Season 2 lb raw chicken breast with salt, pepper, garlic powder and cumin.",
     "Grill over medium-high heat until 165 F inside, about 6 to 8 minutes a side. Rest 5 minutes, then slice.",
-    "Cook rice in the rice cooker (about 1.5 cups dry makes 4 cups cooked). Warm one can of black beans, rinsed.",
+    "Cook rice in the rice cooker (about 1.5 cups dry makes 4 cups cooked). Drain, rinse and warm 2 cups black beans (a 15 oz can drains to about 1.5 cups, so open 2 and save the rest).",
     "Each bowl: 1 cup rice, 1/2 cup beans, a quarter of the chicken, 2 tbsp salsa."
    ],
    "family": "Kids: smaller bowls with cheese on top (1 tbsp cheddar adds 28 kcal, 2.3 g fat).",
@@ -569,7 +675,7 @@
    ],
    "steps": [
     "Brown 1 lb 93/7 ground beef with a diced onion. No need to drain at 93/7.",
-    "Stir in half a can of black beans (rinsed), 2 tsp chili powder, 1 tsp cumin, garlic, salt and a splash of water. Simmer 5 minutes.",
+    "Stir in 1 cup black beans (about two thirds of a 15 oz can, drained and rinsed), 2 tsp chili powder, 1 tsp cumin, garlic, salt and a splash of water. Simmer 5 minutes.",
     "Warm 12 corn tortillas. Top with shredded lettuce, diced tomato and salsa."
    ],
    "family": "Your family taco night, a little leaner: the beans stretch the meat. Kids can have flour tortillas and cheese.",
@@ -635,15 +741,15 @@
    ],
    "time": "45 min",
    "serves": 6,
-   "kcal": 490,
-   "p": 47,
-   "f": 12,
-   "c": 49.5,
+   "kcal": 410,
+   "p": 42,
+   "f": 11.5,
+   "c": 35.5,
    "batch": {
-    "kcal": 2930,
-    "p": 282.5,
-    "f": 71.5,
-    "c": 298
+    "kcal": 2455,
+    "p": 251.5,
+    "f": 69.5,
+    "c": 212.5
    },
    "ingredients": [
     {
@@ -653,13 +759,13 @@
     },
     {
      "name": "Kidney beans, cooked or canned and rinsed",
-     "g": 430,
-     "mine": 72
+     "g": 255,
+     "mine": 43
     },
     {
      "name": "Pinto beans, cooked or canned and rinsed",
-     "g": 430,
-     "mine": 72
+     "g": 255,
+     "mine": 43
     },
     {
      "name": "Crushed tomatoes, canned",
@@ -679,7 +785,7 @@
    ],
    "steps": [
     "Brown 2 lb 93/7 ground beef with a diced onion and pepper (Saute mode).",
-    "Add a 28 oz can of crushed tomatoes, a can each of kidney and pinto beans (rinsed), 3 tbsp chili powder, 2 tsp cumin, garlic and salt.",
+    "Add a 28 oz can of crushed tomatoes, a 15 oz can each of kidney and pinto beans (drained and rinsed), 3 tbsp chili powder, 2 tsp cumin, garlic and salt.",
     "Pressure cook 10 minutes, natural release 10 minutes. Or slow cook on low 6 hours."
    ],
    "family": "Kids like it with shredded cheese and a few tortilla chips; mild chili powder keeps it kid-friendly.",
@@ -695,15 +801,15 @@
    ],
    "time": "20 min",
    "serves": 2,
-   "kcal": 455,
-   "p": 49.5,
+   "kcal": 460,
+   "p": 50,
    "f": 5,
-   "c": 55,
+   "c": 56,
    "batch": {
-    "kcal": 910,
-    "p": 98.5,
-    "f": 10,
-    "c": 109.5
+    "kcal": 925,
+    "p": 99.5,
+    "f": 10.5,
+    "c": 112
    },
    "ingredients": [
     {
@@ -723,8 +829,8 @@
     },
     {
      "name": "Broccoli, raw",
-     "g": 300,
-     "mine": 150
+     "g": 340,
+     "mine": 170
     }
    ],
    "steps": [
@@ -733,7 +839,7 @@
     "Steam a 12 oz bag of broccoli. Serve with 1 cup cooked rice each."
    ],
    "family": "Double it for the family, or make chicken for the kids in the same air fryer after the shrimp.",
-   "mine": "Very lean: about half your plate is protein."
+   "mine": "Very lean: about 50 g protein for about 460 kcal."
   },
   {
    "kind": "recipe",
@@ -800,7 +906,7 @@
    "steps": [
     "Season 8 drumsticks (about 3 lb with bone) with salt, pepper, garlic powder and paprika.",
     "Air fry at 380 F for 22 to 25 minutes, flipping once, until 175 F inside. Or grill over medium heat, turning often.",
-    "The numbers are the meat and skin you eat, bone off: about 165 g for 2 drumsticks (USDA yields put the skin at about 18 percent of that)."
+    "The numbers are the meat and skin you eat, bone off: about 165 g for 2 drumsticks (the skin is about 15 percent of that)."
    ],
    "family": "Same pan as the skin-off version; everyone eats them this way.",
    "mine": "2 drumsticks with skin: about 115 kcal and 10 g fat more than skin off. For the exact number, weigh what you eat off the bone."
@@ -817,12 +923,12 @@
    "kcal": 200,
    "p": 35,
    "f": 3.5,
-   "c": 4,
+   "c": 4.5,
    "batch": {
-    "kcal": 1195,
+    "kcal": 1205,
     "p": 209.5,
     "f": 22.5,
-    "c": 24.5
+    "c": 27.5
    },
    "ingredients": [
     {
@@ -832,8 +938,8 @@
     },
     {
      "name": "Barbecue sauce",
-     "g": 60,
-     "mine": 10
+     "g": 68,
+     "mine": 11
     }
    ],
    "steps": [
@@ -983,9 +1089,9 @@
    "steps": [
     "Bake 4 medium sweet potatoes at 400 F for 45 minutes (or microwave 8 to 10 minutes).",
     "Season 1.5 lb salmon with salt, pepper and lemon. Bake at 400 F for 12 to 15 minutes, or grill skin side down.",
-    "Roast or steam the broccoli."
+    "Toss the broccoli with 1.5 tsp olive oil and roast it for the last 15 minutes."
    ],
-   "family": "Good for everyone; salmon is higher in fat, the healthy kind, so it uses more of your 65 g.",
+   "family": "Good for everyone; salmon is higher in fat, the healthy kind, so it uses more of the day's fat.",
    "mine": "Plan a leaner lunch the day you have this."
   },
   {
@@ -1273,13 +1379,13 @@
    ],
    "time": "5 min",
    "serves": 1,
-   "kcal": 255,
-   "p": 34,
+   "kcal": 220,
+   "p": 27,
    "f": 2,
    "c": 23,
    "batch": {
-    "kcal": 255,
-    "p": 34,
+    "kcal": 220,
+    "p": 27,
     "f": 2,
     "c": 23
    },
@@ -1829,15 +1935,15 @@
    ],
    "time": "40 min",
    "serves": 4,
-   "kcal": 515,
-   "p": 59.5,
+   "kcal": 485,
+   "p": 58.5,
    "f": 11.5,
-   "c": 40.5,
+   "c": 35,
    "batch": {
-    "kcal": 2055,
-    "p": 237.5,
+    "kcal": 1935,
+    "p": 234,
     "f": 46,
-    "c": 162.5
+    "c": 139.5
    },
    "ingredients": [
     {
@@ -1846,7 +1952,7 @@
      "mine": 225
     },
     {
-     "name": "Russet potato, baked with skin",
+     "name": "Potato, raw, with skin",
      "g": 600,
      "mine": 150
     },
@@ -1877,9 +1983,9 @@
     }
    ],
    "steps": [
-    "Heat the oven to 425 F. Cut 1.3 lb potatoes into wedges and toss with 1 tbsp oil, oregano, salt; roast 15 minutes.",
+    "Heat the oven to 425 F. Cut 1.3 lb raw potatoes into wedges and toss with 1 tbsp of the olive oil (1.5 tbsp in all), oregano and salt; roast 15 minutes.",
     "Add 2 lb chicken breast in chunks, sliced zucchini and onion tossed with the rest of the oil, lemon, garlic and oregano. Roast 20 minutes more, until 165 F.",
-    "Quick tzatziki: Greek yogurt with grated cucumber, garlic, lemon and salt."
+    "Quick tzatziki: 1/2 cup Greek yogurt with grated cucumber, garlic, lemon and salt."
    ],
    "family": "Kids get extra potatoes; everyone dips in the tzatziki.",
    "mine": "A quarter of the pan with tzatziki."
@@ -2001,7 +2107,7 @@
     }
    ],
    "steps": [
-    "Best with day-old rice. Cook 1.5 lb diced chicken in 1/2 tbsp oil; set aside.",
+    "Best with day-old rice. Cook 1.5 lb diced chicken in 1/2 tbsp of the olive oil (1 tbsp in all); set aside.",
     "Scramble 3 eggs; set aside.",
     "Stir-fry diced onion, carrots and peas in the rest of the oil 3 minutes; add the rice and fry 3 minutes.",
     "Stir in the chicken, egg and 3 tbsp soy sauce."
@@ -2019,15 +2125,15 @@
    ],
    "time": "40 min",
    "serves": 6,
-   "kcal": 460,
-   "p": 58.5,
-   "f": 6.5,
-   "c": 42.5,
+   "kcal": 385,
+   "p": 53,
+   "f": 6,
+   "c": 28,
    "batch": {
-    "kcal": 2760,
-    "p": 349.5,
-    "f": 37.5,
-    "c": 254.5
+    "kcal": 2295,
+    "p": 318.5,
+    "f": 35,
+    "c": 169.5
    },
    "ingredients": [
     {
@@ -2037,13 +2143,13 @@
     },
     {
      "name": "Great northern (white) beans, cooked or canned and rinsed",
-     "g": 860,
-     "mine": 143
+     "g": 510,
+     "mine": 85
     },
     {
      "name": "Corn kernels, frozen",
-     "g": 200,
-     "mine": 33
+     "g": 140,
+     "mine": 23
     },
     {
      "name": "Onion, raw",
@@ -2062,7 +2168,7 @@
     }
    ],
    "steps": [
-    "Saute a diced onion. Add 2.5 lb chicken breast, 2 cans great northern beans (rinsed), 1 cup corn, 1 cup salsa verde, 2 cups low-sodium broth, cumin, oregano and salt.",
+    "Saute a diced onion. Add 2.5 lb chicken breast, two 15 oz cans of great northern beans (drained and rinsed), 1 cup frozen corn, 1 cup salsa verde, 2 cups low-sodium broth, cumin, oregano and salt.",
     "Pressure cook 12 minutes, natural release 10 minutes. Shred the chicken in the pot.",
     "Stir in 1/2 cup Greek yogurt off the heat to make it creamy."
    ],
@@ -2112,7 +2218,7 @@
     }
    ],
    "steps": [
-    "Season 2 tilapia fillets (about 14 oz) with paprika, garlic, lemon pepper and salt; brush with 1/2 tbsp oil.",
+    "Season about 14 oz raw tilapia (3 or 4 fillets) with paprika, garlic, lemon pepper and salt; brush with 1/2 tbsp oil.",
     "Air fry at 400 F for 8 to 10 minutes until it flakes.",
     "Steam the green beans; serve with 1 cup rice each."
    ],
@@ -2231,7 +2337,7 @@
     }
    ],
    "steps": [
-    "On 4 flour tortillas (8 in), spread chopped cooked chicken and a little cheese on half of each.",
+    "On half of each of 4 flour tortillas (8 in), spread 100 g chopped cooked chicken, 2 tbsp mozzarella and 1 tbsp cheddar.",
     "Fold and cook in a dry pan 2 to 3 minutes a side until crisp.",
     "Cut in wedges; salsa and Greek yogurt for dipping."
    ],
@@ -2340,15 +2446,15 @@
    ],
    "time": "20 min",
    "serves": 4,
-   "kcal": 465,
-   "p": 38,
+   "kcal": 460,
+   "p": 37.5,
    "f": 14.5,
-   "c": 45,
+   "c": 44.5,
    "batch": {
-    "kcal": 1855,
-    "p": 151.5,
+    "kcal": 1840,
+    "p": 151,
     "f": 59,
-    "c": 181
+    "c": 178
    },
    "ingredients": [
     {
@@ -2358,8 +2464,8 @@
     },
     {
      "name": "Cabbage or coleslaw mix, raw",
-     "g": 450,
-     "mine": 113
+     "g": 400,
+     "mine": 100
     },
     {
      "name": "Carrots",
@@ -2640,19 +2746,19 @@
    ],
    "time": "3 min",
    "serves": 1,
-   "kcal": 175,
+   "kcal": 215,
    "p": 7,
-   "f": 6,
-   "c": 25,
+   "f": 11,
+   "c": 25.5,
    "batch": {
-    "kcal": 175,
+    "kcal": 215,
     "p": 7,
-    "f": 6,
-    "c": 25
+    "f": 11,
+    "c": 25.5
    },
    "ingredients": [
     {
-     "name": "Hummus",
+     "name": "Hummus, store-bought",
      "g": 60,
      "mine": 60
     },
@@ -2676,7 +2782,7 @@
     "4 tbsp hummus with baby carrots, cucumber and pepper strips."
    ],
    "family": "",
-   "mine": "Low in protein: pair it with string cheese or a hard-boiled egg."
+   "mine": "Most of the calories are the hummus, so measure it. Low in protein: pair it with string cheese or a hard-boiled egg."
   },
   {
    "kind": "recipe",
@@ -2699,7 +2805,7 @@
    },
    "ingredients": [
     {
-     "name": "Mozzarella, part-skim, shredded",
+     "name": "String cheese, part-skim (1 stick is 28 g)",
      "g": 56,
      "mine": 56
     },
@@ -2757,11 +2863,11 @@
     }
    ],
    "steps": [
-    "Spread 3 rice cakes with Greek yogurt mixed with dill and lemon.",
+    "Spread 3 rice cakes with 3 tbsp Greek yogurt mixed with dill and lemon.",
     "Top with 3 oz smoked salmon and cucumber slices."
    ],
    "family": "",
-   "mine": "Like a bagel and lox for a fraction of the calories."
+   "mine": "Bagel and lox flavor for about 240 kcal."
   },
   {
    "kind": "recipe",
@@ -2800,7 +2906,7 @@
     }
    ],
    "steps": [
-    "Chop 100 g of your grilled chicken; pile on 3 rice cakes with salsa."
+    "Chop 100 g of your grilled chicken; pile on 3 rice cakes with 2 tbsp salsa."
    ],
    "family": "",
    "mine": "Uses chicken you already cooked."
@@ -2848,10 +2954,10 @@
    ],
    "steps": [
     "Slice a cucumber into thick rounds and scoop a little out of each.",
-    "Top with chopped cooked shrimp mixed with salsa and a spoon of Greek yogurt."
+    "Top with 4 oz chopped cooked shrimp mixed with 2 tbsp salsa and 2 tbsp Greek yogurt."
    ],
    "family": "",
-   "mine": "Your shrimp cocktail habit, as finger food."
+   "mine": "Shrimp cocktail as finger food."
   },
   {
    "kind": "recipe",
@@ -2936,7 +3042,7 @@
     "Dip baby carrots, cucumber and pepper strips."
    ],
    "family": "Kids like it as a ranch dip.",
-   "mine": "All the dip, 17 g protein."
+   "mine": "The dip alone is 17 g protein."
   },
   {
    "kind": "recipe",
@@ -2947,13 +3053,13 @@
    ],
    "time": "5 min",
    "serves": 1,
-   "kcal": 180,
-   "p": 33.5,
+   "kcal": 150,
+   "p": 26.5,
    "f": 1.5,
    "c": 9,
    "batch": {
-    "kcal": 180,
-    "p": 33.5,
+    "kcal": 150,
+    "p": 26.5,
     "f": 1.5,
     "c": 9
    },
@@ -2995,19 +3101,19 @@
    ],
    "time": "2 min",
    "serves": 1,
-   "kcal": 290,
-   "p": 17,
-   "f": 12,
-   "c": 31,
+   "kcal": 255,
+   "p": 18,
+   "f": 6.5,
+   "c": 34,
    "batch": {
-    "kcal": 290,
-    "p": 17,
-    "f": 12,
-    "c": 31
+    "kcal": 255,
+    "p": 18,
+    "f": 6.5,
+    "c": 34
    },
    "ingredients": [
     {
-     "name": "Beef jerky",
+     "name": "Beef jerky (Jack Link's Original label)",
      "g": 28,
      "mine": 28
     },
@@ -3017,7 +3123,7 @@
      "mine": 151
     },
     {
-     "name": "Mozzarella, part-skim, shredded",
+     "name": "String cheese, part-skim (1 stick is 28 g)",
      "g": 28,
      "mine": 28
     }
@@ -3104,7 +3210,7 @@
      "mine": 100
     },
     {
-     "name": "Mozzarella, part-skim, shredded",
+     "name": "String cheese, part-skim (1 stick is 28 g)",
      "g": 28,
      "mine": 28
     },
@@ -3322,7 +3428,7 @@
     }
    ],
    "steps": [
-    "One cup 2% cottage cheese with a diced apple and cinnamon."
+    "One cup 2% cottage cheese with 1 cup diced apple (about 120 g) and cinnamon."
    ],
    "family": "",
    "mine": "Tastes like apple pie filling."
@@ -3383,14 +3489,14 @@
    ],
    "time": "3 min",
    "serves": 1,
-   "kcal": 185,
-   "p": 13,
-   "f": 1,
+   "kcal": 195,
+   "p": 14.5,
+   "f": 1.5,
    "c": 32,
    "batch": {
-    "kcal": 185,
-    "p": 13,
-    "f": 1,
+    "kcal": 195,
+    "p": 14.5,
+    "f": 1.5,
     "c": 32
    },
    "ingredients": [
@@ -3401,8 +3507,8 @@
     },
     {
      "name": "Greek yogurt, plain, nonfat",
-     "g": 100,
-     "mine": 100
+     "g": 113,
+     "mine": 113
     },
     {
      "name": "Honey",
@@ -3425,15 +3531,15 @@
    ],
    "time": "5 min",
    "serves": 1,
-   "kcal": 295,
-   "p": 22,
+   "kcal": 305,
+   "p": 23.5,
    "f": 3.5,
-   "c": 45.5,
+   "c": 46,
    "batch": {
-    "kcal": 295,
-    "p": 22,
+    "kcal": 305,
+    "p": 23.5,
     "f": 3.5,
-    "c": 45.5
+    "c": 46
    },
    "ingredients": [
     {
@@ -3448,8 +3554,8 @@
     },
     {
      "name": "Greek yogurt, plain, nonfat",
-     "g": 100,
-     "mine": 100
+     "g": 113,
+     "mine": 113
     },
     {
      "name": "Strawberries",
@@ -3517,7 +3623,7 @@
    "steps": [
     "Whisk 1 egg, 1/2 cup egg whites, 1/4 cup skim milk, cinnamon and vanilla.",
     "Soak 2 slices whole-wheat bread and cook in a sprayed nonstick pan, 2 to 3 minutes a side.",
-    "Top with Greek yogurt and sliced strawberries instead of syrup."
+    "Top with 100 g Greek yogurt (a scant 1/2 cup) and sliced strawberries instead of syrup."
    ],
    "family": "Kids get theirs with syrup.",
    "mine": "About 40 g protein for a weekend breakfast."
@@ -3586,8 +3692,8 @@
    "steps": [
     "Brown 1 lb 93/7 ground turkey with diced pepper, onion and taco seasoning.",
     "Scramble 8 eggs with 2 cups egg whites; fold into the turkey.",
-    "Divide among 8 flour tortillas (8 in) with a little cheddar and salsa; roll tight.",
-    "Wrap each in foil and freeze. Reheat: microwave 2 minutes unwrapped in a paper towel, or bake at 375 F for 20 minutes in foil."
+    "Divide among 8 flour tortillas (8 in) with 1 tbsp cheddar and 2 tbsp salsa each; roll tight.",
+    "Wrap each in foil and freeze. To reheat from frozen, take the foil off, wrap in a damp paper towel and microwave 2 to 3 minutes, turning once, until hot in the middle (165 F). Or bake in the foil at 375 F for 35 to 40 minutes."
    ],
    "family": "Grab-and-go breakfast for everyone.",
    "mine": "One burrito is a serving; have 2 on training days."
@@ -3651,8 +3757,8 @@
    ],
    "steps": [
     "Season 2 lb chicken breast with cumin, chili powder, garlic and salt; bake at 425 F for 20 minutes to 165 F, then dice.",
-    "Divide 4 cups rice, the beans (rinsed), corn and chicken into 4 containers.",
-    "Pack romaine, salsa and Greek yogurt on the side."
+    "Divide 4 cups cooked rice, 2 cups black beans (a 15 oz can drains to about 1.5 cups, so open 2 and save the rest), 1 cup corn and the chicken into 4 containers.",
+    "Pack romaine, 2 tbsp salsa and 2 tbsp Greek yogurt each on the side."
    ],
    "family": "",
    "mine": "One container. Keeps 4 days."
@@ -3666,15 +3772,15 @@
    ],
    "time": "35 min",
    "serves": 4,
-   "kcal": 555,
-   "p": 41,
+   "kcal": 525,
+   "p": 40,
    "f": 27,
-   "c": 36.5,
+   "c": 30.5,
    "batch": {
-    "kcal": 2220,
-    "p": 164,
+    "kcal": 2100,
+    "p": 160.5,
     "f": 107,
-    "c": 146
+    "c": 122.5
    },
    "ingredients": [
     {
@@ -3688,7 +3794,7 @@
      "mine": 113
     },
     {
-     "name": "Russet potato, baked with skin",
+     "name": "Potato, raw, with skin",
      "g": 600,
      "mine": 150
     },
@@ -3699,8 +3805,8 @@
     }
    ],
    "steps": [
-    "Heat the oven to 425 F. Toss halved baby potatoes with 1/2 tbsp oil and salt; roast 15 minutes.",
-    "Add 4 salmon fillets (6 oz each) and trimmed asparagus tossed with the rest of the oil, lemon, garlic and dill.",
+    "Heat the oven to 425 F. Toss 1.3 lb raw baby potatoes, halved, with 1/2 tbsp olive oil and salt; roast 15 minutes.",
+    "Add 4 salmon fillets (6 oz each) and 1 lb trimmed asparagus tossed with another 1/2 tbsp oil, lemon, garlic and dill.",
     "Roast 12 to 14 minutes until the salmon flakes."
    ],
    "family": "Kids get extra potatoes.",
@@ -3763,8 +3869,8 @@
     }
    ],
    "steps": [
-    "Brown 1.5 lb 93/7 ground turkey with onion and taco seasoning; stir in the beans.",
-    "Spoon into romaine leaves; top with tomato, salsa and a little cheddar."
+    "Brown 1.5 lb 93/7 ground turkey with onion and taco seasoning; stir in 1 cup black beans (about two thirds of a 15 oz can, drained and rinsed).",
+    "Spoon into romaine leaves; top with tomato, 2 tbsp salsa and 1 tbsp cheddar each."
    ],
    "family": "Kids can have theirs in tortillas (count a tortilla if you add one).",
    "mine": "A quarter of the filling."
@@ -3822,8 +3928,8 @@
     }
    ],
    "steps": [
-    "Brown 1.5 lb 93/7 ground beef with garlic and ginger; drain.",
-    "Add broccoli florets and 1/4 cup water; cover and steam 4 minutes.",
+    "Brown 1.5 lb 93/7 ground beef with garlic and ginger. No need to drain at 93/7.",
+    "Add 1.3 lb broccoli florets and 1/4 cup water; cover and steam 4 minutes.",
     "Stir in 3 tbsp soy sauce, 1 tbsp honey and 1 tbsp cornstarch mixed with water; cook until glossy.",
     "Serve over 1 cup rice each."
    ],
@@ -3840,15 +3946,15 @@
    ],
    "time": "40 min",
    "serves": 6,
-   "kcal": 300,
+   "kcal": 285,
    "p": 37.5,
    "f": 4.5,
-   "c": 27,
+   "c": 24.5,
    "batch": {
-    "kcal": 1800,
-    "p": 226.5,
+    "kcal": 1720,
+    "p": 224,
     "f": 26,
-    "c": 162
+    "c": 146.5
    },
    "ingredients": [
     {
@@ -3872,7 +3978,7 @@
      "mine": 33
     },
     {
-     "name": "Russet potato, baked with skin",
+     "name": "Potato, raw, with skin",
      "g": 400,
      "mine": 67
     },
@@ -3883,12 +3989,12 @@
     }
    ],
    "steps": [
-    "Add 2 lb chicken breast, diced carrots, onion, potatoes, green beans, a can of crushed tomatoes, 6 cups low-sodium broth, garlic, thyme and salt.",
+    "Add 2 lb chicken breast, 3 diced carrots, a diced onion, 14 oz raw potatoes in cubes, 7 oz green beans, a 14.5 oz can of crushed tomatoes, 6 cups low-sodium broth, garlic, thyme and salt.",
     "Pressure cook 12 minutes with a 10 minute natural release (or slow cook on low 6 hours).",
     "Shred the chicken in the pot."
    ],
    "family": "Freezes well for sick days.",
-   "mine": "About 2 cups a serving."
+   "mine": "About 2.5 cups a serving."
   },
   {
    "kind": "recipe",
@@ -4008,7 +4114,7 @@
    ],
    "steps": [
     "Saute pepper and onion in 1 tbsp oil 4 minutes with Cajun seasoning.",
-    "Add crushed tomatoes and corn, simmer 3 minutes.",
+    "Add 3/4 cup crushed tomatoes and 1 cup frozen corn; simmer 3 minutes.",
     "Stir in 1.5 lb cooked peeled shrimp and 4 cups cooked rice until hot."
    ],
    "family": "Use mild seasoning for the kids and add hot sauce at the table.",
@@ -4062,12 +4168,12 @@
     }
    ],
    "steps": [
-    "Heat the oven to 425 F. Slice 2 lb chicken breast into 4 thin cutlets; season with Italian seasoning, salt and parmesan.",
-    "Bake 15 minutes, top with marinara and mozzarella, bake 5 to 8 minutes more to 165 F.",
+    "Heat the oven to 425 F. Slice 2 lb chicken breast into 8 thin cutlets; season with Italian seasoning, salt and parmesan.",
+    "Bake 12 to 15 minutes, top with most of the marinara (half a 24 oz jar in all) and 1 cup part-skim mozzarella, and bake 5 to 8 minutes more to 165 F.",
     "Serve with 10 oz dry spaghetti cooked, with the rest of the sauce."
    ],
    "family": "A family favorite without the frying.",
-   "mine": "One cutlet with about 1.5 cups pasta."
+   "mine": "Two cutlets with a heaping cup of pasta."
   },
   {
    "kind": "recipe",
@@ -4137,14 +4243,14 @@
    ],
    "time": "5 min",
    "serves": 1,
-   "kcal": 330,
-   "p": 41.5,
-   "f": 3.5,
+   "kcal": 300,
+   "p": 34.5,
+   "f": 4,
    "c": 32,
    "batch": {
-    "kcal": 330,
-    "p": 41.5,
-    "f": 3.5,
+    "kcal": 300,
+    "p": 34.5,
+    "f": 4,
     "c": 32
    },
    "ingredients": [
@@ -4184,7 +4290,7 @@
     "Pile on 2 slices whole-wheat bread with lettuce and tomato."
    ],
    "family": "",
-   "mine": "About 40 g protein; Greek yogurt in place of mayo."
+   "mine": "About 35 g protein, with Greek yogurt in place of mayo."
   },
   {
    "kind": "recipe",
@@ -4312,7 +4418,7 @@
    "steps": [
     "Heat the oven to 425 F. Toss sliced peppers and onion with 1 tbsp oil and fajita seasoning; roast 15 minutes.",
     "Add about 2 lb raw peeled shrimp (about 1.5 lb once cooked) and roast 6 to 8 minutes more, until pink.",
-    "Serve over rice and beans with salsa."
+    "Serve over 1 cup rice each with the black beans (1 cup in all, about two thirds of a 15 oz can, drained and rinsed) and 2 tbsp salsa."
    ],
    "family": "",
    "mine": "A quarter of the pan."
@@ -4328,15 +4434,15 @@
    ],
    "time": "40 min",
    "serves": 6,
-   "kcal": 480,
-   "p": 43.5,
-   "f": 14,
-   "c": 48,
+   "kcal": 400,
+   "p": 38.5,
+   "f": 13.5,
+   "c": 34.5,
    "batch": {
-    "kcal": 2865,
-    "p": 262,
-    "f": 82.5,
-    "c": 288
+    "kcal": 2410,
+    "p": 231.5,
+    "f": 81,
+    "c": 206
    },
    "ingredients": [
     {
@@ -4346,18 +4452,18 @@
     },
     {
      "name": "Kidney beans, cooked or canned and rinsed",
-     "g": 430,
-     "mine": 72
+     "g": 255,
+     "mine": 43
     },
     {
      "name": "Black beans, cooked or canned and rinsed",
-     "g": 430,
-     "mine": 72
+     "g": 255,
+     "mine": 43
     },
     {
      "name": "Crushed tomatoes, canned",
-     "g": 800,
-     "mine": 133
+     "g": 794,
+     "mine": 132
     },
     {
      "name": "Onion, raw",
@@ -4372,7 +4478,7 @@
    ],
    "steps": [
     "Brown 2 lb 93/7 ground turkey with onion and pepper.",
-    "Add the beans (rinsed), crushed tomatoes, chili powder, cumin, garlic and salt.",
+    "Add a 28 oz can of crushed tomatoes, a 15 oz can each of kidney and black beans (drained and rinsed), 3 tbsp chili powder, 2 tsp cumin, garlic and salt.",
     "Simmer 25 minutes (or pressure cook 10 minutes)."
    ],
    "family": "Top the kids bowls with a little cheese.",
@@ -4431,8 +4537,8 @@
    ],
    "steps": [
     "Heat the oven to 375 F. Halve 4 large peppers and remove the seeds.",
-    "Brown 1.5 lb 93/7 ground beef with onion; stir in 2 cups cooked rice and most of the marinara.",
-    "Fill the peppers, top with the rest of the sauce and mozzarella, cover with foil and bake 30 minutes, then 10 uncovered."
+    "Brown 1.5 lb 93/7 ground beef with onion; stir in 2 cups cooked rice and most of the marinara (half a 24 oz jar in all).",
+    "Fill the peppers, top with the rest of the sauce and 1/2 cup mozzarella, cover with foil and bake 30 minutes, then 10 uncovered."
    ],
    "family": "Kids can have the filling in a bowl.",
    "mine": "Two pepper halves."
@@ -4485,12 +4591,12 @@
     }
    ],
    "steps": [
-    "Microwave a large russet 8 to 10 minutes (or bake at 425 F for 50 minutes).",
+    "Microwave a large russet 8 to 10 minutes (or bake at 425 F for 50 minutes, or cook in the Instant Pot 15 minutes on high).",
     "Warm shredded chicken with 2 tbsp barbecue sauce.",
     "Split the potato; top with the chicken, steamed broccoli and a spoon of Greek yogurt."
    ],
-   "family": "Use the Instant Pot salsa chicken or leftover smoked chicken.",
-   "mine": "A big plate with about 56 g protein."
+   "family": "Kids: half a potato with the same chicken.",
+   "mine": "Leftover grilled or smoked chicken works. A big plate with about 56 g protein."
   },
   {
    "kind": "recipe",
@@ -4549,7 +4655,7 @@
     }
    ],
    "steps": [
-    "Cook diced sweet potato in 1 tbsp oil, covered, 10 minutes, stirring now and then.",
+    "Cook 1 lb peeled, diced sweet potato in 1 tbsp olive oil, covered, 10 minutes, stirring now and then.",
     "Push aside; brown 1 lb ground turkey with onion, pepper, paprika and salt.",
     "Stir in spinach, make 4 wells and crack in 4 eggs; cover until set, 4 to 5 minutes."
    ],
@@ -4604,10 +4710,10 @@
     }
    ],
    "steps": [
-    "Rub 1.5 lb pork tenderloin with cumin, oregano, garlic, salt and orange juice.",
+    "Rub 1.5 lb pork tenderloin with cumin, oregano, garlic, salt and a squeeze of orange.",
     "Slow cook on low 4 hours (or pressure cook 25 minutes with 1/2 cup broth) and shred.",
     "Crisp the shredded pork under the broiler 3 minutes.",
-    "Bowls: rice, beans, pork, onion and salsa."
+    "Bowls: 1 cup rice each with the pork, the black beans (1 cup in all, about two thirds of a 15 oz can, drained and rinsed), diced onion and 2 tbsp salsa."
    ],
    "family": "",
    "mine": "Tenderloin is the lean cut; shoulder would add a lot of fat."
@@ -4675,11 +4781,535 @@
    ],
    "steps": [
     "Season 1 lb chicken breast with taco seasoning and cook in a sprayed pan, 6 minutes a side to 165 F; slice.",
-    "Romaine, beans, corn, tomato and the chicken.",
-    "Dress with salsa stirred into Greek yogurt; a little avocado on top."
+    "Toss the romaine with 1 cup black beans (about two thirds of a 15 oz can, drained and rinsed), 1/2 cup corn, tomato and the chicken.",
+    "Dress with 1/4 cup salsa stirred into 1/4 cup Greek yogurt. Top with 50 g avocado (about a third of one)."
    ],
    "family": "",
    "mine": "A rest-day version of the burrito bowl."
+  },
+  {
+   "kind": "recipe",
+   "name": "Air fryer chicken bites",
+   "cat": "Snack",
+   "gear": [
+    "Air fryer"
+   ],
+   "time": "20 min",
+   "serves": 4,
+   "kcal": 220,
+   "p": 38.5,
+   "f": 6,
+   "c": 0,
+   "batch": {
+    "kcal": 880,
+    "p": 153,
+    "f": 24.5,
+    "c": 0
+   },
+   "ingredients": [
+    {
+     "name": "Chicken breast, boneless skinless, raw",
+     "g": 680,
+     "mine": 170
+    },
+    {
+     "name": "Olive oil (1 tbsp is about 13.5 g)",
+     "g": 7,
+     "mine": 2
+    }
+   ],
+   "steps": [
+    "Cut 1.5 lb raw chicken breast into 1 inch pieces. Toss with 1.5 tsp olive oil, paprika, garlic powder, onion powder, salt and pepper.",
+    "Air fry at 400 F in one layer for 8 to 10 minutes, shaking halfway, until 165 F inside. Cook two batches if they crowd.",
+    "Dip in mustard, hot sauce or Greek yogurt ranch."
+   ],
+   "family": "Kids: half a portion with barbecue sauce (1 tbsp adds about 30 kcal).",
+   "mine": "About 4.5 oz cooked. Keeps 4 days, so it doubles as a grab-and-go snack."
+  },
+  {
+   "kind": "recipe",
+   "name": "Slow cooker chicken tortilla soup",
+   "cat": "Meal prep",
+   "gear": [
+    "Slow cooker",
+    "Instant Pot"
+   ],
+   "time": "6 hr slow (40 min pressure)",
+   "serves": 6,
+   "kcal": 315,
+   "p": 41,
+   "f": 5,
+   "c": 28,
+   "batch": {
+    "kcal": 1900,
+    "p": 245.5,
+    "f": 29.5,
+    "c": 168
+   },
+   "ingredients": [
+    {
+     "name": "Chicken breast, boneless skinless, raw",
+     "g": 900,
+     "mine": 150
+    },
+    {
+     "name": "Crushed tomatoes, canned",
+     "g": 794,
+     "mine": 132
+    },
+    {
+     "name": "Black beans, cooked or canned and rinsed",
+     "g": 255,
+     "mine": 43
+    },
+    {
+     "name": "Corn kernels, frozen",
+     "g": 140,
+     "mine": 23
+    },
+    {
+     "name": "Onion, raw",
+     "g": 150,
+     "mine": 25
+    },
+    {
+     "name": "Bell pepper, raw",
+     "g": 150,
+     "mine": 25
+    }
+   ],
+   "steps": [
+    "Put 2 lb chicken breast, a 28 oz can of crushed tomatoes, a 15 oz can of black beans (drained and rinsed), 1 cup frozen corn, a diced onion, a diced pepper, 4 cups low-sodium broth, 1 tbsp chili powder, 2 tsp cumin, garlic and salt in the slow cooker.",
+    "Cook on low 6 hours or high 3 hours (or in the Instant Pot, 12 minutes with a 10 minute natural release).",
+    "Shred the chicken in the pot and squeeze in a lime."
+   ],
+   "family": "Kids: crushed tortilla chips and a little cheese on top.",
+   "mine": "About 2 cups a serving. Freezes well."
+  },
+  {
+   "kind": "recipe",
+   "name": "Smoked salmon egg white scramble",
+   "cat": "Breakfast",
+   "gear": [
+    "Stovetop"
+   ],
+   "time": "10 min",
+   "serves": 1,
+   "kcal": 320,
+   "p": 41,
+   "f": 9,
+   "c": 16.5,
+   "batch": {
+    "kcal": 320,
+    "p": 41,
+    "f": 9,
+    "c": 16.5
+   },
+   "ingredients": [
+    {
+     "name": "Egg whites (liquid)",
+     "g": 180,
+     "mine": 180
+    },
+    {
+     "name": "Egg, whole, large (50 g each)",
+     "g": 50,
+     "mine": 50
+    },
+    {
+     "name": "Smoked salmon (lox)",
+     "g": 57,
+     "mine": 57
+    },
+    {
+     "name": "Spinach, raw",
+     "g": 30,
+     "mine": 30
+    },
+    {
+     "name": "Whole-wheat bread (1 slice is about 32 g)",
+     "g": 32,
+     "mine": 32
+    }
+   ],
+   "steps": [
+    "Wilt a handful of spinach in a sprayed pan.",
+    "Whisk 3/4 cup egg whites with 1 egg, pour in and stir until just set.",
+    "Fold in 2 oz smoked salmon off the heat; add dill and lemon. Serve with 1 slice of whole-wheat toast."
+   ],
+   "family": "Kids: plain scrambled eggs from the same pan before the salmon goes in.",
+   "mine": "High in sodium because of the salmon."
+  },
+  {
+   "kind": "recipe",
+   "name": "Turkey breakfast patties (12)",
+   "cat": "Breakfast",
+   "gear": [
+    "Stovetop",
+    "Air fryer"
+   ],
+   "time": "20 min",
+   "serves": 6,
+   "kcal": 170,
+   "p": 21,
+   "f": 9.5,
+   "c": 0,
+   "batch": {
+    "kcal": 1020,
+    "p": 127,
+    "f": 56.5,
+    "c": 0
+   },
+   "ingredients": [
+    {
+     "name": "Ground turkey 93/7, raw",
+     "g": 680,
+     "mine": 113
+    }
+   ],
+   "steps": [
+    "Mix 1.5 lb raw 93/7 ground turkey with 1 tsp each sage, salt and garlic powder, 1/2 tsp black pepper and a pinch of red pepper flakes.",
+    "Shape 12 thin patties. Cook in a sprayed pan 3 to 4 minutes a side to 165 F, or air fry at 400 F for about 8 minutes.",
+    "Cool, then freeze in pairs. Reheat about 1 minute in the microwave."
+   ],
+   "family": "Kids: one patty in an English muffin (count the muffin from its label).",
+   "mine": "2 patties. Eat them with egg whites or oats."
+  },
+  {
+   "kind": "recipe",
+   "name": "Grilled shrimp skewers with zucchini and rice",
+   "cat": "Family dinner",
+   "gear": [
+    "Grill",
+    "Rice cooker"
+   ],
+   "time": "30 min",
+   "serves": 4,
+   "kcal": 440,
+   "p": 47,
+   "f": 5,
+   "c": 52,
+   "batch": {
+    "kcal": 1760,
+    "p": 188.5,
+    "f": 20,
+    "c": 207.5
+   },
+   "ingredients": [
+    {
+     "name": "Shrimp, cooked",
+     "g": 680,
+     "mine": 170
+    },
+    {
+     "name": "Zucchini, raw",
+     "g": 600,
+     "mine": 150
+    },
+    {
+     "name": "Onion, raw",
+     "g": 100,
+     "mine": 25
+    },
+    {
+     "name": "Olive oil (1 tbsp is about 13.5 g)",
+     "g": 14,
+     "mine": 4
+    },
+    {
+     "name": "White rice, cooked",
+     "g": 632,
+     "mine": 158
+    }
+   ],
+   "steps": [
+    "Toss 2 lb raw peeled shrimp (about 1.5 lb once cooked) and 3 zucchini in thick coins with 1 tbsp olive oil, garlic, paprika, lemon and salt. Soak wooden skewers 20 minutes.",
+    "Thread the shrimp and the vegetables on separate skewers, because the vegetables take longer.",
+    "Grill over medium-high heat: vegetables 8 to 10 minutes, shrimp 2 to 3 minutes a side until pink.",
+    "Serve with 1 cup cooked rice each."
+   ],
+   "family": "Kids can pull theirs off the skewer before serving.",
+   "mine": "A quarter of the skewers with 1 cup rice."
+  },
+  {
+   "kind": "recipe",
+   "name": "Sheet-pan pork tenderloin, potatoes and green beans",
+   "cat": "Family dinner",
+   "gear": [
+    "Oven"
+   ],
+   "time": "45 min",
+   "serves": 4,
+   "kcal": 365,
+   "p": 40.5,
+   "f": 7.5,
+   "c": 34,
+   "batch": {
+    "kcal": 1465,
+    "p": 162,
+    "f": 30.5,
+    "c": 136.5
+   },
+   "ingredients": [
+    {
+     "name": "Pork tenderloin, lean, raw",
+     "g": 680,
+     "mine": 170
+    },
+    {
+     "name": "Potato, raw, with skin",
+     "g": 600,
+     "mine": 150
+    },
+    {
+     "name": "Green beans",
+     "g": 450,
+     "mine": 113
+    },
+    {
+     "name": "Olive oil (1 tbsp is about 13.5 g)",
+     "g": 14,
+     "mine": 4
+    }
+   ],
+   "steps": [
+    "Heat the oven to 425 F. Toss 1.3 lb raw potatoes in 1 inch chunks with half of 1 tbsp olive oil and salt; roast 15 minutes.",
+    "Rub a 1.5 lb pork tenderloin with garlic powder, rosemary, salt and pepper. Set it on the pan with 1 lb green beans tossed in the rest of the oil.",
+    "Roast 20 to 25 minutes more, until the pork is 145 F inside. Rest 5 minutes and slice."
+   ],
+   "family": "Kids get extra potatoes.",
+   "mine": "About 4.5 oz cooked pork and a quarter of the vegetables."
+  },
+  {
+   "kind": "recipe",
+   "name": "Air fryer tortilla pizza",
+   "cat": "Weeknight dinner",
+   "gear": [
+    "Air fryer",
+    "Oven"
+   ],
+   "time": "10 min",
+   "serves": 1,
+   "kcal": 425,
+   "p": 41.5,
+   "f": 14.5,
+   "c": 30.5,
+   "batch": {
+    "kcal": 425,
+    "p": 41.5,
+    "f": 14.5,
+    "c": 30.5
+   },
+   "ingredients": [
+    {
+     "name": "Flour tortilla (8 in is about 45 g)",
+     "g": 45,
+     "mine": 45
+    },
+    {
+     "name": "Marinara sauce, jarred",
+     "g": 60,
+     "mine": 60
+    },
+    {
+     "name": "Mozzarella, part-skim, shredded",
+     "g": 42,
+     "mine": 42
+    },
+    {
+     "name": "Chicken breast, meat only, roasted or grilled",
+     "g": 85,
+     "mine": 85
+    },
+    {
+     "name": "Bell pepper, raw",
+     "g": 30,
+     "mine": 30
+    }
+   ],
+   "steps": [
+    "Crisp an 8 in flour tortilla in the air fryer at 375 F for 2 minutes.",
+    "Spread 1/4 cup marinara; top with 3 oz chopped cooked chicken, diced pepper and 1.5 oz part-skim mozzarella.",
+    "Air fry 4 to 5 minutes more, until the cheese bubbles (or bake at 425 F for 8 minutes)."
+   ],
+   "family": "Kids build their own.",
+   "mine": "One whole personal pizza."
+  },
+  {
+   "kind": "recipe",
+   "name": "Stuffed sweet potatoes with chicken and black beans",
+   "cat": "Weeknight dinner",
+   "gear": [
+    "Oven"
+   ],
+   "time": "20 min (with cooked chicken)",
+   "serves": 4,
+   "kcal": 450,
+   "p": 46,
+   "f": 5,
+   "c": 55,
+   "batch": {
+    "kcal": 1805,
+    "p": 185,
+    "f": 19.5,
+    "c": 219.5
+   },
+   "ingredients": [
+    {
+     "name": "Sweet potato, baked with skin",
+     "g": 800,
+     "mine": 200
+    },
+    {
+     "name": "Chicken breast, meat only, roasted or grilled",
+     "g": 450,
+     "mine": 113
+    },
+    {
+     "name": "Black beans, cooked or canned and rinsed",
+     "g": 172,
+     "mine": 43
+    },
+    {
+     "name": "Salsa, jarred",
+     "g": 128,
+     "mine": 32
+    },
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 120,
+     "mine": 30
+    }
+   ],
+   "steps": [
+    "Microwave 4 medium sweet potatoes 8 to 10 minutes until soft (or bake at 400 F for 45 minutes).",
+    "Warm 1 lb chopped cooked chicken with 1 cup black beans (about two thirds of a can, drained and rinsed), 1/2 cup salsa and cumin.",
+    "Split the potatoes, fill them, and top each with 2 tbsp Greek yogurt."
+   ],
+   "family": "Kids: half a potato with cheese.",
+   "mine": "One whole stuffed potato."
+  },
+  {
+   "kind": "recipe",
+   "name": "Burger bowls (no bun)",
+   "cat": "Weeknight dinner",
+   "gear": [
+    "Stovetop"
+   ],
+   "time": "20 min",
+   "serves": 4,
+   "kcal": 370,
+   "p": 44,
+   "f": 17,
+   "c": 8.5,
+   "batch": {
+    "kcal": 1470,
+    "p": 176,
+    "f": 68.5,
+    "c": 34
+   },
+   "ingredients": [
+    {
+     "name": "Ground beef 93/7, raw",
+     "g": 680,
+     "mine": 170
+    },
+    {
+     "name": "Romaine lettuce",
+     "g": 400,
+     "mine": 100
+    },
+    {
+     "name": "Tomato, raw",
+     "g": 200,
+     "mine": 50
+    },
+    {
+     "name": "Onion, raw",
+     "g": 60,
+     "mine": 15
+    },
+    {
+     "name": "Dill pickles",
+     "g": 100,
+     "mine": 25
+    },
+    {
+     "name": "Cheddar, shredded",
+     "g": 56,
+     "mine": 14
+    },
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 120,
+     "mine": 30
+    }
+   ],
+   "steps": [
+    "Brown 1.5 lb 93/7 ground beef with onion powder, garlic powder, salt and pepper.",
+    "Sauce: 1/2 cup Greek yogurt, 1 tbsp mustard, chopped pickle, paprika and a splash of pickle brine.",
+    "Bowls: chopped romaine, beef, tomato, onion, pickles, 2 tbsp cheddar each and the sauce."
+   ],
+   "family": "Kids: the same beef on buns.",
+   "mine": "On a training day, a 150 g baked potato adds about 145 kcal and 32 g carbs."
+  },
+  {
+   "kind": "recipe",
+   "name": "Tuna and white bean salad",
+   "cat": "Meal prep",
+   "gear": [
+    "None"
+   ],
+   "time": "10 min",
+   "serves": 2,
+   "kcal": 340,
+   "p": 34,
+   "f": 9,
+   "c": 34,
+   "batch": {
+    "kcal": 680,
+    "p": 67.5,
+    "f": 18,
+    "c": 68
+   },
+   "ingredients": [
+    {
+     "name": "Tuna, light, canned in water, drained",
+     "g": 226,
+     "mine": 113
+    },
+    {
+     "name": "Great northern (white) beans, cooked or canned and rinsed",
+     "g": 255,
+     "mine": 128
+    },
+    {
+     "name": "Cucumber",
+     "g": 150,
+     "mine": 75
+    },
+    {
+     "name": "Tomato, raw",
+     "g": 150,
+     "mine": 75
+    },
+    {
+     "name": "Onion, raw",
+     "g": 30,
+     "mine": 15
+    },
+    {
+     "name": "Olive oil (1 tbsp is about 13.5 g)",
+     "g": 14,
+     "mine": 7
+    }
+   ],
+   "steps": [
+    "Drain 2 cans of light tuna. Drain and rinse a 15 oz can of great northern (white) beans.",
+    "Toss with diced cucumber, tomato and red onion, 1 tbsp olive oil, lemon or red wine vinegar, oregano, salt and pepper."
+   ],
+   "family": "",
+   "mine": "Half the bowl. Keeps 3 days."
   },
   {
    "kind": "plan",

@@ -10,7 +10,10 @@ const srv = http.createServer((q, s) => {
 let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' : 'FAIL ') + m); };
 (async () => {
   const all = H.items.concat(H.recipes);
-  ok(all.every(x => Math.abs(4 * x.p + 4 * x.c + 9 * x.f - x.kcal) <= Math.max(25, 0.1 * x.kcal)), 'every entry: macros add up to its kcal');
+  ok(all.every(x => Math.abs(4 * x.p + 4 * (x.c - (x.fib || 0)) + 9 * x.f - x.kcal) <= Math.max(25, 0.1 * x.kcal)), 'every entry: macros add up to its kcal (fiber and sugar alcohol in a bar not counted)');
+  ok(H.items.every(x => x.label || x.ingredients.length) && H.items.filter(x => x.label).length >= 9, 'store-bought items say whose label the numbers come from');
+  const cans = H.recipes.filter(r => r.kind === 'recipe').flatMap(r => r.ingredients.filter(i => /beans/.test(i.name) && !/^Green/.test(i.name)).map(i => ({r: r.name, g: i.g, t: r.steps.join(' ')})));
+  ok(cans.every(x => /drained and rinsed|Drain|drains to/.test(x.t) && (x.g <= 344 || /two 15 oz cans/.test(x.t))), 'beans are the drained weight and the steps say how much (' + cans.length + ' recipes)');
   const own = H.recipes.filter(x => x.kind === 'recipe'), plan = H.recipes.filter(x => x.kind === 'plan');
   ok(own.every(x => x.steps.length && x.ingredients.length && x.serves >= 1 && x.ingredients.every(i => i.mine > 0)), 'every recipe has ingredients with your-serving weights, steps and servings');
   ok(plan.length === 13 && plan.every(x => x.plates.length >= 3 && x.household.length && x.steps.length), '13 dinners from the two-week plan, each with plates');
@@ -41,7 +44,7 @@ let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' 
   await p.reload(); await p.waitForTimeout(900);
   await p.click('nav >> text=Body'); await p.waitForTimeout(700); await p.click('[data-act=cookOpen]'); await p.waitForTimeout(400);
   await p.click('[data-cook=cat][data-v="Your 2-week plan"]'); await p.waitForTimeout(200);
-  ok((await names()).length === 13, 'Your 2-week plan lists 13 dinners');
+  ok(new Set(await names()).size === 13, 'Your 2-week plan lists 13 dinners');   // a starred one also shows under Favorites
   await p.click('#cookRes .eatItem .eatHead'); await p.waitForTimeout(300);
   ok(/Mom/.test(await p.$eval('#cookRes .eatDetail:not([hidden])', e => e.innerText)), 'a plan dinner shows the plates for you, Mom and the kids');
   await c.grantPermissions(['clipboard-read', 'clipboard-write']);
