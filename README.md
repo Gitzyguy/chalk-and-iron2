@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
 
-Version 3.15.1
+Version 3.15.2
 
 ## What it does
 
@@ -97,6 +97,9 @@ The version number is shown in Settings and at the end of the help guide. Downlo
 | Rest timer quiet with screen off | The app keeps the screen on during workouts (Settings). A web app cannot sound alerts reliably when the phone is locked. |
 
 ## Version history
+
+- **3.15.2**
+  - Cook at home: 10 more meals (protein French toast, freezer breakfast burritos, chicken burrito bowl meal prep, sheet-pan salmon, turkey taco lettuce wraps, ground beef and broccoli, chicken vegetable soup, egg white omelet, Cajun shrimp skillet, lighter chicken parmesan). USDA values.
 
 - **3.15.1**
   - Cook at home: 20 more snacks (shakes, dips, rice cake stacks, egg white bites, yogurt bark and more) and 10 more grab-and-go foods (string cheese, jerky, smoked salmon, skim milk, almonds, popcorn, pretzels, fruit, baby carrots). USDA values.
