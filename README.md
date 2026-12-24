@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
 
-Version 3.15.5
+Version 3.16.0
 
 ## What it does
 
@@ -46,6 +46,7 @@ Version 3.15.5
 | `food.webmanifest` | Home-screen manifest for Food mode (?food) |
 | `home.json` | Cook at home recipes and foods, built from tools/home-src.js |
 | `eatout.json` | The eating out guide's data, rebuilt each week from the Sheet |
+| `tools/eatout-renamed.json` | Old and new names of guide items, so a starred item follows its new name |
 | `tools/build-eatout.js`, `tools/check-eatout.js` | Build `eatout.json` from the Sheet and check it before it is published (not used by the app) |
 | `tools/publish-eatout.md` | How guide changes get from the Sheet to the app: one publisher rebuilds the whole file from the Sheet, so nothing gets stranded |
 | `tools/eatout-report.js` | Lists gaps in the guide for the next update: places with no tested meals, missing costs, items never rechecked |
@@ -97,6 +98,16 @@ The version number is shown in Settings and at the end of the help guide. Downlo
 | Rest timer quiet with screen off | The app keeps the screen on during workouts (Settings). A web app cannot sound alerts reliably when the phone is locked. |
 
 ## Version history
+
+- **3.16.0**
+  - Fix: on Android, opening the Food mode link once made the full app's own icon start in Food mode. The saved mark is now used on iPhone only, and phones that already have it are repaired on the next start. Food mode also shows Open the full app on a phone that has workout data.
+  - Foods to leave out: a short list per phone (shrimp, fish, pork, beef, eggs, mushrooms or anything typed in). Those foods stop showing in Eating out and Cook at home, with a line saying how many are hidden. Favorites stay, and a family plan dinner stays when that person's own plate is free of the food. It is for taste, not allergies.
+  - Cook at home: a Recommended order by default. It starts with dinners, then lunches, breakfasts, snacks and single foods, counts a real meal size, and lets the main proteins take turns, so shrimp and plain egg whites no longer fill the top.
+  - Food mode: the family plan shows the adult plate as your plate. Daily targets moved into their own small sheet.
+  - Eating out: the Breakfast chip puts breakfast dishes first. A starred item that gets a new name in the guide keeps its star.
+  - Eating out guide: every order script was checked, about 180 were rewritten to say what is counted, and three places that closed or left Texas moved to the Sheet's Closed places tab (Zoës Kitchen, Salad and Go, On The Border).
+  - Cook at home data: canned beans are counted drained, raw potatoes as raw, canned tuna and hummus use current values, and every recipe says how much of each can or cup to use. 10 more recipes and 8 store-bought items with label numbers.
+  - The How it's calculated link now works in Cook at home.
 
 - **3.15.5**
   - Eating out: new default order, Recommended. It weighs the Lean score (capped, so plain chicken breast or turkey by the pound does not win on that alone), a real meal size (400 to 800 kcal), published numbers over estimates and a plate with some carbs, and shows one pick per place. Most protein per kcal, Lowest fat and Lowest cost are still there.

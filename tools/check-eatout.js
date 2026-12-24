@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 /* Checks eatout.json before it is published. Exits 1 and lists every problem if any check fails.
-   Usage: node tools/check-eatout.js [eatout.json] [--base published.json]
+   Usage: node tools/check-eatout.js [eatout.json] [--base published.json] [--closed "Place A,Place B"]
    With --base (the eatout.json now on main), it also fails if the new file is built from an older Sheet
    revision or drops a restaurant, item or meal that is published, so a stale build can never undo newer data.
+   --closed names the places moved to the Sheet's Closed places tab: only those may leave the published guide.
    Plain Node, no dependencies. */
 'use strict';
 const fs = require('fs');
 const args = process.argv.slice(2), bi = args.indexOf('--base');
 const baseFile = bi >= 0 ? args[bi + 1] : null;
 if (bi >= 0) args.splice(bi, 2);
+const ci = args.indexOf('--closed'), closed = new Set(ci >= 0 ? String(args[ci + 1] || '').split(',').map(x => x.trim()).filter(Boolean) : []);
+if (ci >= 0) args.splice(ci, 2);
 const file = args[0] || 'eatout.json';
 const raw = fs.readFileSync(file, 'utf8');
 const d = JSON.parse(raw);
@@ -61,6 +64,11 @@ const macros = (x, where) => {
   macros(x, w); costOk(x, w);
 });
 
+const itemKeys = new Set((d.items || []).map(x => x.restaurant + '|' + x.item)), ren = d.renamed || {};
+for (const [k, v] of Object.entries(ren)) { let to = k.split('|')[0] + '|' + v; for (let i = 0; i < 5 && !itemKeys.has(to) && ren[to]; i++) to = k.split('|')[0] + '|' + ren[to]; if (names.has(k.split('|')[0]) && !itemKeys.has(to)) bad.push(`renamed: ${k} points to "${v}", which is not in the guide`); }
+const twice = {};
+(d.items || []).forEach(x => { const k = x.restaurant + ' | ' + x.item; if (twice[k]) bad.push(`items: two rows named ${k}`); twice[k] = 1; });
+
 const rk = {};
 (d.meals || []).forEach(m => { const k = m.restaurant + ' rank ' + m.rank; if (rk[k]) bad.push(`meals: two meals for ${k}`); rk[k] = 1; });
 for (const r of d.restaurants || []) if (!(d.items || []).some(x => x.restaurant === r.name)) bad.push(`${r.name}: no items`);
@@ -77,8 +85,9 @@ if (baseFile) {
   if ((d.sheetRevision || 0) < (b.sheetRevision || 0)) bad.push(`built from Sheet revision ${d.sheetRevision}, older than the published ${b.sheetRevision}`);
   const key = x => x.restaurant + ' | ' + (x.item || 'meal ' + x.rank + ': ' + x.order);
   const have = new Set([...(d.items || []), ...(d.meals || [])].map(key)), names = new Set((d.restaurants || []).map(r => r.name));
-  for (const r of b.restaurants || []) if (!names.has(r.name)) bad.push(`drops published restaurant ${r.name}`);
-  const gone = [...(b.items || []), ...(b.meals || [])].map(key).filter(k => !have.has(k));
+  for (const r of b.restaurants || []) if (!names.has(r.name) && !closed.has(r.name)) bad.push(`drops published restaurant ${r.name} (if it closed, name it with --closed)`);
+  for (const c of closed) if (names.has(c)) bad.push(`${c} is named as closed but is still in the guide`);
+  const gone = [...(b.items || []), ...(b.meals || [])].filter(x => !closed.has(x.restaurant) && !(x.item && ren[x.restaurant + '|' + x.item])).map(key).filter(k => !have.has(k));
   if (gone.length) console.warn(`Warning: ${gone.length} published item(s) or meal(s) are not in the new file (renamed or removed in the Sheet?):\n- ` + gone.join('\n- '));
 }
 

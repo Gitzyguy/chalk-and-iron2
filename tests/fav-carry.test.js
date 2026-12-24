@@ -17,13 +17,15 @@ let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' 
   const one = guide.restaurants.map(r => r.name).find(n => guide.meals.filter(m => n === m.restaurant).length === 1);
   const many = guide.restaurants.map(r => r.name).find(n => guide.meals.filter(m => n === m.restaurant).length > 1);
   const item = guide.items[0], itemKey = item.restaurant + '|' + item.item;
-  await p.evaluate(([one, many, itemKey]) => { CI.state.settings.eatFav = [one + '|meal|Some old wording.', many + '|meal|Some old wording.', itemKey]; save(true); }, [one, many, itemKey]);
+  const ren = Object.entries(guide.renamed || {}).find(([k]) => guide.restaurants.some(r => r.name === k.split('|')[0])) || ['Nowhere|Old', 'Old'];
+  await p.evaluate(([one, many, itemKey, old]) => { CI.state.settings.eatFav = [one + '|meal|Some old wording.', many + '|meal|Some old wording.', itemKey, old]; save(true); }, [one, many, itemKey, ren[0]]);
   await p.click('nav >> text=Body'); await p.waitForTimeout(900);
   const f = await p.evaluate(() => CI.state.settings.eatFav);
   const target = one + '|meal|' + guide.meals.find(m => m.restaurant === one).order;
   ok(f.includes(target), `favorite at ${one} (one meal) moved to its reworded meal`);
   ok(f.includes(many + '|meal|Some old wording.'), `favorite at ${many} (several meals) is left alone, so the app can offer to remove it`);
-  ok(f.includes(itemKey) && f.length === 3, 'item favorites are untouched');
+  ok(f.includes(itemKey) && f.length === 4, 'item favorites are untouched');
+  ok(guide.renamed ? f.includes(ren[0].split('|')[0] + '|' + ren[1]) && !f.includes(ren[0]) : true, 'a starred item that was renamed follows its new name (' + ren[0] + ' to ' + ren[1] + ')');
   ok(!errs.length, 'no page errors ' + errs.join('; '));
   await b.close(); srv.close(); console.log(fails ? fails + ' FAILED' : 'ALL PASSED'); process.exit(fails ? 1 : 0);
 })();
