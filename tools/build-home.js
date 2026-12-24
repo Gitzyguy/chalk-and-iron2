@@ -16,8 +16,11 @@ const ing = (parts, n = 1) => parts.filter(([k]) => k !== 'spices').map(([k, g])
 const num = s => parseFloat(String(s).replace(/[^0-9.]/g, ''));
 const out = {
   schema: 1, updated: new Date().toISOString().slice(0, 10),
-  source: 'USDA FoodData Central (SR Legacy) values per 100 g, summed by weight. Packaged foods vary by brand: check your label.',
-  items: ITEMS.map(x => ({kind: 'item', name: x.name, cat: x.cat, store: x.store, how: x.how, ...per(sum(x.parts), 1), ingredients: ing(x.parts)})),
+  source: 'USDA reference values per 100 g, summed by weight. Packaged foods vary by brand: check your label.',
+  /* macros = numbers copied from a product label (label says whose); fib = fiber and sugar alcohol inside the carbs */
+  items: ITEMS.map(x => ({kind: 'item', name: x.name, cat: x.cat, store: x.store, how: x.how,
+    ...(x.macros ? {kcal: x.macros[0], p: x.macros[1], f: x.macros[2], c: x.macros[3]} : per(sum(x.parts), 1)),
+    ...(x.label ? {label: x.label} : {}), ...(x.fib ? {fib: x.fib} : {}), ingredients: x.parts ? ing(x.parts) : []})),
   recipes: RECIPES.map(x => ({kind: 'recipe', name: x.name, cat: x.cat, gear: x.gear, time: x.time, serves: x.serves,
     ...per(sum(x.parts), x.serves), batch: per(sum(x.parts), 1), ingredients: ing(x.parts, x.serves), steps: x.steps, family: x.family || '', mine: x.mine || ''}))
     .concat(PLAN.map(p => {

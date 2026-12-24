@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Runs every tests/*.test.js in a headless browser and exits 1 if any fails.
-   Needs Node and Playwright with Chromium (preinstalled in Claude Code cloud sessions).
+   Needs Node and Playwright with Chromium (already installed in the cloud sessions this repo is worked on in).
    Usage: node tests/run-all.js */
 'use strict';
 const fs = require('fs'), path = require('path'), {spawnSync} = require('child_process');

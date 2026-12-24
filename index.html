@@ -9,11 +9,18 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>/* 3.15.4 Food mode: ?food opens only Eating out and Cook at home as its own home-screen app.
    iPhone reads the manifest and app title from the HTML as it is parsed, so they are written in here (a later swap is too late):
-   the home-screen icon then starts at ./?food. A Food icon also remembers its mode (its storage is separate from Safari's). */
+   the home-screen icon then starts at ./?food. On iPhone the Food icon also remembers its mode, in case it is started without ?food.
+   3.16.0: iPhone only (navigator.standalone exists only there). Android shares storage between an installed app and the browser,
+   so a saved mark made the full app open in Food mode after the ?food link had been opened once; there the mark is removed. */
 (function () {
   var food = /[?&]food\b/.test(location.search);
-  var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
-  try { if (food && standalone) localStorage.setItem('ci-food-app', '1'); if (!food && standalone && localStorage.getItem('ci-food-app') === '1') { location.replace('./?food'); food = true; } } catch (e) {}
+  try {
+    if (!('standalone' in navigator)) localStorage.removeItem('ci-food-app');
+    else if (navigator.standalone === true) {
+      if (food) localStorage.setItem('ci-food-app', '1');
+      else if (localStorage.getItem('ci-food-app') === '1') { location.replace('./?food'); food = true; }
+    }
+  } catch (e) {}
   document.write(food
     ? '<meta name="apple-mobile-web-app-title" content="C&amp;I Food"><title>C&amp;I Food</title><link rel="manifest" href="food.webmanifest">'
     : '<meta name="apple-mobile-web-app-title" content="Chalk &amp; Iron"><title>Chalk &amp; Iron</title><link rel="manifest" href="manifest.webmanifest">');
@@ -258,6 +265,7 @@ body.resting .toast{bottom:calc(236px + var(--safe-b))}
 .cookSteps{margin:4px 0 0;padding-left:20px}.cookSteps li{margin:4px 0}
 .cookPlates{width:100%;border-collapse:collapse;font-size:14px}.cookPlates th,.cookPlates td{text-align:right;padding:3px 4px;border-bottom:1px solid var(--line)}.cookPlates td:first-child,.cookPlates th:first-child{text-align:left}
 body.food nav{display:none}
+.foodLinks{padding:4px}.foodLinks>div{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -270,7 +278,7 @@ body.food nav{display:none}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.15.5';
+const APP_VERSION = '3.16.0';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
@@ -346,7 +354,7 @@ function defaultSettings() {
     pin: {'45':4,'35':2,'25':2,'10':2,'5':4,'2.5':2},
     pinSides: 2, notify: false,
     rest: {warm:60, warmLast:90, between:60, main:{easy:90, hard:180, fail:300}, acc:{easy:45, hard:60, fail:90}, def:'easy'},
-    warmups: true, deloadAcc: true, deloadStyle: 'sets', awake: true, sound: true, msSound: true, round: 5, lastBackup: null, askBackup: true, eatFav: [], cookFav: [],
+    warmups: true, deloadAcc: true, deloadStyle: 'sets', awake: true, sound: true, msSound: true, round: 5, lastBackup: null, askBackup: true, eatFav: [], cookFav: [], foodSkip: [],
     lockDone: true, autoNext: true, focus: true, volume: 'loud', cheer: true
   };
 }
@@ -383,6 +391,7 @@ function normalize(st) {
   out.settings = Object.assign(defaultSettings(), st && st.settings || {});
   if (!Array.isArray(out.settings.eatFav)) out.settings.eatFav = [];   // 3.8.2: starred eating out foods
   if (!Array.isArray(out.settings.cookFav)) out.settings.cookFav = [];   // 3.13.0: starred home recipes
+  out.settings.foodSkip = (Array.isArray(out.settings.foodSkip) ? out.settings.foodSkip : []).filter(w => typeof w === 'string' && /^[a-z][a-z ]{2,30}$/.test(w));   // 3.16.0: foods to leave out of both lists
   const f0 = out.settings.food || {};   // 3.15.0: Food mode's own daily targets (null until set)
   out.settings.food = {kcal: +f0.kcal > 0 ? +f0.kcal : null, p: +f0.p > 0 ? +f0.p : null, f: +f0.f > 0 ? +f0.f : null};
   out.settings.bars = Object.assign(defaultSettings().bars, out.settings.bars || {});
@@ -1128,19 +1137,84 @@ const topbar = right => `<div class="top"><div class="brand"><i><b></b></i>CHALK
 /* ---------- 3.15.0 Food mode ---------- */
 /* ?food is a second home-screen app on the same code: Eating out and Cook at home only, with this phone's own targets.
    It reads the same eatout.json and home.json; workouts, weigh-ins and backups never show here. */
-const foodUi = {open:false};
 const foodLink = () => location.origin + location.pathname.replace(/index\.html$/, '') + '?food';
 function viewFood() {
   /* 3.15.5: targets are optional and tucked away; without them every food simply shows its own numbers. */
   const t = S.settings.food, set = t.kcal && t.p && t.f;
-  const fld = (k, l, ph) => `<label class="field" style="flex:1"><span class="small">${l}</span><input id="food_${k}" type="number" inputmode="numeric" min="1" placeholder="${ph}" value="${t[k] || ''}"></label>`;
   return `<div class="top"><div class="brand"><i><b></b></i>CHALK &amp; IRON FOOD</div><div class="sp"></div></div>
   ${eatOutBar()}${cookBar()}
-  <details class="small mt" style="padding:0 4px"${foodUi.open ? ' open' : ''}><summary style="cursor:pointer">${set ? `Daily targets: ${t.kcal.toLocaleString()} kcal · ${t.p} g protein · ${t.f} g fat` : 'Daily targets (optional)'}</summary>
-    <p class="small mt">Only if you want each food to show its share of your day. Leave blank to just see the numbers.</p>
-    <div class="row" style="gap:8px">${fld('kcal', 'Calories', 'kcal')}${fld('p', 'Protein (g)', 'g')}${fld('f', 'Fat (g)', 'g')}</div>
-    <div class="row mt" style="gap:8px"><button class="btn sm" data-act="foodSave">Save</button>${set ? '<button class="btn sm" data-act="foodClear">Clear</button>' : ''}</div></details>
-  <div class="small mt" style="padding:0 4px">Favorites stay on this phone. <button class="link" data-act="foodShare">Share this food guide</button></div>`;
+  <div class="small foodLinks">
+    ${skipLine()}
+    <div>${set ? `Daily targets: ${t.kcal.toLocaleString()} kcal · ${t.p} g protein · ${t.f} g fat ` : ''}<button class="link" data-act="foodTargets">${set ? 'Change' : 'Daily targets (optional)'}</button></div>
+    <div>Favorites stay on this phone. <button class="link" data-act="foodShare">Share this food guide</button></div>
+    ${isEmptyState(S) ? '' : '<div>This phone also has the full app. <button class="link" data-act="foodExit">Open the full app</button></div>'}</div>`;
+}
+function foodTargetsSheet() {
+  const t = S.settings.food, set = t.kcal && t.p && t.f;
+  const fld = (k, l) => `<div class="field"><label>${l}</label><input id="food_${k}" class="num" type="number" inputmode="numeric" min="1" value="${t[k] || ''}"></div>`;
+  sheet(`<div class="hd"><h2>Daily targets</h2><button class="x" data-act="close">✕</button></div>
+    <p class="sub">Optional. With targets, each food shows its share of your day. Without them you just see the numbers.</p>
+    <div class="grid3">${fld('kcal', 'Calories')}${fld('p', 'Protein g')}${fld('f', 'Fat g')}</div>
+    <button class="btn primary block" data-act="foodSave">Save</button>${set ? '<button class="btn block mt" data-act="foodClear">Clear targets</button>' : ''}`);
+}
+/* ---------- 3.16.0 Foods to leave out ---------- */
+/* Words this phone does not want to see (shrimp, mushrooms...), kept in settings.foodSkip and used by Eating out and Cook at home.
+   Guide foods match on their name, what they come with and a meal's order; recipes on their name and ingredients. A family plan
+   dinner stays when this person's own plate is free of that food (the fajitas with a shrimp-free pan for Mom).
+   Favorites always stay. It is for taste, not allergies, and the sheet says so. */
+const SKIP_IDEAS = ['shrimp', 'fish', 'pork', 'beef', 'egg', 'mushroom'];
+const SKIP_ALSO = {
+  shrimp: ['shrimp', 'prawn'],
+  fish: ['fish', 'salmon', 'tuna', 'tilapia', 'cod', 'catfish', 'trout', 'mahi', 'bass', 'ahi', 'snapper', 'halibut', 'branzino', 'sashimi', 'lox'],
+  pork: ['pork', 'ham', 'bacon', 'carnitas', 'pastor', 'prosciutto', 'pepperoni', 'chorizo'],
+  beef: ['beef', 'steak', 'sirloin', 'brisket', 'ribeye', 'filet mignon', 'burger', 'hamburger', 'cheeseburger', 'barbacoa'],
+  egg: ['egg', 'omelet', 'omelette', 'frittata', 'scrambler'],
+  cheese: ['cheese', 'cheeseburger', 'cheddar', 'swiss', 'parmesan', 'parmigiana', 'mozzarella', 'provolone', 'feta', 'queso', 'quesadilla']
+};
+const skipName = w => w === 'egg' ? 'Eggs' : w === 'mushroom' ? 'Mushrooms' : w[0].toUpperCase() + w.slice(1);
+/* What someone types is kept as typed (lower case, no accents), so the chip reads the same. It is compared and matched by its
+   stem: tomatoes and tomato, berries and berry are one food, and hummus and asparagus keep their s. */
+const skipFold = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const skipStem = w => /(us|ss)$/.test(w) ? w : w.length > 5 && /[^aeiou]ies$/.test(w) ? w.slice(0, -3) + 'y' : /(sh|ch|x|o)es$/.test(w) ? w.slice(0, -2) : w.replace(/s$/, '');
+const skipPat = w => { const s = skipStem(w); return /[^aeiou]y$/.test(s) ? s.slice(0, -1) + '(?:y|ies?)' : s + '(?:s|es)?'; };
+const skipWord = v => { const w = skipFold(v).replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 30).trim(); return w.length < 3 ? '' : SKIP_IDEAS.find(x => x === skipStem(w)) || w; };
+let skipFor = '', skipList = [];
+function skipTests() {   // one test per word, rebuilt only when the list changes
+  const key = S.settings.foodSkip.join('|');
+  if (key !== skipFor) { skipFor = key; skipList = S.settings.foodSkip.map(w => { const also = SKIP_ALSO[w] || [w]; return {also, re:new RegExp('\\b(?:' + also.map(skipPat).join('|') + ')\\b')}; }); }
+  return skipList;
+}
+/* "shrimp-free", "no bacon", "egg roll", "olive oil" and "chicken cheese steak" are not shrimp, bacon, egg, olives or beef */
+const skipPlain = t => skipFold(t).replace(/\b[a-z]+-free\b/g, ' ').replace(/\b(no|without|skip the|hold the|leave off the|instead of) [a-z' -]+/g, ' ')
+  .replace(/\begg (rolls?|buns?)\b|\bolive oil\b/g, ' ').replace(/\b(turkey|chicken|veggie|bean|salmon|tuna|shrimp|impossible|beyond) (cheese ?)?(burger|steak)/g, '$1 $2');
+const foodText = x => x.kind ? [x.name].concat((x.ingredients || []).concat(x.household || []).map(i => i.name)).join('; ') : x.item ? x.item + '; ' + (x.comes || '') : x.order + '; ' + (x.how || '');
+function isSkipped(x) {
+  const tests = skipTests(); if (!tests.length) return false;
+  const t = skipPlain(foodText(x));
+  const mine = x.kind === 'plan' ? x.who.filter(w => FOOD ? /^Mom/.test(w) : /^You\b/.test(w)).join(' ').toLowerCase() : '';
+  return tests.some(w => w.re.test(t) && !w.also.some(k => mine.includes(k + '-free')));
+}
+function skipLine(hidden) {
+  const l = S.settings.foodSkip;
+  return `<div class="small">${l.length ? `Leaving out: ${esc(l.map(skipName).join(', '))}${hidden ? ` (${hidden} hidden)` : ''} ` : ''}<button class="link" data-act="skipEdit">${l.length ? 'Change' : 'Leave out foods you do not like'}</button></div>`;
+}
+let listDraw = null;   // redraws the open Eating out or Cook at home list after a change
+function skipSheet() {
+  sheet(`<div class="hd"><h2>Foods to leave out</h2><button class="x" data-act="close">✕</button></div>
+    <p class="sub">Tap what you do not like. It stops showing in Eating out and Cook at home on this phone. Favorites always stay.</p>
+    <div class="chips" id="skChips"></div>
+    <div class="row mt" style="gap:8px"><div class="field grow" style="margin:0"><input id="skIn" type="text" placeholder="Another food, like beans" aria-label="Another food to leave out" autocomplete="off"></div><button class="btn" id="skAdd">Add</button></div>
+    <p class="small mt">It goes by the names and ingredients on file, so it is for taste, not allergies. With an allergy, always ask the restaurant.</p>
+    <button class="btn primary block mt" data-act="close">Done</button>`, bg => {
+    const box = bg.querySelector('#skChips'), inp = bg.querySelector('#skIn');
+    const draw = () => { const l = S.settings.foodSkip; box.innerHTML = SKIP_IDEAS.concat(l.filter(w => !SKIP_IDEAS.includes(w))).map(w => `<button class="chip ${l.includes(w) ? 'on' : ''}" data-sk="${esc(w)}" aria-pressed="${l.includes(w)}">${esc(skipName(w))}</button>`).join(''); };
+    const flip = w => { const l = S.settings.foodSkip, i = l.indexOf(w); if (i < 0) l.push(w); else l.splice(i, 1); save(); draw(); render(); if (listDraw) listDraw(); };
+    const add = () => { const w = skipWord(inp.value); if (!w) return toast('Type a food, like beans.'); inp.value = ''; if (!S.settings.foodSkip.some(x => skipStem(x) === skipStem(w))) flip(w); };
+    draw();
+    box.addEventListener('click', e => { const b = e.target.closest('[data-sk]'); if (b) flip(b.dataset.sk); });
+    bg.querySelector('#skAdd').addEventListener('click', add);
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+  });
 }
 
 /* ---------- views: welcome ---------- */
@@ -2313,20 +2387,26 @@ const eatUi = {q:'', rest:null, style:'all', when:'all', sort:'rec', cap:20, bud
 /* 3.15.5 Recommended order: lean score (capped at 12, so bare protein does not win on that alone), plus a real meal size
    (400 to 800 kcal), published numbers over estimates, and a plate with some carbs. The default lists show one pick per place. */
 const eatRec = x => { const k = x.kcal; return Math.min(eatRatio(x), 12) + (k >= 400 && k <= 800 ? 3 : k >= 300 ? 1 : -2) + (x.data === 'Official' ? 1.5 : x.data === 'Third-party' ? 1 : 0) + (x.c >= 20 ? 1.5 : 0); };
+/* 3.16.0: the Breakfast chip picks places that serve breakfast, so their breakfast dishes come first and lunch plates after. */
+const EAT_BFAST = /\b(eggs?|omelett?e?s?|scrambl\w*|breakfast|pancakes?|waffles?|oatmeal|oats|bagels?|\w*muffins?|biscuits?|kolaches?|croissan\w*|yogurt|frittatas?|benedict)\b/i;
+const isBfast = x => x.item ? x.type === 'Breakfast' : EAT_BFAST.test(x.order);
 const onePerPlace = arr => { const seen = new Set(); return arr.filter(x => !seen.has(x.restaurant) && seen.add(x.restaurant)); };
 /* 3.12.0: each place has a Style and the meal times it fits (Sheet columns G and H). A guide built before then has
    neither, so guess from Type: Fast food is a quick eat, anything else fast casual, for lunch and dinner. */
 const EAT_STYLES = ['Quick eats', 'Fast casual', 'Sit-down', 'Coffee & smoothies'], EAT_WHEN = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
 const eatStyle = r => (r && EAT_STYLES.includes(r.style)) ? r.style : (r && r.type === 'Fast food' ? 'Quick eats' : 'Fast casual');
 const eatWhen = r => (r && Array.isArray(r.when) && r.when.length) ? r.when : ['Lunch', 'Dinner'];
-/* 3.11.3: a favorite meal is saved by its order text. When the guide rewords that text (clearer order scripts),
+/* 3.16.0: the guide carries a list of renamed items ("Place|Old name": "New name"), so a starred item follows its new name.
+   3.11.3: a favorite meal is saved by its order text. When the guide rewords that text (clearer order scripts),
    carry the favorite to the place's meal if the place has only one, so it is not lost. */
 function eatFavCarry(d) {
   const keyOf = x => x.item ? x.restaurant + '|' + x.item : x.restaurant + '|meal|' + x.order;
   const all = new Set(d.items.concat(d.meals).map(keyOf)), f = S.settings.eatFav;
   let moved = false;
   const next = f.map(k => {
-    const m = /^(.*)\|meal\|/.exec(k);
+    const m = /^(.*)\|meal\|/.exec(k), ren = d.renamed || {};
+    let to = k; for (let i = 0; i < 5 && !all.has(to) && typeof ren[to] === 'string'; i++) to = to.split('|')[0] + '|' + ren[to];
+    if (to !== k && all.has(to)) { moved = true; return to; }
     if (!m || all.has(k)) return k;
     const at = d.meals.filter(x => x.restaurant === m[1]);
     if (at.length !== 1) return k;
@@ -2379,11 +2459,10 @@ const eatKey = x => x.item ? x.restaurant + '|' + x.item : x.restaurant + '|meal
 const eatIsFav = x => S.settings.eatFav.includes(eatKey(x));
 const eatLeanWord = r => r >= 10 ? 'Very lean.' : r >= 7 ? 'Good.' : 'More of the calories come from fat or carbs.';
 const EAT_HOW = 'Lean score = grams of protein ÷ calories × 100. Example: a 350 kcal wrap with 42 g protein is 42 ÷ 350 × 100 = 12.0. 10 or more is very lean, 7 to 10 is good, under 7 means more of the calories come from fat or carbs. It uses calories rather than fat so it shows how much protein you get for your calorie budget; the fat tile, gold when high, covers fat on its own.';
-const eatLegend = () => `<div class="small eatLegend"><b>Lean score</b> is grams of protein per 100 kcal. Higher means more protein for the calories; 10 or more is very lean. ${eatT().f ? `Fat turns gold when one meal uses over 40% of your ${eatT().f} g.` : 'Set a fat target to see when one meal uses over 40% of it.'} <button class="link" data-eat="how">How it's calculated</button><div class="eatHow" hidden>${esc(EAT_HOW)}</div></div>`;
+const eatLegend = () => `<div class="small eatLegend"><b>Lean score</b> is grams of protein per 100 kcal. Higher means more protein for the calories; 10 or more is very lean. ${eatT().f ? `Fat turns gold when one meal uses over 40% of your ${eatT().f} g. ` : ''}<button class="link" data-eat="how">How it's calculated</button><div class="eatHow" hidden>${esc(EAT_HOW)}</div></div>`;
 /* One item or meal: star, full name, four labeled tiles, Lean score. Tap for the details. */
 function eatRow(x, n, opts) {
   const td = eatToday(), T = eatT(), carbT = eatCarbT(), meal = !x.item, title = meal ? x.order : x.item;
-  const pct = (v, t) => t ? Math.round(100 * v / t) + '%' : '';
   const tile = (v, k, s2, cls) => `<div class="eatTile${cls ? ' ' + cls : ''}"><div class="v">${v}</div><div class="k">${k}</div><div class="s2">${s2}</div></div>`;
   const src = x.source || (EAT.restaurants.find(r => r.name === x.restaurant) || {}).source || '';
   const sauceTag = x.sauce === 'No' ? ' · sauce not counted' : x.sauce === 'Not stated' ? ' · sauce not stated' : '';
@@ -2406,7 +2485,7 @@ function eatRow(x, n, opts) {
   if (x.cost) h += sec('Cost', `About ${esc(x.cost)} before tax and tip (${eatTier(x)}). An estimate from typical Dallas-area prices; stores vary.`);
   h += sec('Where', `<a href="${esc(eatMapUrl(x.restaurant))}" target="_blank" rel="noopener" style="color:var(--rust)">Nearest ${esc(x.restaurant)} to Main &amp; Preston ↗</a>`);
   if (!meal && x.type !== 'Sides, add-ons & drinks') {
-    const sides = EAT.items.filter(o => o.restaurant === x.restaurant && o.type === 'Sides, add-ons & drinks' && o.p > 0).sort((a, b) => eatRatio(b) - eatRatio(a)).slice(0, 2);
+    const sides = EAT.items.filter(o => o.restaurant === x.restaurant && o.type === 'Sides, add-ons & drinks' && o.p > 0 && !isSkipped(o)).sort((a, b) => eatRatio(b) - eatRatio(a)).slice(0, 2);
     if (sides.length) h += sec('Pairs well with', sides.map(o => `<div>${esc(o.item)}: ${fmtW(o.kcal)} kcal, ${fmtW(o.p)} g protein, ${fmtW(o.f)} g fat</div>`).join(''));
   }
   if (x.notes) h += sec('Notes', esc(x.notes));
@@ -2415,18 +2494,18 @@ function eatRow(x, n, opts) {
 }
 /* One place in a list: tested meals, item count, best main (not a side or add-on) and its price tier. */
 function placeRow(r) {
-  const its = EAT.items.filter(x => x.restaurant === r.name), nm = EAT.meals.filter(x => x.restaurant === r.name).length;
+  const its = EAT.items.filter(x => x.restaurant === r.name && !isSkipped(x)), nm = EAT.meals.filter(x => x.restaurant === r.name && !isSkipped(x)).length;
   const mains = its.filter(x => x.type !== 'Sides, add-ons & drinks' && !/add-on/i.test(x.item));
   const best = (mains.length ? mains : its).slice().sort((a, b) => eatRatio(b) - eatRatio(a))[0];
   const bits = [nm ? nm + ' tested meal' + (nm > 1 ? 's' : '') : '', its.length + ' item' + (its.length > 1 ? 's' : ''), best ? 'best: ' + best.item + (best.cost ? ' (' + eatTier(best) + ')' : '') : ''].filter(Boolean);
   return `<button class="it" data-eat="rest" data-v="${esc(r.name)}"><div class="grow"><div class="t">${esc(r.name)}</div><div class="s">${esc(bits.join(' · '))}</div></div></button>`;
 }
 function eatView() {
-  const T = eatT();
-  let n = 0, h = '';
-  const pr = x => { const v = eatPrice(x); return v == null ? 1e9 : v; };
-  const sortFn = eatUi.sort === 'fat' ? (a, b) => a.f - b.f || eatRatio(b) - eatRatio(a) : eatUi.sort === 'cost' ? (a, b) => pr(a) - pr(b) || eatRatio(b) - eatRatio(a) 
-    : eatUi.sort === 'ratio' ? (a, b) => eatRatio(b) - eatRatio(a) : (a, b) => eatRec(b) - eatRec(a) || eatRatio(b) - eatRatio(a);
+  let n = 0, h = '', cut = 0;
+  const keep = x => { if (!isSkipped(x)) return true; cut++; return false; };   // 3.16.0: foods this phone leaves out
+  const pr = x => { const v = eatPrice(x); return v == null ? 1e9 : v; }, bf = eatUi.when === 'Breakfast' && !eatUi.rest && !eatUi.q.trim();
+  const sortFn = eatUi.sort === 'fat' ? (a, b) => a.f - b.f || eatRatio(b) - eatRatio(a) : eatUi.sort === 'cost' ? (a, b) => pr(a) - pr(b) || eatRatio(b) - eatRatio(a)
+    : eatUi.sort === 'ratio' ? (a, b) => eatRatio(b) - eatRatio(a) : (a, b) => (bf ? isBfast(b) - isBfast(a) : 0) || eatRec(b) - eatRec(a) || eatRatio(b) - eatRatio(a);
   const sortChips = `<div class="chips mt">${[['rec', 'Recommended'], ['ratio', 'Most protein per kcal'], ['fat', 'Lowest fat'], ['cost', 'Lowest cost']].map(([k, l]) => `<button class="chip ${eatUi.sort === k ? 'on' : ''}" data-eat="sort" data-v="${k}">${l}</button>`).join('')}</div>`;
   if (eatUi.rest) {
     const r = EAT.restaurants.find(x => x.name === eatUi.rest);
@@ -2434,29 +2513,30 @@ function eatView() {
     h += `<button class="chip" data-eat="back">‹ All places</button><div class="row mt" style="align-items:center"><h2 class="grow" style="margin:0">${esc(r.name)}</h2><a class="btn sm" href="${esc(eatMapUrl(r.name))}" target="_blank" rel="noopener">Map ↗</a></div><div class="small">${esc(eatStyle(r))} · ${esc(eatWhen(r).join(', '))} · data: ${esc(r.data)} · nearest to Main &amp; Preston on the map</div>`;
     if (r.tip) h += `<div class="small mt"><b>Tip:</b> ${esc(r.tip)}</div>`;
     if (r.avoid) h += `<div class="small mt"><b>Avoid:</b> ${esc(r.avoid)}</div>`;
-    const meals = EAT.meals.filter(m => m.restaurant === r.name).sort((a, b) => (+a.rank || 9) - (+b.rank || 9));
+    const meals = EAT.meals.filter(m => m.restaurant === r.name && keep(m)).sort((a, b) => (+a.rank || 9) - (+b.rank || 9));
     h += eatLegend();
     if (meals.length) h += `<h3>Tested meals</h3><div class="eatList">${meals.map(m => eatRow(m, n++, {})).join('')}</div>`;
-    const items = EAT.items.filter(x => x.restaurant === r.name).sort(sortFn);
-    h += `<h3>Everything on file</h3>${sortChips}<div class="eatList">${items.map(x => eatRow(x, n++, {})).join('')}</div>`;
+    const items = EAT.items.filter(x => x.restaurant === r.name && keep(x)).sort(sortFn);
+    h += `<h3>Everything on file</h3>${sortChips}<div class="eatList">${items.map(x => eatRow(x, n++, {})).join('')}</div>${cut ? skipLine(cut) : ''}`;
     return h;
   }
   const q = eatUi.q.trim().toLowerCase();
   if (q) {
     const ws = eatWords(q);
     const places = EAT.restaurants.filter(r => ws.every(w => r.name.toLowerCase().includes(w)));
-    const meals = EAT.meals.filter(x => eatMatch(x, ws)).sort(sortFn).slice(0, 15);
-    const items = EAT.items.filter(x => eatMatch(x, ws)).sort(sortFn).slice(0, 40);
+    const meals = EAT.meals.filter(x => eatMatch(x, ws) && keep(x)).sort(sortFn).slice(0, 15);
+    const items = EAT.items.filter(x => eatMatch(x, ws) && keep(x)).sort(sortFn).slice(0, 40);
     if (places.length) h += `<div class="card list">${places.map(placeRow).join('')}</div>`;
     h += sortChips;
     if (meals.length) h += `<h3>Tested meals</h3><div class="eatList">${meals.map(x => eatRow(x, n++, {rest:true})).join('')}</div>`;
     if (items.length) h += `${meals.length ? '<h3>Items</h3>' : ''}<div class="eatList">${items.map(x => eatRow(x, n++, {rest:true})).join('')}</div>`;
-    if (!meals.length && !items.length && !places.length) h += '<div class="empty">Nothing matches. Try a restaurant name or a food like chicken.</div>';
+    if (!meals.length && !items.length && !places.length) h += `<div class="empty">${cut ? 'Only foods you leave out match.' : 'Nothing matches. Try a restaurant name or a food like chicken.'}</div>`;
+    if (cut) h += skipLine(cut);
     return h;
   }
   const chipRow = (key, cur, opts) => `<div class="chips mt">${opts.map(([k, l]) => `<button class="chip ${cur === k ? 'on' : ''}" data-eat="${key}" data-v="${esc(k)}">${esc(l)}</button>`).join('')}</div>`;
   h += chipRow('style', eatUi.style, [['all', 'Any style']].concat(EAT_STYLES.map(x => [x, x])));
-  h += chipRow('when', eatUi.when, [['all', 'Any time']].concat(EAT_WHEN.map(x => [x, x])));
+  h += chipRow('when', eatUi.when, [['all', 'Any time']].concat(EAT_WHEN.map(x => [x, x]))) + `<div class="mt">${skipLine()}</div>`;
   const byName = {}; for (const r of EAT.restaurants) byName[r.name] = r;
   const inKind = name => { const r = byName[name]; if (!r) return false;
     return (eatUi.style === 'all' || eatStyle(r) === eatUi.style) && (eatUi.when === 'all' || eatWhen(r).includes(eatUi.when)); };
@@ -2469,9 +2549,9 @@ function eatView() {
   if (favGone) h += `<div class="small mt">${favGone} favorite${favGone > 1 ? 's are' : ' is'} no longer in the guide. <button class="link" data-eat="favclean">Remove ${favGone > 1 ? 'them' : 'it'}</button></div>`;
   /* 3.9.4: whole tested meals first (a full order), then single items. Fat cap was per item; for a meal it is 1.5 times that. */
   const mCap = Math.round(eatUi.cap * 1.5);
-  const bestMeals0 = EAT.meals.filter(x => x.f <= mCap && x.p >= 35 && inKind(x.restaurant) && eatInBudget(x)).sort(sortFn);
+  const bestMeals0 = EAT.meals.filter(x => x.f <= mCap && x.p >= 35 && inKind(x.restaurant) && eatInBudget(x) && keep(x)).sort(sortFn);
   const bestMeals = (eatUi.sort === 'rec' ? onePerPlace(bestMeals0) : bestMeals0).slice(0, 10);
-  const top0 = EAT.items.filter(x => x.type !== 'Sides, add-ons & drinks' && x.f <= eatUi.cap && x.p >= 25 && inKind(x.restaurant) && eatInBudget(x)).sort(sortFn);
+  const top0 = EAT.items.filter(x => x.type !== 'Sides, add-ons & drinks' && x.f <= eatUi.cap && x.p >= 25 && inKind(x.restaurant) && eatInBudget(x) && keep(x)).sort(sortFn);
   const top = (eatUi.sort === 'rec' ? onePerPlace(top0) : top0).slice(0, 12);
   h += `<h3>Top picks</h3>
     <div class="chips mt">${[15, 20, 25].map(c => `<button class="chip ${eatUi.cap === c ? 'on' : ''}" data-eat="cap" data-v="${c}">${c} g fat</button>`).join('')}</div>
@@ -2491,7 +2571,7 @@ function eatOpen() {
     <div id="eatRes"></div>`, bg => {
     const res = bg.querySelector('#eatRes'), qf = bg.querySelector('#eatQF');
     const draw = () => { qf.style.display = eatUi.rest ? 'none' : ''; res.innerHTML = eatView(); };
-    draw();
+    draw(); listDraw = draw;
     bg.addEventListener('click', e => {
       const b = e.target.closest('[data-eat]'); if (!b) return;
       const k = b.dataset.eat, v = b.dataset.v;
@@ -2534,7 +2614,34 @@ function eatOpen() {
 /* 3.13.0 Cook at home: store items and recipes from home.json (built from tools/home-src.js). Same tiles and Lean score
    as Eating out. Numbers are one adult serving; each recipe also says how the batch feeds the family. */
 let HOME = null, homeErr = null, homeLoading = null;
-const cookUi = {q:'', cat:'all', gear:'all', sort:'ratio'};
+const cookUi = {q:'', cat:'all', gear:'all', sort:'rec'};
+/* 3.16.0 Recommended order. Protein per calorie alone put shrimp cocktail and plain egg whites on top. This starts with dinners,
+   then lunches, breakfasts, snacks and single foods. Inside each group the Lean score counts up to 12, a real meal size (350 to
+   700 kcal) counts too, and the main proteins take turns, so no one food fills the top. */
+const COOK_GROUPS = [['Dinners', ['Weeknight dinner', 'Family dinner', 'Your 2-week plan']], ['Lunches and meal prep', ['Meal prep']], ['Breakfast', ['Breakfast']], ['Snacks', ['Snack']], ['Grab and go', ['Grab and go']]];
+const cookRec = x => Math.min(eatRatio(x), 12) + (/^(Snack|Grab and go)$/.test(x.cat) ? 0 : x.kcal >= 350 && x.kcal <= 700 ? 3 : x.kcal >= 250 ? 1 : 0) + (x.kind === 'plan' ? 1 : 0);
+const COOK_MAIN = [['shrimp', /shrimp/], ['fish', /salmon|tuna|tilapia|fish/], ['turkey', /turkey/], ['pork', /pork/], ['beef', /beef|jerky/], ['chicken', /chicken/], ['egg', /egg/], ['dairy', /yogurt|cottage|milk|cheese|core power|premier/]];
+const cookMain = x => { const f = t => (COOK_MAIN.find(m => m[1].test(t.toLowerCase())) || [])[0]; return f(x.name) || f((x.ingredients || x.household || []).map(i => i.name).join(' ')) || 'other'; };
+function cookMix(list) {
+  const left = list.slice(), out = [];
+  while (left.length) {
+    const last = out.slice(-2).map(cookMain), i = left.findIndex(x => !last.includes(cookMain(x)));
+    out.push(left.splice(i < 0 ? 0 : i, 1)[0]);
+  }
+  return out;
+}
+/* The two-week plan was written from one person's side ("You"). On a Food mode phone the reader gets the adult plate, so the
+   tiles, the plate table and the shares are worded for that person; the larger plate is called the high-protein plate. */
+const PLAN_BIG = 'High-protein plate';
+const planSay = t => !FOOD ? t : t.replace(/^Mom \/ adult: (Mom: )?/, 'You (adult plate): ').replace(/^Mom \/ adult$/, 'You (adult plate)').replace(/^You\b(?! \(adult)/, PLAN_BIG)
+  .replace(/\byou (\d+%)/g, 'high-protein plate $1').replace(/\badult (\d+%)/g, 'you $1').replace(/\bfor your plate\b/g, 'for the high-protein plate').replace(/\byour (prepped )?grilled chicken\b/g, '$1grilled chicken');
+function homeForViewer(d) {
+  if (FOOD) d.recipes.forEach(x => {
+    if (x.kind !== 'plan') return;
+    const m = x.plates.find(p => /^Mom/.test(p.who)); if (m) { x.kcal = m.kcal; x.p = m.p; x.f = m.f; x.c = m.c; }
+  });
+  return d;
+}
 const COOK_CATS = ['Your 2-week plan', 'Grab and go', 'Breakfast', 'Snack', 'Meal prep', 'Weeknight dinner', 'Family dinner'];
 let COOK_SHOWN = [];   // 3.14.0: what each row number on screen is, for Copy and Share
 const COOK_GEAR = ['Grill', 'Smoker', 'Oven', 'Air fryer', 'Instant Pot', 'Rice cooker', 'Stovetop'];
@@ -2543,7 +2650,7 @@ function loadHome() {
   if (homeLoading) return homeLoading;
   homeLoading = fetch('./home.json', {cache:'no-cache'})
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(d => { if (!d || d.schema !== 1 || !Array.isArray(d.items) || !Array.isArray(d.recipes)) throw new Error('unreadable'); HOME = d; homeErr = null; return d; })
+    .then(d => { if (!d || d.schema !== 1 || !Array.isArray(d.items) || !Array.isArray(d.recipes)) throw new Error('unreadable'); HOME = homeForViewer(d); homeErr = null; return d; })
     .catch(e => { homeErr = String(e.message || e); return null; })
     .finally(() => { homeLoading = null; });
   return homeLoading;
@@ -2559,17 +2666,17 @@ function cookBar() {
 /* 3.14.0: a recipe as plain text, for Copy and Share (texting it to someone, or pasting it into notes). */
 function cookText(x) {
   const L = [x.name, `${fmtW(x.kcal)} kcal, ${fmtW(x.p)} g protein, ${fmtW(x.f)} g fat, ${fmtW(x.c)} g carbs ${x.kind === 'plan' ? '(your plate)' : x.kind === 'recipe' ? 'per serving' : ''}`.trim()];
-  if (x.kind === 'item') { L.push(x.how); if (x.store) L.push('Where: ' + x.store); return L.join('\n'); }
+  if (x.kind === 'item') { L.push(x.how); if (x.store) L.push('Where: ' + x.store); if (x.label) L.push('Numbers: ' + x.label); return L.join('\n'); }
   L.push([x.cat, x.time, (x.gear || []).filter(g => g !== 'None').join(', ')].filter(Boolean).join(' · '));
   if (x.kind === 'plan') {
-    L.push('', 'Plates:'); x.plates.forEach(p => L.push(`- ${p.who}: ${fmtW(p.kcal)} kcal, ${fmtW(p.p)} g protein, ${fmtW(p.f)} g fat, ${fmtW(p.c)} g carbs`));
-    L.push('', 'Who gets what:'); x.who.forEach(w => L.push('- ' + w)); x.shares.forEach(w => L.push('- ' + w));
+    L.push('', 'Plates:'); x.plates.forEach(p => L.push(`- ${planSay(p.who)}: ${fmtW(p.kcal)} kcal, ${fmtW(p.p)} g protein, ${fmtW(p.f)} g fat, ${fmtW(p.c)} g carbs`));
+    L.push('', 'Who gets what:'); x.who.forEach(w => L.push('- ' + planSay(w))); x.shares.forEach(w => L.push('- ' + planSay(w)));
     L.push('', 'Ingredients (whole household):'); x.household.forEach(i => L.push(`- ${i.name}: ${i.amount}`)); if (x.also) L.push(x.also);
   } else {
     L.push('', `Makes ${x.serves} serving${x.serves > 1 ? 's' : ''}.`, '', 'Ingredients (whole batch / your serving):');
     x.ingredients.forEach(i => L.push(`- ${i.name}: ${fmtW(i.g)} g / ${fmtW(i.mine)} g`)); L.push('- Plus the spices and condiments in the steps');
   }
-  L.push('', 'Steps:'); x.steps.forEach((st, i) => L.push(`${i + 1}. ${st}`));
+  L.push('', 'Steps:'); x.steps.forEach((st, i) => L.push(`${i + 1}. ${x.kind === 'plan' ? planSay(st) : st}`));
   if (x.mine) L.push('', 'Your plate: ' + x.mine);
   if (x.family) L.push('For the family: ' + x.family);
   (x.notes || []).forEach(t => L.push('', t));
@@ -2583,7 +2690,6 @@ function cookCopy(text, what) {
 function cookRow(x, n) {
   const td = eatToday(), T = eatT(), carbT = eatCarbT(), recipe = x.kind === 'recipe', plan = x.kind === 'plan';
   COOK_SHOWN[n] = x;
-  const pct = (v, t) => t ? Math.round(100 * v / t) + '%' : '';
   const tile = (v, k, s2, cls) => `<div class="eatTile${cls ? ' ' + cls : ''}"><div class="v">${v}</div><div class="k">${k}</div><div class="s2">${s2}</div></div>`;
   const fav = cookIsFav(x), sec = (label, body) => `<div class="eatSec"><div class="eatLbl">${label}</div>${body}</div>`;
   const meta = (recipe || plan) ? [x.cat, x.time, (x.gear || []).filter(g => g !== 'None').join(', ')].filter(Boolean).join(' · ') : x.cat;
@@ -2596,17 +2702,17 @@ function cookRow(x, n) {
     <div class="eatLean"><span><b>Lean score ${eatRatio(x).toFixed(1)}</b>${recipe ? ' · per serving' : plan ? ' · your plate' : ''}</span><span class="eatMore">Details ▾</span></div></button>
     <div class="eatDetail" id="cookD${n}" hidden>`;
   if (recipe) {
-    h += sec('Makes', `${x.serves} adult serving${x.serves > 1 ? 's' : ''}${x.serves >= 4 ? '. Kids 9 and 7 eat about half to two thirds of an adult plate, so this feeds the four of you.' : '.'} Whole batch: ${fmtW(x.batch.kcal)} kcal, ${fmtW(x.batch.p)} g protein, ${fmtW(x.batch.f)} g fat, ${fmtW(x.batch.c)} g carbs.`);
+    h += sec('Makes', `${x.serves} adult serving${x.serves > 1 ? 's' : ''}${x.serves >= 4 ? '. Kids 9 and 7 eat about half to two thirds of an adult plate, so this feeds the four of you' + (x.serves >= 6 ? ', with leftovers.' : '.') : '.'} Whole batch: ${fmtW(x.batch.kcal)} kcal, ${fmtW(x.batch.p)} g protein, ${fmtW(x.batch.f)} g fat, ${fmtW(x.batch.c)} g carbs.`);
     h += sec('Your serving (weigh these)', x.ingredients.map(i => `<div>${esc(i.name)}: <b>${fmtW(i.mine)} g</b> (${fmtW(Math.round(i.mine / 28.35 * 10) / 10)} oz)</div>`).join(''));
     h += sec('Whole batch', x.ingredients.map(i => `<div>${esc(i.name)}: ${fmtW(i.g)} g (${fmtW(Math.round(i.g / 28.35 * 10) / 10)} oz)</div>`).join('') + '<div class="small">Plus the spices, garlic, lime and condiments in the steps (counted as 0).</div>');
     h += sec('Steps', `<ol class="cookSteps">${x.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`);
     if (x.mine) h += sec('Your plate', esc(x.mine));
     if (x.family) h += sec('For the family', esc(x.family));
   } else if (plan) {
-    h += sec('Plates', `<table class="cookPlates"><tr><th></th><th>kcal</th><th>Protein</th><th>Fat</th><th>Carbs</th></tr>${x.plates.map(p => `<tr><td>${esc(p.who)}</td><td>${fmtW(p.kcal)}</td><td>${fmtW(p.p)} g</td><td>${fmtW(p.f)} g</td><td>${fmtW(p.c)} g</td></tr>`).join('')}</table>`);
-    h += sec('Who gets what', x.who.map(w => `<div>${esc(w)}</div>`).join('') + (x.shares.length ? `<div class="small mt">${x.shares.map(esc).join('<br>')}</div>` : ''));
+    h += sec('Plates', `<table class="cookPlates"><tr><th></th><th>kcal</th><th>Protein</th><th>Fat</th><th>Carbs</th></tr>${x.plates.map(p => `<tr><td>${esc(planSay(p.who))}</td><td>${fmtW(p.kcal)}</td><td>${fmtW(p.p)} g</td><td>${fmtW(p.f)} g</td><td>${fmtW(p.c)} g</td></tr>`).join('')}</table>`);
+    h += sec('Who gets what', x.who.map(w => `<div>${esc(planSay(w))}</div>`).join('') + (x.shares.length ? `<div class="small mt">${x.shares.map(w => esc(planSay(w))).join('<br>')}</div>` : ''));
     h += sec('Ingredients (whole household)', x.household.map(i => `<div>${esc(i.name)}: <b>${esc(i.amount)}</b></div>`).join('') + (x.also ? `<div class="small">${esc(x.also)}</div>` : ''));
-    h += sec('Steps', `<ol class="cookSteps">${x.steps.map(st => `<li>${esc(st)}</li>`).join('')}</ol>`);
+    h += sec('Steps', `<ol class="cookSteps">${x.steps.map(st => `<li>${esc(planSay(st))}</li>`).join('')}</ol>`);
     if (x.notes && x.notes.length) h += sec('Notes', x.notes.map(t => `<div>${esc(t)}</div>`).join(''));
   } else {
     h += sec('What it is', esc(x.how));
@@ -2614,26 +2720,29 @@ function cookRow(x, n) {
   }
   const lr = eatRatio(x);
   h += sec('Lean score', `${fmtW(x.p)} g protein ÷ ${fmtW(x.kcal)} kcal × 100 = <b>${lr.toFixed(1)}</b>. ${eatLeanWord(lr)}`);
-  h += sec('Data', plan ? 'From your Two-week family dinner plan: plates worked out there from USDA FoodData Central values by weight.' : esc(HOME.source));
-  h += `<div class="row mt"><button class="btn sm" data-cook="copy" data-v="${n}">Copy recipe</button>${navigator.share ? `<button class="btn sm" data-cook="share" data-v="${n}">Share</button>` : ''}</div>`;
+  h += sec('Data', plan ? 'From your Two-week family dinner plan: plates worked out there from USDA FoodData Central values by weight.' : esc(x.label || HOME.source));
+  h += `<div class="row mt"><button class="btn sm" data-cook="copy" data-v="${n}">${x.kind === 'item' ? 'Copy' : 'Copy recipe'}</button>${navigator.share ? `<button class="btn sm" data-cook="share" data-v="${n}">Share</button>` : ''}</div>`;
   return h + `</div></div>`;
 }
 function cookView() {
   const all = HOME.items.concat(HOME.recipes);
-  const pr = cookUi.sort === 'fat' ? (a, b) => a.f - b.f || eatRatio(b) - eatRatio(a) : cookUi.sort === 'kcal' ? (a, b) => a.kcal - b.kcal : (a, b) => eatRatio(b) - eatRatio(a);
+  const pr = cookUi.sort === 'fat' ? (a, b) => a.f - b.f || eatRatio(b) - eatRatio(a) : cookUi.sort === 'kcal' ? (a, b) => a.kcal - b.kcal : cookUi.sort === 'ratio' ? (a, b) => eatRatio(b) - eatRatio(a) : (a, b) => cookRec(b) - cookRec(a) || eatRatio(b) - eatRatio(a);
   const chipRow = (key, cur, opts) => `<div class="chips mt">${opts.map(([k, l]) => `<button class="chip ${cur === k ? 'on' : ''}" data-cook="${key}" data-v="${esc(k)}">${esc(l)}</button>`).join('')}</div>`;
   let h = chipRow('cat', cookUi.cat, [['all', 'Everything']].concat(COOK_CATS.map(c => [c, c])));
   h += chipRow('gear', cookUi.gear, [['all', 'Any gear']].concat(COOK_GEAR.map(g => [g, g])));
-  h += chipRow('sort', cookUi.sort, [['ratio', 'Most protein per kcal'], ['fat', 'Lowest fat'], ['kcal', 'Fewest kcal']]);
+  h += chipRow('sort', cookUi.sort, [['rec', 'Recommended'], ['ratio', 'Most protein per kcal'], ['fat', 'Lowest fat'], ['kcal', 'Fewest kcal']]);
   const ws = eatWords(cookUi.q.trim().toLowerCase());
   const hit = x => (cookUi.cat === 'all' || x.cat === cookUi.cat) && (cookUi.gear === 'all' || (x.gear || []).includes(cookUi.gear))
     && ws.every(w => [x.name, x.cat, (x.ingredients || x.household || []).map(i => i.name).join(' ')].join(' ').toLowerCase().includes(w));
-  const favs = all.filter(x => cookIsFav(x) && hit(x)).sort(pr), list = all.filter(hit).sort(pr);
+  const favs = all.filter(x => cookIsFav(x) && hit(x)).sort(pr), found = all.filter(hit), kept = found.filter(x => !isSkipped(x)).sort(pr), cut = found.length - kept.length;
+  const rec = cookUi.sort === 'rec', groups = rec ? COOK_GROUPS.map(([name, cats]) => [name, cookMix(kept.filter(x => cats.includes(x.cat)))]).filter(g => g[1].length) : [['', kept]];
+  const list = groups.flatMap(g => g[1]);
+  h += `<div class="mt">${skipLine(cut)}</div>`;
   let n = 0;
   if (favs.length) h += `<h3>Favorites</h3><div class="eatList">${favs.map(x => cookRow(x, n++)).join('')}</div>`;
   h += `<div class="row mt" style="align-items:center"><h3 class="grow" style="margin:0">${cookUi.cat === 'all' ? 'Recipes and foods' : esc(cookUi.cat)} (${list.length})</h3>${list.length ? '<button class="btn sm" data-cook="copyall">Copy all</button>' : ''}</div>${eatLegend()}`;
   COOK_SHOWN.list = list;
-  h += list.length ? `<div class="eatList">${list.map(x => cookRow(x, n++)).join('')}</div>` : '<div class="empty">Nothing matches. Try another category or gear.</div>';
+  h += list.length ? groups.map(([name, l]) => (name && groups.length > 1 ? `<h3>${name} (${l.length})</h3>` : '') + `<div class="eatList">${l.map(x => cookRow(x, n++)).join('')}</div>`).join('') : `<div class="empty">${cut ? 'Only foods you leave out match.' : 'Nothing matches. Try another category or gear.'}</div>`;
   return h;
 }
 function cookOpen() {
@@ -2642,8 +2751,9 @@ function cookOpen() {
     <div id="cookRes"></div>`, bg => {
     const res = bg.querySelector('#cookRes');
     const draw = () => { res.innerHTML = cookView(); };
-    draw();
+    draw(); listDraw = draw;
     bg.addEventListener('click', e => {
+      const hw = e.target.closest('[data-eat=how]'); if (hw) { const w = hw.nextElementSibling; if (w) w.hidden = !w.hidden; return; }   // the legend is shared with Eating out
       const b = e.target.closest('[data-cook]'); if (!b) return;
       const k = b.dataset.cook, v = b.dataset.v;
       if (k === 'item') {
@@ -3426,9 +3536,12 @@ const actions = {
     const n = {kcal:g('kcal'), p:g('p'), f:g('f')};
     if (!n.kcal || !n.p || !n.f) return toast('Enter calories, protein and fat.');
     if (n.p * 4 + n.f * 9 > n.kcal) return toast('Protein and fat add up to more than your calories. Check the numbers.', 3500);
-    S.settings.food = n; foodUi.open = false; save(); render(); toast('Targets saved.');
+    S.settings.food = n; save(); closeSheet(); render(); toast('Targets saved.');
   },
-  foodClear: () => { S.settings.food = {kcal:null, p:null, f:null}; foodUi.open = false; save(); render(); toast('Targets cleared.'); },
+  foodClear: () => { S.settings.food = {kcal:null, p:null, f:null}; save(); closeSheet(); render(); toast('Targets cleared.'); },
+  foodTargets: () => foodTargetsSheet(),
+  foodExit: () => { location.href = './'; },
+  skipEdit: () => skipSheet(),
   foodShare: () => {
     const url = foodLink(), text = 'Eating out guide and home recipes with macros. On iPhone: open in Safari, tap Share, then Add to Home Screen.';
     if (navigator.share) navigator.share({title: 'Chalk & Iron Food', text, url}).catch(() => {});
