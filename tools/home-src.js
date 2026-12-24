@@ -79,6 +79,9 @@ const U = {                       // kcal, protein g, fat g, carbs g per 100 g
   grapes:               ['Grapes', 69, 0.7, 0.2, 18.1],
   orange:               ['Orange (medium is about 131 g)', 47, 0.9, 0.1, 11.8],
   pickles:              ['Dill pickles', 12, 0.5, 0.3, 2.3],
+  asparagus:            ['Asparagus', 20, 2.2, 0.1, 3.9],
+  mushrooms:            ['Mushrooms, white', 22, 3.1, 0.3, 3.3],
+  wheat_bread:          ['Whole-wheat bread (1 slice is about 32 g)', 254, 12.3, 3.5, 43.1],
   spices:               ['Spices, garlic, lime, vinegar, hot sauce, mustard (counted as 0)', 0, 0, 0, 0]
 };
 
@@ -334,6 +337,37 @@ const RECIPES = [
    parts: [['pretzels', 28], ['greek_yogurt', 100], ['honey', 7], ['spices', 0]], steps: ['Stir 1 tsp honey and 1 tbsp mustard into 1/2 cup Greek yogurt; dip 1 oz pretzels.'], mine: 'A pre-workout snack with some protein.'},
   {name: 'Overnight protein oats with milk', cat: 'Breakfast', gear: ['None'], time: '5 min', serves: 1,
    parts: [['oats', 40], ['skim_milk', 180], ['greek_yogurt', 100], ['strawberries', 75], ['spices', 0]],
-   steps: ['Stir 1/2 cup oats with 3/4 cup skim milk and 1/2 cup Greek yogurt; top with strawberries. Refrigerate overnight.'], mine: 'A looser, milkier version of the yogurt oats.'}
+   steps: ['Stir 1/2 cup oats with 3/4 cup skim milk and 1/2 cup Greek yogurt; top with strawberries. Refrigerate overnight.'], mine: 'A looser, milkier version of the yogurt oats.'},
+  /* 3.15.2 meals */
+  {name: 'Protein French toast', cat: 'Breakfast', gear: ['Stovetop'], time: '10 min', serves: 1,
+   parts: [['wheat_bread', 64], ['egg', 50], ['egg_white', 120], ['skim_milk', 60], ['strawberries', 100], ['greek_yogurt', 100], ['spices', 0]],
+   steps: ['Whisk 1 egg, 1/2 cup egg whites, 1/4 cup skim milk, cinnamon and vanilla.', 'Soak 2 slices whole-wheat bread and cook in a sprayed nonstick pan, 2 to 3 minutes a side.', 'Top with Greek yogurt and sliced strawberries instead of syrup.'], family: 'Kids get theirs with syrup.', mine: 'About 40 g protein for a weekend breakfast.'},
+  {name: 'Freezer breakfast burritos (8)', cat: 'Meal prep', gear: ['Stovetop'], time: '35 min', serves: 8,
+   parts: [['turkey_93_raw', 454], ['egg', 400], ['egg_white', 480], ['flour_tortilla', 360], ['cheddar', 56], ['bell_pepper', 150], ['onion', 100], ['salsa', 250], ['spices', 0]],
+   steps: ['Brown 1 lb 93/7 ground turkey with diced pepper, onion and taco seasoning.', 'Scramble 8 eggs with 2 cups egg whites; fold into the turkey.', 'Divide among 8 flour tortillas (8 in) with a little cheddar and salsa; roll tight.', 'Wrap each in foil and freeze. Reheat: microwave 2 minutes unwrapped in a paper towel, or bake at 375 F for 20 minutes in foil.'], family: 'Grab-and-go breakfast for everyone.', mine: 'One burrito is a serving; have 2 on training days.'},
+  {name: 'Chicken burrito bowls (meal prep)', cat: 'Meal prep', gear: ['Oven', 'Rice cooker'], time: '35 min', serves: 4,
+   parts: [['chicken_breast_raw', 900], ['rice_white', 632], ['black_beans', 344], ['corn', 132], ['salsa', 128], ['romaine', 120], ['greek_yogurt', 120], ['spices', 0]],
+   steps: ['Season 2 lb chicken breast with cumin, chili powder, garlic and salt; bake at 425 F for 20 minutes to 165 F, then dice.', 'Divide 4 cups rice, the beans (rinsed), corn and chicken into 4 containers.', 'Pack romaine, salsa and Greek yogurt on the side.'], mine: 'One container. Keeps 4 days.'},
+  {name: 'Sheet-pan salmon, asparagus and potatoes', cat: 'Family dinner', gear: ['Oven'], time: '35 min', serves: 4,
+   parts: [['salmon_raw', 680], ['asparagus', 450], ['potato', 600], ['olive_oil', 15], ['spices', 0]],
+   steps: ['Heat the oven to 425 F. Toss halved baby potatoes with 1/2 tbsp oil and salt; roast 15 minutes.', 'Add 4 salmon fillets (6 oz each) and trimmed asparagus tossed with the rest of the oil, lemon, garlic and dill.', 'Roast 12 to 14 minutes until the salmon flakes.'], family: 'Kids get extra potatoes.', mine: 'One fillet and a quarter of the pan.'},
+  {name: 'Turkey taco lettuce wraps', cat: 'Weeknight dinner', gear: ['Stovetop'], time: '20 min', serves: 4,
+   parts: [['turkey_93_raw', 680], ['black_beans', 172], ['onion', 100], ['romaine', 240], ['tomato', 150], ['salsa', 128], ['cheddar', 28], ['spices', 0]],
+   steps: ['Brown 1.5 lb 93/7 ground turkey with onion and taco seasoning; stir in the beans.', 'Spoon into romaine leaves; top with tomato, salsa and a little cheddar.'], family: 'Kids can have theirs in tortillas (count a tortilla if you add one).', mine: 'A quarter of the filling.'},
+  {name: 'Ground beef and broccoli', cat: 'Weeknight dinner', gear: ['Stovetop', 'Rice cooker'], time: '20 min', serves: 4,
+   parts: [['beef_93_raw', 680], ['broccoli', 600], ['soy_sauce', 45], ['honey', 21], ['cornstarch', 8], ['rice_white', 632], ['spices', 0]],
+   steps: ['Brown 1.5 lb 93/7 ground beef with garlic and ginger; drain.', 'Add broccoli florets and 1/4 cup water; cover and steam 4 minutes.', 'Stir in 3 tbsp soy sauce, 1 tbsp honey and 1 tbsp cornstarch mixed with water; cook until glossy.', 'Serve over 1 cup rice each.'], family: 'Like takeout beef and broccoli.', mine: 'A quarter of the pan with 1 cup rice.'},
+  {name: 'Chicken vegetable soup', cat: 'Meal prep', gear: ['Instant Pot', 'Slow cooker'], time: '40 min', serves: 6,
+   parts: [['chicken_breast_raw', 900], ['carrots', 200], ['onion', 150], ['green_beans', 200], ['potato', 400], ['crushed_tomatoes', 400], ['spices', 0]],
+   steps: ['Add 2 lb chicken breast, diced carrots, onion, potatoes, green beans, a can of crushed tomatoes, 6 cups low-sodium broth, garlic, thyme and salt.', 'Pressure cook 12 minutes with a 10 minute natural release (or slow cook on low 6 hours).', 'Shred the chicken in the pot.'], family: 'Freezes well for sick days.', mine: 'About 2 cups a serving.'},
+  {name: 'Egg white omelet with spinach and mushrooms', cat: 'Breakfast', gear: ['Stovetop'], time: '10 min', serves: 1,
+   parts: [['egg_white', 240], ['egg', 50], ['spinach', 60], ['mushrooms', 80], ['mozzarella', 28], ['wheat_bread', 32], ['spices', 0]],
+   steps: ['Saute sliced mushrooms and spinach in a sprayed pan 3 minutes.', 'Pour in 1 cup egg whites and 1 egg, cook until set, add mozzarella and fold.', 'One slice of whole-wheat toast.'], mine: 'About 47 g protein.'},
+  {name: 'Cajun shrimp and rice skillet', cat: 'Weeknight dinner', gear: ['Stovetop', 'Rice cooker'], time: '20 min', serves: 4,
+   parts: [['shrimp_cooked', 680], ['rice_white', 632], ['bell_pepper', 200], ['onion', 150], ['corn', 132], ['crushed_tomatoes', 200], ['olive_oil', 15], ['spices', 0]],
+   steps: ['Saute pepper and onion in 1 tbsp oil 4 minutes with Cajun seasoning.', 'Add crushed tomatoes and corn, simmer 3 minutes.', 'Stir in 1.5 lb cooked peeled shrimp and 4 cups cooked rice until hot.'], family: 'Use mild seasoning for the kids and add hot sauce at the table.', mine: 'A quarter of the skillet.'},
+  {name: 'Lighter baked chicken parmesan', cat: 'Family dinner', gear: ['Oven', 'Stovetop'], time: '40 min', serves: 4,
+   parts: [['chicken_breast_raw', 900], ['marinara', 340], ['mozzarella', 112], ['parmesan', 20], ['pasta_dry', 280], ['spices', 0]],
+   steps: ['Heat the oven to 425 F. Slice 2 lb chicken breast into 4 thin cutlets; season with Italian seasoning, salt and parmesan.', 'Bake 15 minutes, top with marinara and mozzarella, bake 5 to 8 minutes more to 165 F.', 'Serve with 10 oz dry spaghetti cooked, with the rest of the sauce.'], family: 'A family favorite without the frying.', mine: 'One cutlet with about 1.5 cups pasta.'}
 ];
 module.exports = {U, ITEMS, RECIPES};
