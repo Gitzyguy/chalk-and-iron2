@@ -182,6 +182,186 @@
      "mine": 118
     }
    ]
+  },
+  {
+   "kind": "item",
+   "name": "String cheese, part-skim (1 stick)",
+   "cat": "Grab and go",
+   "store": "Any grocery",
+   "how": "One 1 oz stick. Brands run 70 to 80 kcal; check your label.",
+   "kcal": 70,
+   "p": 7,
+   "f": 4.5,
+   "c": 1,
+   "ingredients": [
+    {
+     "name": "Mozzarella, part-skim, shredded",
+     "g": 28,
+     "mine": 28
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "name": "Beef jerky (1 oz)",
+   "cat": "Grab and go",
+   "store": "Any grocery or gas station",
+   "how": "Brands vary a lot in sugar and fat; check your label. Higher in fat than it looks.",
+   "kcal": 115,
+   "p": 9.5,
+   "f": 7,
+   "c": 3,
+   "ingredients": [
+    {
+     "name": "Beef jerky",
+     "g": 28,
+     "mine": 28
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "name": "Smoked salmon (3 oz)",
+   "cat": "Grab and go",
+   "store": "Seafood case or deli",
+   "how": "Lox or cold-smoked salmon. High in sodium.",
+   "kcal": 100,
+   "p": 15.5,
+   "f": 3.5,
+   "c": 0,
+   "ingredients": [
+    {
+     "name": "Smoked salmon (lox)",
+     "g": 85,
+     "mine": 85
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "name": "Skim milk (1 cup)",
+   "cat": "Grab and go",
+   "store": "Any grocery",
+   "how": "Nonfat milk. Ultra-filtered milks (like Fairlife) have about twice the protein; check the label.",
+   "kcal": 85,
+   "p": 8.5,
+   "f": 0,
+   "c": 12.5,
+   "ingredients": [
+    {
+     "name": "Milk, nonfat (skim)",
+     "g": 245,
+     "mine": 245
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "name": "Almonds (1 oz, about 23)",
+   "cat": "Grab and go",
+   "store": "Any grocery",
+   "how": "Measure them: a handful is often 2 oz.",
+   "kcal": 160,
+   "p": 6,
+   "f": 14,
+   "c": 6,
+   "ingredients": [
+    {
+     "name": "Almonds",
+     "g": 28,
+     "mine": 28
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "name": "Air-popped popcorn (3 cups)",
+   "cat": "Grab and go",
+   "store": "Air popper or plain microwave popcorn",
+   "how": "Plain. Butter-flavored microwave bags add fat; check the label.",
+   "kcal": 95,
+   "p": 3,
+   "f": 1,
+   "c": 18.5,
+   "ingredients": [
+    {
+     "name": "Popcorn, air-popped",
+     "g": 24,
+     "mine": 24
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "name": "Pretzels (1 oz)",
+   "cat": "Grab and go",
+   "store": "Any grocery",
+   "how": "A low-fat carb before training.",
+   "kcal": 105,
+   "p": 3,
+   "f": 1,
+   "c": 22.5,
+   "ingredients": [
+    {
+     "name": "Pretzels, hard",
+     "g": 28,
+     "mine": 28
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "name": "Grapes (1 cup)",
+   "cat": "Grab and go",
+   "store": "Produce",
+   "how": "About 1 cup. Great frozen.",
+   "kcal": 105,
+   "p": 1,
+   "f": 0.5,
+   "c": 27.5,
+   "ingredients": [
+    {
+     "name": "Grapes",
+     "g": 151,
+     "mine": 151
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "name": "Orange, medium",
+   "cat": "Grab and go",
+   "store": "Produce",
+   "how": "A medium orange.",
+   "kcal": 60,
+   "p": 1,
+   "f": 0,
+   "c": 15.5,
+   "ingredients": [
+    {
+     "name": "Orange (medium is about 131 g)",
+     "g": 131,
+     "mine": 131
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "name": "Baby carrots (1 cup)",
+   "cat": "Grab and go",
+   "store": "Produce",
+   "how": "About 1 cup.",
+   "kcal": 45,
+   "p": 1,
+   "f": 0,
+   "c": 10.5,
+   "ingredients": [
+    {
+     "name": "Baby carrots",
+     "g": 128,
+     "mine": 128
+    }
+   ]
   }
  ],
  "recipes": [
@@ -2403,6 +2583,885 @@
    ],
    "family": "",
    "mine": "Cold lunch for the week."
+  },
+  {
+   "kind": "recipe",
+   "name": "Berry protein smoothie",
+   "cat": "Snack",
+   "gear": [
+    "None"
+   ],
+   "time": "5 min",
+   "serves": 1,
+   "kcal": 265,
+   "p": 27,
+   "f": 1.5,
+   "c": 39.5,
+   "batch": {
+    "kcal": 265,
+    "p": 27,
+    "f": 1.5,
+    "c": 39.5
+   },
+   "ingredients": [
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 170,
+     "mine": 170
+    },
+    {
+     "name": "Milk, nonfat (skim)",
+     "g": 240,
+     "mine": 240
+    },
+    {
+     "name": "Strawberries",
+     "g": 100,
+     "mine": 100
+    },
+    {
+     "name": "Banana (medium is about 118 g)",
+     "g": 60,
+     "mine": 60
+    }
+   ],
+   "steps": [
+    "Blend 3/4 cup plain nonfat Greek yogurt, 1 cup skim milk, 3/4 cup frozen strawberries and half a banana with ice."
+   ],
+   "family": "",
+   "mine": "About 27 g protein with no powder."
+  },
+  {
+   "kind": "recipe",
+   "name": "Hummus and veggies",
+   "cat": "Snack",
+   "gear": [
+    "None"
+   ],
+   "time": "3 min",
+   "serves": 1,
+   "kcal": 175,
+   "p": 7,
+   "f": 6,
+   "c": 25,
+   "batch": {
+    "kcal": 175,
+    "p": 7,
+    "f": 6,
+    "c": 25
+   },
+   "ingredients": [
+    {
+     "name": "Hummus",
+     "g": 60,
+     "mine": 60
+    },
+    {
+     "name": "Baby carrots",
+     "g": 100,
+     "mine": 100
+    },
+    {
+     "name": "Cucumber",
+     "g": 100,
+     "mine": 100
+    },
+    {
+     "name": "Bell pepper, raw",
+     "g": 80,
+     "mine": 80
+    }
+   ],
+   "steps": [
+    "4 tbsp hummus with baby carrots, cucumber and pepper strips."
+   ],
+   "family": "",
+   "mine": "Low in protein: pair it with string cheese or a hard-boiled egg."
+  },
+  {
+   "kind": "recipe",
+   "name": "String cheese and an apple",
+   "cat": "Snack",
+   "gear": [
+    "None"
+   ],
+   "time": "1 min",
+   "serves": 1,
+   "kcal": 235,
+   "p": 14,
+   "f": 9.5,
+   "c": 26.5,
+   "batch": {
+    "kcal": 235,
+    "p": 14,
+    "f": 9.5,
+    "c": 26.5
+   },
+   "ingredients": [
+    {
+     "name": "Mozzarella, part-skim, shredded",
+     "g": 56,
+     "mine": 56
+    },
+    {
+     "name": "Apple, with skin (medium is about 182 g)",
+     "g": 182,
+     "mine": 182
+    }
+   ],
+   "steps": [
+    "2 sticks of part-skim string cheese and a medium apple."
+   ],
+   "family": "",
+   "mine": "Easy to pack."
+  },
+  {
+   "kind": "recipe",
+   "name": "Smoked salmon rice cakes",
+   "cat": "Snack",
+   "gear": [
+    "None"
+   ],
+   "time": "5 min",
+   "serves": 1,
+   "kcal": 240,
+   "p": 22.5,
+   "f": 4.5,
+   "c": 25.5,
+   "batch": {
+    "kcal": 240,
+    "p": 22.5,
+    "f": 4.5,
+    "c": 25.5
+   },
+   "ingredients": [
+    {
+     "name": "Smoked salmon (lox)",
+     "g": 85,
+     "mine": 85
+    },
+    {
+     "name": "Rice cake, plain (about 9 g each)",
+     "g": 27,
+     "mine": 27
+    },
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 45,
+     "mine": 45
+    },
+    {
+     "name": "Cucumber",
+     "g": 50,
+     "mine": 50
+    }
+   ],
+   "steps": [
+    "Spread 3 rice cakes with Greek yogurt mixed with dill and lemon.",
+    "Top with 3 oz smoked salmon and cucumber slices."
+   ],
+   "family": "",
+   "mine": "Like a bagel and lox for a fraction of the calories."
+  },
+  {
+   "kind": "recipe",
+   "name": "Chicken salsa rice cakes",
+   "cat": "Snack",
+   "gear": [
+    "None"
+   ],
+   "time": "3 min",
+   "serves": 1,
+   "kcal": 280,
+   "p": 33.5,
+   "f": 4.5,
+   "c": 24,
+   "batch": {
+    "kcal": 280,
+    "p": 33.5,
+    "f": 4.5,
+    "c": 24
+   },
+   "ingredients": [
+    {
+     "name": "Chicken breast, meat only, roasted or grilled",
+     "g": 100,
+     "mine": 100
+    },
+    {
+     "name": "Rice cake, plain (about 9 g each)",
+     "g": 27,
+     "mine": 27
+    },
+    {
+     "name": "Salsa, jarred",
+     "g": 32,
+     "mine": 32
+    }
+   ],
+   "steps": [
+    "Chop 100 g of your grilled chicken; pile on 3 rice cakes with salsa."
+   ],
+   "family": "",
+   "mine": "Uses chicken you already cooked."
+  },
+  {
+   "kind": "recipe",
+   "name": "Shrimp cucumber cups",
+   "cat": "Snack",
+   "gear": [
+    "None"
+   ],
+   "time": "5 min",
+   "serves": 1,
+   "kcal": 165,
+   "p": 32,
+   "f": 0.5,
+   "c": 9,
+   "batch": {
+    "kcal": 165,
+    "p": 32,
+    "f": 0.5,
+    "c": 9
+   },
+   "ingredients": [
+    {
+     "name": "Shrimp, cooked",
+     "g": 115,
+     "mine": 115
+    },
+    {
+     "name": "Cucumber",
+     "g": 150,
+     "mine": 150
+    },
+    {
+     "name": "Salsa, jarred",
+     "g": 32,
+     "mine": 32
+    },
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 30,
+     "mine": 30
+    }
+   ],
+   "steps": [
+    "Slice a cucumber into thick rounds and scoop a little out of each.",
+    "Top with chopped cooked shrimp mixed with salsa and a spoon of Greek yogurt."
+   ],
+   "family": "",
+   "mine": "Your shrimp cocktail habit, as finger food."
+  },
+  {
+   "kind": "recipe",
+   "name": "Parmesan popcorn",
+   "cat": "Snack",
+   "gear": [
+    "Stovetop"
+   ],
+   "time": "5 min",
+   "serves": 1,
+   "kcal": 130,
+   "p": 6.5,
+   "f": 3.5,
+   "c": 19,
+   "batch": {
+    "kcal": 130,
+    "p": 6.5,
+    "f": 3.5,
+    "c": 19
+   },
+   "ingredients": [
+    {
+     "name": "Popcorn, air-popped",
+     "g": 24,
+     "mine": 24
+    },
+    {
+     "name": "Parmesan, grated",
+     "g": 10,
+     "mine": 10
+    }
+   ],
+   "steps": [
+    "Toss 3 cups air-popped popcorn with 2 tbsp grated parmesan and a little garlic powder (spritz with cooking spray so it sticks)."
+   ],
+   "family": "",
+   "mine": "A big bowl for movie night."
+  },
+  {
+   "kind": "recipe",
+   "name": "Greek yogurt ranch dip with veggies",
+   "cat": "Snack",
+   "gear": [
+    "None"
+   ],
+   "time": "5 min",
+   "serves": 1,
+   "kcal": 175,
+   "p": 19.5,
+   "f": 1,
+   "c": 22.5,
+   "batch": {
+    "kcal": 175,
+    "p": 19.5,
+    "f": 1,
+    "c": 22.5
+   },
+   "ingredients": [
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 170,
+     "mine": 170
+    },
+    {
+     "name": "Baby carrots",
+     "g": 100,
+     "mine": 100
+    },
+    {
+     "name": "Cucumber",
+     "g": 100,
+     "mine": 100
+    },
+    {
+     "name": "Bell pepper, raw",
+     "g": 80,
+     "mine": 80
+    }
+   ],
+   "steps": [
+    "Stir dill, garlic powder, onion powder, parsley, salt and lemon into 3/4 cup Greek yogurt.",
+    "Dip baby carrots, cucumber and pepper strips."
+   ],
+   "family": "Kids like it as a ranch dip.",
+   "mine": "All the dip, 17 g protein."
+  },
+  {
+   "kind": "recipe",
+   "name": "Tuna cucumber boats",
+   "cat": "Snack",
+   "gear": [
+    "None"
+   ],
+   "time": "5 min",
+   "serves": 1,
+   "kcal": 180,
+   "p": 33.5,
+   "f": 1.5,
+   "c": 9,
+   "batch": {
+    "kcal": 180,
+    "p": 33.5,
+    "f": 1.5,
+    "c": 9
+   },
+   "ingredients": [
+    {
+     "name": "Tuna, light, canned in water, drained",
+     "g": 113,
+     "mine": 113
+    },
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 30,
+     "mine": 30
+    },
+    {
+     "name": "Cucumber",
+     "g": 200,
+     "mine": 200
+    },
+    {
+     "name": "Dill pickles",
+     "g": 30,
+     "mine": 30
+    }
+   ],
+   "steps": [
+    "Halve a cucumber lengthwise and scoop out the seeds.",
+    "Fill with tuna mixed with Greek yogurt, chopped pickle, mustard and pepper."
+   ],
+   "family": "",
+   "mine": "No bread, all protein."
+  },
+  {
+   "kind": "recipe",
+   "name": "Jerky and grapes snack box",
+   "cat": "Snack",
+   "gear": [
+    "None"
+   ],
+   "time": "2 min",
+   "serves": 1,
+   "kcal": 290,
+   "p": 17,
+   "f": 12,
+   "c": 31,
+   "batch": {
+    "kcal": 290,
+    "p": 17,
+    "f": 12,
+    "c": 31
+   },
+   "ingredients": [
+    {
+     "name": "Beef jerky",
+     "g": 28,
+     "mine": 28
+    },
+    {
+     "name": "Grapes",
+     "g": 151,
+     "mine": 151
+    },
+    {
+     "name": "Mozzarella, part-skim, shredded",
+     "g": 28,
+     "mine": 28
+    }
+   ],
+   "steps": [
+    "1 oz beef jerky, 1 cup grapes and a string cheese in a container."
+   ],
+   "family": "",
+   "mine": "For the car or the office."
+  },
+  {
+   "kind": "recipe",
+   "name": "Egg white bites with spinach (12)",
+   "cat": "Snack",
+   "gear": [
+    "Oven",
+    "Air fryer"
+   ],
+   "time": "25 min",
+   "serves": 4,
+   "kcal": 130,
+   "p": 23.5,
+   "f": 1,
+   "c": 4.5,
+   "batch": {
+    "kcal": 515,
+    "p": 94.5,
+    "f": 4.5,
+    "c": 18
+   },
+   "ingredients": [
+    {
+     "name": "Egg whites (liquid)",
+     "g": 730,
+     "mine": 183
+    },
+    {
+     "name": "Cottage cheese, 2% milkfat",
+     "g": 113,
+     "mine": 28
+    },
+    {
+     "name": "Spinach, raw",
+     "g": 60,
+     "mine": 15
+    },
+    {
+     "name": "Bell pepper, raw",
+     "g": 100,
+     "mine": 25
+    }
+   ],
+   "steps": [
+    "Blend 3 cups egg whites with 1/2 cup cottage cheese, salt and pepper until smooth.",
+    "Divide chopped spinach and pepper among 12 sprayed muffin cups and pour in the egg mix.",
+    "Bake at 325 F for 20 to 22 minutes (or air fry in silicone cups at 300 F for 12 to 14 minutes)."
+   ],
+   "family": "Freeze and reheat in the microwave.",
+   "mine": "3 bites: like the coffee-shop egg bites with more protein."
+  },
+  {
+   "kind": "recipe",
+   "name": "Chicken and cheese roll-ups",
+   "cat": "Snack",
+   "gear": [
+    "None"
+   ],
+   "time": "5 min",
+   "serves": 1,
+   "kcal": 245,
+   "p": 38.5,
+   "f": 8,
+   "c": 2,
+   "batch": {
+    "kcal": 245,
+    "p": 38.5,
+    "f": 8,
+    "c": 2
+   },
+   "ingredients": [
+    {
+     "name": "Chicken breast, meat only, roasted or grilled",
+     "g": 100,
+     "mine": 100
+    },
+    {
+     "name": "Mozzarella, part-skim, shredded",
+     "g": 28,
+     "mine": 28
+    },
+    {
+     "name": "Romaine lettuce",
+     "g": 40,
+     "mine": 40
+    }
+   ],
+   "steps": [
+    "Roll sliced chicken and a string cheese in romaine leaves with mustard."
+   ],
+   "family": "",
+   "mine": "Low carb and quick."
+  },
+  {
+   "kind": "recipe",
+   "name": "Banana with peanut butter",
+   "cat": "Snack",
+   "gear": [
+    "None"
+   ],
+   "time": "1 min",
+   "serves": 1,
+   "kcal": 200,
+   "p": 5.5,
+   "f": 8.5,
+   "c": 30,
+   "batch": {
+    "kcal": 200,
+    "p": 5.5,
+    "f": 8.5,
+    "c": 30
+   },
+   "ingredients": [
+    {
+     "name": "Banana (medium is about 118 g)",
+     "g": 118,
+     "mine": 118
+    },
+    {
+     "name": "Peanut butter",
+     "g": 16,
+     "mine": 16
+    }
+   ],
+   "steps": [
+    "Slice a banana; dip in 1 tbsp measured peanut butter."
+   ],
+   "family": "A favorite for the kids too.",
+   "mine": "A pre-workout carb snack; pair with milk for protein."
+  },
+  {
+   "kind": "recipe",
+   "name": "Frozen Greek yogurt bark",
+   "cat": "Snack",
+   "gear": [
+    "None"
+   ],
+   "time": "10 min plus freezing",
+   "serves": 4,
+   "kcal": 140,
+   "p": 16,
+   "f": 1,
+   "c": 18,
+   "batch": {
+    "kcal": 550,
+    "p": 63,
+    "f": 3,
+    "c": 72.5
+   },
+   "ingredients": [
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 600,
+     "mine": 150
+    },
+    {
+     "name": "Honey",
+     "g": 30,
+     "mine": 8
+    },
+    {
+     "name": "Strawberries",
+     "g": 150,
+     "mine": 38
+    },
+    {
+     "name": "Blueberries",
+     "g": 100,
+     "mine": 25
+    }
+   ],
+   "steps": [
+    "Stir 1.5 tbsp honey and vanilla into 2.5 cups Greek yogurt.",
+    "Spread on a parchment-lined sheet pan, top with berries.",
+    "Freeze 3 hours, break into pieces, keep frozen."
+   ],
+   "family": "A dessert the kids ask for.",
+   "mine": "A quarter of the pan."
+  },
+  {
+   "kind": "recipe",
+   "name": "Hard-boiled eggs and edamame box",
+   "cat": "Snack",
+   "gear": [
+    "Stovetop"
+   ],
+   "time": "2 min",
+   "serves": 1,
+   "kcal": 260,
+   "p": 22.5,
+   "f": 13.5,
+   "c": 12.5,
+   "batch": {
+    "kcal": 260,
+    "p": 22.5,
+    "f": 13.5,
+    "c": 12.5
+   },
+   "ingredients": [
+    {
+     "name": "Egg, whole, large (50 g each)",
+     "g": 100,
+     "mine": 100
+    },
+    {
+     "name": "Edamame, shelled, cooked from frozen",
+     "g": 80,
+     "mine": 80
+    },
+    {
+     "name": "Baby carrots",
+     "g": 60,
+     "mine": 60
+    }
+   ],
+   "steps": [
+    "2 hard-boiled eggs, 1/2 cup shelled edamame and baby carrots."
+   ],
+   "family": "",
+   "mine": "Make the eggs on Sunday."
+  },
+  {
+   "kind": "recipe",
+   "name": "Rotisserie chicken pickle wraps",
+   "cat": "Snack",
+   "gear": [
+    "None"
+   ],
+   "time": "3 min",
+   "serves": 1,
+   "kcal": 210,
+   "p": 38,
+   "f": 4.5,
+   "c": 2.5,
+   "batch": {
+    "kcal": 210,
+    "p": 38,
+    "f": 4.5,
+    "c": 2.5
+   },
+   "ingredients": [
+    {
+     "name": "Chicken breast, meat only, roasted or grilled",
+     "g": 120,
+     "mine": 120
+    },
+    {
+     "name": "Dill pickles",
+     "g": 60,
+     "mine": 60
+    },
+    {
+     "name": "Romaine lettuce",
+     "g": 40,
+     "mine": 40
+    }
+   ],
+   "steps": [
+    "Wrap skinless rotisserie chicken breast and pickle spears in romaine with mustard."
+   ],
+   "family": "",
+   "mine": "Salty and crunchy; high in sodium."
+  },
+  {
+   "kind": "recipe",
+   "name": "Cottage cheese, apple and cinnamon",
+   "cat": "Snack",
+   "gear": [
+    "None"
+   ],
+   "time": "2 min",
+   "serves": 1,
+   "kcal": 250,
+   "p": 25,
+   "f": 5.5,
+   "c": 25.5,
+   "batch": {
+    "kcal": 250,
+    "p": 25,
+    "f": 5.5,
+    "c": 25.5
+   },
+   "ingredients": [
+    {
+     "name": "Cottage cheese, 2% milkfat",
+     "g": 226,
+     "mine": 226
+    },
+    {
+     "name": "Apple, with skin (medium is about 182 g)",
+     "g": 120,
+     "mine": 120
+    }
+   ],
+   "steps": [
+    "One cup 2% cottage cheese with a diced apple and cinnamon."
+   ],
+   "family": "",
+   "mine": "Tastes like apple pie filling."
+  },
+  {
+   "kind": "recipe",
+   "name": "Chocolate peanut butter protein shake (no powder)",
+   "cat": "Snack",
+   "gear": [
+    "None"
+   ],
+   "time": "5 min",
+   "serves": 1,
+   "kcal": 385,
+   "p": 31,
+   "f": 9.5,
+   "c": 48.5,
+   "batch": {
+    "kcal": 385,
+    "p": 31,
+    "f": 9.5,
+    "c": 48.5
+   },
+   "ingredients": [
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 170,
+     "mine": 170
+    },
+    {
+     "name": "Milk, nonfat (skim)",
+     "g": 245,
+     "mine": 245
+    },
+    {
+     "name": "Banana (medium is about 118 g)",
+     "g": 118,
+     "mine": 118
+    },
+    {
+     "name": "Peanut butter",
+     "g": 16,
+     "mine": 16
+    }
+   ],
+   "steps": [
+    "Blend 3/4 cup Greek yogurt, 1 cup skim milk, a frozen banana, 1 tbsp peanut butter and 1 tbsp unsweetened cocoa (counted as 0) with ice."
+   ],
+   "family": "",
+   "mine": "About 31 g protein."
+  },
+  {
+   "kind": "recipe",
+   "name": "Pretzels and Greek yogurt honey mustard dip",
+   "cat": "Snack",
+   "gear": [
+    "None"
+   ],
+   "time": "3 min",
+   "serves": 1,
+   "kcal": 185,
+   "p": 13,
+   "f": 1,
+   "c": 32,
+   "batch": {
+    "kcal": 185,
+    "p": 13,
+    "f": 1,
+    "c": 32
+   },
+   "ingredients": [
+    {
+     "name": "Pretzels, hard",
+     "g": 28,
+     "mine": 28
+    },
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 100,
+     "mine": 100
+    },
+    {
+     "name": "Honey",
+     "g": 7,
+     "mine": 7
+    }
+   ],
+   "steps": [
+    "Stir 1 tsp honey and 1 tbsp mustard into 1/2 cup Greek yogurt; dip 1 oz pretzels."
+   ],
+   "family": "",
+   "mine": "A pre-workout snack with some protein."
+  },
+  {
+   "kind": "recipe",
+   "name": "Overnight protein oats with milk",
+   "cat": "Breakfast",
+   "gear": [
+    "None"
+   ],
+   "time": "5 min",
+   "serves": 1,
+   "kcal": 295,
+   "p": 22,
+   "f": 3.5,
+   "c": 45.5,
+   "batch": {
+    "kcal": 295,
+    "p": 22,
+    "f": 3.5,
+    "c": 45.5
+   },
+   "ingredients": [
+    {
+     "name": "Rolled oats, dry",
+     "g": 40,
+     "mine": 40
+    },
+    {
+     "name": "Milk, nonfat (skim)",
+     "g": 180,
+     "mine": 180
+    },
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 100,
+     "mine": 100
+    },
+    {
+     "name": "Strawberries",
+     "g": 75,
+     "mine": 75
+    }
+   ],
+   "steps": [
+    "Stir 1/2 cup oats with 3/4 cup skim milk and 1/2 cup Greek yogurt; top with strawberries. Refrigerate overnight."
+   ],
+   "family": "",
+   "mine": "A looser, milkier version of the yogurt oats."
   },
   {
    "kind": "plan",
