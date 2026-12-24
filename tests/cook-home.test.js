@@ -11,7 +11,9 @@ let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' 
 (async () => {
   const all = H.items.concat(H.recipes);
   ok(all.every(x => Math.abs(4 * x.p + 4 * x.c + 9 * x.f - x.kcal) <= Math.max(25, 0.1 * x.kcal)), 'every entry: macros add up to its kcal');
-  ok(H.recipes.every(x => x.steps.length && x.ingredients.length && x.serves >= 1), 'every recipe has ingredients, steps and servings');
+  const own = H.recipes.filter(x => x.kind === 'recipe'), plan = H.recipes.filter(x => x.kind === 'plan');
+  ok(own.every(x => x.steps.length && x.ingredients.length && x.serves >= 1 && x.ingredients.every(i => i.mine > 0)), 'every recipe has ingredients with your-serving weights, steps and servings');
+  ok(plan.length === 13 && plan.every(x => x.plates.length >= 3 && x.household.length && x.steps.length), '13 dinners from the two-week plan, each with plates');
   ok(!/[\u2013\u2014]/.test(JSON.stringify(H)), 'no dashes in home.json');
   await new Promise(r => srv.listen(8813, r));
   const b = await chromium.launch(), c = await b.newContext({...devices['Pixel 7'], deviceScaleFactor: 1, serviceWorkers: 'block'});
@@ -37,6 +39,15 @@ let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' 
   await p.click('#cookRes .eatItem .eatStar'); await p.waitForTimeout(300);
   ok((await p.$$eval('#cookRes h3', x => x.map(e => e.textContent))).includes('Favorites'), 'starring shows Favorites');
   await p.reload(); await p.waitForTimeout(900);
+  await p.click('nav >> text=Body'); await p.waitForTimeout(700); await p.click('[data-act=cookOpen]'); await p.waitForTimeout(400);
+  await p.click('[data-cook=cat][data-v="Your 2-week plan"]'); await p.waitForTimeout(200);
+  ok((await names()).length === 13, 'Your 2-week plan lists 13 dinners');
+  await p.click('#cookRes .eatItem .eatHead'); await p.waitForTimeout(300);
+  ok(/Mom/.test(await p.$eval('#cookRes .eatDetail:not([hidden])', e => e.innerText)), 'a plan dinner shows the plates for you, Mom and the kids');
+  await c.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await p.click('#cookRes .eatDetail:not([hidden]) [data-cook=copy]'); await p.waitForTimeout(300);
+  const clip = await p.evaluate(() => navigator.clipboard.readText());
+  ok(/Plates:/.test(clip) && /Steps:/.test(clip), 'Copy recipe puts the full recipe on the clipboard');
   const saved = await p.evaluate(() => S.settings.cookFav);
   ok(saved.includes(first), 'favorite kept after reload');
   ok(!errs.length, 'no page errors ' + errs.join(' | '));

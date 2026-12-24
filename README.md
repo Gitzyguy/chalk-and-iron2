@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
 
-Version 3.13.0
+Version 3.14.0
 
 ## What it does
 
@@ -96,6 +96,12 @@ The version number is shown in Settings and at the end of the help guide. Downlo
 | Rest timer quiet with screen off | The app keeps the screen on during workouts (Settings). A web app cannot sound alerts reliably when the phone is locked. |
 
 ## Version history
+
+- **3.14.0**
+  - Cook at home: 20 more recipes (55 in all, plus 10 grab-and-go foods), including air fryer sweet potato cubes with cinnamon Greek yogurt, egg muffins, white chicken chili, turkey meatballs, Korean-style beef bowls, smoked turkey breast and chicken shawarma bowls.
+  - Your two-week family dinner plan is in Cook at home (category Your 2-week plan): all 13 dinners with their plates for you, Mom and each kid, who gets what, the household ingredients and the steps.
+  - Every recipe now lists Your serving: the grams of each ingredient on one plate, next to the whole batch.
+  - Copy recipe and Share on each recipe, and Copy all for the list on screen, as plain text you can text or paste.
 
 - **3.13.0**
   - Cook at home: a recipe list under Eating out on the Body tab, with the same tiles, Lean score, favorites and search. 22 recipes (grill, smoker, oven, air fryer, Instant Pot, rice cooker) and 10 grab-and-go foods, filtered by category (Grab and go, Breakfast, Snack, Meal prep, Weeknight dinner, Family dinner) and by gear. Numbers are one adult serving; each recipe also shows the whole batch, how it feeds the family (two adults and two kids), and a tip for your plate.
