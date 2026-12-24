@@ -278,7 +278,7 @@ body.food nav{display:none}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.16.0';
+const APP_VERSION = '3.16.1';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
@@ -537,7 +537,7 @@ function plateOptions(target, floor, r) {
    exercise (you keep what is on the bar and add to it), then the fewest plates. Iron is used on
    bench, squat and press; floor lifts use the most bumper weight
    that fits, then only the steel needed to finish. */
-function plateChain(e, ex) {
+function plateChain(e, ex, start) {
   const r = rigOf(ex, e); if (!r) return [];
   const bar = r.base, pin = r.mode === 'pin' ? r.m : 0, floor = !pin && !!(ex && ex.floor);
   const steel = pl => pl.reduce((a, p) => a + (p.kind === 'iron' ? p.w : 0), 0);
@@ -549,10 +549,12 @@ function plateChain(e, ex) {
     if (floor && opts.length) { const least = Math.min(...opts.map(steel)); opts = opts.filter(o => steel(o) === least); }
     return opts.length ? opts.map(pl => ({plates:pl, total:w, exact:true, pin})) : [plateCombo(w, ex, e)];
   });
-  const nodeCost = c => c.plates.length * 0.6 + c.plates.reduce((a, p) => a + (!floor && p.kind === 'bumper' ? 3 : 0), 0) + (floor && c.plates.length && c.plates[0].kind !== 'bumper' ? 3 : 0);
+  /* 3.16.1: plates you load or strip are what cost effort (the swap count below). Plates that just stay
+     on the bar cost almost nothing, so a set never strips the 45s to save one small plate. In a tie, the heavier plate goes on first. */
+  const nodeCost = c => c.plates.length * 0.01 - (!floor && c.plates[0] ? c.plates[0].w * 0.002 : 0) + c.plates.reduce((a, p) => a + (!floor && p.kind === 'bumper' ? 3 : 0), 0) + (floor && c.plates.length && c.plates[0].kind !== 'bumper' ? 3 : 0);
   const swap = (a, b) => { let k = 0; while (k < a.length && k < b.length && a[k].w === b[k].w && a[k].kind === b[k].kind) k++; return (a.length - k) + (b.length - k); };
   /* Viterbi over the sets */
-  let prev = [{c:{plates:[]}, cost:0, path:[]}];
+  let prev = [{c:{plates:start || []}, cost:0, path:[]}];   // start: what is already on the bar
   cands.forEach(list => {
     if (!list) { prev = prev.map(x => ({c:x.c, cost:x.cost, path:x.path.concat(null)})); return; }
     prev = list.map(c => {
@@ -562,6 +564,17 @@ function plateChain(e, ex) {
     });
   });
   return prev.reduce((a, x) => x.cost < a.cost ? x : a).path;
+}
+/* 3.16.1: an exercise straight after another card of the same lift (First Set Last after the main
+   sets) starts from the plates already on the bar, so you strip down instead of reloading. */
+function plateChainAt(ei) {
+  const e = L && L.ex[ei]; if (!e) return [];
+  const ex = S.exercises[e.ex], before = ei > 0 ? L.ex[ei - 1] : null;
+  let start = null;
+  if (before && before.ex === e.ex && JSON.stringify(rigOf(ex, before)) === JSON.stringify(rigOf(ex, e))) {
+    const ch = plateChainAt(ei - 1); for (let i = ch.length - 1; i >= 0; i--) if (ch[i]) { start = ch[i].plates; break; }
+  }
+  return plateChain(e, ex, start);
 }
 function plateFmt(c) {
   if (!c) return '';
@@ -1367,7 +1380,7 @@ function exerciseCard(e, ei, p, nx) {
     const noW = ex.equip !== 'bodyweight' && e.sets.some(x => !x.warm && !x.tw);
     h += `<div class="meta">${nWork} × ${e.min === e.max ? e.max : e.min + '-' + e.max} reps${e.sets.some(x => x.amrap) ? ', last set as many as you can' : ''}${e.up ? ' · hit the top of the range last time, so the weight goes up' : ''}${e.cut ? ' · deload week: half the sets' : e.half ? ' · deload week: half the reps' : ''}${e.reset ? ' · missed reps twice at this weight, so it drops about 10%' : ''}${e.est ? ' · weight estimated from your last session at a different rep range' : ''}${noW ? ' · <b style="color:var(--gold)">no weight on file yet: type it in set 1 and the other sets fill in</b>' : ''}</div>${lastLine(e.ex, e)}`;
   }
-  const chain = plateChain(e, ex), lock = S.settings.lockDone, prs = S.settings.cheer ? prsFor(e) : [];
+  const chain = plateChainAt(ei), lock = S.settings.lockDone, prs = S.settings.cheer ? prsFor(e) : [];
   e.sets.forEach((s, si) => {
     const bwt = ex.equip === 'bodyweight';
     const wtxt = s.tw != null && (s.tw || !bwt) ? `<b>${fmtW(s.tw)}</b>` : (bwt ? '<b>BW</b>' : '<b class="need">?</b>');
@@ -3690,7 +3703,7 @@ const inputs = {
       if (i > si && !x.warm && !x.done && x.tw === s.tw && (x.w == null || x.w === old)) { x.w = s.w; const inp = document.querySelector(`[data-row="${ei}-${i}"] input[data-in=w]`); if (inp) inp.value = fmtW(s.w); }
     });
     touchLive();
-    const ch = plateChain(e, S.exercises[e.ex]);
+    const ch = plateChainAt(ei);
     ch.forEach((c, i) => { const pt = document.querySelector(`[data-row="${ei}-${i}"] .pt`); if (pt && c) pt.textContent = plateFmt(c); });
   },
   r: el => {
