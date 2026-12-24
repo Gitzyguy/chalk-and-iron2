@@ -308,7 +308,7 @@
     "Serve with 12 corn tortillas (3 per adult plate), lime and salsa."
    ],
    "family": "Set out cheese, sour cream and guacamole for the kids and mom; add them to your numbers if you use them.",
-   "mine": "Your plate: a quarter of the pan and 3 corn tortillas."
+   "mine": "A quarter of the pan and 3 corn tortillas."
   },
   {
    "kind": "recipe",
@@ -365,7 +365,7 @@
     "Warm 12 corn tortillas. Top with shredded lettuce, diced tomato and salsa."
    ],
    "family": "Your family taco night, a little leaner: the beans stretch the meat. Kids can have flour tortillas and cheese.",
-   "mine": "Your plate: 3 tacos. For more protein, make it 1.5 lb beef and count 1.5 times the meat."
+   "mine": "3 tacos. For more protein, make it 1.5 lb beef and count 1.5 times the meat."
   },
   {
    "kind": "recipe",
@@ -411,7 +411,7 @@
     "Plate about 1 cup cooked pasta with a fifth of the sauce."
    ],
    "family": "Kids get more pasta and less sauce; mom and you get more sauce. A side salad rounds it out.",
-   "mine": "Your plate: a fifth of the sauce over about 1 cup cooked pasta."
+   "mine": "A fifth of the sauce over about 1 cup cooked pasta."
   },
   {
    "kind": "recipe",
@@ -545,7 +545,7 @@
     "Numbers are the meat with the skin and bone removed (about 140 g meat for 2 drumsticks)."
    ],
    "family": "Kids love them. Skin on for them; take yours off.",
-   "mine": "Your plate: 2 drumsticks, skin off. The skin is where most of the fat is, and it is not counted here."
+   "mine": "2 drumsticks, skin off. The skin holds most of the fat and is not counted."
   },
   {
    "kind": "recipe",
@@ -611,7 +611,7 @@
    ],
    "steps": [
     "Dry brine 3 lb chicken breast with salt and your rub for an hour (or overnight).",
-    "Smoke at 250 F until 160 F inside, about 1 to 1.5 hours; it climbs to 165 F as it rests.",
+    "Smoke at 250 F until 165 F inside, about 1 to 1.5 hours. Rest 5 minutes.",
     "Slice for the week."
    ],
    "family": "Use for chicken sandwiches or salads for everyone.",
@@ -669,7 +669,7 @@
     "Steam broccoli. Serve over 1 cup rice each."
    ],
    "family": "Kids usually like it sweet; mild is fine. Thighs keep it juicy.",
-   "mine": "All breast instead of half thigh trims about 3 g fat a serving."
+   "mine": "All breast instead of half thigh trims about 1.5 g fat a serving."
   },
   {
    "kind": "recipe",
@@ -759,7 +759,7 @@
     }
    ],
    "steps": [
-    "Shape 1.5 lb 93/7 ground beef into 4 patties; season. (93/7 ground turkey works too, with about the same numbers.)",
+    "Shape 1.5 lb 93/7 ground beef into 4 patties; season. (93/7 ground turkey works too, with a little less protein and a little more fat.)",
     "Grill 4 to 5 minutes a side to 160 F.",
     "Serve on buns with lettuce, tomato, onion, mustard and pickles."
    ],
@@ -877,7 +877,7 @@
     "Top each potato with chicken, Greek yogurt instead of sour cream, salsa and steamed broccoli."
    ],
    "family": "Set out cheese and butter for the kids and add them to anyone's numbers who uses them.",
-   "mine": "Greek yogurt in place of sour cream is a big fat saving."
+   "mine": "Greek yogurt in place of sour cream saves most of the fat."
   },
   {
    "kind": "recipe",
@@ -1178,7 +1178,7 @@
     "Serve in 6 corn tortillas (3 each) with a little avocado."
    ],
    "family": "Double for the family; kids can have fish sticks or chicken in the same tortillas.",
-   "mine": "Your plate: 3 tacos."
+   "mine": "3 tacos."
   }
  ]
 }
