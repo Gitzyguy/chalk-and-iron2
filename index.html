@@ -11,6 +11,8 @@
 <meta name="description" content="Offline 5/3/1 workout tracker">
 <title>Chalk &amp; Iron</title>
 <link rel="manifest" href="manifest.webmanifest">
+<script>/* 3.15.0 Food mode: ?food opens only Eating out and Cook at home, as its own home-screen app (title, icon name, manifest). */
+if (/[?&]food\b/.test(location.search)) { document.title = 'C&I Food'; document.querySelector('meta[name=apple-mobile-web-app-title]').content = 'C&I Food'; document.querySelector('link[rel=manifest]').href = 'food.webmanifest'; }</script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -248,6 +250,7 @@ body.resting .toast{bottom:calc(236px + var(--safe-b))}
 @keyframes rpulse{50%{box-shadow:0 0 0 7px rgba(210,85,26,.35)}}
 .cookSteps{margin:4px 0 0;padding-left:20px}.cookSteps li{margin:4px 0}
 .cookPlates{width:100%;border-collapse:collapse;font-size:14px}.cookPlates th,.cookPlates td{text-align:right;padding:3px 4px;border-bottom:1px solid var(--line)}.cookPlates td:first-child,.cookPlates th:first-child{text-align:left}
+body.food nav{display:none}
 </style>
 </head>
 <body>
@@ -260,7 +263,7 @@ body.resting .toast{bottom:calc(236px + var(--safe-b))}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.14.0';
+const APP_VERSION = '3.15.0';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
@@ -344,6 +347,7 @@ function blankState() {
   return {app:'chalk-and-iron', schema:3, exercises:{}, programs:{}, active:null, pos:{}, sessions:[], settings:defaultSettings(), live:null, dirtySinceBackup:0, body:defaultBody()};
 }
 let S = null;               // app state
+const FOOD = /[?&]food\b/.test(location.search);   // 3.15.0 Food mode (see viewFood)
 let saveTimer = null;
 /* Data guard (3.6.2). An empty app never overwrites saved data by accident:
    had     = the stored copy has workouts, programs or weigh-ins
@@ -372,6 +376,8 @@ function normalize(st) {
   out.settings = Object.assign(defaultSettings(), st && st.settings || {});
   if (!Array.isArray(out.settings.eatFav)) out.settings.eatFav = [];   // 3.8.2: starred eating out foods
   if (!Array.isArray(out.settings.cookFav)) out.settings.cookFav = [];   // 3.13.0: starred home recipes
+  const f0 = out.settings.food || {};   // 3.15.0: Food mode's own daily targets (null until set)
+  out.settings.food = {kcal: +f0.kcal > 0 ? +f0.kcal : null, p: +f0.p > 0 ? +f0.p : null, f: +f0.f > 0 ? +f0.f : null};
   out.settings.bars = Object.assign(defaultSettings().bars, out.settings.bars || {});
   const r0 = out.settings.rest || {}, dr = defaultSettings().rest;
   out.settings.rest = {warm:r0.warm != null ? r0.warm : dr.warm, warmLast:r0.warmLast != null ? r0.warmLast : dr.warmLast, between:r0.between != null ? r0.between : dr.between, def:r0.def || dr.def,
@@ -1103,13 +1109,30 @@ function renderNav() {
     `<button class="${tab === t ? 'on' : ''}" data-act="tab" data-t="${t}">${ICONS[t]}${t === 'today' ? 'Workout' : t[0].toUpperCase() + t.slice(1)}</button>`).join('');
 }
 function render() {
-  renderNav();
   const app = $('#app');
+  if (FOOD) { document.body.classList.add('food'); app.innerHTML = viewFood(); return; }
+  renderNav();
   if (guard.blocked) { app.innerHTML = viewBlocked(); return; }
   if (!S.active || !prog()) { app.innerHTML = tab === 'settings' ? viewSettings() : tab === 'body' ? viewBody() : viewWelcome(); return; }
   app.innerHTML = ({today:viewToday, history:viewHistory, body:viewBody, program:viewProgram, settings:viewSettings})[tab]();
 }
 const topbar = right => `<div class="top"><div class="brand"><i><b></b></i>CHALK &amp; IRON</div><div class="sp"></div>${right || ''}<button class="x" data-act="help" aria-label="Help" style="font-weight:700">?</button></div>`;
+
+/* ---------- 3.15.0 Food mode ---------- */
+/* ?food is a second home-screen app on the same code: Eating out and Cook at home only, with this phone's own targets.
+   It reads the same eatout.json and home.json; workouts, weigh-ins and backups never show here. */
+const foodLink = () => location.origin + location.pathname.replace(/index\.html$/, '') + '?food';
+function viewFood() {
+  const t = S.settings.food, set = t.kcal && t.p && t.f;
+  const fld = (k, l, ph) => `<label class="field" style="flex:1"><span class="small">${l}</span><input id="food_${k}" type="number" inputmode="numeric" min="1" placeholder="${ph}" value="${t[k] || ''}"></label>`;
+  return `<div class="top"><div class="brand"><i><b></b></i>CHALK &amp; IRON FOOD</div><div class="sp"></div></div>
+  <div class="card"><div class="eyebrow">Your daily targets</div>
+    <p class="small">${set ? 'Every food shows its share of these.' : 'Enter your own targets so each food shows its share of your day. Use what your tracking app or coach gives you.'}</p>
+    <div class="row" style="gap:8px">${fld('kcal', 'Calories', 'kcal')}${fld('p', 'Protein (g)', 'g')}${fld('f', 'Fat (g)', 'g')}</div>
+    <button class="btn ${set ? '' : 'primary'} block mt" data-act="foodSave">${set ? 'Update targets' : 'Save targets'}</button></div>
+  ${eatOutBar()}${cookBar()}
+  <div class="small mt" style="padding:0 4px">Favorites and targets stay on this phone. <button class="link" data-act="foodShare">Share this food guide</button></div>`;
+}
 
 /* ---------- views: welcome ---------- */
 function viewWelcome() {
@@ -2311,8 +2334,8 @@ function loadEatOut() {
     .then(d => { eatLoading = null; return d; });
   return eatLoading;
 }
-const eatT = () => ({p:(EAT && EAT.targets && EAT.targets.protein) || 200, f:(EAT && EAT.targets && EAT.targets.fat) || 65});
-function eatToday() { const t = S.body.targets, train = t.days.includes(new Date().getDay()); return {train, kcal:train ? t.train : t.rest}; }
+const eatT = () => FOOD ? {p:S.settings.food.p || 0, f:S.settings.food.f || 0} : ({p:(EAT && EAT.targets && EAT.targets.protein) || 200, f:(EAT && EAT.targets && EAT.targets.fat) || 65});
+function eatToday() { if (FOOD) return {train:false, food:true, kcal:S.settings.food.kcal || 0}; const t = S.body.targets, train = t.days.includes(new Date().getDay()); return {train, kcal:train ? t.train : t.rest}; }
 const eatRatio = x => x.kcal ? x.p / x.kcal * 100 : 0;
 /* 3.9.3: estimated price ("$12-15", Dallas area, before tax and tip) and a $ to $$$ tier from its middle. */
 const eatPrice = x => { const m = /^\$(\d+)(?:-(\d+))?$/.exec(x.cost || ''); return m ? (+m[1] + +(m[2] || m[1])) / 2 : null; };
@@ -2328,20 +2351,22 @@ const EAT_FROM = 'Main St and Preston Rd, Frisco, TX';
 const eatMapUrl = name => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ' near ' + EAT_FROM);
 /* Slim Eating out bar, right under the weigh-in card. */
 function eatOutBar() {
-  if (!EAT && !eatErr && !eatLoading) loadEatOut().then(() => { if (tab === 'body') render(); });
+  if (!EAT && !eatErr && !eatLoading) loadEatOut().then(() => { if (tab === 'body' || FOOD) render(); });
   const td = eatToday();
   const nf = S.settings.eatFav.length;
-  const sub = EAT ? `${td.train ? 'Training' : 'Rest'} day: ${td.kcal.toLocaleString()} kcal · ${EAT.restaurants.length} places${nf ? ' · ' + nf + ' favorite' + (nf > 1 ? 's' : '') : ''}`
+  const sub = EAT ? `${td.food ? (td.kcal ? 'Your day: ' + td.kcal.toLocaleString() + ' kcal' : 'Set your targets above') : (td.train ? 'Training' : 'Rest') + ' day: ' + td.kcal.toLocaleString() + ' kcal'} · ${EAT.restaurants.length} places${nf ? ' · ' + nf + ' favorite' + (nf > 1 ? 's' : '') : ''}`
     : eatErr ? 'The guide has not loaded on this phone yet. Connect once to save it.' : 'Loading the guide...';
   return `<div class="card eatBar"><div class="grow"><div class="eatBarT">Eating out</div><div class="small">${sub}</div></div><button class="btn primary" data-act="eatOpen">Find a meal</button></div>`;
 }
-const eatCarbT = () => { const td = eatToday(), T = eatT(); return Math.max(0, Math.round((td.kcal - T.p * 4 - T.f * 9) / 4)); };
+const eatCarbT = () => { const td = eatToday(), T = eatT(); if (!td.kcal || !T.p || !T.f) return 0; return Math.max(0, Math.round((td.kcal - T.p * 4 - T.f * 9) / 4)); };
+/* Tile subtitle: share of a target, blank when Food mode has no targets yet. */
+const ofT = (v, t, unit) => t ? Math.round(100 * v / t) + '% of ' + t + (unit || '') : '';
 const EAT_SAUCE = {Yes:'Its usual sauce or dressing is counted in these numbers.', No:'Sauce or dressing is not counted. Add it if you use it.', None:'No sauce involved.', 'Not stated':'The source does not say whether sauce is counted.'};
 const eatKey = x => x.item ? x.restaurant + '|' + x.item : x.restaurant + '|meal|' + x.order;
 const eatIsFav = x => S.settings.eatFav.includes(eatKey(x));
 const eatLeanWord = r => r >= 10 ? 'Very lean.' : r >= 7 ? 'Good.' : 'More of the calories come from fat or carbs.';
 const EAT_HOW = 'Lean score = grams of protein ÷ calories × 100. Example: a 350 kcal wrap with 42 g protein is 42 ÷ 350 × 100 = 12.0. 10 or more is very lean, 7 to 10 is good, under 7 means more of the calories come from fat or carbs. It uses calories rather than fat so it shows how much protein you get for your calorie budget; the fat tile, gold when high, covers fat on its own.';
-const eatLegend = () => `<div class="small eatLegend"><b>Lean score</b> is grams of protein per 100 kcal. Higher means more protein for the calories; 10 or more is very lean. Fat turns gold when one meal uses over 40% of your ${eatT().f} g. <button class="link" data-eat="how">How it's calculated</button><div class="eatHow" hidden>${esc(EAT_HOW)}</div></div>`;
+const eatLegend = () => `<div class="small eatLegend"><b>Lean score</b> is grams of protein per 100 kcal. Higher means more protein for the calories; 10 or more is very lean. ${eatT().f ? `Fat turns gold when one meal uses over 40% of your ${eatT().f} g.` : 'Set a fat target to see when one meal uses over 40% of it.'} <button class="link" data-eat="how">How it's calculated</button><div class="eatHow" hidden>${esc(EAT_HOW)}</div></div>`;
 /* One item or meal: star, full name, four labeled tiles, Lean score. Tap for the details. */
 function eatRow(x, n, opts) {
   const td = eatToday(), T = eatT(), carbT = eatCarbT(), meal = !x.item, title = meal ? x.order : x.item;
@@ -2353,10 +2378,10 @@ function eatRow(x, n, opts) {
   let h = `<div class="eatItem" id="eatI${n}"><button class="eatStar${fav ? ' on' : ''}" data-eat="fav" data-v="${esc(eatKey(x))}" aria-label="${fav ? 'Remove from favorites' : 'Add to favorites'}">${fav ? '★' : '☆'}</button><button class="eatHead" data-eat="item" data-v="${n}">`;
   if (opts.rest) h += `<div class="eatRest">${esc(x.restaurant)}</div>`;
   h += `<div class="eatName">${esc(title)}</div><div class="eatTiles">
-    ${tile(fmtW(x.kcal), 'kcal', pct(x.kcal, td.kcal) + ' of today')}
-    ${tile(fmtW(x.p) + '<small>g</small>', 'protein', pct(x.p, T.p) + ' of ' + T.p + ' g', 'p')}
-    ${tile(fmtW(x.f) + '<small>g</small>', 'fat', pct(x.f, T.f) + ' of ' + T.f + ' g', x.f > T.f * 0.4 ? 'hi' : '')}
-    ${tile(fmtW(x.c) + '<small>g</small>', 'carbs', pct(x.c, carbT) + ' of ' + carbT + ' g')}</div>
+    ${tile(fmtW(x.kcal), 'kcal', td.kcal ? Math.round(100 * x.kcal / td.kcal) + '% of today' : '')}
+    ${tile(fmtW(x.p) + '<small>g</small>', 'protein', ofT(x.p, T.p, ' g'), 'p')}
+    ${tile(fmtW(x.f) + '<small>g</small>', 'fat', ofT(x.f, T.f, ' g'), T.f && x.f > T.f * 0.4 ? 'hi' : '')}
+    ${tile(fmtW(x.c) + '<small>g</small>', 'carbs', ofT(x.c, carbT, ' g'))}</div>
     <div class="eatLean"><span><b>Lean score ${eatRatio(x).toFixed(1)}</b>${esc(sauceTag)}</span>${x.cost ? `<span><span class="eatCost">${eatTier(x)}</span> ${esc(x.cost)}</span>` : ''}<span class="eatMore">Details ▾</span></div></button>
     <div class="eatDetail" id="eatD${n}" hidden>`;
   const sec = (label, body) => `<div class="eatSec"><div class="eatLbl">${label}</div>${body}</div>`;
@@ -2510,7 +2535,7 @@ function loadHome() {
 const cookKey = x => 'home|' + x.name;
 const cookIsFav = x => S.settings.cookFav.includes(cookKey(x));
 function cookBar() {
-  if (!HOME && !homeErr && !homeLoading) loadHome().then(() => { if (tab === 'body') render(); });
+  if (!HOME && !homeErr && !homeLoading) loadHome().then(() => { if (tab === 'body' || FOOD) render(); });
   const nf = S.settings.cookFav.length;
   const sub = HOME ? `${HOME.recipes.length} recipes · ${HOME.items.length} grab-and-go foods${nf ? ' · ' + nf + ' favorite' + (nf > 1 ? 's' : '') : ''}` : homeErr ? 'Could not load the recipes. Connect once and reopen.' : 'Loading the recipes...';
   return `<div class="card eatBar"><div class="grow"><div class="eatBarT">Cook at home</div><div class="small">${sub}</div></div><button class="btn primary" data-act="cookOpen">Recipes</button></div>`;
@@ -2548,10 +2573,10 @@ function cookRow(x, n) {
   const meta = (recipe || plan) ? [x.cat, x.time, (x.gear || []).filter(g => g !== 'None').join(', ')].filter(Boolean).join(' · ') : x.cat;
   let h = `<div class="eatItem" id="cookI${n}"><button class="eatStar${fav ? ' on' : ''}" data-cook="fav" data-v="${esc(cookKey(x))}" aria-label="${fav ? 'Remove from favorites' : 'Add to favorites'}">${fav ? '★' : '☆'}</button><button class="eatHead" data-cook="item" data-v="${n}">
     <div class="eatRest">${esc(meta)}</div><div class="eatName">${esc(x.name)}</div><div class="eatTiles">
-    ${tile(fmtW(x.kcal), 'kcal', pct(x.kcal, td.kcal) + ' of today')}
-    ${tile(fmtW(x.p) + '<small>g</small>', 'protein', pct(x.p, T.p) + ' of ' + T.p + ' g', 'p')}
-    ${tile(fmtW(x.f) + '<small>g</small>', 'fat', pct(x.f, T.f) + ' of ' + T.f + ' g', x.f > T.f * 0.4 ? 'hi' : '')}
-    ${tile(fmtW(x.c) + '<small>g</small>', 'carbs', pct(x.c, carbT) + ' of ' + carbT + ' g')}</div>
+    ${tile(fmtW(x.kcal), 'kcal', td.kcal ? Math.round(100 * x.kcal / td.kcal) + '% of today' : '')}
+    ${tile(fmtW(x.p) + '<small>g</small>', 'protein', ofT(x.p, T.p, ' g'), 'p')}
+    ${tile(fmtW(x.f) + '<small>g</small>', 'fat', ofT(x.f, T.f, ' g'), T.f && x.f > T.f * 0.4 ? 'hi' : '')}
+    ${tile(fmtW(x.c) + '<small>g</small>', 'carbs', ofT(x.c, carbT, ' g'))}</div>
     <div class="eatLean"><span><b>Lean score ${eatRatio(x).toFixed(1)}</b>${recipe ? ' · per serving' : plan ? ' · your plate' : ''}</span><span class="eatMore">Details ▾</span></div></button>
     <div class="eatDetail" id="cookD${n}" hidden>`;
   if (recipe) {
@@ -2701,6 +2726,7 @@ function viewBody() {
   h += `</div>`;
   h += eatOutBar();
   h += cookBar();
+  h += `<div class="small" style="padding:0 4px 8px"><button class="link" data-act="foodShare">Share Eating out and Cook at home</button> as its own app (no workout data).</div>`;
   if (!ph) h += `<div class="card"><div class="eyebrow">Start here</div><h2 class="mt">What are you doing right now?</h2><p class="sub">Pick a phase: cut, maintain, lean gain or recomp. You can switch any time and each phase gets its own targets.</p><button class="btn primary block" data-act="phaseSet">Choose phase</button></div>`;
   if (!last) return h + `<div class="card"><div class="eyebrow">New here?</div><h2 class="mt">Get a starting calorie target</h2><p class="sub">Add your stats and the app estimates your maintenance and daily targets until your weigh-ins show the real number.</p><button class="btn primary block" data-act="statsOpen">Add your stats</button></div><div class="empty">Log a few weigh-ins and your trend, pace and estimates show up here.</div>`;
 
@@ -3379,6 +3405,18 @@ const actions = {
   bwSave: () => { wiOpen = null; bodySave(); },
   eatOpen: () => eatOpen(),
   cookOpen: () => cookOpen(),
+  foodSave: () => {
+    const g = k => { const v = Math.round(+($('#food_' + k) || {}).value); return v > 0 ? v : null; };
+    const n = {kcal:g('kcal'), p:g('p'), f:g('f')};
+    if (!n.kcal || !n.p || !n.f) return toast('Enter calories, protein and fat.');
+    if (n.p * 4 + n.f * 9 > n.kcal) return toast('Protein and fat add up to more than your calories. Check the numbers.', 3500);
+    S.settings.food = n; save(); render(); toast('Targets saved.');
+  },
+  foodShare: () => {
+    const url = foodLink(), text = 'Eating out guide and home recipes with macros. On iPhone: open in Safari, tap Share, then Add to Home Screen.';
+    if (navigator.share) navigator.share({title: 'Chalk & Iron Food', text, url}).catch(() => {});
+    else cookCopy(url, 'Link');
+  },
   bwEdit: el => { bodyLogDate = el.dataset.d; wiOpen = true; render(); window.scrollTo(0, 0); },
   bwDel: el => { if (!confirm('Delete the weigh-in on ' + el.dataset.d + '?')) return; guard.allow = true; S.body.weights = S.body.weights.filter(w => w.d !== el.dataset.d); save(); render(); },
   bwAll: () => { bodyShowAll = true; render(); },
@@ -3584,7 +3622,7 @@ async function boot() {
   if (guard.blocked) S = normalize(null);    // usable on screen, never saved until the user decides
   else guard.had = !isEmptyState(S);
   if (S.live) { S.live.ex.forEach(e => { if (!e.kind) e.kind = e.main ? 'main' : 'reps'; }); L = S.live; if (L.started) keepAwake(true); }
-  if (canPickFolder()) await loadBackupDir();
+  if (canPickFolder() && !FOOD) await loadBackupDir();
   render();
   if (navigator.storage && navigator.storage.persist) {
     try { const p = await navigator.storage.persist(); const el = $('#persistInfo'); if (el && p) el.textContent = 'Storage is protected from automatic clearing. Still keep a backup file somewhere safe.'; } catch (e) {}
