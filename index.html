@@ -246,6 +246,7 @@ body.resting .toast{bottom:calc(236px + var(--safe-b))}
 #rest.done .in{border-color:var(--green);background:#1c2a21}#rest.done .rlbl{color:#8fd4a2}#rest.done .eff,#rest.done [data-act=restAdd],#rest.done .bar{display:none}
 #rest.pulse .in{animation:rpulse .8s ease 3}
 @keyframes rpulse{50%{box-shadow:0 0 0 7px rgba(210,85,26,.35)}}
+.cookSteps{margin:4px 0 0;padding-left:20px}.cookSteps li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -258,7 +259,7 @@ body.resting .toast{bottom:calc(236px + var(--safe-b))}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.12.0';
+const APP_VERSION = '3.13.0';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
@@ -334,7 +335,7 @@ function defaultSettings() {
     pin: {'45':4,'35':2,'25':2,'10':2,'5':4,'2.5':2},
     pinSides: 2, notify: false,
     rest: {warm:60, warmLast:90, between:60, main:{easy:90, hard:180, fail:300}, acc:{easy:45, hard:60, fail:90}, def:'easy'},
-    warmups: true, deloadAcc: true, deloadStyle: 'sets', awake: true, sound: true, msSound: true, round: 5, lastBackup: null, askBackup: true, eatFav: [],
+    warmups: true, deloadAcc: true, deloadStyle: 'sets', awake: true, sound: true, msSound: true, round: 5, lastBackup: null, askBackup: true, eatFav: [], cookFav: [],
     lockDone: true, autoNext: true, focus: true, volume: 'loud', cheer: true
   };
 }
@@ -369,6 +370,7 @@ function normalize(st) {
   const out = Object.assign(base, st || {});
   out.settings = Object.assign(defaultSettings(), st && st.settings || {});
   if (!Array.isArray(out.settings.eatFav)) out.settings.eatFav = [];   // 3.8.2: starred eating out foods
+  if (!Array.isArray(out.settings.cookFav)) out.settings.cookFav = [];   // 3.13.0: starred home recipes
   out.settings.bars = Object.assign(defaultSettings().bars, out.settings.bars || {});
   const r0 = out.settings.rest || {}, dr = defaultSettings().rest;
   out.settings.rest = {warm:r0.warm != null ? r0.warm : dr.warm, warmLast:r0.warmLast != null ? r0.warmLast : dr.warmLast, between:r0.between != null ? r0.between : dr.between, def:r0.def || dr.def,
@@ -2487,6 +2489,108 @@ function eatOpen() {
   toast('Loading the guide...');
   loadEatOut().then(d => d ? open() : toast('Could not load the guide. Connect to the internet once, then try again.', 3500));
 }
+/* 3.13.0 Cook at home: store items and recipes from home.json (built from tools/home-src.js). Same tiles and Lean score
+   as Eating out. Numbers are one adult serving; each recipe also says how the batch feeds the family. */
+let HOME = null, homeErr = null, homeLoading = null;
+const cookUi = {q:'', cat:'all', gear:'all', sort:'ratio'};
+const COOK_CATS = ['Grab and go', 'Breakfast', 'Snack', 'Meal prep', 'Weeknight dinner', 'Family dinner'];
+const COOK_GEAR = ['Grill', 'Smoker', 'Oven', 'Air fryer', 'Instant Pot', 'Rice cooker', 'Stovetop'];
+function loadHome() {
+  if (HOME) return Promise.resolve(HOME);
+  if (homeLoading) return homeLoading;
+  homeLoading = fetch('./home.json', {cache:'no-cache'})
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(d => { if (!d || d.schema !== 1 || !Array.isArray(d.items) || !Array.isArray(d.recipes)) throw new Error('unreadable'); HOME = d; homeErr = null; return d; })
+    .catch(e => { homeErr = String(e.message || e); return null; })
+    .finally(() => { homeLoading = null; });
+  return homeLoading;
+}
+const cookKey = x => 'home|' + x.name;
+const cookIsFav = x => S.settings.cookFav.includes(cookKey(x));
+function cookBar() {
+  if (!HOME && !homeErr && !homeLoading) loadHome().then(() => { if (tab === 'body') render(); });
+  const nf = S.settings.cookFav.length;
+  const sub = HOME ? `${HOME.recipes.length} recipes · ${HOME.items.length} grab-and-go foods${nf ? ' · ' + nf + ' favorite' + (nf > 1 ? 's' : '') : ''}` : homeErr ? 'Could not load the recipes. Connect once and reopen.' : 'Loading the recipes...';
+  return `<div class="card eatBar"><div class="grow"><div class="eatBarT">Cook at home</div><div class="small">${sub}</div></div><button class="btn primary" data-act="cookOpen">Recipes</button></div>`;
+}
+function cookRow(x, n) {
+  const td = eatToday(), T = eatT(), carbT = eatCarbT(), recipe = x.kind === 'recipe';
+  const pct = (v, t) => t ? Math.round(100 * v / t) + '%' : '';
+  const tile = (v, k, s2, cls) => `<div class="eatTile${cls ? ' ' + cls : ''}"><div class="v">${v}</div><div class="k">${k}</div><div class="s2">${s2}</div></div>`;
+  const fav = cookIsFav(x), sec = (label, body) => `<div class="eatSec"><div class="eatLbl">${label}</div>${body}</div>`;
+  const meta = recipe ? [x.cat, x.time, (x.gear || []).filter(g => g !== 'None').join(', ')].filter(Boolean).join(' · ') : x.cat;
+  let h = `<div class="eatItem" id="cookI${n}"><button class="eatStar${fav ? ' on' : ''}" data-cook="fav" data-v="${esc(cookKey(x))}" aria-label="${fav ? 'Remove from favorites' : 'Add to favorites'}">${fav ? '★' : '☆'}</button><button class="eatHead" data-cook="item" data-v="${n}">
+    <div class="eatRest">${esc(meta)}</div><div class="eatName">${esc(x.name)}</div><div class="eatTiles">
+    ${tile(fmtW(x.kcal), 'kcal', pct(x.kcal, td.kcal) + ' of today')}
+    ${tile(fmtW(x.p) + '<small>g</small>', 'protein', pct(x.p, T.p) + ' of ' + T.p + ' g', 'p')}
+    ${tile(fmtW(x.f) + '<small>g</small>', 'fat', pct(x.f, T.f) + ' of ' + T.f + ' g', x.f > T.f * 0.4 ? 'hi' : '')}
+    ${tile(fmtW(x.c) + '<small>g</small>', 'carbs', pct(x.c, carbT) + ' of ' + carbT + ' g')}</div>
+    <div class="eatLean"><span><b>Lean score ${eatRatio(x).toFixed(1)}</b>${recipe ? ' · per serving' : ''}</span><span class="eatMore">Details ▾</span></div></button>
+    <div class="eatDetail" id="cookD${n}" hidden>`;
+  if (recipe) {
+    h += sec('Makes', `${x.serves} adult serving${x.serves > 1 ? 's' : ''}${x.serves >= 4 ? '. Kids 9 and 7 eat about half to two thirds of an adult plate, so this feeds the four of you.' : '.'} Whole batch: ${fmtW(x.batch.kcal)} kcal, ${fmtW(x.batch.p)} g protein, ${fmtW(x.batch.f)} g fat, ${fmtW(x.batch.c)} g carbs.`);
+    h += sec('Ingredients (whole batch)', x.ingredients.map(i => `<div>${esc(i.name)}: <b>${fmtW(i.g)} g</b> (${fmtW(Math.round(i.g / 28.35 * 10) / 10)} oz)</div>`).join('') + '<div class="small">Plus the spices, garlic, lime and condiments in the steps (counted as 0).</div>');
+    h += sec('Steps', `<ol class="cookSteps">${x.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`);
+    if (x.mine) h += sec('Your plate', esc(x.mine));
+    if (x.family) h += sec('For the family', esc(x.family));
+  } else {
+    h += sec('What it is', esc(x.how));
+    if (x.store) h += sec('Where', esc(x.store));
+  }
+  const lr = eatRatio(x);
+  h += sec('Lean score', `${fmtW(x.p)} g protein ÷ ${fmtW(x.kcal)} kcal × 100 = <b>${lr.toFixed(1)}</b>. ${eatLeanWord(lr)}`);
+  h += sec('Data', esc(HOME.source));
+  return h + `</div></div>`;
+}
+function cookView() {
+  const all = HOME.items.concat(HOME.recipes);
+  const pr = cookUi.sort === 'fat' ? (a, b) => a.f - b.f || eatRatio(b) - eatRatio(a) : cookUi.sort === 'kcal' ? (a, b) => a.kcal - b.kcal : (a, b) => eatRatio(b) - eatRatio(a);
+  const chipRow = (key, cur, opts) => `<div class="chips mt">${opts.map(([k, l]) => `<button class="chip ${cur === k ? 'on' : ''}" data-cook="${key}" data-v="${esc(k)}">${esc(l)}</button>`).join('')}</div>`;
+  let h = chipRow('cat', cookUi.cat, [['all', 'Everything']].concat(COOK_CATS.map(c => [c, c])));
+  h += chipRow('gear', cookUi.gear, [['all', 'Any gear']].concat(COOK_GEAR.map(g => [g, g])));
+  h += chipRow('sort', cookUi.sort, [['ratio', 'Most protein per kcal'], ['fat', 'Lowest fat'], ['kcal', 'Fewest kcal']]);
+  const ws = eatWords(cookUi.q.trim().toLowerCase());
+  const hit = x => (cookUi.cat === 'all' || x.cat === cookUi.cat) && (cookUi.gear === 'all' || (x.gear || []).includes(cookUi.gear))
+    && ws.every(w => [x.name, x.cat, (x.ingredients || []).map(i => i.name).join(' ')].join(' ').toLowerCase().includes(w));
+  const favs = all.filter(x => cookIsFav(x) && hit(x)).sort(pr), list = all.filter(hit).sort(pr);
+  let n = 0;
+  if (favs.length) h += `<h3>Favorites</h3><div class="eatList">${favs.map(x => cookRow(x, n++)).join('')}</div>`;
+  h += `<h3>${cookUi.cat === 'all' ? 'Recipes and foods' : esc(cookUi.cat)} (${list.length})</h3>${eatLegend()}`;
+  h += list.length ? `<div class="eatList">${list.map(x => cookRow(x, n++)).join('')}</div>` : '<div class="empty">Nothing matches. Try another category or gear.</div>';
+  return h;
+}
+function cookOpen() {
+  const open = () => sheet(`<div class="hd"><h2>Cook at home</h2><button class="x" data-act="close">✕</button></div>
+    <div class="field"><input id="cookQ" type="search" placeholder="Search a recipe or ingredient" value="${esc(cookUi.q)}" autocomplete="off"></div>
+    <div id="cookRes"></div>`, bg => {
+    const res = bg.querySelector('#cookRes');
+    const draw = () => { res.innerHTML = cookView(); };
+    draw();
+    bg.addEventListener('click', e => {
+      const b = e.target.closest('[data-cook]'); if (!b) return;
+      const k = b.dataset.cook, v = b.dataset.v;
+      if (k === 'item') {
+        const d = res.querySelector('#cookD' + v); if (!d) return;
+        const show = d.hidden;
+        res.querySelectorAll('.eatDetail').forEach(x => { x.hidden = true; x.parentNode.classList.remove('open'); x.parentNode.querySelector('.eatMore').textContent = 'Details ▾'; });
+        if (show) { d.hidden = false; d.parentNode.classList.add('open'); d.parentNode.querySelector('.eatMore').textContent = 'Hide ▴'; requestAnimationFrame(() => d.parentNode.scrollIntoView({block:'nearest', behavior:'smooth'})); }
+        return;
+      }
+      if (k === 'fav') {
+        const f = S.settings.cookFav, i = f.indexOf(v), on = i < 0;
+        if (on) f.push(v); else f.splice(i, 1);
+        save(); render(); draw(); toast(on ? 'Added to favorites.' : 'Removed from favorites.');
+        return;
+      }
+      if (k === 'cat') cookUi.cat = v; else if (k === 'gear') cookUi.gear = v; else if (k === 'sort') cookUi.sort = v;
+      draw();
+    });
+    bg.querySelector('#cookQ').addEventListener('input', e => { cookUi.q = e.target.value; draw(); });
+  });
+  if (HOME) return open();
+  toast('Loading the recipes...');
+  loadHome().then(d => d ? open() : toast('Could not load the recipes. Connect to the internet once, then try again.', 3500));
+}
 
 /* Weigh-in card fold (3.9.0): open until today is logged, then folded; a tap always toggles it. */
 let wiOpen = null, wiDay = null;
@@ -2557,6 +2661,7 @@ function viewBody() {
     <div class="row mt"><button class="btn sm" data-act="importCsv">Import file</button><span class="small">Tips ${info('weighin')}</span></div>`;
   h += `</div>`;
   h += eatOutBar();
+  h += cookBar();
   if (!ph) h += `<div class="card"><div class="eyebrow">Start here</div><h2 class="mt">What are you doing right now?</h2><p class="sub">Pick a phase: cut, maintain, lean gain or recomp. You can switch any time and each phase gets its own targets.</p><button class="btn primary block" data-act="phaseSet">Choose phase</button></div>`;
   if (!last) return h + `<div class="card"><div class="eyebrow">New here?</div><h2 class="mt">Get a starting calorie target</h2><p class="sub">Add your stats and the app estimates your maintenance and daily targets until your weigh-ins show the real number.</p><button class="btn primary block" data-act="statsOpen">Add your stats</button></div><div class="empty">Log a few weigh-ins and your trend, pace and estimates show up here.</div>`;
 
@@ -3234,6 +3339,7 @@ const actions = {
   startUse: () => startUseTargets(),
   bwSave: () => { wiOpen = null; bodySave(); },
   eatOpen: () => eatOpen(),
+  cookOpen: () => cookOpen(),
   bwEdit: el => { bodyLogDate = el.dataset.d; wiOpen = true; render(); window.scrollTo(0, 0); },
   bwDel: el => { if (!confirm('Delete the weigh-in on ' + el.dataset.d + '?')) return; guard.allow = true; S.body.weights = S.body.weights.filter(w => w.d !== el.dataset.d); save(); render(); },
   bwAll: () => { bodyShowAll = true; render(); },
