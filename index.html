@@ -7,12 +7,19 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Chalk &amp; Iron">
+<script>/* 3.15.4 Food mode: ?food opens only Eating out and Cook at home as its own home-screen app.
+   iPhone reads the manifest and app title from the HTML as it is parsed, so they are written in here (a later swap is too late):
+   the home-screen icon then starts at ./?food. A Food icon also remembers its mode (its storage is separate from Safari's). */
+(function () {
+  var food = /[?&]food\b/.test(location.search);
+  var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  try { if (food && standalone) localStorage.setItem('ci-food-app', '1'); if (!food && standalone && localStorage.getItem('ci-food-app') === '1') { location.replace('./?food'); food = true; } } catch (e) {}
+  document.write(food
+    ? '<meta name="apple-mobile-web-app-title" content="C&amp;I Food"><title>C&amp;I Food</title><link rel="manifest" href="food.webmanifest">'
+    : '<meta name="apple-mobile-web-app-title" content="Chalk &amp; Iron"><title>Chalk &amp; Iron</title><link rel="manifest" href="manifest.webmanifest">');
+})();</script>
+<noscript><title>Chalk &amp; Iron</title><link rel="manifest" href="manifest.webmanifest"></noscript>
 <meta name="description" content="Offline 5/3/1 workout tracker">
-<title>Chalk &amp; Iron</title>
-<link rel="manifest" href="manifest.webmanifest">
-<script>/* 3.15.0 Food mode: ?food opens only Eating out and Cook at home, as its own home-screen app (title, icon name, manifest). */
-if (/[?&]food\b/.test(location.search)) { document.title = 'C&I Food'; document.querySelector('meta[name=apple-mobile-web-app-title]').content = 'C&I Food'; document.querySelector('link[rel=manifest]').href = 'food.webmanifest'; }</script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -263,7 +270,7 @@ body.food nav{display:none}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.15.3';
+const APP_VERSION = '3.15.4';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
