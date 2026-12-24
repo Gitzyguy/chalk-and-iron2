@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
 
-Version 3.15.3
+Version 3.15.4
 
 ## What it does
 
@@ -97,6 +97,9 @@ The version number is shown in Settings and at the end of the help guide. Downlo
 | Rest timer quiet with screen off | The app keeps the screen on during workouts (Settings). A web app cannot sound alerts reliably when the phone is locked. |
 
 ## Version history
+
+- **3.15.4**
+  - Food mode on iPhone: Add to Home Screen from the ?food link now makes a C&I Food icon that opens Food mode (it opened the full app before). The page writes the Food manifest and title into the HTML as it loads instead of swapping them afterwards, and a Food icon remembers its mode.
 
 - **3.15.3**
   - Cook at home: 10 more lunches and dinners (Greek chicken wraps, lighter tuna sandwich, salmon rice bowls, shrimp fajita bowls, turkey and bean chili, stuffed peppers, BBQ chicken baked potatoes, sweet potato turkey hash, pork carnitas bowls, burrito bowl salad). USDA values.

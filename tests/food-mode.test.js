@@ -41,6 +41,17 @@ let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' 
   await p2.click('nav >> text=Body'); await p2.waitForTimeout(800);
   ok(await p2.isVisible('[data-act=foodShare]'), 'full app has Share Eating out and Cook at home');
   ok(/Training|Rest/.test(await p2.textContent('.eatBar')), 'full app still uses your own training-day targets');
+  ok((await p2.$$('link[rel=manifest]')).length === 1 && (await p2.$eval('link[rel=manifest]', e => e.getAttribute('href'))) === 'manifest.webmanifest', 'full app has exactly one manifest, its own');
+  ok((await p.$$('link[rel=manifest]')).length === 1, 'Food mode has exactly one manifest');
+  // a home-screen Food icon remembers its mode even if it is started without ?food
+  const c3 = await b.newContext({...devices['iPhone 13'], serviceWorkers: 'block'});
+  await c3.addInitScript(() => Object.defineProperty(navigator, 'standalone', {get: () => true}));
+  const p3 = await c3.newPage(); p3.on('pageerror', e => errs.push(e.message));
+  await p3.goto('http://localhost:8817/?food'); await p3.waitForTimeout(700);
+  await p3.goto('http://localhost:8817/'); await p3.waitForTimeout(1200);
+  ok(/[?]food/.test(p3.url()) && !(await p3.isVisible('nav')), 'Food icon started without ?food still opens Food mode (' + p3.url() + ')');
+  const p4 = await c.newPage(); await p4.goto('http://localhost:8817/'); await p4.waitForTimeout(800);
+  ok(!/food/.test(p4.url()) && await p4.isVisible('nav'), 'the full app in Safari is not affected');
   ok(!errs.length, 'no page errors ' + errs.join(' | '));
   await b.close(); srv.close();
   if (fails) { console.log(fails + ' failed'); process.exit(1); }
