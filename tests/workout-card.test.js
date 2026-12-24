@@ -45,8 +45,10 @@ let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' 
   const nPlaces = require(path.join(REPO, 'eatout.json')).restaurants.length;
   ok((await p.textContent('.eatBar')).includes(nPlaces + ' places'), 'guide loads (' + nPlaces + ' places)');
   await p.click('[data-act=eatOpen]'); await p.waitForTimeout(400);
-  const first = await p.$eval('#eatRes .eatItem .eatLean', e => e.innerText);
-  ok(/\$+ \$\d+/.test(first), 'rows show a cost tier and range (' + first.replace(/\s+/g, ' ') + ')');
+  /* 3.12.0: some places publish no prices, so check rows with a price, not just the first row. */
+  const leans = await p.$$eval('#eatRes .eatItem .eatLean', x => x.map(e => e.innerText));
+  const priced = leans.filter(t => /\$\d/.test(t)), first = priced[0] || '';
+  ok(priced.length > 0 && priced.every(t => /\$+ \$\d+/.test(t)), 'rows with a price show a cost tier and range (' + first.replace(/\s+/g, ' ') + ')');
   await p.click('[data-eat=sort][data-v=cost] >> nth=0'); await p.waitForTimeout(200);
   const prices = await p.$$eval('#eatRes .eatList', ls => [...ls[ls.length - 1].querySelectorAll('.eatCost')].map(e => e.parentNode.textContent.trim()));
   const mids = prices.map(t => { const m = /\$(\d+)(?:-(\d+))?/.exec(t.split(' ')[1]); return (+m[1] + +(m[2] || m[1])) / 2; });
