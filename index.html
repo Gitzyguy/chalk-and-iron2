@@ -258,7 +258,7 @@ body.resting .toast{bottom:calc(236px + var(--safe-b))}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.11.4';
+const APP_VERSION = '3.12.0';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
@@ -2274,7 +2274,12 @@ function phaseNudge(ph, tr, pct) {
    It lives in memory only and never goes into S, so it needs no migration. The service worker
    saves a copy for offline use. */
 let EAT = null, eatErr = null, eatLoading = null;
-const eatUi = {q:'', rest:null, kind:'all', sort:'ratio', cap:20, budget:0};
+const eatUi = {q:'', rest:null, style:'all', when:'all', sort:'ratio', cap:20, budget:0};
+/* 3.12.0: each place has a Style and the meal times it fits (Sheet columns G and H). A guide built before then has
+   neither, so guess from Type: Fast food is a quick eat, anything else fast casual, for lunch and dinner. */
+const EAT_STYLES = ['Quick eats', 'Fast casual', 'Sit-down', 'Coffee & smoothies'], EAT_WHEN = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
+const eatStyle = r => (r && EAT_STYLES.includes(r.style)) ? r.style : (r && r.type === 'Fast food' ? 'Quick eats' : 'Fast casual');
+const eatWhen = r => (r && Array.isArray(r.when) && r.when.length) ? r.when : ['Lunch', 'Dinner'];
 /* 3.11.3: a favorite meal is saved by its order text. When the guide rewords that text (clearer order scripts),
    carry the favorite to the place's meal if the place has only one, so it is not lost. */
 function eatFavCarry(d) {
@@ -2384,7 +2389,7 @@ function eatView() {
   if (eatUi.rest) {
     const r = EAT.restaurants.find(x => x.name === eatUi.rest);
     if (!r) { eatUi.rest = null; return eatView(); }
-    h += `<button class="chip" data-eat="back">‹ All places</button><div class="row mt" style="align-items:center"><h2 class="grow" style="margin:0">${esc(r.name)}</h2><a class="btn sm" href="${esc(eatMapUrl(r.name))}" target="_blank" rel="noopener">Map ↗</a></div><div class="small">${esc(r.type)} · data: ${esc(r.data)} · nearest to Main &amp; Preston on the map</div>`;
+    h += `<button class="chip" data-eat="back">‹ All places</button><div class="row mt" style="align-items:center"><h2 class="grow" style="margin:0">${esc(r.name)}</h2><a class="btn sm" href="${esc(eatMapUrl(r.name))}" target="_blank" rel="noopener">Map ↗</a></div><div class="small">${esc(eatStyle(r))} · ${esc(eatWhen(r).join(', '))} · data: ${esc(r.data)} · nearest to Main &amp; Preston on the map</div>`;
     if (r.tip) h += `<div class="small mt"><b>Tip:</b> ${esc(r.tip)}</div>`;
     if (r.avoid) h += `<div class="small mt"><b>Avoid:</b> ${esc(r.avoid)}</div>`;
     const meals = EAT.meals.filter(m => m.restaurant === r.name).sort((a, b) => (+a.rank || 9) - (+b.rank || 9));
@@ -2407,9 +2412,12 @@ function eatView() {
     if (!meals.length && !items.length && !places.length) h += '<div class="empty">Nothing matches. Try a restaurant name or a food like chicken.</div>';
     return h;
   }
-  const kinds = [['all', 'All'], ['Usual', 'Usual'], ['Fast food', 'Fast food']];
-  h += `<div class="chips">${kinds.map(([k, l]) => `<button class="chip ${eatUi.kind === k ? 'on' : ''}" data-eat="kind" data-v="${k}">${l}</button>`).join('')}</div>`;
-  const inKind = name => eatUi.kind === 'all' || (EAT.restaurants.find(r => r.name === name) || {}).type === eatUi.kind;
+  const chipRow = (key, cur, opts) => `<div class="chips mt">${opts.map(([k, l]) => `<button class="chip ${cur === k ? 'on' : ''}" data-eat="${key}" data-v="${esc(k)}">${esc(l)}</button>`).join('')}</div>`;
+  h += chipRow('style', eatUi.style, [['all', 'Any style']].concat(EAT_STYLES.map(x => [x, x])));
+  h += chipRow('when', eatUi.when, [['all', 'Any time']].concat(EAT_WHEN.map(x => [x, x])));
+  const byName = {}; for (const r of EAT.restaurants) byName[r.name] = r;
+  const inKind = name => { const r = byName[name]; if (!r) return false;
+    return (eatUi.style === 'all' || eatStyle(r) === eatUi.style) && (eatUi.when === 'all' || eatWhen(r).includes(eatUi.when)); };
   const all = EAT.items.concat(EAT.meals), favs = S.settings.eatFav;
   const favFound = all.filter(x => favs.includes(eatKey(x))).sort((a, b) => eatRatio(b) - eatRatio(a));
   const favGone = favs.filter(k => !all.some(x => eatKey(x) === k)).length;
@@ -2430,7 +2438,7 @@ function eatView() {
     <h3>Best single items</h3><div class="small">One item with at least 25 g protein and at most ${eatUi.cap} g fat. Add a side or a second item to make a meal.</div>
     <div class="eatList">${top.length ? top.map(x => eatRow(x, n++, {rest:true})).join('') : '<div class="small">Nothing under this cap yet.</div>'}</div>`;
   const places = EAT.restaurants.filter(r => inKind(r.name)).sort((a, b) => a.name.localeCompare(b.name));
-  h += `<h3>Places</h3><div class="card list">${places.map(placeRow).join('')}</div>`;
+  h += `<h3>Places (${places.length})</h3>${places.length ? `<div class="card list">${places.map(placeRow).join('')}</div>` : '<div class="small">No place matches this style and time.</div>'}`;
   return h;
 }
 function eatOpen() {
@@ -2465,7 +2473,8 @@ function eatOpen() {
       }
       if (k === 'rest') eatUi.rest = v;
       else if (k === 'back') eatUi.rest = null;
-      else if (k === 'kind') eatUi.kind = v;
+      else if (k === 'style') eatUi.style = v;
+      else if (k === 'when') eatUi.when = v;
       else if (k === 'sort') eatUi.sort = v;
       else if (k === 'cap') eatUi.cap = +v;
       else if (k === 'budget') eatUi.budget = +v;

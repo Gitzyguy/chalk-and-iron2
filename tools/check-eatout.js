@@ -12,6 +12,7 @@ if (bi >= 0) args.splice(bi, 2);
 const file = args[0] || 'eatout.json';
 const raw = fs.readFileSync(file, 'utf8');
 const d = JSON.parse(raw);
+const STYLES = ['Quick eats', 'Fast casual', 'Sit-down', 'Coffee & smoothies'], WHEN = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
 const TYPES = ['Breakfast', 'Mexican', 'Bowls', 'Chicken', 'Burgers & sandwiches', 'Salads', 'Asian', 'Grill plates', 'Italian', 'Pizza', 'Sides, add-ons & drinks'];
 const LABELS = ['Official', 'Third-party', 'Estimate', 'Mixed'];
 const SAUCE = ['Yes', 'No', 'None', 'Not stated'];
@@ -28,6 +29,8 @@ const names = new Set((d.restaurants || []).map(r => r.name));
 (d.restaurants || []).forEach((r, i) => {
   if (!r.name) bad.push(`restaurant ${i + 1}: no name`);
   if (!['Usual', 'Fast food'].includes(r.type)) bad.push(`${r.name}: type "${r.type}"`);
+  if (r.style && !STYLES.includes(r.style)) bad.push(`${r.name}: style "${r.style}" (use ${STYLES.join(', ')})`);
+  for (const w of r.when || []) if (!WHEN.includes(w)) bad.push(`${r.name}: meal time "${w}" (use ${WHEN.join(', ')})`);
   if (!/^https:\/\//.test(r.source || '')) bad.push(`${r.name}: source must be an https link`);
 });
 /* Est. cost: "$12-15" or "$4", a Dallas-area estimate before tax and tip. Blank is allowed. */
@@ -62,6 +65,8 @@ const rk = {};
 (d.meals || []).forEach(m => { const k = m.restaurant + ' rank ' + m.rank; if (rk[k]) bad.push(`meals: two meals for ${k}`); rk[k] = 1; });
 for (const r of d.restaurants || []) if (!(d.items || []).some(x => x.restaurant === r.name)) bad.push(`${r.name}: no items`);
 
+const noStyle = (d.restaurants || []).filter(r => !r.style || !(r.when || []).length).map(r => r.name);
+if (noStyle.length) console.warn(`Warning: ${noStyle.length} place(s) have no Style or Meals (columns G and H); the app guesses from Type:\n- ` + noStyle.join('\n- '));
 const noCost = (d.items || []).concat(d.meals || []).filter(x => !x.cost).map(x => `${x.restaurant} | ${x.item || x.order}`);
 if (noCost.length) console.warn(`Warning: ${noCost.length} item(s) or meal(s) have no Est. cost:\n- ` + noCost.join('\n- '));
 const thin = (d.items || []).filter(x => (x.order || '').length < 25).map(x => `${x.restaurant} | ${x.item}`);
