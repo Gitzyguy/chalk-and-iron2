@@ -1,6 +1,6 @@
 /* Chalk & Iron service worker: caches the app so it runs fully offline. */
-const CACHE = 'chalk-iron-3.14.0';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png', './eatout.json', './home.json'];
+const CACHE = 'chalk-iron-3.15.0';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png', './eatout.json', './home.json', './food.webmanifest'];
 self.addEventListener('install', e => {
   /* cache each file on its own so one missing file never blocks the app */
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(a => c.add(a).catch(() => null)))).then(() => self.skipWaiting()));
