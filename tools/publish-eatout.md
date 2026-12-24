@@ -6,7 +6,7 @@ One publisher, the Chalk & Iron Claude Code session that has push access to this
 
 1. Read the Sheet's revision (readSheets). Compare it with `sheetRevision` in `eatout.json` on origin/main. If they match, stop: nothing to publish.
 2. If an open pull request already changes `eatout.json`, rebuild on that same branch (reset it to origin/main first). Never open a second guide pull request, and never base one pull request on another.
-3. Read Items A1:S<last>, Meals A1:O<last>, Restaurants A1:F<last> and How it works A11:E13 in full, and save each result to a file. A tab too large for one read can be read in parts (Items A1:S160 and A161:S<last>); pass the parts comma-separated to the build.
+3. Read Items A1:S<last>, Meals A1:O<last>, Restaurants A1:H<last> (G is Style, H is Meals) and How it works A11:E13 in full, and save each result to a file. A tab too large for one read is read in parts of about 120 to 160 rows (Items A1:S160, A161:S320, and so on); pass the parts comma-separated to the build, for Meals and Restaurants too.
 4. `node tools/build-eatout.js items.json meals.json restaurants.json howitworks.json > eatout.json`
 5. `git show origin/main:eatout.json > published.json`, then `node tools/check-eatout.js eatout.json --base published.json`. This fails if the build is from an older Sheet revision or drops a published restaurant, so a stale build can never undo newer data. Never publish a failing file.
 6. `node tests/run-all.js` must pass.
