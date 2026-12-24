@@ -270,7 +270,7 @@ body.food nav{display:none}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.15.4';
+const APP_VERSION = '3.15.5';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
@@ -1128,17 +1128,19 @@ const topbar = right => `<div class="top"><div class="brand"><i><b></b></i>CHALK
 /* ---------- 3.15.0 Food mode ---------- */
 /* ?food is a second home-screen app on the same code: Eating out and Cook at home only, with this phone's own targets.
    It reads the same eatout.json and home.json; workouts, weigh-ins and backups never show here. */
+const foodUi = {open:false};
 const foodLink = () => location.origin + location.pathname.replace(/index\.html$/, '') + '?food';
 function viewFood() {
+  /* 3.15.5: targets are optional and tucked away; without them every food simply shows its own numbers. */
   const t = S.settings.food, set = t.kcal && t.p && t.f;
   const fld = (k, l, ph) => `<label class="field" style="flex:1"><span class="small">${l}</span><input id="food_${k}" type="number" inputmode="numeric" min="1" placeholder="${ph}" value="${t[k] || ''}"></label>`;
   return `<div class="top"><div class="brand"><i><b></b></i>CHALK &amp; IRON FOOD</div><div class="sp"></div></div>
-  <div class="card"><div class="eyebrow">Your daily targets</div>
-    <p class="small">${set ? 'Every food shows its share of these.' : 'Enter your own targets so each food shows its share of your day. Use what your tracking app or coach gives you.'}</p>
-    <div class="row" style="gap:8px">${fld('kcal', 'Calories', 'kcal')}${fld('p', 'Protein (g)', 'g')}${fld('f', 'Fat (g)', 'g')}</div>
-    <button class="btn ${set ? '' : 'primary'} block mt" data-act="foodSave">${set ? 'Update targets' : 'Save targets'}</button></div>
   ${eatOutBar()}${cookBar()}
-  <div class="small mt" style="padding:0 4px">Favorites and targets stay on this phone. <button class="link" data-act="foodShare">Share this food guide</button></div>`;
+  <details class="small mt" style="padding:0 4px"${foodUi.open ? ' open' : ''}><summary style="cursor:pointer">${set ? `Daily targets: ${t.kcal.toLocaleString()} kcal · ${t.p} g protein · ${t.f} g fat` : 'Daily targets (optional)'}</summary>
+    <p class="small mt">Only if you want each food to show its share of your day. Leave blank to just see the numbers.</p>
+    <div class="row" style="gap:8px">${fld('kcal', 'Calories', 'kcal')}${fld('p', 'Protein (g)', 'g')}${fld('f', 'Fat (g)', 'g')}</div>
+    <div class="row mt" style="gap:8px"><button class="btn sm" data-act="foodSave">Save</button>${set ? '<button class="btn sm" data-act="foodClear">Clear</button>' : ''}</div></details>
+  <div class="small mt" style="padding:0 4px">Favorites stay on this phone. <button class="link" data-act="foodShare">Share this food guide</button></div>`;
 }
 
 /* ---------- views: welcome ---------- */
@@ -2307,7 +2309,11 @@ function phaseNudge(ph, tr, pct) {
    It lives in memory only and never goes into S, so it needs no migration. The service worker
    saves a copy for offline use. */
 let EAT = null, eatErr = null, eatLoading = null;
-const eatUi = {q:'', rest:null, style:'all', when:'all', sort:'ratio', cap:20, budget:0};
+const eatUi = {q:'', rest:null, style:'all', when:'all', sort:'rec', cap:20, budget:0};
+/* 3.15.5 Recommended order: lean score (capped at 12, so bare protein does not win on that alone), plus a real meal size
+   (400 to 800 kcal), published numbers over estimates, and a plate with some carbs. The default lists show one pick per place. */
+const eatRec = x => { const k = x.kcal; return Math.min(eatRatio(x), 12) + (k >= 400 && k <= 800 ? 3 : k >= 300 ? 1 : -2) + (x.data === 'Official' ? 1.5 : x.data === 'Third-party' ? 1 : 0) + (x.c >= 20 ? 1.5 : 0); };
+const onePerPlace = arr => { const seen = new Set(); return arr.filter(x => !seen.has(x.restaurant) && seen.add(x.restaurant)); };
 /* 3.12.0: each place has a Style and the meal times it fits (Sheet columns G and H). A guide built before then has
    neither, so guess from Type: Fast food is a quick eat, anything else fast casual, for lunch and dinner. */
 const EAT_STYLES = ['Quick eats', 'Fast casual', 'Sit-down', 'Coffee & smoothies'], EAT_WHEN = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
@@ -2361,7 +2367,7 @@ function eatOutBar() {
   if (!EAT && !eatErr && !eatLoading) loadEatOut().then(() => { if (tab === 'body' || FOOD) render(); });
   const td = eatToday();
   const nf = S.settings.eatFav.length;
-  const sub = EAT ? `${td.food ? (td.kcal ? 'Your day: ' + td.kcal.toLocaleString() + ' kcal' : 'Set your targets above') : (td.train ? 'Training' : 'Rest') + ' day: ' + td.kcal.toLocaleString() + ' kcal'} · ${EAT.restaurants.length} places${nf ? ' · ' + nf + ' favorite' + (nf > 1 ? 's' : '') : ''}`
+  const sub = EAT ? `${td.food ? (td.kcal ? 'Your day: ' + td.kcal.toLocaleString() + ' kcal' : 'Lean picks with full macros') : (td.train ? 'Training' : 'Rest') + ' day: ' + td.kcal.toLocaleString() + ' kcal'} · ${EAT.restaurants.length} places${nf ? ' · ' + nf + ' favorite' + (nf > 1 ? 's' : '') : ''}`
     : eatErr ? 'The guide has not loaded on this phone yet. Connect once to save it.' : 'Loading the guide...';
   return `<div class="card eatBar"><div class="grow"><div class="eatBarT">Eating out</div><div class="small">${sub}</div></div><button class="btn primary" data-act="eatOpen">Find a meal</button></div>`;
 }
@@ -2419,8 +2425,9 @@ function eatView() {
   const T = eatT();
   let n = 0, h = '';
   const pr = x => { const v = eatPrice(x); return v == null ? 1e9 : v; };
-  const sortFn = eatUi.sort === 'fat' ? (a, b) => a.f - b.f || eatRatio(b) - eatRatio(a) : eatUi.sort === 'cost' ? (a, b) => pr(a) - pr(b) || eatRatio(b) - eatRatio(a) : (a, b) => eatRatio(b) - eatRatio(a);
-  const sortChips = `<div class="chips mt">${[['ratio', 'Most protein per kcal'], ['fat', 'Lowest fat'], ['cost', 'Lowest cost']].map(([k, l]) => `<button class="chip ${eatUi.sort === k ? 'on' : ''}" data-eat="sort" data-v="${k}">${l}</button>`).join('')}</div>`;
+  const sortFn = eatUi.sort === 'fat' ? (a, b) => a.f - b.f || eatRatio(b) - eatRatio(a) : eatUi.sort === 'cost' ? (a, b) => pr(a) - pr(b) || eatRatio(b) - eatRatio(a) 
+    : eatUi.sort === 'ratio' ? (a, b) => eatRatio(b) - eatRatio(a) : (a, b) => eatRec(b) - eatRec(a) || eatRatio(b) - eatRatio(a);
+  const sortChips = `<div class="chips mt">${[['rec', 'Recommended'], ['ratio', 'Most protein per kcal'], ['fat', 'Lowest fat'], ['cost', 'Lowest cost']].map(([k, l]) => `<button class="chip ${eatUi.sort === k ? 'on' : ''}" data-eat="sort" data-v="${k}">${l}</button>`).join('')}</div>`;
   if (eatUi.rest) {
     const r = EAT.restaurants.find(x => x.name === eatUi.rest);
     if (!r) { eatUi.rest = null; return eatView(); }
@@ -2462,8 +2469,10 @@ function eatView() {
   if (favGone) h += `<div class="small mt">${favGone} favorite${favGone > 1 ? 's are' : ' is'} no longer in the guide. <button class="link" data-eat="favclean">Remove ${favGone > 1 ? 'them' : 'it'}</button></div>`;
   /* 3.9.4: whole tested meals first (a full order), then single items. Fat cap was per item; for a meal it is 1.5 times that. */
   const mCap = Math.round(eatUi.cap * 1.5);
-  const bestMeals = EAT.meals.filter(x => x.f <= mCap && x.p >= 35 && inKind(x.restaurant) && eatInBudget(x)).sort(sortFn).slice(0, 10);
-  const top = EAT.items.filter(x => x.type !== 'Sides, add-ons & drinks' && x.f <= eatUi.cap && x.p >= 25 && inKind(x.restaurant) && eatInBudget(x)).sort(sortFn).slice(0, 12);
+  const bestMeals0 = EAT.meals.filter(x => x.f <= mCap && x.p >= 35 && inKind(x.restaurant) && eatInBudget(x)).sort(sortFn);
+  const bestMeals = (eatUi.sort === 'rec' ? onePerPlace(bestMeals0) : bestMeals0).slice(0, 10);
+  const top0 = EAT.items.filter(x => x.type !== 'Sides, add-ons & drinks' && x.f <= eatUi.cap && x.p >= 25 && inKind(x.restaurant) && eatInBudget(x)).sort(sortFn);
+  const top = (eatUi.sort === 'rec' ? onePerPlace(top0) : top0).slice(0, 12);
   h += `<h3>Top picks</h3>
     <div class="chips mt">${[15, 20, 25].map(c => `<button class="chip ${eatUi.cap === c ? 'on' : ''}" data-eat="cap" data-v="${c}">${c} g fat</button>`).join('')}</div>
     <div class="chips mt">${[[0, 'Any price'], [12, 'Under $12'], [18, 'Under $18']].map(([v, l]) => `<button class="chip ${eatUi.budget === v ? 'on' : ''}" data-eat="budget" data-v="${v}">${l}</button>`).join('')}</div>${sortChips}
@@ -3417,8 +3426,9 @@ const actions = {
     const n = {kcal:g('kcal'), p:g('p'), f:g('f')};
     if (!n.kcal || !n.p || !n.f) return toast('Enter calories, protein and fat.');
     if (n.p * 4 + n.f * 9 > n.kcal) return toast('Protein and fat add up to more than your calories. Check the numbers.', 3500);
-    S.settings.food = n; save(); render(); toast('Targets saved.');
+    S.settings.food = n; foodUi.open = false; save(); render(); toast('Targets saved.');
   },
+  foodClear: () => { S.settings.food = {kcal:null, p:null, f:null}; foodUi.open = false; save(); render(); toast('Targets cleared.'); },
   foodShare: () => {
     const url = foodLink(), text = 'Eating out guide and home recipes with macros. On iPhone: open in Safari, tap Share, then Add to Home Screen.';
     if (navigator.share) navigator.share({title: 'Chalk & Iron Food', text, url}).catch(() => {});

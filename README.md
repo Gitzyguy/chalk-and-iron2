@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
 
-Version 3.15.4
+Version 3.15.5
 
 ## What it does
 
@@ -97,6 +97,10 @@ The version number is shown in Settings and at the end of the help guide. Downlo
 | Rest timer quiet with screen off | The app keeps the screen on during workouts (Settings). A web app cannot sound alerts reliably when the phone is locked. |
 
 ## Version history
+
+- **3.15.5**
+  - Eating out: new default order, Recommended. It weighs the Lean score (capped, so plain chicken breast or turkey by the pound does not win on that alone), a real meal size (400 to 800 kcal), published numbers over estimates and a plate with some carbs, and shows one pick per place. Most protein per kcal, Lowest fat and Lowest cost are still there.
+  - Food mode: daily targets are optional and tucked into a small collapsed line under the two sections, with a Clear button.
 
 - **3.15.4**
   - Food mode on iPhone: Add to Home Screen from the ?food link now makes a C&I Food icon that opens Food mode (it opened the full app before). The page writes the Food manifest and title into the HTML as it loads instead of swapping them afterwards, and a Food icon remembers its mode.
