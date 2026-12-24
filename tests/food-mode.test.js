@@ -23,6 +23,9 @@ let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' 
   const tile = await p.$eval('#cookRes .eatItem .eatTile.p .s2', e => e.textContent);
   ok(tile === '', 'before targets, tiles show no share of a target ("' + tile + '")');
   await p.click('.sheet [data-act=close]'); await p.waitForTimeout(400);
+  ok(!(await p.isVisible('#food_kcal')), 'targets are tucked away (collapsed) by default');
+  ok(/Lean picks with full macros/.test(await p.textContent('#app')), 'no nagging to set targets');
+  await p.click('details summary');
   await p.fill('#food_kcal', '1800'); await p.fill('#food_p', '130'); await p.fill('#food_f', '60');
   await p.click('[data-act=foodSave]'); await p.waitForTimeout(500);
   await p.reload(); await p.waitForTimeout(900);
@@ -34,6 +37,13 @@ let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' 
   await p.click('.sheet [data-act=close]'); await p.waitForTimeout(400);
   await p.click('[data-act=cookOpen]'); await p.waitForTimeout(500);
   ok(/of 130 g/.test(await p.$eval('#cookRes .eatItem .eatTile.p .s2', e => e.textContent)), 'Cook at home tiles use her targets');
+  await p.click('.sheet [data-act=close]'); await p.waitForTimeout(300);
+  await p.click('[data-act=eatOpen]'); await p.waitForTimeout(600);
+  const best = await p.$$eval('#eatRes .eatList', ls => [...ls[0].querySelectorAll('.eatItem')].map(e => ({r: e.querySelector('.eatRest') ? e.querySelector('.eatRest').textContent : '', k: +((e.querySelector('.eatTile .v') || {}).textContent || '0').replace(/[^0-9]/g, '')})));
+  ok(best.length >= 5 && new Set(best.map(x => x.r)).size === best.length, 'Recommended best meals: one per place (' + best.slice(0, 4).map(x => x.r).join(', ') + ')');
+  ok(best.slice(0, 3).every(x => x.k >= 300), 'top recommended meals are real meal sizes (' + best.slice(0, 3).map(x => x.k).join(', ') + ' kcal)');
+  ok(await p.isVisible('[data-eat=sort][data-v=rec].on'), 'Recommended is the default order');
+  await p.click('.sheet [data-act=close]'); await p.waitForTimeout(300);
   const st = await p.evaluate(() => CI.state);
   ok(!st.sessions.length && !Object.keys(st.programs).length, 'no workout data created on her phone');
   // the full app links to it
