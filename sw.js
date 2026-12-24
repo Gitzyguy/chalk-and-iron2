@@ -1,6 +1,6 @@
 /* Chalk & Iron service worker: caches the app so it runs fully offline. */
-const CACHE = 'chalk-iron-3.12.0';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png', './eatout.json'];
+const CACHE = 'chalk-iron-3.13.0';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png', './eatout.json', './home.json'];
 self.addEventListener('install', e => {
   /* cache each file on its own so one missing file never blocks the app */
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(a => c.add(a).catch(() => null)))).then(() => self.skipWaiting()));
@@ -11,12 +11,12 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  const eat = new URL(req.url).pathname.endsWith('/eatout.json');
+  const path = new URL(req.url).pathname, eat = path.endsWith('/eatout.json') || path.endsWith('/home.json');
   if (req.mode === 'navigate' || eat) {
     /* Network first so updates arrive (the app, and the weekly eating out guide). On a weak connection,
        use the saved copy after 3 seconds. Only a good response replaces the saved copy, so a server
        error never breaks offline use. */
-    const key = eat ? './eatout.json' : './index.html';
+    const key = eat ? (path.endsWith('/home.json') ? './home.json' : './eatout.json') : './index.html';
     const net = fetch(req).then(r => {
       if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(key, c)); }
       return r;
