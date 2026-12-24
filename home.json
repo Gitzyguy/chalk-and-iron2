@@ -588,7 +588,42 @@
     "Numbers are the meat with the skin and bone removed (about 140 g meat for 2 drumsticks)."
    ],
    "family": "Kids love them. Skin on for them; take yours off.",
-   "mine": "2 drumsticks, skin off. The skin holds most of the fat and is not counted."
+   "mine": "2 drumsticks, skin off. Eating the skin too? See Air fryer chicken drumsticks, skin on."
+  },
+  {
+   "kind": "recipe",
+   "name": "Air fryer chicken drumsticks, skin on",
+   "cat": "Weeknight dinner",
+   "gear": [
+    "Air fryer",
+    "Grill"
+   ],
+   "time": "30 min",
+   "serves": 4,
+   "kcal": 355,
+   "p": 44.5,
+   "f": 18.5,
+   "c": 0,
+   "batch": {
+    "kcal": 1425,
+    "p": 178,
+    "f": 74,
+    "c": 0
+   },
+   "ingredients": [
+    {
+     "name": "Chicken drumstick, meat and skin, roasted (bone off)",
+     "g": 660,
+     "mine": 165
+    }
+   ],
+   "steps": [
+    "Season 8 drumsticks (about 3 lb with bone) with salt, pepper, garlic powder and paprika.",
+    "Air fry at 380 F for 22 to 25 minutes, flipping once, until 175 F inside. Or grill over medium heat, turning often.",
+    "The numbers are the meat and skin you eat, bone off: about 165 g for 2 drumsticks (USDA yields put the skin at about 18 percent of that)."
+   ],
+   "family": "Same pan as the skin-off version; everyone eats them this way.",
+   "mine": "2 drumsticks with skin: about 115 kcal and 10 g fat more than skin off. For the exact number, weigh what you eat off the bone."
   },
   {
    "kind": "recipe",
