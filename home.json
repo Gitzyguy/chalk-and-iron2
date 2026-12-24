@@ -3464,6 +3464,612 @@
    "mine": "A looser, milkier version of the yogurt oats."
   },
   {
+   "kind": "recipe",
+   "name": "Protein French toast",
+   "cat": "Breakfast",
+   "gear": [
+    "Stovetop"
+   ],
+   "time": "10 min",
+   "serves": 1,
+   "kcal": 410,
+   "p": 40,
+   "f": 8,
+   "c": 43,
+   "batch": {
+    "kcal": 410,
+    "p": 40,
+    "f": 8,
+    "c": 43
+   },
+   "ingredients": [
+    {
+     "name": "Whole-wheat bread (1 slice is about 32 g)",
+     "g": 64,
+     "mine": 64
+    },
+    {
+     "name": "Egg, whole, large (50 g each)",
+     "g": 50,
+     "mine": 50
+    },
+    {
+     "name": "Egg whites (liquid)",
+     "g": 120,
+     "mine": 120
+    },
+    {
+     "name": "Milk, nonfat (skim)",
+     "g": 60,
+     "mine": 60
+    },
+    {
+     "name": "Strawberries",
+     "g": 100,
+     "mine": 100
+    },
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 100,
+     "mine": 100
+    }
+   ],
+   "steps": [
+    "Whisk 1 egg, 1/2 cup egg whites, 1/4 cup skim milk, cinnamon and vanilla.",
+    "Soak 2 slices whole-wheat bread and cook in a sprayed nonstick pan, 2 to 3 minutes a side.",
+    "Top with Greek yogurt and sliced strawberries instead of syrup."
+   ],
+   "family": "Kids get theirs with syrup.",
+   "mine": "About 40 g protein for a weekend breakfast."
+  },
+  {
+   "kind": "recipe",
+   "name": "Freezer breakfast burritos (8)",
+   "cat": "Meal prep",
+   "gear": [
+    "Stovetop"
+   ],
+   "time": "35 min",
+   "serves": 8,
+   "kcal": 380,
+   "p": 30,
+   "f": 15.5,
+   "c": 28.5,
+   "batch": {
+    "kcal": 3020,
+    "p": 238.5,
+    "f": 125,
+    "c": 226.5
+   },
+   "ingredients": [
+    {
+     "name": "Ground turkey 93/7, raw",
+     "g": 454,
+     "mine": 57
+    },
+    {
+     "name": "Egg, whole, large (50 g each)",
+     "g": 400,
+     "mine": 50
+    },
+    {
+     "name": "Egg whites (liquid)",
+     "g": 480,
+     "mine": 60
+    },
+    {
+     "name": "Flour tortilla (8 in is about 45 g)",
+     "g": 360,
+     "mine": 45
+    },
+    {
+     "name": "Cheddar, shredded",
+     "g": 56,
+     "mine": 7
+    },
+    {
+     "name": "Bell pepper, raw",
+     "g": 150,
+     "mine": 19
+    },
+    {
+     "name": "Onion, raw",
+     "g": 100,
+     "mine": 13
+    },
+    {
+     "name": "Salsa, jarred",
+     "g": 250,
+     "mine": 31
+    }
+   ],
+   "steps": [
+    "Brown 1 lb 93/7 ground turkey with diced pepper, onion and taco seasoning.",
+    "Scramble 8 eggs with 2 cups egg whites; fold into the turkey.",
+    "Divide among 8 flour tortillas (8 in) with a little cheddar and salsa; roll tight.",
+    "Wrap each in foil and freeze. Reheat: microwave 2 minutes unwrapped in a paper towel, or bake at 375 F for 20 minutes in foil."
+   ],
+   "family": "Grab-and-go breakfast for everyone.",
+   "mine": "One burrito is a serving; have 2 on training days."
+  },
+  {
+   "kind": "recipe",
+   "name": "Chicken burrito bowls (meal prep)",
+   "cat": "Meal prep",
+   "gear": [
+    "Oven",
+    "Rice cooker"
+   ],
+   "time": "35 min",
+   "serves": 4,
+   "kcal": 650,
+   "p": 67.5,
+   "f": 7.5,
+   "c": 75.5,
+   "batch": {
+    "kcal": 2605,
+    "p": 270,
+    "f": 30,
+    "c": 302
+   },
+   "ingredients": [
+    {
+     "name": "Chicken breast, boneless skinless, raw",
+     "g": 900,
+     "mine": 225
+    },
+    {
+     "name": "White rice, cooked",
+     "g": 632,
+     "mine": 158
+    },
+    {
+     "name": "Black beans, cooked or canned and rinsed",
+     "g": 344,
+     "mine": 86
+    },
+    {
+     "name": "Corn kernels, frozen",
+     "g": 132,
+     "mine": 33
+    },
+    {
+     "name": "Salsa, jarred",
+     "g": 128,
+     "mine": 32
+    },
+    {
+     "name": "Romaine lettuce",
+     "g": 120,
+     "mine": 30
+    },
+    {
+     "name": "Greek yogurt, plain, nonfat",
+     "g": 120,
+     "mine": 30
+    }
+   ],
+   "steps": [
+    "Season 2 lb chicken breast with cumin, chili powder, garlic and salt; bake at 425 F for 20 minutes to 165 F, then dice.",
+    "Divide 4 cups rice, the beans (rinsed), corn and chicken into 4 containers.",
+    "Pack romaine, salsa and Greek yogurt on the side."
+   ],
+   "family": "",
+   "mine": "One container. Keeps 4 days."
+  },
+  {
+   "kind": "recipe",
+   "name": "Sheet-pan salmon, asparagus and potatoes",
+   "cat": "Family dinner",
+   "gear": [
+    "Oven"
+   ],
+   "time": "35 min",
+   "serves": 4,
+   "kcal": 555,
+   "p": 41,
+   "f": 27,
+   "c": 36.5,
+   "batch": {
+    "kcal": 2220,
+    "p": 164,
+    "f": 107,
+    "c": 146
+   },
+   "ingredients": [
+    {
+     "name": "Salmon, Atlantic, farmed, raw",
+     "g": 680,
+     "mine": 170
+    },
+    {
+     "name": "Asparagus",
+     "g": 450,
+     "mine": 113
+    },
+    {
+     "name": "Russet potato, baked with skin",
+     "g": 600,
+     "mine": 150
+    },
+    {
+     "name": "Olive oil (1 tbsp is about 13.5 g)",
+     "g": 15,
+     "mine": 4
+    }
+   ],
+   "steps": [
+    "Heat the oven to 425 F. Toss halved baby potatoes with 1/2 tbsp oil and salt; roast 15 minutes.",
+    "Add 4 salmon fillets (6 oz each) and trimmed asparagus tossed with the rest of the oil, lemon, garlic and dill.",
+    "Roast 12 to 14 minutes until the salmon flakes."
+   ],
+   "family": "Kids get extra potatoes.",
+   "mine": "One fillet and a quarter of the pan."
+  },
+  {
+   "kind": "recipe",
+   "name": "Turkey taco lettuce wraps",
+   "cat": "Weeknight dinner",
+   "gear": [
+    "Stovetop"
+   ],
+   "time": "20 min",
+   "serves": 4,
+   "kcal": 380,
+   "p": 39,
+   "f": 17,
+   "c": 18.5,
+   "batch": {
+    "kcal": 1515,
+    "p": 156.5,
+    "f": 68,
+    "c": 73
+   },
+   "ingredients": [
+    {
+     "name": "Ground turkey 93/7, raw",
+     "g": 680,
+     "mine": 170
+    },
+    {
+     "name": "Black beans, cooked or canned and rinsed",
+     "g": 172,
+     "mine": 43
+    },
+    {
+     "name": "Onion, raw",
+     "g": 100,
+     "mine": 25
+    },
+    {
+     "name": "Romaine lettuce",
+     "g": 240,
+     "mine": 60
+    },
+    {
+     "name": "Tomato, raw",
+     "g": 150,
+     "mine": 38
+    },
+    {
+     "name": "Salsa, jarred",
+     "g": 128,
+     "mine": 32
+    },
+    {
+     "name": "Cheddar, shredded",
+     "g": 28,
+     "mine": 7
+    }
+   ],
+   "steps": [
+    "Brown 1.5 lb 93/7 ground turkey with onion and taco seasoning; stir in the beans.",
+    "Spoon into romaine leaves; top with tomato, salsa and a little cheddar."
+   ],
+   "family": "Kids can have theirs in tortillas (count a tortilla if you add one).",
+   "mine": "A quarter of the filling."
+  },
+  {
+   "kind": "recipe",
+   "name": "Ground beef and broccoli",
+   "cat": "Weeknight dinner",
+   "gear": [
+    "Stovetop",
+    "Rice cooker"
+   ],
+   "time": "20 min",
+   "serves": 4,
+   "kcal": 545,
+   "p": 45,
+   "f": 13,
+   "c": 61,
+   "batch": {
+    "kcal": 2175,
+    "p": 179.5,
+    "f": 52,
+    "c": 244.5
+   },
+   "ingredients": [
+    {
+     "name": "Ground beef 93/7, raw",
+     "g": 680,
+     "mine": 170
+    },
+    {
+     "name": "Broccoli, raw",
+     "g": 600,
+     "mine": 150
+    },
+    {
+     "name": "Soy sauce",
+     "g": 45,
+     "mine": 11
+    },
+    {
+     "name": "Honey",
+     "g": 21,
+     "mine": 5
+    },
+    {
+     "name": "Cornstarch",
+     "g": 8,
+     "mine": 2
+    },
+    {
+     "name": "White rice, cooked",
+     "g": 632,
+     "mine": 158
+    }
+   ],
+   "steps": [
+    "Brown 1.5 lb 93/7 ground beef with garlic and ginger; drain.",
+    "Add broccoli florets and 1/4 cup water; cover and steam 4 minutes.",
+    "Stir in 3 tbsp soy sauce, 1 tbsp honey and 1 tbsp cornstarch mixed with water; cook until glossy.",
+    "Serve over 1 cup rice each."
+   ],
+   "family": "Like takeout beef and broccoli.",
+   "mine": "A quarter of the pan with 1 cup rice."
+  },
+  {
+   "kind": "recipe",
+   "name": "Chicken vegetable soup",
+   "cat": "Meal prep",
+   "gear": [
+    "Instant Pot",
+    "Slow cooker"
+   ],
+   "time": "40 min",
+   "serves": 6,
+   "kcal": 300,
+   "p": 37.5,
+   "f": 4.5,
+   "c": 27,
+   "batch": {
+    "kcal": 1800,
+    "p": 226.5,
+    "f": 26,
+    "c": 162
+   },
+   "ingredients": [
+    {
+     "name": "Chicken breast, boneless skinless, raw",
+     "g": 900,
+     "mine": 150
+    },
+    {
+     "name": "Carrots",
+     "g": 200,
+     "mine": 33
+    },
+    {
+     "name": "Onion, raw",
+     "g": 150,
+     "mine": 25
+    },
+    {
+     "name": "Green beans",
+     "g": 200,
+     "mine": 33
+    },
+    {
+     "name": "Russet potato, baked with skin",
+     "g": 400,
+     "mine": 67
+    },
+    {
+     "name": "Crushed tomatoes, canned",
+     "g": 400,
+     "mine": 67
+    }
+   ],
+   "steps": [
+    "Add 2 lb chicken breast, diced carrots, onion, potatoes, green beans, a can of crushed tomatoes, 6 cups low-sodium broth, garlic, thyme and salt.",
+    "Pressure cook 12 minutes with a 10 minute natural release (or slow cook on low 6 hours).",
+    "Shred the chicken in the pot."
+   ],
+   "family": "Freezes well for sick days.",
+   "mine": "About 2 cups a serving."
+  },
+  {
+   "kind": "recipe",
+   "name": "Egg white omelet with spinach and mushrooms",
+   "cat": "Breakfast",
+   "gear": [
+    "Stovetop"
+   ],
+   "time": "10 min",
+   "serves": 1,
+   "kcal": 380,
+   "p": 47.5,
+   "f": 11.5,
+   "c": 21.5,
+   "batch": {
+    "kcal": 380,
+    "p": 47.5,
+    "f": 11.5,
+    "c": 21.5
+   },
+   "ingredients": [
+    {
+     "name": "Egg whites (liquid)",
+     "g": 240,
+     "mine": 240
+    },
+    {
+     "name": "Egg, whole, large (50 g each)",
+     "g": 50,
+     "mine": 50
+    },
+    {
+     "name": "Spinach, raw",
+     "g": 60,
+     "mine": 60
+    },
+    {
+     "name": "Mushrooms, white",
+     "g": 80,
+     "mine": 80
+    },
+    {
+     "name": "Mozzarella, part-skim, shredded",
+     "g": 28,
+     "mine": 28
+    },
+    {
+     "name": "Whole-wheat bread (1 slice is about 32 g)",
+     "g": 32,
+     "mine": 32
+    }
+   ],
+   "steps": [
+    "Saute sliced mushrooms and spinach in a sprayed pan 3 minutes.",
+    "Pour in 1 cup egg whites and 1 egg, cook until set, add mozzarella and fold.",
+    "One slice of whole-wheat toast."
+   ],
+   "family": "",
+   "mine": "About 47 g protein."
+  },
+  {
+   "kind": "recipe",
+   "name": "Cajun shrimp and rice skillet",
+   "cat": "Weeknight dinner",
+   "gear": [
+    "Stovetop",
+    "Rice cooker"
+   ],
+   "time": "20 min",
+   "serves": 4,
+   "kcal": 480,
+   "p": 48,
+   "f": 5.5,
+   "c": 61.5,
+   "batch": {
+    "kcal": 1925,
+    "p": 191.5,
+    "f": 22,
+    "c": 245
+   },
+   "ingredients": [
+    {
+     "name": "Shrimp, cooked",
+     "g": 680,
+     "mine": 170
+    },
+    {
+     "name": "White rice, cooked",
+     "g": 632,
+     "mine": 158
+    },
+    {
+     "name": "Bell pepper, raw",
+     "g": 200,
+     "mine": 50
+    },
+    {
+     "name": "Onion, raw",
+     "g": 150,
+     "mine": 38
+    },
+    {
+     "name": "Corn kernels, frozen",
+     "g": 132,
+     "mine": 33
+    },
+    {
+     "name": "Crushed tomatoes, canned",
+     "g": 200,
+     "mine": 50
+    },
+    {
+     "name": "Olive oil (1 tbsp is about 13.5 g)",
+     "g": 15,
+     "mine": 4
+    }
+   ],
+   "steps": [
+    "Saute pepper and onion in 1 tbsp oil 4 minutes with Cajun seasoning.",
+    "Add crushed tomatoes and corn, simmer 3 minutes.",
+    "Stir in 1.5 lb cooked peeled shrimp and 4 cups cooked rice until hot."
+   ],
+   "family": "Use mild seasoning for the kids and add hot sauce at the table.",
+   "mine": "A quarter of the skillet."
+  },
+  {
+   "kind": "recipe",
+   "name": "Lighter baked chicken parmesan",
+   "cat": "Family dinner",
+   "gear": [
+    "Oven",
+    "Stovetop"
+   ],
+   "time": "40 min",
+   "serves": 4,
+   "kcal": 665,
+   "p": 69.5,
+   "f": 14,
+   "c": 60,
+   "batch": {
+    "kcal": 2655,
+    "p": 278,
+    "f": 55.5,
+    "c": 240
+   },
+   "ingredients": [
+    {
+     "name": "Chicken breast, boneless skinless, raw",
+     "g": 900,
+     "mine": 225
+    },
+    {
+     "name": "Marinara sauce, jarred",
+     "g": 340,
+     "mine": 85
+    },
+    {
+     "name": "Mozzarella, part-skim, shredded",
+     "g": 112,
+     "mine": 28
+    },
+    {
+     "name": "Parmesan, grated",
+     "g": 20,
+     "mine": 5
+    },
+    {
+     "name": "Pasta, dry",
+     "g": 280,
+     "mine": 70
+    }
+   ],
+   "steps": [
+    "Heat the oven to 425 F. Slice 2 lb chicken breast into 4 thin cutlets; season with Italian seasoning, salt and parmesan.",
+    "Bake 15 minutes, top with marinara and mozzarella, bake 5 to 8 minutes more to 165 F.",
+    "Serve with 10 oz dry spaghetti cooked, with the rest of the sauce."
+   ],
+   "family": "A family favorite without the frying.",
+   "mine": "One cutlet with about 1.5 cups pasta."
+  },
+  {
    "kind": "plan",
    "name": "Lighter beef tacos",
    "cat": "Your 2-week plan",
