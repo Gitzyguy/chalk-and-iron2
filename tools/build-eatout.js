@@ -56,7 +56,9 @@ const out = {
   sheetRevision: Math.max(I.rev || 0, M.rev || 0, R.rev || 0),
   targets,
   restaurants: R.rows.slice(1).filter(r => str(r[0])).map(r => ({
-    name: str(r[0]), type: str(r[1]), data: str(r[2]), avoid: str(r[3]), tip: str(r[4]), source: str(r[5])})),
+    name: str(r[0]), type: str(r[1]), data: str(r[2]), avoid: str(r[3]), tip: str(r[4]), source: str(r[5]),
+    /* 3.12.0: Style (Quick eats, Fast casual, Sit-down, Coffee & smoothies) and the meal times it fits (Breakfast, Lunch, Dinner, Snack). */
+    style: str(r[6]), when: str(r[7]).split(',').map(w => w.trim()).filter(Boolean)})),
   items: I.rows.slice(1).filter(r => str(r[0])).map(r => ({
     type: str(r[0]), restaurant: str(r[1]), item: str(r[2]), order: str(r[3]),
     kcal: num(r[4]), p: num(r[5]), f: num(r[6]), c: num(r[7]), cost: cost(r[18]),

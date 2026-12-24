@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
 
-Version 3.11.4
+Version 3.12.0
 
 ## What it does
 
@@ -95,6 +95,11 @@ The version number is shown in Settings and at the end of the help guide. Downlo
 | Rest timer quiet with screen off | The app keeps the screen on during workouts (Settings). A web app cannot sound alerts reliably when the phone is locked. |
 
 ## Version history
+
+- **3.12.0**
+  - Eating out: filter places by style (Quick eats, Fast casual, Sit-down, Coffee & smoothies) and by meal time (Breakfast, Lunch, Dinner, Snack). The two chip rows replace Usual and Fast food, apply to Top picks and Places, and each place shows its style and times. They come from the Restaurants tab's new Style (G) and Meals (H) columns; a place without them is guessed from its type.
+  - Eating out: 80 more places, for 182 in all. 71 use published numbers (Nutritionix listings of each chain's data, or the chain's own guide for Bar Louie and Grimaldi's); 9 local or regional places that publish nothing (Saltgrass, Tacodeli, Rusty Taco, Rudy's, Spring Creek, Pappasito's, Mi Cocina, Lupe Tortilla, Pappadeaux) are labeled estimates built from USDA values, with the portion each one assumes.
+  - Tools: build-eatout.js reads Style and Meals; check-eatout.js checks their values and warns when a place has none.
 
 - **3.11.4**
   - Eating out: tested meals keep their short title again, and the full order script shows under Order this meal, the same way items have a name and a How to order. The Meals tab has a new How to order column (O); meals without one show their title as before. Sheet revision 77.
