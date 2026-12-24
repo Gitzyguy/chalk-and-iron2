@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
 
-Version 3.12.0
+Version 3.13.0
 
 ## What it does
 
@@ -43,6 +43,7 @@ Version 3.12.0
 | `index.html` | The whole app |
 | `manifest.webmanifest` | App name and icons, so Chrome can install it |
 | `sw.js` | Offline support and updates |
+| `home.json` | Cook at home recipes and foods, built from tools/home-src.js |
 | `eatout.json` | The eating out guide's data, rebuilt each week from the Sheet |
 | `tools/build-eatout.js`, `tools/check-eatout.js` | Build `eatout.json` from the Sheet and check it before it is published (not used by the app) |
 | `tools/publish-eatout.md` | How guide changes get from the Sheet to the app: one publisher rebuilds the whole file from the Sheet, so nothing gets stranded |
@@ -95,6 +96,10 @@ The version number is shown in Settings and at the end of the help guide. Downlo
 | Rest timer quiet with screen off | The app keeps the screen on during workouts (Settings). A web app cannot sound alerts reliably when the phone is locked. |
 
 ## Version history
+
+- **3.13.0**
+  - Cook at home: a recipe list under Eating out on the Body tab, with the same tiles, Lean score, favorites and search. 22 recipes (grill, smoker, oven, air fryer, Instant Pot, rice cooker) and 10 grab-and-go foods, filtered by category (Grab and go, Breakfast, Snack, Meal prep, Weeknight dinner, Family dinner) and by gear. Numbers are one adult serving; each recipe also shows the whole batch, how it feeds the family (two adults and two kids), and a tip for your plate.
+  - Every number is summed by weight from USDA FoodData Central (SR Legacy) values per 100 g in tools/home-src.js; node tools/build-home.js rebuilds home.json. Packaged foods vary by brand, so their notes say to check the label.
 
 - **3.12.0**
   - Eating out: filter places by style (Quick eats, Fast casual, Sit-down, Coffee & smoothies) and by meal time (Breakfast, Lunch, Dinner, Snack). The two chip rows replace Usual and Fast food, apply to Top picks and Places, and each place shows its style and times. They come from the Restaurants tab's new Style (G) and Meals (H) columns; a place without them is guessed from its type.
