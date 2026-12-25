@@ -53,6 +53,18 @@ let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' 
   ok(/Plates:/.test(clip) && /Steps:/.test(clip), 'Copy recipe puts the full recipe on the clipboard');
   const saved = await p.evaluate(() => S.settings.cookFav);
   ok(saved.includes(first), 'favorite kept after reload');
+  /* 3.16.2: with one card open, opening the next lands on its top, not its Share button. Recipes, then Eating out. */
+  const below = [];
+  for (const [open, pre] of [['cookOpen', 'cookI'], ['eatOpen', 'eatI']]) {
+    await p.reload(); await p.waitForTimeout(900);
+    await p.evaluate(f => ({cookOpen, eatOpen})[f](), open); await p.waitForTimeout(800);
+    for (let i = 0; i < 4; i++) {
+      await p.click(`#${pre}${i} .eatHead`); await p.waitForTimeout(800);
+      const r = await p.$eval('#' + pre + i, e => { const r = e.getBoundingClientRect(); return {top: r.top, vh: innerHeight}; });
+      if (r.top < -1 || r.top > r.vh * 0.8) below.push(pre + i + ' at ' + Math.round(r.top));
+    }
+  }
+  ok(!below.length, 'opening one card after another always shows the top of the new one ' + below.join(', '));
   ok(!errs.length, 'no page errors ' + errs.join(' | '));
   await b.close(); srv.close();
   if (fails) { console.log(fails + ' failed'); process.exit(1); }
