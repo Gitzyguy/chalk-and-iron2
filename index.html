@@ -278,7 +278,7 @@ body.food nav{display:none}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.16.1';
+const APP_VERSION = '3.16.2';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
@@ -2592,7 +2592,7 @@ function eatOpen() {
         const d = res.querySelector('#eatD' + v); if (!d) return;
         const open = d.hidden;
         res.querySelectorAll('.eatDetail').forEach(x => { x.hidden = true; x.parentNode.classList.remove('open'); x.parentNode.querySelector('.eatMore').textContent = 'Details ▾'; });
-        if (open) { d.hidden = false; d.parentNode.classList.add('open'); d.parentNode.querySelector('.eatMore').textContent = 'Hide ▴'; requestAnimationFrame(() => d.parentNode.scrollIntoView({block:'nearest', behavior:'smooth'})); }
+        if (open) { d.hidden = false; d.parentNode.classList.add('open'); d.parentNode.querySelector('.eatMore').textContent = 'Hide ▴'; openAtTop(d.parentNode); }
         return;
       }
       if (k === 'fav') {
@@ -2737,6 +2737,11 @@ function cookRow(x, n) {
   h += `<div class="row mt"><button class="btn sm" data-cook="copy" data-v="${n}">${x.kind === 'item' ? 'Copy' : 'Copy recipe'}</button>${navigator.share ? `<button class="btn sm" data-cook="share" data-v="${n}">Share</button>` : ''}</div>`;
   return h + `</div></div>`;
 }
+/* 3.16.2: a card taller than the screen opens at its top. 'nearest' lined up the bottom instead, so opening a second
+   recipe showed its steps and Share button with the ingredients scrolled off above. */
+function openAtTop(card) {
+  requestAnimationFrame(() => card.scrollIntoView({block: card.offsetHeight > innerHeight * 0.8 ? 'start' : 'nearest', behavior: 'smooth'}));
+}
 function cookView() {
   const all = HOME.items.concat(HOME.recipes);
   const pr = cookUi.sort === 'fat' ? (a, b) => a.f - b.f || eatRatio(b) - eatRatio(a) : cookUi.sort === 'kcal' ? (a, b) => a.kcal - b.kcal : cookUi.sort === 'ratio' ? (a, b) => eatRatio(b) - eatRatio(a) : (a, b) => cookRec(b) - cookRec(a) || eatRatio(b) - eatRatio(a);
@@ -2773,7 +2778,7 @@ function cookOpen() {
         const d = res.querySelector('#cookD' + v); if (!d) return;
         const show = d.hidden;
         res.querySelectorAll('.eatDetail').forEach(x => { x.hidden = true; x.parentNode.classList.remove('open'); x.parentNode.querySelector('.eatMore').textContent = 'Details ▾'; });
-        if (show) { d.hidden = false; d.parentNode.classList.add('open'); d.parentNode.querySelector('.eatMore').textContent = 'Hide ▴'; requestAnimationFrame(() => d.parentNode.scrollIntoView({block:'nearest', behavior:'smooth'})); }
+        if (show) { d.hidden = false; d.parentNode.classList.add('open'); d.parentNode.querySelector('.eatMore').textContent = 'Hide ▴'; openAtTop(d.parentNode); }
         return;
       }
       if (k === 'fav') {
