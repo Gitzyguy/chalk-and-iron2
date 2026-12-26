@@ -53,6 +53,13 @@ let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' 
   ok(/Plates:/.test(clip) && /Steps:/.test(clip), 'Copy recipe puts the full recipe on the clipboard');
   const saved = await p.evaluate(() => S.settings.cookFav);
   ok(saved.includes(first), 'favorite kept after reload');
+  /* 3.16.3: the recipe screen has an Ingredients list with everything in it, seasonings and amounts included */
+  const SPICE = ['salt', 'garlic', 'cumin', 'paprika', 'chili powder', 'oregano', 'cinnamon', 'ginger', 'dill', 'thyme', 'broth', 'dijon', 'mustard', 'taco seasoning', 'cajun', 'lemon', 'vanilla'];
+  const gaps = own.flatMap(r => { const st = r.steps.join(' ').toLowerCase(), have = (r.season || []).concat(r.ingredients.map(i => i.name)).join(' ').toLowerCase(); return SPICE.filter(w => st.includes(w) && !have.includes(w)).map(w => r.name + ': ' + w); });
+  ok(!gaps.length, 'every seasoning named in the steps is in the ingredient list ' + gaps.join(', '));
+  const scr = await p.evaluate(() => { const bad = [], a = document.createElement('div'); HOME.recipes.forEach((x, i) => { a.innerHTML = cookRow(x, i); const s = [...a.querySelectorAll('.eatSec')].find(e => /^Ingredients/.test(e.textContent)), t = cookText(x);
+    if (!s || ![].concat((x.ingredients || x.household).map(g => g.name), x.season || []).every(w => s.textContent.includes(w) && t.includes(w))) bad.push(x.name); }); return bad; });
+  ok(!scr.length, 'every recipe shows and shares its full ingredient list ' + scr.join(', '));
   /* 3.16.2: with one card open, opening the next lands on its top, not its Share button. Recipes, then Eating out. */
   const below = [];
   for (const [open, pre] of [['cookOpen', 'cookI'], ['eatOpen', 'eatI']]) {

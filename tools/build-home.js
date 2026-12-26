@@ -1,6 +1,9 @@
 /* Builds home.json from tools/home-src.js: sums each recipe's ingredients by weight and divides by servings.
    Usage: node tools/build-home.js > home.json */
 const {U, ITEMS, RECIPES} = require('./home-src.js');
+const SEASON = require('./home-season.json');  // spices and condiments with amounts, by recipe name; counted as 0
+for (const x of RECIPES) if (!SEASON[x.name]) throw new Error('No seasonings entry in home-season.json for ' + x.name);
+for (const k of Object.keys(SEASON)) if (!RECIPES.some(x => x.name === k)) throw new Error('home-season.json names an unknown recipe: ' + k);
 const PLAN = require('./home-plan.json');   // the two-week family dinner plan, plates and macros as written there
 const r1 = v => Math.round(v * 2) / 2;            // nearest 0.5 g
 const sum = parts => {
@@ -22,7 +25,7 @@ const out = {
     ...(x.macros ? {kcal: x.macros[0], p: x.macros[1], f: x.macros[2], c: x.macros[3]} : per(sum(x.parts), 1)),
     ...(x.label ? {label: x.label} : {}), ...(x.fib ? {fib: x.fib} : {}), ingredients: x.parts ? ing(x.parts) : []})),
   recipes: RECIPES.map(x => ({kind: 'recipe', name: x.name, cat: x.cat, gear: x.gear, time: x.time, serves: x.serves,
-    ...per(sum(x.parts), x.serves), batch: per(sum(x.parts), 1), ingredients: ing(x.parts, x.serves), steps: x.steps, family: x.family || '', mine: x.mine || ''}))
+    ...per(sum(x.parts), x.serves), batch: per(sum(x.parts), 1), ingredients: ing(x.parts, x.serves), season: SEASON[x.name], steps: x.steps, family: x.family || '', mine: x.mine || ''}))
     .concat(PLAN.map(p => {
       const plates = p.mac.map(r => ({who: r[0], kcal: num(r[1]), p: num(r[2]), f: num(r[3]), c: num(r[4])})), you = plates[0];
       return {kind: 'plan', name: p.title, cat: 'Your 2-week plan', gear: p.gear, time: p.time, kcal: you.kcal, p: you.p, f: you.f, c: you.c,
