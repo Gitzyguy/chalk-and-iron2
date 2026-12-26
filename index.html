@@ -278,7 +278,7 @@ body.food nav{display:none}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.16.2';
+const APP_VERSION = '3.16.3';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
@@ -2686,8 +2686,8 @@ function cookText(x) {
     L.push('', 'Who gets what:'); x.who.forEach(w => L.push('- ' + planSay(w))); x.shares.forEach(w => L.push('- ' + planSay(w)));
     L.push('', 'Ingredients (whole household):'); x.household.forEach(i => L.push(`- ${i.name}: ${i.amount}`)); if (x.also) L.push(x.also);
   } else {
-    L.push('', `Makes ${x.serves} serving${x.serves > 1 ? 's' : ''}.`, '', 'Ingredients (whole batch / your serving):');
-    x.ingredients.forEach(i => L.push(`- ${i.name}: ${fmtW(i.g)} g / ${fmtW(i.mine)} g`)); L.push('- Plus the spices and condiments in the steps');
+    L.push('', `Makes ${x.serves} serving${x.serves > 1 ? 's' : ''}.`, '', x.serves > 1 ? 'Ingredients (whole batch / your serving):' : 'Ingredients:');
+    x.ingredients.forEach(i => L.push(`- ${i.name}: ${fmtW(i.g)} g` + (x.serves > 1 ? ` / ${fmtW(i.mine)} g` : ''))); (x.season || []).forEach(t => L.push('- ' + t));
   }
   L.push('', 'Steps:'); x.steps.forEach((st, i) => L.push(`${i + 1}. ${x.kind === 'plan' ? planSay(st) : st}`));
   if (x.mine) L.push('', 'Your plate: ' + x.mine);
@@ -2716,8 +2716,10 @@ function cookRow(x, n) {
     <div class="eatDetail" id="cookD${n}" hidden>`;
   if (recipe) {
     h += sec('Makes', `${x.serves} adult serving${x.serves > 1 ? 's' : ''}${x.serves >= 4 ? '. Kids 9 and 7 eat about half to two thirds of an adult plate, so this feeds the four of you' + (x.serves >= 6 ? ', with leftovers.' : '.') : '.'} Whole batch: ${fmtW(x.batch.kcal)} kcal, ${fmtW(x.batch.p)} g protein, ${fmtW(x.batch.f)} g fat, ${fmtW(x.batch.c)} g carbs.`);
-    h += sec('Your serving (weigh these)', x.ingredients.map(i => `<div>${esc(i.name)}: <b>${fmtW(i.mine)} g</b> (${fmtW(Math.round(i.mine / 28.35 * 10) / 10)} oz)</div>`).join(''));
-    h += sec('Whole batch', x.ingredients.map(i => `<div>${esc(i.name)}: ${fmtW(i.g)} g (${fmtW(Math.round(i.g / 28.35 * 10) / 10)} oz)</div>`).join('') + '<div class="small">Plus the spices, garlic, lime and condiments in the steps (counted as 0).</div>');
+    /* 3.16.3: one Ingredients list with everything in the recipe, seasonings and their amounts included */
+    const oz = g => `(${fmtW(Math.round(g / 28.35 * 10) / 10)} oz)`, one = x.serves === 1;
+    h += sec(one ? 'Ingredients' : `Ingredients (makes ${x.serves} servings)`, x.ingredients.map(i => `<div>${esc(i.name)}: <b>${fmtW(i.g)} g</b> ${oz(i.g)}</div>`).join('') + (x.season || []).map(t => `<div>${esc(t)}</div>`).join('') + ((x.season || []).length ? '<div class="small">Seasonings and condiments are counted as 0.</div>' : ''));
+    if (!one) h += sec('Your serving (weigh these)', x.ingredients.map(i => `<div>${esc(i.name)}: <b>${fmtW(i.mine)} g</b> ${oz(i.mine)}</div>`).join(''));
     h += sec('Steps', `<ol class="cookSteps">${x.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`);
     if (x.mine) h += sec('Your plate', esc(x.mine));
     if (x.family) h += sec('For the family', esc(x.family));

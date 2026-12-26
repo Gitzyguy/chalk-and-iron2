@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24",
+ "updated": "2026-12-26",
  "source": "USDA reference values per 100 g, summed by weight. Packaged foods vary by brand: check your label.",
  "items": [
   {
@@ -513,6 +513,12 @@
      "mine": 32
     }
    ],
+   "season": [
+    "Salt: 1 tsp",
+    "Garlic powder: 1 tsp",
+    "Cumin: 1 tsp",
+    "Black pepper: 1/2 tsp"
+   ],
    "steps": [
     "Season 2 lb raw chicken breast with salt, pepper, garlic powder and cumin.",
     "Grill over medium-high heat until 165 F inside, about 6 to 8 minutes a side. Rest 5 minutes, then slice.",
@@ -552,6 +558,10 @@
      "g": 454,
      "mine": 76
     }
+   ],
+   "season": [
+    "Cumin: 1 tsp",
+    "Chili powder: 1 tsp"
    ],
    "steps": [
     "Put 3 lb raw chicken breast and a 16 oz jar of salsa in the Instant Pot with 1 tsp cumin and 1 tsp chili powder.",
@@ -607,6 +617,14 @@
      "g": 312,
      "mine": 78
     }
+   ],
+   "season": [
+    "Chili powder: 2 tsp",
+    "Cumin: 1 tsp",
+    "Garlic powder: 1 tsp",
+    "Salt: 1 tsp",
+    "Lime: 1",
+    "Salsa to serve: 2 tbsp each (adds about 10 kcal)"
    ],
    "steps": [
     "Heat the oven to 425 F. Slice 2 lb chicken breast, 3 bell peppers and 1 large onion into strips.",
@@ -673,6 +691,13 @@
      "mine": 32
     }
    ],
+   "season": [
+    "Garlic: 2 cloves",
+    "Chili powder: 2 tsp",
+    "Cumin: 1 tsp",
+    "Salt: 1/2 tsp",
+    "Water: a splash"
+   ],
    "steps": [
     "Brown 1 lb 93/7 ground beef with a diced onion. No need to drain at 93/7.",
     "Stir in 1 cup black beans (about two thirds of a 15 oz can, drained and rinsed), 2 tsp chili powder, 1 tsp cumin, garlic, salt and a splash of water. Simmer 5 minutes.",
@@ -721,6 +746,9 @@
      "g": 340,
      "mine": 68
     }
+   ],
+   "season": [
+    "Garlic: 2 cloves"
    ],
    "steps": [
     "Brown 1.5 lb 93/7 ground beef with a diced onion and 2 cloves garlic.",
@@ -783,6 +811,12 @@
      "mine": 25
     }
    ],
+   "season": [
+    "Garlic: 3 cloves",
+    "Chili powder: 3 tbsp",
+    "Cumin: 2 tsp",
+    "Salt: 1 tsp"
+   ],
    "steps": [
     "Brown 2 lb 93/7 ground beef with a diced onion and pepper (Saute mode).",
     "Add a 28 oz can of crushed tomatoes, a 15 oz can each of kidney and pinto beans (drained and rinsed), 3 tbsp chili powder, 2 tsp cumin, garlic and salt.",
@@ -833,6 +867,11 @@
      "mine": 170
     }
    ],
+   "season": [
+    "Garlic powder: 1/2 tsp",
+    "Paprika: 1/2 tsp",
+    "Salt: 1/2 tsp"
+   ],
    "steps": [
     "Toss 1 lb raw peeled shrimp (about 12 oz once cooked) with 1.5 tsp olive oil, garlic, paprika and salt.",
     "Air fry at 400 F for 7 to 9 minutes, shaking once, until pink.",
@@ -868,6 +907,12 @@
      "mine": 140
     }
    ],
+   "season": [
+    "Salt: 1 tsp",
+    "Garlic powder: 1 tsp",
+    "Paprika: 1 tsp",
+    "Black pepper: 1/2 tsp"
+   ],
    "steps": [
     "Season 8 drumsticks (about 3 lb with bone) with salt, pepper, garlic powder and paprika.",
     "Air fry at 380 F for 22 to 25 minutes, flipping once, until 175 F inside. Or grill over medium heat, turning often.",
@@ -902,6 +947,12 @@
      "g": 660,
      "mine": 165
     }
+   ],
+   "season": [
+    "Salt: 1 tsp",
+    "Garlic powder: 1 tsp",
+    "Paprika: 1 tsp",
+    "Black pepper: 1/2 tsp"
    ],
    "steps": [
     "Season 8 drumsticks (about 3 lb with bone) with salt, pepper, garlic powder and paprika.",
@@ -942,6 +993,12 @@
      "mine": 11
     }
    ],
+   "season": [
+    "Paprika: 1 tbsp",
+    "Garlic powder: 2 tsp",
+    "Salt: 1 1/2 tsp",
+    "Black pepper: 1 tsp"
+   ],
    "steps": [
     "Rub 2 tenderloins (about 2.2 lb) with a dry rub of paprika, garlic, salt and pepper (a sugar-free rub keeps the carbs near zero).",
     "Smoke at 225 to 250 F until 145 F inside, about 1.5 to 2 hours.",
@@ -975,6 +1032,10 @@
      "g": 1360,
      "mine": 227
     }
+   ],
+   "season": [
+    "Salt: 1 1/2 tsp (skip it if your rub has salt)",
+    "Sugar-free dry rub: 1 1/2 tbsp (or 2 tsp paprika, 1 tsp garlic powder, 1 tsp onion powder and 1/2 tsp black pepper)"
    ],
    "steps": [
     "Dry brine 3 lb chicken breast with salt and your rub for an hour (or overnight).",
@@ -1036,6 +1097,11 @@
      "mine": 158
     }
    ],
+   "season": [
+    "Garlic: 3 cloves",
+    "Fresh ginger, grated: 1 tbsp (or 1 tsp ground)",
+    "Cooking spray"
+   ],
    "steps": [
     "Cut 1 lb chicken breast and 1 lb chicken thighs into bites; brown in a sprayed skillet.",
     "Stir in 1/4 cup soy sauce, 2 tbsp honey, garlic and ginger; simmer until glossy.",
@@ -1085,6 +1151,11 @@
      "g": 7,
      "mine": 2
     }
+   ],
+   "season": [
+    "Lemon: 1",
+    "Salt: 3/4 tsp",
+    "Black pepper: 1/4 tsp"
    ],
    "steps": [
     "Bake 4 medium sweet potatoes at 400 F for 45 minutes (or microwave 8 to 10 minutes).",
@@ -1139,6 +1210,12 @@
      "g": 40,
      "mine": 10
     }
+   ],
+   "season": [
+    "Salt: 3/4 tsp",
+    "Black pepper: 1/2 tsp",
+    "Mustard: 1 tsp each",
+    "Pickle slices: a few each"
    ],
    "steps": [
     "Shape 1.5 lb 93/7 ground beef into 4 patties; season. (93/7 ground turkey works too, with a little less protein and a little more fat.)",
@@ -1210,6 +1287,10 @@
      "mine": 158
     }
    ],
+   "season": [
+    "Garlic: 3 cloves",
+    "Fresh ginger, grated: 1 tbsp (or 1 tsp ground)"
+   ],
    "steps": [
     "Slice 2 lb chicken breast thin. Brown in 1 tbsp oil in a hot pan; set aside.",
     "Stir-fry broccoli, pepper and onion 4 minutes.",
@@ -1266,6 +1347,7 @@
      "mine": 50
     }
    ],
+   "season": [],
    "steps": [
     "Bake 4 large russets at 400 F for about an hour (or Instant Pot 15 minutes on high).",
     "Warm salsa chicken (or chop grilled chicken).",
@@ -1315,6 +1397,9 @@
      "mine": 32
     }
    ],
+   "season": [
+    "Cooking spray"
+   ],
    "steps": [
     "Scramble 2 eggs with 1/2 cup egg whites in a sprayed pan.",
     "Warm 3 corn tortillas. Fill and top with salsa."
@@ -1363,6 +1448,9 @@
      "mine": 7
     }
    ],
+   "season": [
+    "Water: a splash"
+   ],
    "steps": [
     "In a jar, stir 1/2 cup oats with 3/4 cup plain nonfat Greek yogurt and a splash of water.",
     "Top with 1/2 cup blueberries and 1 tsp honey. Refrigerate overnight."
@@ -1406,6 +1494,11 @@
      "mine": 30
     }
    ],
+   "season": [
+    "Mustard: 1 tsp",
+    "Salt and pepper: a pinch each",
+    "Hot sauce or pickles: optional"
+   ],
    "steps": [
     "Mix a drained can of tuna with 2 tbsp Greek yogurt, mustard, salt and pepper.",
     "Spread on 3 plain rice cakes. Hot sauce or pickles on top."
@@ -1444,6 +1537,7 @@
      "mine": 150
     }
    ],
+   "season": [],
    "steps": [
     "One cup 2% cottage cheese topped with 1 cup sliced strawberries."
    ],
@@ -1491,6 +1585,7 @@
      "mine": 7
     }
    ],
+   "season": [],
    "steps": [
     "Stir 1 tbsp peanut butter and 1 tsp honey into 2/3 cup Greek yogurt.",
     "Slice an apple and dip."
@@ -1538,6 +1633,13 @@
      "g": 7,
      "mine": 7
     }
+   ],
+   "season": [
+    "Lemon juice: 1 tbsp",
+    "Dijon mustard: 1 tsp",
+    "Garlic: 1 small clove, grated",
+    "Water: a splash",
+    "Salt and pepper: a pinch each"
    ],
    "steps": [
     "Slice 6 oz grilled chicken over chopped romaine.",
@@ -1593,6 +1695,12 @@
      "mine": 25
     }
    ],
+   "season": [
+    "Chili powder: 1 tsp",
+    "Garlic powder: 1/2 tsp",
+    "Salt: 1/2 tsp for the shrimp and a pinch for the slaw",
+    "Lime: 1"
+   ],
    "steps": [
     "Air fry about 13 oz raw peeled shrimp (about 10 oz cooked) with chili powder, garlic and salt at 400 F for 7 to 9 minutes.",
     "Slaw: coleslaw mix with lime juice, salt and 1/4 cup Greek yogurt.",
@@ -1636,6 +1744,13 @@
      "g": 340,
      "mine": 170
     }
+   ],
+   "season": [
+    "Paprika: 1/2 tsp",
+    "Garlic powder: 1/2 tsp",
+    "Salt: 1/4 tsp",
+    "Black pepper: a pinch",
+    "Cinnamon: 1/2 tsp for the yogurt"
    ],
    "steps": [
     "Heat the air fryer to 400 F. Peel 2 medium sweet potatoes (about 450 g) and cut into 3/4 inch cubes, all the same size.",
@@ -1692,6 +1807,9 @@
      "mine": 7
     }
    ],
+   "season": [
+    "Cinnamon: a pinch"
+   ],
    "steps": [
     "1 cup plain nonfat Greek yogurt in a bowl.",
     "Top with 1/2 cup blueberries, 1/2 cup sliced strawberries, 2 tbsp dry oats and 1 tsp honey. Cinnamon on top."
@@ -1724,6 +1842,9 @@
      "g": 155,
      "mine": 155
     }
+   ],
+   "season": [
+    "Sea salt: a pinch"
    ],
    "steps": [
     "Microwave or boil 1 cup shelled frozen edamame (about 155 g) for 4 to 5 minutes.",
@@ -1763,6 +1884,7 @@
      "mine": 120
     }
    ],
+   "season": [],
    "steps": [
     "One cup 2% cottage cheese with 3/4 cup pineapple chunks."
    ],
@@ -1820,6 +1942,11 @@
      "mine": 7
     }
    ],
+   "season": [
+    "Salt: 1/2 tsp",
+    "Black pepper: 1/4 tsp",
+    "Cooking spray"
+   ],
    "steps": [
     "Heat the oven to 350 F and spray a 12-cup muffin pan.",
     "Whisk 8 eggs with 2 cups egg whites, salt and pepper.",
@@ -1864,6 +1991,11 @@
      "g": 118,
      "mine": 118
     }
+   ],
+   "season": [
+    "Cinnamon: 1/4 tsp",
+    "Baking powder: a pinch",
+    "Cooking spray"
    ],
    "steps": [
     "Blend 1/2 cup oats, 3/4 cup egg whites, 1 banana, cinnamon and a pinch of baking powder.",
@@ -1917,6 +2049,12 @@
      "g": 120,
      "mine": 60
     }
+   ],
+   "season": [
+    "Dijon mustard: 2 tsp",
+    "Lemon juice: 1 tbsp",
+    "Salt: 1/4 tsp",
+    "Black pepper: a pinch"
    ],
    "steps": [
     "Chop 300 g cooked chicken (your grilled or rotisserie breast).",
@@ -1982,6 +2120,12 @@
      "mine": 25
     }
    ],
+   "season": [
+    "Garlic: 4 cloves (3 for the pan, 1 for the tzatziki)",
+    "Dried oregano: 2 tsp",
+    "Salt: 1 1/4 tsp (1 tsp for the pan, 1/4 tsp for the tzatziki)",
+    "Lemon: 1 (most for the pan, a squeeze for the tzatziki)"
+   ],
    "steps": [
     "Heat the oven to 425 F. Cut 1.3 lb raw potatoes into wedges and toss with 1 tbsp of the olive oil (1.5 tbsp in all), oregano and salt; roast 15 minutes.",
     "Add 2 lb chicken breast in chunks, sliced zucchini and onion tossed with the rest of the oil, lemon, garlic and oregano. Roast 20 minutes more, until 165 F.",
@@ -2035,6 +2179,11 @@
      "g": 680,
      "mine": 170
     }
+   ],
+   "season": [
+    "Garlic: 2 cloves",
+    "Italian seasoning: 2 tsp",
+    "Salt: 1/2 tsp"
    ],
    "steps": [
     "Heat the oven to 400 F. Mix 1.5 lb 93/7 ground turkey, 1 egg, 1/3 cup oats, 3 tbsp parmesan, garlic, Italian seasoning and salt.",
@@ -2106,6 +2255,7 @@
      "mine": 4
     }
    ],
+   "season": [],
    "steps": [
     "Best with day-old rice. Cook 1.5 lb diced chicken in 1/2 tbsp of the olive oil (1 tbsp in all); set aside.",
     "Scramble 3 eggs; set aside.",
@@ -2167,6 +2317,12 @@
      "mine": 20
     }
    ],
+   "season": [
+    "Low-sodium broth: 2 cups",
+    "Cumin: 2 tsp",
+    "Dried oregano: 1 tsp",
+    "Salt: 1 tsp"
+   ],
    "steps": [
     "Saute a diced onion. Add 2.5 lb chicken breast, two 15 oz cans of great northern beans (drained and rinsed), 1 cup frozen corn, 1 cup salsa verde, 2 cups low-sodium broth, cumin, oregano and salt.",
     "Pressure cook 12 minutes, natural release 10 minutes. Shred the chicken in the pot.",
@@ -2216,6 +2372,12 @@
      "g": 7,
      "mine": 4
     }
+   ],
+   "season": [
+    "Paprika: 1 tsp",
+    "Garlic powder: 1/2 tsp",
+    "Lemon pepper: 1/2 tsp",
+    "Salt: 1/2 tsp"
    ],
    "steps": [
     "Season about 14 oz raw tilapia (3 or 4 fillets) with paprika, garlic, lemon pepper and salt; brush with 1/2 tbsp oil.",
@@ -2277,6 +2439,11 @@
      "mine": 25
     }
    ],
+   "season": [
+    "Garlic: 3 cloves",
+    "Fresh ginger, grated: 1 tbsp (or 1 tsp ground)",
+    "Red pepper flakes: a pinch"
+   ],
    "steps": [
     "Brown 1.5 lb 93/7 ground beef with garlic and ginger.",
     "Stir in 3 tbsp soy sauce, 1.5 tbsp honey and a pinch of red pepper flakes; simmer 2 minutes.",
@@ -2336,6 +2503,7 @@
      "mine": 30
     }
    ],
+   "season": [],
    "steps": [
     "On half of each of 4 flour tortillas (8 in), spread 100 g chopped cooked chicken, 2 tbsp mozzarella and 1 tbsp cheddar.",
     "Fold and cook in a dry pan 2 to 3 minutes a side until crisp.",
@@ -2395,6 +2563,12 @@
      "mine": 158
     }
    ],
+   "season": [
+    "Lemon: 1",
+    "Garlic: 3 cloves",
+    "Paprika: 2 tsp",
+    "Salt: 1 tsp"
+   ],
    "steps": [
     "Cube 2 lb chicken breast; toss with 1 tbsp oil, lemon, garlic, paprika and salt. Soak wooden skewers 20 minutes.",
     "Thread with pepper, onion and zucchini.",
@@ -2428,6 +2602,10 @@
      "g": 1800,
      "mine": 225
     }
+   ],
+   "season": [
+    "Oil-free dry rub: 2 tbsp (or 1 tbsp paprika, 2 tsp garlic powder and 1 tsp black pepper)",
+    "Salt: 2 tsp (skip it if your rub has salt or you brined)"
    ],
    "steps": [
     "Rub a 4 lb boneless skinless turkey breast with oil-free rub and salt (or brine it overnight).",
@@ -2487,6 +2665,10 @@
      "g": 474,
      "mine": 119
     }
+   ],
+   "season": [
+    "Garlic: 3 cloves",
+    "Fresh ginger, grated: 1 tbsp (or 1 tsp ground)"
    ],
    "steps": [
     "Brown 1.5 lb 93/7 ground turkey (or beef) with garlic and ginger.",
@@ -2553,6 +2735,14 @@
      "mine": 40
     }
    ],
+   "season": [
+    "Lemon: 1",
+    "Cumin: 2 tsp",
+    "Paprika: 2 tsp",
+    "Turmeric: 1/2 tsp",
+    "Garlic: 3 cloves for the chicken, 1 small clove for the yogurt sauce",
+    "Salt: 1 tsp"
+   ],
    "steps": [
     "Toss 1 lb chicken breast and 1 lb thighs with 1 tbsp oil, lemon, cumin, paprika, turmeric, garlic and salt.",
     "Roast at 425 F for 20 to 25 minutes, or grill, to 165 F. Slice.",
@@ -2616,6 +2806,11 @@
      "g": 20,
      "mine": 5
     }
+   ],
+   "season": [
+    "Cinnamon: 1 tsp",
+    "Baking powder: 1 tsp",
+    "Cooking spray"
    ],
    "steps": [
     "Heat the oven to 350 F. Mash 2 bananas; whisk in 2 eggs, 1/2 cup egg whites, 1 cup Greek yogurt, 1 tbsp honey, cinnamon and 1 tsp baking powder.",
@@ -2682,6 +2877,13 @@
      "mine": 5
     }
    ],
+   "season": [
+    "Lemon juice: 2 tbsp",
+    "Dijon mustard: 2 tsp",
+    "Garlic: 1 clove, grated",
+    "Italian seasoning: 1 tsp",
+    "Salt: 1/2 tsp"
+   ],
    "steps": [
     "Cook 7 oz dry pasta; rinse cold.",
     "Toss with 560 g chopped grilled chicken, diced cucumber, tomato and red onion.",
@@ -2731,6 +2933,9 @@
      "mine": 60
     }
    ],
+   "season": [
+    "Ice: a handful"
+   ],
    "steps": [
     "Blend 3/4 cup plain nonfat Greek yogurt, 1 cup skim milk, 3/4 cup frozen strawberries and half a banana with ice."
    ],
@@ -2778,6 +2983,7 @@
      "mine": 80
     }
    ],
+   "season": [],
    "steps": [
     "4 tbsp hummus with baby carrots, cucumber and pepper strips."
    ],
@@ -2815,6 +3021,7 @@
      "mine": 182
     }
    ],
+   "season": [],
    "steps": [
     "2 sticks of part-skim string cheese and a medium apple."
    ],
@@ -2862,6 +3069,10 @@
      "mine": 50
     }
    ],
+   "season": [
+    "Dill: 1/2 tsp dried (or 1 tsp fresh)",
+    "Lemon juice: 1 tsp"
+   ],
    "steps": [
     "Spread 3 rice cakes with 3 tbsp Greek yogurt mixed with dill and lemon.",
     "Top with 3 oz smoked salmon and cucumber slices."
@@ -2905,6 +3116,7 @@
      "mine": 32
     }
    ],
+   "season": [],
    "steps": [
     "Chop 100 g of your grilled chicken; pile on 3 rice cakes with 2 tbsp salsa."
    ],
@@ -2952,6 +3164,7 @@
      "mine": 30
     }
    ],
+   "season": [],
    "steps": [
     "Slice a cucumber into thick rounds and scoop a little out of each.",
     "Top with 4 oz chopped cooked shrimp mixed with 2 tbsp salsa and 2 tbsp Greek yogurt."
@@ -2989,6 +3202,10 @@
      "g": 10,
      "mine": 10
     }
+   ],
+   "season": [
+    "Garlic powder: 1/4 tsp",
+    "Cooking spray: a spritz"
    ],
    "steps": [
     "Toss 3 cups air-popped popcorn with 2 tbsp grated parmesan and a little garlic powder (spritz with cooking spray so it sticks)."
@@ -3036,6 +3253,14 @@
      "g": 80,
      "mine": 80
     }
+   ],
+   "season": [
+    "Dried dill: 1/2 tsp",
+    "Garlic powder: 1/4 tsp",
+    "Onion powder: 1/4 tsp",
+    "Dried parsley: 1/2 tsp",
+    "Salt: 1/4 tsp",
+    "Lemon juice: 1 tsp"
    ],
    "steps": [
     "Stir dill, garlic powder, onion powder, parsley, salt and lemon into 3/4 cup Greek yogurt.",
@@ -3085,6 +3310,10 @@
      "mine": 30
     }
    ],
+   "season": [
+    "Mustard: 1 tsp",
+    "Black pepper: a pinch"
+   ],
    "steps": [
     "Halve a cucumber lengthwise and scoop out the seeds.",
     "Fill with tuna mixed with Greek yogurt, chopped pickle, mustard and pepper."
@@ -3128,6 +3357,7 @@
      "mine": 28
     }
    ],
+   "season": [],
    "steps": [
     "1 oz beef jerky, 1 cup grapes and a string cheese in a container."
    ],
@@ -3176,6 +3406,11 @@
      "mine": 25
     }
    ],
+   "season": [
+    "Salt: 1/2 tsp",
+    "Black pepper: 1/4 tsp",
+    "Cooking spray"
+   ],
    "steps": [
     "Blend 3 cups egg whites with 1/2 cup cottage cheese, salt and pepper until smooth.",
     "Divide chopped spinach and pepper among 12 sprayed muffin cups and pour in the egg mix.",
@@ -3220,6 +3455,9 @@
      "mine": 40
     }
    ],
+   "season": [
+    "Mustard: 1 tsp"
+   ],
    "steps": [
     "Roll sliced chicken and a string cheese in romaine leaves with mustard."
    ],
@@ -3257,6 +3495,7 @@
      "mine": 16
     }
    ],
+   "season": [],
    "steps": [
     "Slice a banana; dip in 1 tbsp measured peanut butter."
    ],
@@ -3304,6 +3543,9 @@
      "mine": 25
     }
    ],
+   "season": [
+    "Vanilla extract: 1 tsp"
+   ],
    "steps": [
     "Stir 1.5 tbsp honey and vanilla into 2.5 cups Greek yogurt.",
     "Spread on a parchment-lined sheet pan, top with berries.",
@@ -3348,6 +3590,7 @@
      "mine": 60
     }
    ],
+   "season": [],
    "steps": [
     "2 hard-boiled eggs, 1/2 cup shelled edamame and baby carrots."
    ],
@@ -3390,6 +3633,9 @@
      "mine": 40
     }
    ],
+   "season": [
+    "Mustard: 1 tsp"
+   ],
    "steps": [
     "Wrap skinless rotisserie chicken breast and pickle spears in romaine with mustard."
    ],
@@ -3426,6 +3672,9 @@
      "g": 120,
      "mine": 120
     }
+   ],
+   "season": [
+    "Cinnamon: 1/4 tsp"
    ],
    "steps": [
     "One cup 2% cottage cheese with 1 cup diced apple (about 120 g) and cinnamon."
@@ -3474,6 +3723,10 @@
      "mine": 16
     }
    ],
+   "season": [
+    "Unsweetened cocoa: 1 tbsp",
+    "Ice: a handful"
+   ],
    "steps": [
     "Blend 3/4 cup Greek yogurt, 1 cup skim milk, a frozen banana, 1 tbsp peanut butter and 1 tbsp unsweetened cocoa (counted as 0) with ice."
    ],
@@ -3515,6 +3768,9 @@
      "g": 7,
      "mine": 7
     }
+   ],
+   "season": [
+    "Mustard: 1 tbsp"
    ],
    "steps": [
     "Stir 1 tsp honey and 1 tbsp mustard into 1/2 cup Greek yogurt; dip 1 oz pretzels."
@@ -3563,6 +3819,7 @@
      "mine": 75
     }
    ],
+   "season": [],
    "steps": [
     "Stir 1/2 cup oats with 3/4 cup skim milk and 1/2 cup Greek yogurt; top with strawberries. Refrigerate overnight."
    ],
@@ -3619,6 +3876,11 @@
      "g": 100,
      "mine": 100
     }
+   ],
+   "season": [
+    "Cinnamon: 1/4 tsp",
+    "Vanilla extract: 1/2 tsp",
+    "Cooking spray"
    ],
    "steps": [
     "Whisk 1 egg, 1/2 cup egg whites, 1/4 cup skim milk, cinnamon and vanilla.",
@@ -3689,6 +3951,9 @@
      "mine": 31
     }
    ],
+   "season": [
+    "Taco seasoning: 1 tbsp"
+   ],
    "steps": [
     "Brown 1 lb 93/7 ground turkey with diced pepper, onion and taco seasoning.",
     "Scramble 8 eggs with 2 cups egg whites; fold into the turkey.",
@@ -3755,6 +4020,12 @@
      "mine": 30
     }
    ],
+   "season": [
+    "Cumin: 1 tsp",
+    "Chili powder: 2 tsp",
+    "Garlic powder: 1 tsp",
+    "Salt: 1 tsp"
+   ],
    "steps": [
     "Season 2 lb chicken breast with cumin, chili powder, garlic and salt; bake at 425 F for 20 minutes to 165 F, then dice.",
     "Divide 4 cups cooked rice, 2 cups black beans (a 15 oz can drains to about 1.5 cups, so open 2 and save the rest), 1 cup corn and the chicken into 4 containers.",
@@ -3803,6 +4074,12 @@
      "g": 15,
      "mine": 4
     }
+   ],
+   "season": [
+    "Lemon: 1",
+    "Garlic: 2 cloves",
+    "Dried dill: 1 tsp (or 1 tbsp fresh)",
+    "Salt: 1 tsp"
    ],
    "steps": [
     "Heat the oven to 425 F. Toss 1.3 lb raw baby potatoes, halved, with 1/2 tbsp olive oil and salt; roast 15 minutes.",
@@ -3868,6 +4145,9 @@
      "mine": 7
     }
    ],
+   "season": [
+    "Taco seasoning: 1 1/2 tbsp"
+   ],
    "steps": [
     "Brown 1.5 lb 93/7 ground turkey with onion and taco seasoning; stir in 1 cup black beans (about two thirds of a 15 oz can, drained and rinsed).",
     "Spoon into romaine leaves; top with tomato, 2 tbsp salsa and 1 tbsp cheddar each."
@@ -3926,6 +4206,11 @@
      "g": 632,
      "mine": 158
     }
+   ],
+   "season": [
+    "Garlic: 3 cloves",
+    "Fresh ginger, grated: 1 tbsp (or 1 tsp ground)",
+    "Water: 1/4 cup, plus 2 tbsp to mix with the cornstarch"
    ],
    "steps": [
     "Brown 1.5 lb 93/7 ground beef with garlic and ginger. No need to drain at 93/7.",
@@ -3988,6 +4273,12 @@
      "mine": 67
     }
    ],
+   "season": [
+    "Low-sodium broth: 6 cups",
+    "Garlic: 3 cloves",
+    "Dried thyme: 1 tsp",
+    "Salt: 1 tsp"
+   ],
    "steps": [
     "Add 2 lb chicken breast, 3 diced carrots, a diced onion, 14 oz raw potatoes in cubes, 7 oz green beans, a 14.5 oz can of crushed tomatoes, 6 cups low-sodium broth, garlic, thyme and salt.",
     "Pressure cook 12 minutes with a 10 minute natural release (or slow cook on low 6 hours).",
@@ -4046,6 +4337,9 @@
      "g": 32,
      "mine": 32
     }
+   ],
+   "season": [
+    "Cooking spray"
    ],
    "steps": [
     "Saute sliced mushrooms and spinach in a sprayed pan 3 minutes.",
@@ -4112,6 +4406,9 @@
      "mine": 4
     }
    ],
+   "season": [
+    "Cajun seasoning: 1 tbsp"
+   ],
    "steps": [
     "Saute pepper and onion in 1 tbsp oil 4 minutes with Cajun seasoning.",
     "Add 3/4 cup crushed tomatoes and 1 cup frozen corn; simmer 3 minutes.",
@@ -4166,6 +4463,10 @@
      "g": 280,
      "mine": 70
     }
+   ],
+   "season": [
+    "Italian seasoning: 2 tsp",
+    "Salt: 3/4 tsp"
    ],
    "steps": [
     "Heat the oven to 425 F. Slice 2 lb chicken breast into 8 thin cutlets; season with Italian seasoning, salt and parmesan.",
@@ -4226,6 +4527,12 @@
      "mine": 40
     }
    ],
+   "season": [
+    "Garlic: 1 small clove, grated",
+    "Lemon juice: 1 tbsp",
+    "Dried dill: 1/2 tsp",
+    "Salt: 1/4 tsp"
+   ],
    "steps": [
     "Slice 280 g of your grilled chicken.",
     "Stir garlic, lemon, dill and salt into 1/3 cup Greek yogurt.",
@@ -4284,6 +4591,10 @@
      "g": 40,
      "mine": 40
     }
+   ],
+   "season": [
+    "Mustard: 1 tsp",
+    "Black pepper: a pinch"
    ],
    "steps": [
     "Mix a drained can of tuna with Greek yogurt, chopped pickle, mustard and pepper.",
@@ -4350,6 +4661,9 @@
      "mine": 4
     }
    ],
+   "season": [
+    "Sriracha: 1 tsp"
+   ],
    "steps": [
     "Brush 2 salmon fillets (6 oz each) with 1 tbsp soy sauce and roast at 400 F (or air fry) 10 to 12 minutes; flake.",
     "Bowls: 1 cup rice each, salmon, edamame, sliced cucumber and shredded carrot.",
@@ -4415,6 +4729,9 @@
      "mine": 32
     }
    ],
+   "season": [
+    "Fajita seasoning: 1 1/2 tbsp"
+   ],
    "steps": [
     "Heat the oven to 425 F. Toss sliced peppers and onion with 1 tbsp oil and fajita seasoning; roast 15 minutes.",
     "Add about 2 lb raw peeled shrimp (about 1.5 lb once cooked) and roast 6 to 8 minutes more, until pink.",
@@ -4476,6 +4793,12 @@
      "mine": 25
     }
    ],
+   "season": [
+    "Garlic: 3 cloves",
+    "Chili powder: 3 tbsp",
+    "Cumin: 2 tsp",
+    "Salt: 1 tsp"
+   ],
    "steps": [
     "Brown 2 lb 93/7 ground turkey with onion and pepper.",
     "Add a 28 oz can of crushed tomatoes, a 15 oz can each of kidney and black beans (drained and rinsed), 3 tbsp chili powder, 2 tsp cumin, garlic and salt.",
@@ -4535,6 +4858,7 @@
      "mine": 14
     }
    ],
+   "season": [],
    "steps": [
     "Heat the oven to 375 F. Halve 4 large peppers and remove the seeds.",
     "Brown 1.5 lb 93/7 ground beef with onion; stir in 2 cups cooked rice and most of the marinara (half a 24 oz jar in all).",
@@ -4590,6 +4914,7 @@
      "mine": 30
     }
    ],
+   "season": [],
    "steps": [
     "Microwave a large russet 8 to 10 minutes (or bake at 425 F for 50 minutes, or cook in the Instant Pot 15 minutes on high).",
     "Warm shredded chicken with 2 tbsp barbecue sauce.",
@@ -4654,6 +4979,10 @@
      "mine": 4
     }
    ],
+   "season": [
+    "Paprika: 1 tsp",
+    "Salt: 1 tsp"
+   ],
    "steps": [
     "Cook 1 lb peeled, diced sweet potato in 1 tbsp olive oil, covered, 10 minutes, stirring now and then.",
     "Push aside; brown 1 lb ground turkey with onion, pepper, paprika and salt.",
@@ -4708,6 +5037,14 @@
      "g": 60,
      "mine": 15
     }
+   ],
+   "season": [
+    "Cumin: 2 tsp",
+    "Dried oregano: 1 tsp",
+    "Garlic: 3 cloves",
+    "Salt: 1 tsp",
+    "Orange: a squeeze",
+    "Broth: 1/2 cup, only if you pressure cook"
    ],
    "steps": [
     "Rub 1.5 lb pork tenderloin with cumin, oregano, garlic, salt and a squeeze of orange.",
@@ -4779,6 +5116,10 @@
      "mine": 25
     }
    ],
+   "season": [
+    "Taco seasoning: 1 tbsp",
+    "Cooking spray"
+   ],
    "steps": [
     "Season 1 lb chicken breast with taco seasoning and cook in a sprayed pan, 6 minutes a side to 165 F; slice.",
     "Toss the romaine with 1 cup black beans (about two thirds of a 15 oz can, drained and rinsed), 1/2 cup corn, tomato and the chicken.",
@@ -4817,6 +5158,14 @@
      "g": 7,
      "mine": 2
     }
+   ],
+   "season": [
+    "Paprika: 1 tsp",
+    "Garlic powder: 1 tsp",
+    "Onion powder: 1/2 tsp",
+    "Salt: 3/4 tsp",
+    "Black pepper: 1/4 tsp",
+    "Mustard, hot sauce or Greek yogurt ranch for dipping: optional, count the ranch"
    ],
    "steps": [
     "Cut 1.5 lb raw chicken breast into 1 inch pieces. Toss with 1.5 tsp olive oil, paprika, garlic powder, onion powder, salt and pepper.",
@@ -4878,6 +5227,14 @@
      "mine": 25
     }
    ],
+   "season": [
+    "Low-sodium broth: 4 cups",
+    "Chili powder: 1 tbsp",
+    "Cumin: 2 tsp",
+    "Garlic: 3 cloves",
+    "Salt: 1 tsp",
+    "Lime: 1"
+   ],
    "steps": [
     "Put 2 lb chicken breast, a 28 oz can of crushed tomatoes, a 15 oz can of black beans (drained and rinsed), 1 cup frozen corn, a diced onion, a diced pepper, 4 cups low-sodium broth, 1 tbsp chili powder, 2 tsp cumin, garlic and salt in the slow cooker.",
     "Cook on low 6 hours or high 3 hours (or in the Instant Pot, 12 minutes with a 10 minute natural release).",
@@ -4932,6 +5289,11 @@
      "mine": 32
     }
    ],
+   "season": [
+    "Dill: 1/2 tsp dried (or 1 tsp fresh)",
+    "Lemon juice: 1 tsp",
+    "Cooking spray"
+   ],
    "steps": [
     "Wilt a handful of spinach in a sprayed pan.",
     "Whisk 3/4 cup egg whites with 1 egg, pour in and stir until just set.",
@@ -4966,6 +5328,14 @@
      "g": 680,
      "mine": 113
     }
+   ],
+   "season": [
+    "Ground sage: 1 tsp",
+    "Salt: 1 tsp",
+    "Garlic powder: 1 tsp",
+    "Black pepper: 1/2 tsp",
+    "Red pepper flakes: a pinch",
+    "Cooking spray"
    ],
    "steps": [
     "Mix 1.5 lb raw 93/7 ground turkey with 1 tsp each sage, salt and garlic powder, 1/2 tsp black pepper and a pinch of red pepper flakes.",
@@ -5022,6 +5392,12 @@
      "mine": 158
     }
    ],
+   "season": [
+    "Garlic: 3 cloves",
+    "Paprika: 2 tsp",
+    "Lemon: 1",
+    "Salt: 1 tsp"
+   ],
    "steps": [
     "Toss 2 lb raw peeled shrimp (about 1.5 lb once cooked) and 3 zucchini in thick coins with 1 tbsp olive oil, garlic, paprika, lemon and salt. Soak wooden skewers 20 minutes.",
     "Thread the shrimp and the vegetables on separate skewers, because the vegetables take longer.",
@@ -5071,6 +5447,12 @@
      "g": 14,
      "mine": 4
     }
+   ],
+   "season": [
+    "Garlic powder: 1 tsp",
+    "Dried rosemary: 1 tsp",
+    "Salt: 1 1/4 tsp (3/4 tsp for the pork, 1/2 tsp for the potatoes)",
+    "Black pepper: 1/2 tsp"
    ],
    "steps": [
     "Heat the oven to 425 F. Toss 1.3 lb raw potatoes in 1 inch chunks with half of 1 tbsp olive oil and salt; roast 15 minutes.",
@@ -5127,6 +5509,7 @@
      "mine": 30
     }
    ],
+   "season": [],
    "steps": [
     "Crisp an 8 in flour tortilla in the air fryer at 375 F for 2 minutes.",
     "Spread 1/4 cup marinara; top with 3 oz chopped cooked chicken, diced pepper and 1.5 oz part-skim mozzarella.",
@@ -5180,6 +5563,9 @@
      "g": 120,
      "mine": 30
     }
+   ],
+   "season": [
+    "Cumin: 1 tsp"
    ],
    "steps": [
     "Microwave 4 medium sweet potatoes 8 to 10 minutes until soft (or bake at 400 F for 45 minutes).",
@@ -5245,6 +5631,15 @@
      "mine": 30
     }
    ],
+   "season": [
+    "Onion powder: 1 tsp",
+    "Garlic powder: 1 tsp",
+    "Salt: 3/4 tsp",
+    "Black pepper: 1/2 tsp",
+    "Mustard: 1 tbsp",
+    "Paprika: 1/2 tsp",
+    "Pickle brine: a splash"
+   ],
    "steps": [
     "Brown 1.5 lb 93/7 ground beef with onion powder, garlic powder, salt and pepper.",
     "Sauce: 1/2 cup Greek yogurt, 1 tbsp mustard, chopped pickle, paprika and a splash of pickle brine.",
@@ -5303,6 +5698,12 @@
      "g": 14,
      "mine": 7
     }
+   ],
+   "season": [
+    "Lemon juice or red wine vinegar: 2 tbsp",
+    "Dried oregano: 1/2 tsp",
+    "Salt: 1/4 tsp",
+    "Black pepper: a pinch"
    ],
    "steps": [
     "Drain 2 cans of light tuna. Drain and rinse a 15 oz can of great northern (white) beans.",
