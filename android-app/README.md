@@ -17,7 +17,7 @@ The web app (`../index.html`) in an Android app of its own, made with [Capacitor
 
 ## Building and publishing
 
-`../.github/workflows/android.yml` runs on every push to `main` that changes the app, and to the branch `android-app`. It builds the app, signs it and uses it on four Android versions. From `main` it then publishes the version, if that number is new. With Node 24, Java 21 and the Android SDK you can build it yourself: `npm ci && npm run sync && cd android && ./gradlew assembleDebug`.
+`../.github/workflows/android.yml` runs on every push to `main` that changes the app, and to the branch `android-app`. It builds the app, signs it and uses it on four Android versions. From `main` it then publishes the version, if that number is new. An emulator can fail for no good reason, even with the second try each test gets; then open the run on GitHub and choose **Re-run failed jobs**. With Node 24, Java 21 and the Android SDK you can build it yourself: `npm ci && npm run sync && cd android && ./gradlew assembleDebug`.
 
 - **The signing key** is the secret `ANDROID_SIGNING_KEY` of this repository; the owner keeps a copy. Android only accepts an update that is signed with the same key, so if both are lost, the app has to be removed, installed again and restored from a backup. Never put the key in this repository or in a log.
 - **Never change** the app ID (`io.github.gitzyguy.chalkandiron`), the signing key or the page's address (`https://localhost`, Capacitor's default). Your data is tied to all three.

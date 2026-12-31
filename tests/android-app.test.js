@@ -1,5 +1,5 @@
 // 3.18.0: the page as the Android app shows it (android-app/tools/copy-web.js), with a stand-in for the phone.
-// The real phone side is tested on emulators: android-app/test/emulator.test.js.
+// The real phone side is tested on emulators: android-app/test.
 const {chromium, devices} = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
 const WWW = fs.mkdtempSync(path.join(os.tmpdir(), 'ci-www-'));

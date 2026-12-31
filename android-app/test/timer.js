@@ -165,7 +165,7 @@ run('rest timer' + (LONG ? ', long rests' : ''), async () => {
 
   const off = await volume(0); ok(off === 0, 'media volume off: the app sees volume ' + off);
   await page("rest.end && stopRest(); $('#toast').textContent = ''"); await tap(CHECK(1));
-  ok(await waitFor(() => page("/Media volume is off/.test($('#toast').textContent)"), 5), 'media volume off: the app says so'); shot('volume off');
+  ok(await waitFor(() => page("/Media volume is off/.test($('#toast').textContent)"), 5), 'media volume off: the app says so'); await sleep(1000); shot('volume off');
   await tap('.rx[data-act=restSkip]'); const on = await volume(8); ok(on === 8, 'media volume on: the app sees volume ' + on);
   await page("$('#toast').textContent = ''"); await tap(CHECK(2)); await sleep(1500);
   ok(await page("rest.end > 0 && !/Media volume/.test($('#toast').textContent)"), 'media volume on: and says nothing about it'); await tap('.rx[data-act=restSkip]');
