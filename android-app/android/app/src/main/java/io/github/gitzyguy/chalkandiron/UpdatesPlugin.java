@@ -1,6 +1,5 @@
 package io.github.gitzyguy.chalkandiron;
 
-import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import androidx.core.content.FileProvider;
@@ -73,7 +72,7 @@ public class UpdatesPlugin extends Plugin {
                         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 );
                 call.resolve();
-            } catch (IOException | ActivityNotFoundException e) {
+            } catch (IOException | RuntimeException e) { // also a version.json that is not as expected
                 call.reject(e.toString());
             }
         });

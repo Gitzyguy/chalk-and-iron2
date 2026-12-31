@@ -34,14 +34,19 @@ function beeps(ms) {
 }
 /* Did both beeps sound, at the right moment? `since` is when the set was checked off.
    With the screen on, the emulator is busy drawing and its make-believe sound card loses pieces of any sound (its own log
-   says so). Then one of the two is enough, and Android's log has to show that nothing muted the other. */
-function heardIt(since, secs, name, screenOn) {
+   says so). Then one of the two is enough, and Android's log has to show that nothing muted the other.
+   On Android 16 that sound card now and then fails for seconds, which its own log also says. Then there is nothing to
+   hear, so with `again` true this returns false, and the rest has to be repeated. */
+function heardIt(since, secs, name, screenOn, again) {
   const b = beeps(Date.now() - since), total = b.reduce((sum, t) => sum + t.ms, 0), log = audioLog();
   const onTime = b.length > 0 && b[0].at > secs - .1 && b[0].at < secs + 1.5;
   const whole = b.length === 2 && b.every(t => t.ms > 150 && t.ms < 280) && Math.abs(b[1].at - b[0].at - .3) < .04;
-  ok(onTime && (whole || screenOn && total > 120 && total < 500), name + ': the speaker played ' + (whole ? 'both beeps in full' : JSON.stringify(b)) + (b.length ? ', ' + b[0].at + ' s after the tap' : ''));
+  const good = onTime && (whole || screenOn && total > 120 && total < 500);
+  if (!good && again && log.card.some(l => l.includes('pcm_writei failed'))) return false;
+  ok(good, name + ': the speaker played ' + (whole ? 'both beeps in full' : JSON.stringify(b)) + (b.length ? ', ' + b[0].at + ' s after the tap' : ''));
   ok(log.player.length && !log.player.some(l => /duck|fading|muting|source:\s*(?!none)\S/.test(l)), name + ': Android did not mute, lower or fade it');
   if (!whole) console.log([...log.player, '-- the emulator\'s sound card', ...log.card].map(l => '     ' + l.trim().slice(0, 200)).join('\n'));
+  return true;
 }
 /* What Android itself noted about the last beep, and about its sound card. */
 function audioLog() {
@@ -56,8 +61,8 @@ function audioLog() {
 /* ---------- one rest ---------- */
 const CHECK = si => `.chk[data-ei="0"][data-si="${si}"]`;       // the first warmup is 0, the first main set 3
 /* Makes every rest `secs` long, unchecks all sets, then checks one off. `where` is where the phone should be at the end:
-   "locked", "app" or "other"; null = the rest is skipped. sound: false = there should be no beep; null = do not listen. */
-async function rest(name, secs, where, meanwhile, {set = 0, sound = true} = {}) {
+   "locked", "app" or "other"; null = the rest is skipped. sound: false = there should be no beep. */
+async function rest(name, secs, where, meanwhile, {set = 0, sound = true, tries = 5} = {}) {
   await openApp();
   await page(`(() => {
     if (rest.end) stopRest();
@@ -75,13 +80,22 @@ async function rest(name, secs, where, meanwhile, {set = 0, sound = true} = {}) 
   const r = got[0] || {};
   ok(got.length === 1 && r.where === where && !r.error, name + ': ended once, seen as "' + r.where + '"' + (r.error ? ' ' + r.error : ''));
   ok(r.lateMs > -20 && r.lateMs < 1000, name + ': ' + r.lateMs + ' ms after 0:00');
-  if (sound) heardIt(t0, secs + extra, name, where !== 'locked');
+  if (!sound || heardIt(t0, secs + extra, name, where !== 'locked', tries > 1)) return;
+  console.log('     ' + name + ': the emulator\'s sound card failed, so listening to another rest');
+  await rest(name, secs, where, {locked: lock, other: elsewhere}[where], {set, tries: tries - 1});
 }
 const lock = async () => { key('SLEEP'); await sleep(1500); };
 const elsewhere = async () => { sh('am', 'start', '-a', 'android.settings.SETTINGS'); await sleep(2000); };
+/* Sets the media volume, 0 to 15, and returns what the app then sees. With the phone's own buttons if the command is not there. */
+async function volume(n) {
+  sh('cmd', 'media_session', 'volume', '--stream', '3', '--set', String(n)); await openApp();
+  const sees = () => page("Capacitor.Plugins.RestTimer.start({endAt: Date.now() + 60000, seconds: 60}).then(r => r.volume)");
+  let v = await sees();
+  for (let i = 0; i < 20 && v !== n; i++) { key(v > n ? 'VOLUME_DOWN' : 'VOLUME_UP'); await sleep(300); v = await sees(); }
+  await page('PHONE.rest(null)'); return v;
+}
 
 run('rest timer' + (LONG ? ', long rests' : ''), async () => {
-  sh('media', 'volume', '--stream', '3', '--set', '10');
   await openApp(); await startProgram(); await sleep(500); shot('workout');
 
   if (LONG) {
@@ -106,12 +120,11 @@ run('rest timer' + (LONG ? ', long rests' : ''), async () => {
   }
 
   if (api >= 33) {
-    // The emulator is at its busiest here, and may lose the sound. The rests after this one listen for it.
     await rest('first rest', 15, 'app', async () => {
       let allow; await until('the question about notifications', async () => allow = await find('Allow', 1)); shot('ask notifications');
       await sleep(2000); tapAt(allow);
       ok(await waitFor(() => notes().includes(COUNTDOWN), 5), 'first rest: asks for notifications once, then the countdown shows there');
-    }, {sound: null});
+    });
   }
 
   await rest('locked and closed by the phone', 15, 'locked', async () => {
@@ -150,11 +163,12 @@ run('rest timer' + (LONG ? ', long rests' : ''), async () => {
   await page('S.settings.sound = false'); await rest('beep off in Settings', 15, 'locked', lock, {sound: false}); await openApp(); await page('S.settings.sound = true');
   ok(buzzes() > before, 'beep off in Settings: the phone still buzzes');
 
-  console.log('     ' + sh('media', 'volume', '--stream', '3', '--set', '0', '--get').replace(/\n/g, ' / ')); await openApp();
-  console.log('     the app sees volume ' + JSON.stringify(await page("Capacitor.Plugins.RestTimer.start({endAt: Date.now() + 60000, seconds: 60})")));
+  const off = await volume(0); ok(off === 0, 'media volume off: the app sees volume ' + off);
   await page("rest.end && stopRest(); $('#toast').textContent = ''"); await tap(CHECK(1));
   ok(await waitFor(() => page("/Media volume is off/.test($('#toast').textContent)"), 5), 'media volume off: the app says so'); shot('volume off');
-  await tap('.rx[data-act=restSkip]'); sh('media', 'volume', '--stream', '3', '--set', '10');
+  await tap('.rx[data-act=restSkip]'); const on = await volume(8); ok(on === 8, 'media volume on: the app sees volume ' + on);
+  await page("$('#toast').textContent = ''"); await tap(CHECK(2)); await sleep(1500);
+  ok(await page("rest.end > 0 && !/Media volume/.test($('#toast').textContent)"), 'media volume on: and says nothing about it'); await tap('.rx[data-act=restSkip]');
 
   if (api >= 33) {
     sh('pm', 'revoke', APP, 'android.permission.POST_NOTIFICATIONS'); sh('pm', 'clear-permission-flags', APP, 'android.permission.POST_NOTIFICATIONS', 'user-set', 'user-fixed');

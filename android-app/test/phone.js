@@ -5,13 +5,14 @@ const APP = 'io.github.gitzyguy.chalkandiron';
 let fails = 0;
 const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' : 'FAIL ') + m); return !!c; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const adb = (...a) => execFileSync('adb', a, {encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe']}).trim();
+const adb = (...a) => execFileSync('adb', a, {encoding: 'utf8', maxBuffer: 1 << 26, timeout: 120000, stdio: ['ignore', 'pipe', 'pipe']}).trim();
 const sh = (...a) => { try { return adb('shell', ...a); } catch (e) { return (e.stdout || '') + (e.stderr || ''); } };
 const shot = name => fs.writeFileSync('shot-' + name.replace(/\W+/g, '-') + '.png', execFileSync('adb', ['exec-out', 'screencap', '-p'], {maxBuffer: 1 << 26}));
 const api = +sh('getprop', 'ro.build.version.sdk');
 
+/* A try that takes more than 8 seconds counts as a no: a question to the page can stay without an answer. */
 async function waitFor(f, secs) {
-  for (const end = Date.now() + secs * 1000; Date.now() < end; await sleep(400)) { try { if (await f()) return true; } catch (e) {} }
+  for (const end = Date.now() + secs * 1000; Date.now() < end; await sleep(400)) { try { if (await Promise.race([f(), sleep(8000)])) return true; } catch (e) {} }
   return false;
 }
 async function until(what, f, secs = 20) {
@@ -21,14 +22,15 @@ async function until(what, f, secs = 20) {
 
 /* ---------- the screen, as a screen reader sees it ---------- */
 function screen() { sh('uiautomator', 'dump', '/sdcard/ui.xml'); return sh('cat', '/sdcard/ui.xml'); }
-/* Where a text or a label is; the lowest one if it is there more than once. `text` is a regular expression.
-   tries = 1: just look, and return null if it is not there. */
+/* Every place where a text, a label or the id of a field is, from top to bottom. `text` is a regular expression. */
+const findAll = (text, seen = screen()) => [...seen.matchAll(new RegExp('(?:text|content-desc|resource-id)="(?:' + text + ')"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"', 'gi'))]
+  .map(m => m.slice(1).map(Number)).filter(([x1, y1, x2, y2]) => y2 > y1).map(([x1, y1, x2, y2]) => ({x: (x1 + x2) >> 1, y: (y1 + y2) >> 1}));
+/* The lowest of them. tries = 1: just look, and return null if it is not there. */
 async function find(text, tries = 12) {
   let seen;
   for (let i = 0; i < tries; i++) {
     if (i) await sleep(700);
-    const m = [...(seen = screen()).matchAll(new RegExp('(?:text|content-desc)="(?:' + text + ')"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"', 'gi'))].filter(x => +x[4] > +x[2]).pop();
-    if (m) return {x: (+m[1] + +m[3]) >> 1, y: (+m[2] + +m[4]) >> 1};
+    const at = findAll(text, seen = screen()).pop(); if (at) return at;
   }
   if (tries === 1) return null;
   shot('not-found'); throw new Error('"' + text + '" is not on the screen: ' + texts(seen));
@@ -104,12 +106,15 @@ const crashes = () => { const c = sh('logcat', '-d', '-b', 'crash'); return c.in
 /* Runs one test file: prepares the phone, reports crashes and errors in the page, and sets the exit code. */
 async function run(name, test) {
   const who = name + ', Android ' + sh('getprop', 'ro.build.version.release') + ' (API ' + api + ')';
+  setTimeout(() => { shot('stuck'); console.log('FAIL stuck: still not done after 9 minutes\nin front: ' + front()); process.exit(1); }, 540000);
   try {
     console.log(who + ', web view ' + (sh('dumpsys', 'webviewupdate').match(/Current WebView package[^:]*: \(([^)]*)\)/) || [])[1]);
     sh('logcat', '-G', '16M'); sh('logcat', '-c'); sh('dumpsys', 'battery', 'unplug');
     // An emulator draws without a graphics chip. Animations would keep it too busy.
     for (const what of ['window_animation_scale', 'transition_animation_scale', 'animator_duration_scale']) sh('settings', 'put', 'global', what, '0');
     sh('settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed');      // "Viewing full screen", shown once
+    // Back to normal, if an earlier try stopped halfway.
+    for (const c of ['svc wifi enable', 'svc data enable', 'settings put system font_scale 1.0', 'cmd notification set_dnd off', 'rm -f /sdcard/D*/chalk-and-iron-backup*']) sh(c);
     await calm(); await test();
     // [object Object]: a call to Android that failed, such as looking for updates without a connection. The app deals with those.
     const errors = sh('logcat', '-d', '-s', 'Capacitor/Console:E').split('\n').filter(l => / E Capacitor/.test(l) && !/Failed to load resource|Msg: \[object Object\]/.test(l));
@@ -124,4 +129,4 @@ async function run(name, test) {
   process.exit(fails ? 1 : 0);
 }
 
-module.exports = {APP, api, ok, sleep, adb, sh, shot, waitFor, until, screen, find, tapAt, tapText, texts, key, front, pid, debug, page, spot, tap, tapFor, openApp, goTo, startProgram, notes, crashes, run};
+module.exports = {APP, api, ok, sleep, adb, sh, shot, waitFor, until, screen, find, findAll, tapAt, tapText, texts, key, front, pid, debug, page, spot, tap, tapFor, openApp, goTo, startProgram, notes, crashes, run};

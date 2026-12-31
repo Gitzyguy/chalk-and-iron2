@@ -3376,7 +3376,7 @@ async function backup() {
    then: what to show next (the end-of-cycle training max review), however this sheet is closed. */
 function backupAskSheet(then) {
   sheet(`<div class="hd"><h2>Workout saved</h2><button class="x" data-act="close">✕</button></div>
-    <p class="sub">Back up now? ${backupDir ? 'It saves to <b>' + esc(backupDir.name) + '</b>.' : 'Pick Google Drive in the share menu.'} A backup file is the only copy of your workouts that survives ${webOrApp("clearing Chrome's data", 'removing the app')} or losing this phone.</p>
+    <p class="sub">Back up now? ${backupDir ? 'It saves to <b>' + esc(backupDir.name) + '</b>.' : 'Pick Google Drive in the share menu.'} ${webOrApp("A backup file is the only copy of your workouts that survives clearing Chrome's data or losing this phone.", 'If you remove the app or lose this phone, a backup file is the copy to count on.')}</p>
     <button class="btn primary block" id="baGo">Back up now</button>
     <button class="btn ghost block mt" data-act="close">Not now</button>
     <div class="small mt">Turn this off in Settings, Your data.</div>`, bg => {

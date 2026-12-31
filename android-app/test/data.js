@@ -1,9 +1,9 @@
 /* Your data in the Android app, on an emulator: restoring a backup from the web version, the backup folder, the share menu,
    the second copy, an update, and what Android's own backup brings back.
-     node test/data.js web-backup.json test.apk test-99.apk */
+     node test/data.js web-backup.json test-99.apk */
 const fs = require('fs'), http = require('http'), crypto = require('crypto'), path = require('path');
-const {APP, ok, sleep, adb, sh, shot, waitFor, until, screen, find, tapAt, tapText, texts, key, front, page, tap, openApp, goTo, run} = require('./phone.js');
-const [BACKUP, APK, APK99] = process.argv.slice(2), web = JSON.parse(fs.readFileSync(BACKUP));
+const {APP, api, ok, sleep, adb, sh, shot, waitFor, until, screen, find, tapAt, tapText, texts, key, front, page, tap, openApp, goTo, run} = require('./phone.js');
+const [BACKUP, APK99] = process.argv.slice(2), web = JSON.parse(fs.readFileSync(BACKUP));
 
 /* What has to survive everything below: each workout with its sets, the training maxes, the place in the program, the weigh-ins. */
 const essence = d => JSON.stringify([d.sessions.map(s => [s.date, s.day, s.ex.map(e => [e.ex, e.sets.map(x => [x.w, x.r])])]), d.programs[d.active].tm, d.pos[d.active], d.body.weights.map(w => [w.d, w.lb])]);
@@ -50,7 +50,9 @@ run('data', async () => {
   await until('the share menu', () => !inApp()); await sleep(2500); shot('share menu');
   console.log('     share menu: ' + texts(screen())); key('BACK');
   ok(await waitFor(inApp, 10) && !await sleep(1500) && await page("S.settings.lastBackup + $('#toast').textContent") === String(last), 'share menu: closed without sharing does not count as a backup');
-  await tap('.grid2 [data-act=backup]'); await until('the share menu', () => !inApp()); await sleep(2000); await tapText('Drive'); await sleep(5000); shot('shared');
+  await tap('.grid2 [data-act=backup]'); await until('the share menu', () => !inApp()); await sleep(2000);
+  if (api < 33) { sh('input', 'swipe', '360', '1000', '360', '400', '300'); await sleep(1500); }      // the apps are further down there
+  await tapText('Drive'); await sleep(5000); shot('shared');
   console.log('     Drive: ' + front() + ': ' + texts(screen())); key('BACK'); await sleep(1500); await openApp();
   ok(await toastSays('Backup saved') && await page('S.settings.lastBackup') > last, 'share menu: an app picked counts as a backup');
 
@@ -86,7 +88,8 @@ run('data', async () => {
   sh('bmgr', 'enable', 'true'); sh('bmgr', 'transport', 'com.android.localtransport/.LocalTransport'); await sleep(1000);
   await page('save(true)'); await sleep(6000);
   const said2 = sh('bmgr', 'backupnow', APP); console.log('     ' + said2.replace(/\n/g, ' / ').slice(0, 300));
-  await stop(); adb('uninstall', APP); adb('install', APK); await sleep(3000); await openApp();
+  /* The version the backup came from: Android does not bring back the data of a newer version into an older one. */
+  await stop(); adb('uninstall', APP); adb('install', APK99); await sleep(3000); await openApp();
   ok(await same(), 'removed and installed again: Android\'s backup brings everything back');
   sh('rm', '/sdcard/Download/' + name, '/sdcard/Documents/' + inFolder()[0]);
 });

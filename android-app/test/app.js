@@ -1,7 +1,7 @@
 /* What a browser or the phone does around the page, in the Android app on an emulator: back button, screen that stays on,
    keyboard, text size, guides, links, videos, a page that crashes. At the end the same with the app that gets published.
      node test/app.js chalk-and-iron.apk */
-const {APP, api, ok, sleep, adb, sh, shot, waitFor, until, screen, tapText, texts, key, front, pid, debug, page, spot, tap, openApp, goTo, startProgram, run} = require('./phone.js');
+const {APP, api, ok, sleep, adb, sh, shot, waitFor, until, screen, findAll, tapAt, tapText, texts, key, front, pid, debug, page, spot, tap, openApp, goTo, startProgram, run} = require('./phone.js');
 const APK = process.argv[2], inApp = () => front().startsWith(APP);
 const results = () => sh('logcat', '-d', '-s', 'RestTimer:I').split('\n').filter(l => l.includes('done {'));
 
@@ -77,8 +77,9 @@ run('app', async () => {
   await tapText('Start a basic 5/3/1 program', 30); await sleep(3000); shot('published app');
   await tapText('Settings'); await tapText('Check for updates'); await sleep(5000); shot('published app, updates');
   const says = texts(screen()); ok(/up to date|Could not reach GitHub/.test(says), 'published app: Check for updates asks GitHub: ' + (says.match(/[^|]*(up to date|GitHub)[^|]*/) || [])[0]);
-  await tapText('Workout'); await sleep(2000); shot('published app, workout'); console.log('     ' + texts(screen()));
-  await tapText('done'); if (api >= 33) await tapText('Allow');
+  await tapText('Workout'); await tapText('Set training max'); await tapText('tmV'); await sleep(1500); sh('input', 'text', '200'); key('BACK'); await sleep(1500);
+  await tapText('Save'); await sleep(2000); shot('published app, workout');
+  tapAt(findAll('done')[0]); if (api >= 33) await tapText('Allow');
   key('SLEEP'); ok(await waitFor(() => results().length, 70) && /"seconds":60,"where":"locked".*"error":""/.test(results()[0]), 'published app: a 1:00 rest ends with the phone locked: ' + (results()[0] || 'nothing').replace(/.*done /, ''));
   ok(!sh('dumpsys', 'package', APP).match(/\bDEBUGGABLE\b/), 'published app: it is the real one, not a test build');
 });

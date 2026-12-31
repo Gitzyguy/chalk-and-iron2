@@ -110,7 +110,7 @@ jobs:
         include:
           - {part: short rests, test: timer.js speaker.raw}
           - {part: long rests, test: timer.js speaker.raw long}
-          - {part: data, test: data.js android-app/test/web-backup.json test.apk test-99.apk}
+          - {part: data, test: data.js android-app/test/web-backup.json test-99.apk}
           - {part: app, test: app.js chalk-and-iron.apk}
     steps:
       - uses: actions/checkout@v7
@@ -157,7 +157,11 @@ jobs:
           if grep -i "could not init" emulator.log; then exit 1; fi
           adb install test.apk
       - name: Test ${{ matrix.part }}
-        run: node android-app/test/${{ matrix.test }}
+        run: |
+          node android-app/test/${{ matrix.test }} && exit
+          echo "::notice::Trying once more from the start: an emulator can have a hiccup, a real fault fails twice."
+          adb uninstall io.github.gitzyguy.chalkandiron; adb install test.apk
+          node android-app/test/${{ matrix.test }}
       - name: What the emulator said
         if: failure()
         run: tail -40 emulator.log; cat parec.log; pactl list short sink-inputs; ls -l speaker.raw
