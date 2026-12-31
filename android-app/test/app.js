@@ -68,7 +68,7 @@ run('app', async () => {
   await openApp(); ok(await page("location.host === 'localhost' && !!document.querySelector('.sheet-bg')"), 'and the app is still where it was'); await page('closeSheet()');
 
   /* ---------- Android closes the page ---------- */
-  const p2 = pid(); await debug(send => send('Page.crash')).catch(() => {}); await sleep(3000); await openApp();
+  const p2 = pid(); debug(send => send('Page.crash')).catch(() => {}); await sleep(6000); await openApp();      // no answer to wait for
   ok(pid() === p2 && await page('S.live.ex[0].sets[0].done'), 'the page crashed: the app loads it again, with the workout');
 
   /* ---------- the app that gets published ---------- */
