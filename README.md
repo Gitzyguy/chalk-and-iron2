@@ -2,14 +2,14 @@
 
 A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
 
-Version 3.17.0
+Version 3.17.1
 
 ## What it does
 
 - **Workout screen**
   - Fills in today's weights from your training max or your last session.
   - Shows the plates to load per side, using only plates you own. Keeps a 45 on the bottom when it can; tap the plates under a set to load it another way.
-  - Rest timer that adjusts to how hard the set felt (Easy, Hard, Fail), warmup sets, AMRAP sets.
+  - Rest timer that adjusts to how hard the set felt (Easy, Hard, Fail), warmup sets, AMRAP sets. **Settings > Same beep in other apps** saves the beep as a sound file to use as the app's Android notification sound.
   - Change your training max mid-workout and the remaining sets update.
   - Celebrates wins: a PR tag and a short note when a set beats your best reps at that weight, your heaviest weight or your best estimated max; when every set hits the top of the range it says the weight goes up next time; when the weight holds it tells you if you did more reps or more volume than last time. Saving a workout shows today's PRs and your weeks in a row. Turn it off in Settings.
 - **Plateau check**
