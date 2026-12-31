@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "updated": "2026-12-31",
- "sheetRevision": 120,
+ "sheetRevision": 121,
  "targets": {
   "protein": 200,
   "fat": 65
@@ -2860,14 +2860,14 @@
    "item": "Steamed veggies (side)",
    "order": "Ask for steamed veggies as your side instead of chips.",
    "kcal": 60,
-   "p": 3,
-   "f": 1,
-   "c": 10,
+   "p": 4,
+   "f": 0,
+   "c": 11,
    "cost": "$2-4",
-   "data": "Estimate",
-   "source": "https://foods.fatsecret.com/calories-nutrition/jasons-deli",
-   "notes": "60 kcal from menu; macros estimated. Rechecked Dec 6, 2026: the Jason's Deli Oct 2024 menu lists sides at 60 to 250 cal with no separate figure for steamed veggies. Still an estimate.",
-   "checked": "2026-12-06",
+   "data": "Third-party",
+   "source": "https://www.nutritionix.com/jasons-deli/menu/premium",
+   "notes": "Jason's Deli numbers as listed by Nutritionix (updated 05/20/2025). Sodium 55 mg, fiber 4 g. Macros were estimates (3 g protein, 1 g fat, 10 g carbs) before 2026-12-30.",
+   "checked": "2026-12-30",
    "verified": "No",
    "sauce": "None",
    "comes": "Not listed by the source."
@@ -13432,12 +13432,12 @@
    "rank": "3",
    "order": "Build your own chicken sandwich, double chicken + steamed veggies.",
    "kcal": 600,
-   "p": 69,
-   "f": 12,
-   "c": 54,
+   "p": 70,
+   "f": 11,
+   "c": 55,
    "cost": "$16-21",
    "data": "Mixed",
-   "notes": "Built from the guide items: Build your own chicken sandwich, double chicken; Steamed veggies (side). Veggie macros are estimated.",
+   "notes": "Built from the guide items: Build your own chicken sandwich, double chicken; Steamed veggies (side).",
    "how": "Say \"Build your own on multigrain wheat, grilled chicken breast with double chicken, lettuce, tomato and stone-ground mustard. No mayo, no cheese.\" Then ask for steamed veggies as your side instead of chips."
   },
   {
