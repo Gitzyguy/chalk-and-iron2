@@ -278,7 +278,7 @@ body.food nav{display:none}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.16.3';
+const APP_VERSION = '3.17.0';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 
 /* ---------- small helpers ---------- */
@@ -547,11 +547,13 @@ function plateChain(e, ex, start) {
     if (perSide <= 0) return [{plates:[], total:bar, exact:w === bar, pin}];
     let opts = Math.abs(perSide / PU - Math.round(perSide / PU)) < 1e-9 ? plateOptions(Math.round(perSide / PU), floor, r) : [];
     if (floor && opts.length) { const least = Math.min(...opts.map(steel)); opts = opts.filter(o => steel(o) === least); }
+    if (s.pl && opts.length) { const mine = opts.filter(o => plateKey(o) === s.pl); if (mine.length) opts = mine; }   // 3.17.0: your pick for this set
     return opts.length ? opts.map(pl => ({plates:pl, total:w, exact:true, pin})) : [plateCombo(w, ex, e)];
   });
   /* 3.16.1: plates you load or strip are what cost effort (the swap count below). Plates that just stay
-     on the bar cost almost nothing, so a set never strips the 45s to save one small plate. In a tie, the heavier plate goes on first. */
-  const nodeCost = c => c.plates.length * 0.01 - (!floor && c.plates[0] ? c.plates[0].w * 0.002 : 0) + c.plates.reduce((a, p) => a + (!floor && p.kind === 'bumper' ? 3 : 0), 0) + (floor && c.plates.length && c.plates[0].kind !== 'bumper' ? 3 : 0);
+     on the bar cost almost nothing, so a set never strips the 45s to save one small plate. 3.17.0: a 45 on the bottom wins unless it costs
+     clearly more plate changes over the whole exercise (about one extra swap for every two sets). */
+  const nodeCost = c => c.plates.length * 0.01 - (!floor && c.plates[0] ? c.plates[0].w * 0.06 : 0) + c.plates.reduce((a, p) => a + (!floor && p.kind === 'bumper' ? 3 : 0), 0) + (floor && c.plates.length && c.plates[0].kind !== 'bumper' ? 3 : 0);
   const swap = (a, b) => { let k = 0; while (k < a.length && k < b.length && a[k].w === b[k].w && a[k].kind === b[k].kind) k++; return (a.length - k) + (b.length - k); };
   /* Viterbi over the sets */
   let prev = [{c:{plates:start || []}, cost:0, path:[]}];   // start: what is already on the bar
@@ -575,6 +577,29 @@ function plateChainAt(ei) {
     const ch = plateChainAt(ei - 1); for (let i = ch.length - 1; i >= 0; i--) if (ch[i]) { start = ch[i].plates; break; }
   }
   return plateChain(e, ex, start);
+}
+const plateKey = pl => pl.map(p => (p.kind === 'bumper' ? 'B' : '') + p.w).join(',');
+/* 3.17.0: tap a set's plates to choose another way to load that weight. The sets after it plan from your choice. */
+function platePickSheet(ei, si) {
+  const e = L && L.ex[ei], s = e && e.sets[si]; if (!s) return;
+  const ex = S.exercises[e.ex], r = rigOf(ex, e), w = s.w != null ? s.w : s.tw; if (!r || !w) return;
+  const per = (w - r.base) / r.m, floor = r.mode !== 'pin' && !!(ex && ex.floor);
+  if (per <= 0 || Math.abs(per / PU - Math.round(per / PU)) > 1e-9) return toast('No other way to load ' + fmtW(w) + ' with your plates.');
+  let all = plateOptions(Math.round(per / PU), floor, r);
+  if (!floor) { const iron = all.filter(o => o.every(p => p.kind !== 'bumper')); if (iron.length) all = iron; }   // bumpers only where the lift uses them
+  const opts = all.sort((a, b) => a.length - b.length || (b[0] ? b[0].w : 0) - (a[0] ? a[0].w : 0)).slice(0, 8);
+  if (opts.length < 2) return toast('Only one way to load ' + fmtW(w) + ' with your plates.');
+  const cur = plateChainAt(ei)[si], curKey = cur ? plateKey(cur.plates) : '';
+  const pin = r.mode === 'pin' ? r.m : 0, fmt = pl => plateFmt({plates:pl, total:w, exact:true, pin});
+  sheet(`<div class="hd"><h2>${fmtW(w)} lb · plates</h2><button class="x" data-act="close">✕</button></div>
+    <p class="sub">Pick how to load this set. The sets after it adjust to what is already on the bar.</p>
+    <div class="list card">${opts.map(o => `<button class="it" data-plk="${esc(plateKey(o))}" style="width:100%;text-align:left"><div class="grow mono">${esc(fmt(o))}</div>${plateKey(o) === curKey ? '<span class="pill">now</span>' : ''}</button>`).join('')}</div>
+    ${s.pl ? `<button class="btn block mt" data-plk="">Back to automatic (fewest plate changes)</button>` : ''}`, bg => {
+    bg.querySelectorAll('[data-plk]').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.plk; if (k) s.pl = k; else delete s.pl;
+      touchLive(true); closeSheet(bg); render();
+    }));
+  });
 }
 function plateFmt(c) {
   if (!c) return '';
@@ -1388,7 +1413,7 @@ function exerciseCard(e, ei, p, nx) {
     const tgt = `${wtxt} × ${reps}`;
     const locked = s.done && lock && !s.edit, ro = locked ? ' readonly tabindex="-1"' : '';
     const isNext = nx && nx.ei === ei && nx.si === si;
-    const pc = chain[si] ? `<span class="pt">${esc(plateFmt(chain[si]))}</span>` : (s.done && lock ? '<span class="pt"></span>' : '');
+    const pc = chain[si] ? `<button class="pt" data-act="platePick" data-ei="${ei}" data-si="${si}" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;text-decoration:underline dotted;text-underline-offset:3px">${esc(plateFmt(chain[si]))}</button>` : (s.done && lock ? '<span class="pt"></span>' : '');
     const edit = s.done && lock ? `<button class="link" data-act="editSet" data-ei="${ei}" data-si="${si}">${s.edit ? 'Done editing' : 'Edit'}</button>` : '';
     h += `<div class="set ${s.warm ? 'warm' : ''} ${s.done ? 'done' : ''} ${isNext ? 'next' : ''}" data-row="${ei}-${si}"><div class="lbl">${esc(s.lbl)}</div><div class="tgt">${tgt}${s.amrap ? ' <span class="tag">AMRAP</span>' : ''}${prs[si] ? ` <span class="tag gold" title="${esc(prText(s, prs[si]))}">PR</span>` : ''}</div>
       <input class="num" type="number" inputmode="decimal" step="any" data-in="w" data-ei="${ei}" data-si="${si}" value="${s.w != null ? fmtW(s.w) : ''}" placeholder="lb" aria-label="weight"${ro}>
@@ -3218,7 +3243,7 @@ function importCsv() {
 /* ---------- help and updates ---------- */
 const HELP = [
   ['Getting around', `<p><b>Workout</b> is today's session. <b>History</b> lists every workout and every exercise with charts. <b>Body</b> tracks weight, phases and calories. <b>Program</b> is where you pick and edit programs. <b>Settings</b> has plates, bars, timers, backup and updates. The <b>?</b> at the top opens this guide from any screen.</p>`],
-  ['Logging a workout', `<p>Weights are filled in for you. Do the set, then tap the check box. If you did different weight or reps, change the boxes first (you can also fix them after checking). Tap <b>&minus;</b> or <b>+</b> beside the reps to change them by one without typing. Sets marked <b>AMRAP</b> mean as many reps as you can: type what you got.</p><p>Checking a set starts the rest timer at the bottom on <b>Easy</b> (by default 1:00 between warmups, 1:30 after the last warmup, 1:30 after main sets, 0:45 after accessory sets and 1:00 when you move to a different exercise, whatever the effort); tap <b>Hard</b> or <b>Fail</b> if the set was harder (times are in Settings; 0 turns one off), or +30 / Skip. If you got fewer reps than the target, it switches to Fail by itself. Checked sets lock so they cannot change by accident; tap <b>Edit</b> under a set to change it. The screen scrolls to the next set for you. The app shows one exercise at a time: when its last set is checked it moves to the next exercise. Tap a name in the row at the top (or the buttons under the card) to go back or skip ahead, or <b>Show all</b> to see the whole day; <b>Back to</b> returns you to the set you are on. <b>Options</b> on a card changes its sets, reps and rest times, for this workout or always. The main lift's warmups and work sets are on the same card. Turn this off in Settings, Workout. If you lock your phone or switch apps during rest, it beeps when you come back; turn on <b>Notify me in other apps</b> in Settings for a notification (it can be late). Typing a weight in one set fills it into the sets after it. Under each exercise, <b>Last</b> shows what you did last time; if that was a deload it shows your last full week instead and says so. Below it: your best AMRAP set of the last 8 weeks and your heaviest set ever. Tap an exercise name to see its full history. A set that beats your best gets a gold <b>PR</b> tag: more reps than ever at that weight or heavier, your heaviest weight, or your best estimated max. When you finish an exercise, a short note says if every set hit the top of the range (and the weight next time), or if you did more reps or volume than last time. Turn these off in Settings, <b>Celebrate PRs and progress</b>. When you are done tap <b>Finish workout</b>; only checked sets are saved. You can close the app mid-workout and pick up where you left off.</p>`],
+  ['Logging a workout', `<p>Weights are filled in for you. Do the set, then tap the check box. If you did different weight or reps, change the boxes first (you can also fix them after checking). Tap <b>&minus;</b> or <b>+</b> beside the reps to change them by one without typing. Sets marked <b>AMRAP</b> mean as many reps as you can: type what you got.</p><p>Checking a set starts the rest timer at the bottom on <b>Easy</b> (by default 1:00 between warmups, 1:30 after the last warmup, 1:30 after main sets, 0:45 after accessory sets and 1:00 when you move to a different exercise, whatever the effort); tap <b>Hard</b> or <b>Fail</b> if the set was harder (times are in Settings; 0 turns one off), or +30 / Skip. If you got fewer reps than the target, it switches to Fail by itself. Checked sets lock so they cannot change by accident; tap <b>Edit</b> under a set to change it. The screen scrolls to the next set for you. The app shows one exercise at a time: when its last set is checked it moves to the next exercise. Tap a name in the row at the top (or the buttons under the card) to go back or skip ahead, or <b>Show all</b> to see the whole day; <b>Back to</b> returns you to the set you are on. <b>Options</b> on a card changes its sets, reps and rest times, for this workout or always. The main lift's warmups and work sets are on the same card. Turn this off in Settings, Workout. If you lock your phone or switch apps during rest, it beeps when you come back; turn on <b>Notify me in other apps</b> in Settings for a notification (it can be late). Typing a weight in one set fills it into the sets after it. Tap the plates under a set to pick a different way to load it; the sets after it adjust. Under each exercise, <b>Last</b> shows what you did last time; if that was a deload it shows your last full week instead and says so. Below it: your best AMRAP set of the last 8 weeks and your heaviest set ever. Tap an exercise name to see its full history. A set that beats your best gets a gold <b>PR</b> tag: more reps than ever at that weight or heavier, your heaviest weight, or your best estimated max. When you finish an exercise, a short note says if every set hit the top of the range (and the weight next time), or if you did more reps or volume than last time. Turn these off in Settings, <b>Celebrate PRs and progress</b>. When you are done tap <b>Finish workout</b>; only checked sets are saved. You can close the app mid-workout and pick up where you left off.</p>`],
   ['Training max (TM)', `<p>5/3/1 weights come from a training max, usually 90% of your true 1 rep max. Change it with the <b>training max button</b> in the top card of the Workout screen, the link under the main lift, or in <b>Program</b>. You can type a 1 rep max instead and it uses 90%.</p><p>Changing it updates every set you have not checked yet today, plus all future weeks. After week 4 of each cycle the app suggests new maxes: a lift goes up only if you logged its AMRAP sets and hit the target reps on every one. Skipped lifts hold.</p>`],
   ['Weeks, days and cycles', `<p>5/3/1 runs 4 weeks: 5s, 3s, 5/3/1 and a deload. Finishing a workout moves you to the next day. Tap <b>Change</b> on the Workout screen to jump to any week, day or cycle, for example to skip a deload or redo a missed day.</p><p>Tap <b>Upcoming</b> on the Workout screen to see your next workouts with their sets and weights. In the deload week (week 4) accessories get lighter: half the reps, half the sets or full, as you choose in Settings.</p>`],
   ['How accessory weights are picked', `<p>Accessories use a rep range like 3 x 8-10. When every set reaches the top of the range, the next workout adds one weight step and shows <b>Go up</b>. If your last session used a very different rep range, the weight is estimated from that set. On straight 5x5 style programs, missing reps twice at the same weight drops it about 10% (<b>Reset</b>). On deload weeks accessories are cut to half the sets (switch in Settings).</p><p>Deload weeks never change a weight: the deload keeps last time's weight, and the week after picks up from your last full week.</p>`],
@@ -3508,6 +3533,7 @@ const actions = {
   restAdd: () => { if (rest.end) { rest.end += 30000; rest.total += 30; tickRest(); } },
   restSkip: () => stopRest(),
   backup: () => backup(),
+  platePick: el => platePickSheet(+el.dataset.ei, +el.dataset.si),
   pickFolder: () => pickBackupFolder(),
   forgetFolder: () => forgetBackupFolder(),
   blkRetry: () => location.reload(),
