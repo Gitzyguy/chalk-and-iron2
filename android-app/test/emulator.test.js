@@ -25,12 +25,15 @@ const tapAt = p => sh('input', 'tap', p.x, p.y);
 const tap = async text => tapAt(await find(text));
 const openApp = async () => { sh('input', 'keyevent', 'KEYCODE_WAKEUP'); sh('wm', 'dismiss-keyguard'); sh('am', 'start', '-n', APP + '/io.github.gitzyguy.chalkandiron.MainActivity'); await sleep(1500); };
 
-/* ---------- what the app logged ---------- */
+/* ---------- what the phone and the app say ---------- */
+const COUNTDOWN = '|' + APP + '|1|', REST_DONE = '|' + APP + '|2|';
+const notes = () => sh('cmd', 'notification', 'list');       // the ones showing now
+const alarmSet = () => new RegExp('Alarm\\{[^\\n]*' + APP).test(sh('dumpsys', 'alarm'));
 const results = () => sh('logcat', '-d', '-s', 'RestTimer:I').split('\n').map(l => l.match(/done (\{.*\})/)).filter(Boolean).map(m => JSON.parse(m[1]));
 
 /* ---------- the speaker ---------- */
-/* Beeps heard in the last `ms`, each with its pitch, length and age. Works in 10 ms steps. */
-function beeps(ms) {
+/* Every sound of 50 ms or more in the last `ms`, with its pitch and length. Works in 10 ms steps. */
+function sounds(ms) {
   const size = fs.statSync(RAW).size & ~1, bytes = Math.min(size, Math.round(ms / 1000 * RATE) * 2), fd = fs.openSync(RAW, 'r'), buf = Buffer.alloc(bytes);
   fs.readSync(fd, buf, 0, bytes, size - bytes); fs.closeSync(fd);
   const x = new Int16Array(buf.buffer, buf.byteOffset, bytes >> 1), step = RATE / 100, out = [];
@@ -41,12 +44,14 @@ function beeps(ms) {
     if (Math.sqrt(sum / step) > 300) { if (!cur) out.push(cur = {at: i, steps: 0, cross: 0}); cur.steps++; cur.cross += cross; }
     else cur = null;
   }
-  return out.filter(b => b.steps >= 5).map(b => ({hz: Math.round(b.cross / 2 / (b.steps / 100)), ms: b.steps * 10, ago: Math.round((x.length - b.at) / RATE * 1000), at: b.at / RATE}));
+  return out.filter(b => b.steps >= 5).map(b => ({hz: Math.round(b.cross / 2 / (b.steps / 100)), ms: b.steps * 10, at: b.at / RATE}));
 }
+/* Only the rest beep: other sounds, such as the phone's own lock click, have another pitch. */
+const beeps = ms => sounds(ms).filter(s => Math.abs(s.hz - 1320) < 60);
 function heardIt(since, name) {
   const b = beeps(Date.now() - since), gap = b.length === 2 ? Math.round((b[1].at - b[0].at) * 1000) : 0;
-  ok(b.length === 2 && b.every(t => Math.abs(t.hz - 1320) < 60 && t.ms > 150 && t.ms < 280) && Math.abs(gap - 300) < 40,
-    name + ': the speaker played the beep ' + JSON.stringify(b.map(t => t.hz + ' Hz for ' + t.ms + ' ms')) + (gap ? ', ' + gap + ' ms apart' : ''));
+  const good = b.length === 2 && b.every(t => t.ms > 150 && t.ms < 280) && Math.abs(gap - 300) < 40;
+  ok(good, name + ': the speaker played ' + (good ? 'two beeps, ' + b.map(t => t.hz + ' Hz for ' + t.ms + ' ms').join(' and ') + ', ' + gap + ' ms apart' : JSON.stringify(sounds(Date.now() - since))));
 }
 
 /* ---------- one rest ---------- */
@@ -72,12 +77,12 @@ const pid = () => sh('pidof', APP);
 
 (async () => {
   console.log('Android ' + sh('getprop', 'ro.build.version.release') + ' (API ' + api + '), WebView ' + (sh('dumpsys', 'webviewupdate').match(/Current WebView package[^:]*: \(([^)]*)\)/) || [])[1]);
-  sh('logcat', '-c'); sh('media', 'volume', '--stream', '3', '--set', '10'); sh('dumpsys', 'battery', 'unplug');
+  sh('logcat', '-G', '16M'); sh('logcat', '-c'); sh('media', 'volume', '--stream', '3', '--set', '10'); sh('dumpsys', 'battery', 'unplug');
 
   await openApp(); await find('Start a rest.', 40); shot('first-open');
   if (api >= 33) {
     await tap('0:15'); await tap('Allow'); await sleep(1000);
-    ok(/"?Resting"?/.test(sh('dumpsys', 'notification', '--noredact')), 'first start: asks for notifications, then starts');
+    ok(notes().includes(COUNTDOWN), 'first start: asks for notifications, then starts');
     await sleep(17000);
   }
 
@@ -88,10 +93,9 @@ const pid = () => sh('pidof', APP);
     sh('am', 'start', '-a', 'android.settings.SETTINGS'); await sleep(2000);
     const svc = sh('dumpsys', 'activity', 'services', APP);
     ok(/isForeground=true/.test(svc), 'another app: the timer runs as a foreground service');
-    ok(/Resting/.test(sh('dumpsys', 'notification', '--noredact')), 'another app: the countdown is in the notifications');
+    ok(notes().includes(COUNTDOWN) && alarmSet(), 'another app: the countdown is in the notifications and the alarm is set');
   });
-  const notes = sh('dumpsys', 'notification', '--noredact');
-  ok(/Rest done/.test(notes) && !/Resting/.test(notes.split('Notification List')[1] || notes.slice(0, 20000)), 'another app: "Rest done" replaced the countdown');
+  ok(notes().includes(REST_DONE) && !notes().includes(COUNTDOWN), 'another app: "Rest done" replaced the countdown');
 
   await rest('locked and idle', 90, 'locked', async () => {
     await lock();
@@ -113,7 +117,7 @@ const pid = () => sh('pidof', APP);
 
   const t = Date.now(), skipped = await rest('skip', 15, null, async p => { tapAt(p); await sleep(500); });
   ok(!skipped.length && !beeps(Date.now() - t).length, 'skip: no beep after Skip');
-  ok(!/isForeground=true/.test(sh('dumpsys', 'activity', 'services', APP)) && !sh('dumpsys', 'alarm').includes('*walarm*:' + APP), 'skip: nothing left running');
+  ok(!/isForeground=true/.test(sh('dumpsys', 'activity', 'services', APP)) && !notes().includes(APP) && !alarmSet(), 'skip: no countdown, alarm or service left');
 
   if (api >= 37) {
     console.log('     strict audio rules: ' + sh('cmd', 'audio', 'set-enable-hardening', 'enable'));
