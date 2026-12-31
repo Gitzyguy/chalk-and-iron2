@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated": "2026-12-28",
- "sheetRevision": 117,
+ "updated": "2026-12-31",
+ "sheetRevision": 121,
  "targets": {
   "protein": 200,
   "fat": 65
@@ -2497,8 +2497,8 @@
   {
    "type": "Mexican",
    "restaurant": "Chipotle",
-   "item": "Chicken salad bowl, double meat",
-   "order": "Salad bowl: double chicken, black beans, fajita veggies, fresh tomato salsa, green salsa, romaine. No rice, cheese or sour cream.",
+   "item": "Chicken salad bowl, double meat (build your own)",
+   "order": "Build your own. Say \"salad bowl, double chicken, black beans, fajita veggies, fresh tomato salsa, green salsa\". Say \"no rice, no cheese, no sour cream\".",
    "kcal": 555,
    "p": 73,
    "f": 15.5,
@@ -2515,8 +2515,8 @@
   {
    "type": "Mexican",
    "restaurant": "Chipotle",
-   "item": "Chicken bowl with rice, double meat",
-   "order": "Bowl: double chicken, white rice, black beans, fajita veggies, tomato salsa, cheese.",
+   "item": "Chicken bowl with rice, double meat (build your own)",
+   "order": "Build your own. Say \"bowl, white rice, black beans, double chicken, fajita veggies, tomato salsa, cheese\".",
    "kcal": 855,
    "p": 83,
    "f": 27.5,
@@ -2533,8 +2533,8 @@
   {
    "type": "Mexican",
    "restaurant": "Chipotle",
-   "item": "Chicken burrito, no rice",
-   "order": "Burrito: chicken, black beans, fajita veggies, tomato salsa.",
+   "item": "Chicken burrito, no rice (build your own)",
+   "order": "Build your own. Say \"burrito, no rice, black beans, chicken, fajita veggies, tomato salsa\". No cheese or sour cream.",
    "kcal": 675,
    "p": 49,
    "f": 17.5,
@@ -2551,8 +2551,8 @@
   {
    "type": "Bowls",
    "restaurant": "CAVA",
-   "item": "Steak salad bowl, double steak",
-   "order": "SuperGreens, double grilled steak, tzatziki, tomato + cucumber, pickled onions, yogurt dill.",
+   "item": "Steak salad bowl, double steak (build your own)",
+   "order": "Build your own. Say \"salad bowl with SuperGreens, double grilled steak, tzatziki, tomato and cucumber, pickled onions, yogurt dill dressing\".",
    "kcal": 460,
    "p": 53,
    "f": 23,
@@ -2569,8 +2569,8 @@
   {
    "type": "Bowls",
    "restaurant": "CAVA",
-   "item": "Steak lentil bowl, double steak",
-   "order": "Black lentils, double grilled steak, tzatziki, tomato + cucumber, pickled onions, yogurt dill.",
+   "item": "Steak lentil bowl, double steak (build your own)",
+   "order": "Build your own. Say \"grain bowl with black lentils, double grilled steak, tzatziki, tomato and cucumber, pickled onions, yogurt dill dressing\".",
    "kcal": 695,
    "p": 68,
    "f": 29.5,
@@ -2821,20 +2821,20 @@
   {
    "type": "Burgers & sandwiches",
    "restaurant": "Jason's Deli",
-   "item": "Grilled Chicken Breast Sandwich (regular)",
-   "order": "Say \"Grilled Chicken Breast Sandwich\", regular size. Add extra grilled chicken for more protein.",
-   "kcal": 420,
-   "p": 34,
-   "f": 15,
-   "c": 45,
-   "cost": "$11-13",
-   "data": "Third-party",
-   "source": "https://foods.fatsecret.com/calories-nutrition/jasons-deli",
-   "notes": "FatSecret, Aug 2025. Sauce or dressing: not stated by the source.",
-   "checked": "2026-11-25",
+   "item": "Build your own chicken sandwich, double chicken",
+   "order": "Say \"Build your own on multigrain wheat, grilled chicken breast with double chicken, lettuce, tomato and stone-ground mustard. No mayo, no cheese.\"",
+   "kcal": 540,
+   "p": 66,
+   "f": 11,
+   "c": 44,
+   "cost": "$14-17",
+   "data": "Mixed",
+   "source": "https://fastfoodnutrition.org/jasons-deli/natural-grilled-chicken-breast",
+   "notes": "Built from parts: multigrain wheat bread 210 kcal, 10 g protein, 3 g fat, 38 g carbs; grilled chicken breast 160 kcal, 28 g protein, 4 g fat, 2 g carbs per portion, counted twice (FastFoodNutrition). Lettuce and tomato (10 kcal) are estimated. Assumes double means two full portions. Single chicken is about 380 kcal, 38 g protein, 7 g fat, 42 g carbs. Replaced the Grilled Chicken Breast Sandwich, which is not on the menu.",
+   "checked": "2026-12-30",
    "verified": "No",
-   "sauce": "Not stated",
-   "comes": "Not listed by the source."
+   "sauce": "Yes",
+   "comes": "Built to order: everything counted is in How to order. The side is not counted."
   },
   {
    "type": "Sides, add-ons & drinks",
@@ -2860,14 +2860,14 @@
    "item": "Steamed veggies (side)",
    "order": "Ask for steamed veggies as your side instead of chips.",
    "kcal": 60,
-   "p": 3,
-   "f": 1,
-   "c": 10,
+   "p": 4,
+   "f": 0,
+   "c": 11,
    "cost": "$2-4",
-   "data": "Estimate",
-   "source": "https://foods.fatsecret.com/calories-nutrition/jasons-deli",
-   "notes": "60 kcal from menu; macros estimated. Rechecked Dec 6, 2026: the Jason's Deli Oct 2024 menu lists sides at 60 to 250 cal with no separate figure for steamed veggies. Still an estimate.",
-   "checked": "2026-12-06",
+   "data": "Third-party",
+   "source": "https://www.nutritionix.com/jasons-deli/menu/premium",
+   "notes": "Jason's Deli numbers as listed by Nutritionix (updated 05/20/2025). Sodium 55 mg, fiber 4 g. Macros were estimates (3 g protein, 1 g fat, 10 g carbs) before 2026-12-30.",
+   "checked": "2026-12-30",
    "verified": "No",
    "sauce": "None",
    "comes": "Not listed by the source."
@@ -3091,8 +3091,8 @@
   {
    "type": "Mexican",
    "restaurant": "Freebirds",
-   "item": "High-protein burrito build",
-   "order": "High-protein tortilla, double white chicken, cilantro lime rice, black beans, fajita veggies, pico, salsa.",
+   "item": "High-protein burrito (build your own)",
+   "order": "Build your own. Say \"burrito on the high-protein tortilla, double white meat chicken, cilantro lime rice, black beans, fajita veggies, pico, salsa\".",
    "kcal": 811,
    "p": 64,
    "f": 18,
@@ -4153,8 +4153,8 @@
   {
    "type": "Burgers & sandwiches",
    "restaurant": "Hopdoddy",
-   "item": "Chicken patty on egg bun (built)",
-   "order": "Chicken patty, egg bun, lettuce, tomato, onion, HD1 steak sauce.",
+   "item": "Chicken patty on egg bun (build your own)",
+   "order": "Build your own, not a menu burger. Say \"chicken patty on an egg bun with lettuce, tomato, onion and HD1 steak sauce\". No cheese, no fries.",
    "kcal": 400,
    "p": 36,
    "f": 10.5,
@@ -4171,8 +4171,8 @@
   {
    "type": "Burgers & sandwiches",
    "restaurant": "Hopdoddy",
-   "item": "Bison patty on egg bun (built)",
-   "order": "Grass-fed bison, egg bun, lettuce, tomato, onion, HD1 steak sauce.",
+   "item": "Bison patty on egg bun (build your own)",
+   "order": "Build your own, not a menu burger. Say \"bison patty on an egg bun with lettuce, tomato, onion and HD1 steak sauce\". No cheese, no fries.",
    "kcal": 460,
    "p": 38,
    "f": 16.5,
@@ -4387,8 +4387,8 @@
   {
    "type": "Burgers & sandwiches",
    "restaurant": "Firehouse Subs",
-   "item": "Chicken sub (medium)",
-   "order": "Say \"medium Chicken sub\". Ask for no mayo or cheese (the savings are not counted).",
+   "item": "Grilled Chicken Breast sub (medium)",
+   "order": "Say \"medium Grilled Chicken Breast sub\". Ask for no mayo or cheese (the savings are not counted).",
    "kcal": 730,
    "p": 47,
    "f": 35,
@@ -4837,8 +4837,8 @@
   {
    "type": "Pizza",
    "restaurant": "Domino's",
-   "item": "Medium Crunchy Thin, Premium Chicken (1/4 pizza)",
-   "order": "Say \"Medium Crunchy Thin Crust pizza with Premium Chicken\", regular sauce and cheese, no other toppings. Eat 1/4 of the pizza.",
+   "item": "Medium thin crust chicken pizza, 1/4 (build your own)",
+   "order": "Build your own pizza. Say \"medium Crunchy Thin Crust with Premium Chicken\", regular sauce and cheese, no other toppings. Eat 1/4 of the pizza.",
    "kcal": 355,
    "p": 18,
    "f": 18,
@@ -5251,8 +5251,8 @@
   {
    "type": "Bowls",
    "restaurant": "Piada",
-   "item": "Salmon greens bowl (built)",
-   "order": "Say \"a mixed greens bowl with fresh salmon, cucumber and pickled red onion\", Yogurt Harissa dressing on the side.",
+   "item": "Salmon greens bowl (build your own)",
+   "order": "Build your own. Say \"a mixed greens bowl with fresh salmon, cucumber and pickled red onion, Yogurt Harissa dressing on the side\".",
    "kcal": 375,
    "p": 26,
    "f": 24,
@@ -5323,8 +5323,8 @@
   {
    "type": "Bowls",
    "restaurant": "Salata",
-   "item": "Grilled Chicken Salad (built, small lettuce base)",
-   "order": "Salata mix base with herb-marinated chicken. No dressing, no toppings.",
+   "item": "Grilled Chicken Salad, small (build your own)",
+   "order": "Build your own. Say \"small Salata mix base with herb-marinated chicken\". No dressing, no toppings.",
    "kcal": 210,
    "p": 21,
    "f": 4.5,
@@ -5341,8 +5341,8 @@
   {
    "type": "Bowls",
    "restaurant": "Salata",
-   "item": "Pesto Chicken Salad (built, small lettuce base)",
-   "order": "Salata mix base with pesto chicken. No dressing, no toppings.",
+   "item": "Pesto Chicken Salad, small (build your own)",
+   "order": "Build your own. Say \"small Salata mix base with pesto chicken\". No dressing, no toppings.",
    "kcal": 270,
    "p": 22,
    "f": 11,
@@ -5719,8 +5719,8 @@
   {
    "type": "Bowls",
    "restaurant": "Moe's Southwest Grill",
-   "item": "Double White Meat Chicken Bowl (seasoned rice cup, Oaxaca cheese)",
-   "order": "Say \"bowl with double white meat chicken\", with the seasoned rice cup portion and Oaxaca cheese. Say \"no beans\", and nothing else added.",
+   "item": "Double White Meat Chicken Bowl (build your own)",
+   "order": "Build your own. Say \"bowl with double white meat chicken, seasoned rice, Oaxaca cheese\". Say \"no beans\", and nothing else added.",
    "kcal": 650,
    "p": 52,
    "f": 21,
@@ -6026,7 +6026,7 @@
    "type": "Chicken",
    "restaurant": "KFC",
    "item": "Kentucky Grilled Chicken Breast",
-   "order": "Say \"Kentucky Grilled Chicken, breast piece\". No sides, no biscuit. Not every KFC has grilled; ask.",
+   "order": "Call first: most KFCs no longer sell grilled chicken. If yours does, say \"Kentucky Grilled Chicken, breast piece\". No sides, no biscuit.",
    "kcal": 210,
    "p": 38,
    "f": 7,
@@ -6169,8 +6169,8 @@
   {
    "type": "Burgers & sandwiches",
    "restaurant": "Salata",
-   "item": "Smoked Turkey Wrap (whole wheat)",
-   "order": "Whole wheat tortilla, smoked turkey. Fat-free sun-dried tomato dressing if you want one (about 5 kcal for the 1 oz wrap portion).",
+   "item": "Smoked Turkey Wrap, whole wheat (build your own)",
+   "order": "Build your own. Say \"wrap on a whole wheat tortilla with smoked turkey\". Fat-free sun-dried tomato dressing if you want one (about 5 kcal for the 1 oz wrap portion).",
    "kcal": 390,
    "p": 28,
    "f": 10,
@@ -6187,8 +6187,8 @@
   {
    "type": "Burgers & sandwiches",
    "restaurant": "Salata",
-   "item": "Grilled Chicken Wrap (whole wheat)",
-   "order": "Whole wheat tortilla, herb-marinated chicken. Fat-free sun-dried tomato dressing if you want one.",
+   "item": "Grilled Chicken Wrap, whole wheat (build your own)",
+   "order": "Build your own. Say \"wrap on a whole wheat tortilla with herb-marinated chicken\". Fat-free sun-dried tomato dressing if you want one.",
    "kcal": 450,
    "p": 26,
    "f": 12.5,
@@ -6205,8 +6205,8 @@
   {
    "type": "Bowls",
    "restaurant": "Salata",
-   "item": "Chicken Quinoa Bowl (built)",
-   "order": "Small Salata mix, herb-marinated chicken, quinoa, black beans, corn. Fat-free sun-dried tomato dressing.",
+   "item": "Chicken Quinoa Bowl (build your own)",
+   "order": "Build your own. Say \"small Salata mix base with herb-marinated chicken, quinoa, black beans and corn\", with the fat-free sun-dried tomato dressing.",
    "kcal": 320,
    "p": 25,
    "f": 5.5,
@@ -6223,8 +6223,8 @@
   {
    "type": "Bowls",
    "restaurant": "Salata",
-   "item": "Chipotle Shrimp Quinoa Bowl with pita chips (built)",
-   "order": "Small Salata mix, chipotle shrimp, quinoa, baked pita chips. Fat-free sun-dried tomato dressing.",
+   "item": "Chipotle Shrimp Quinoa Bowl (build your own)",
+   "order": "Build your own. Say \"small Salata mix base with chipotle shrimp, quinoa and baked pita chips\", with the fat-free sun-dried tomato dressing.",
    "kcal": 290,
    "p": 28,
    "f": 1.5,
@@ -6241,8 +6241,8 @@
   {
    "type": "Bowls",
    "restaurant": "Salata",
-   "item": "Double Chipotle Shrimp Quinoa Bowl with pita chips (built)",
-   "order": "Say \"small Salata mix base with chipotle shrimp, add extra chipotle shrimp, quinoa and baked pita chips\", with the fat-free sun-dried tomato dressing.",
+   "item": "Double Chipotle Shrimp Quinoa Bowl (build your own)",
+   "order": "Build your own. Say \"small Salata mix base with chipotle shrimp, add extra chipotle shrimp, quinoa and baked pita chips\", with the fat-free sun-dried tomato dressing.",
    "kcal": 370,
    "p": 46,
    "f": 1.5,
@@ -6259,8 +6259,8 @@
   {
    "type": "Bowls",
    "restaurant": "Salata",
-   "item": "Turkey and Chipotle Shrimp Quinoa Bowl with pita chips (built)",
-   "order": "Small Salata mix, smoked turkey plus chipotle shrimp (add extra), quinoa, baked pita chips. Fat-free sun-dried tomato dressing.",
+   "item": "Turkey and Chipotle Shrimp Quinoa Bowl (build your own)",
+   "order": "Build your own. Say \"small Salata mix base with smoked turkey, add chipotle shrimp as extra protein, quinoa and baked pita chips\", with the fat-free sun-dried tomato dressing.",
    "kcal": 400,
    "p": 48,
    "f": 3.5,
@@ -6277,8 +6277,8 @@
   {
    "type": "Burgers & sandwiches",
    "restaurant": "Salata",
-   "item": "Turkey and Chipotle Shrimp Wrap (whole wheat)",
-   "order": "Whole wheat tortilla, smoked turkey plus chipotle shrimp (add extra). Fat-free sun-dried tomato dressing if you want one.",
+   "item": "Turkey and Chipotle Shrimp Wrap, whole wheat (build your own)",
+   "order": "Build your own. Say \"wrap on a whole wheat tortilla with smoked turkey, add chipotle shrimp as extra protein\". Fat-free sun-dried tomato dressing if you want one.",
    "kcal": 470,
    "p": 46,
    "f": 10,
@@ -7213,8 +7213,8 @@
   {
    "type": "Grill plates",
    "restaurant": "Flower Child",
-   "item": "Chicken plate with cauliflower risotto and brown rice",
-   "order": "Say \"chicken entrée\" with Cauliflower \"Risotto\" and Simple Steamed Brown Rice as the 2 sides. Add a second chicken (the Add chicken row) for 62 g protein.",
+   "item": "Chicken plate, risotto and brown rice (pick your sides)",
+   "order": "Pick your own sides. Say \"chicken entrée with Cauliflower Risotto and Simple Steamed Brown Rice\". Add a second chicken (the Add chicken row) for 62 g protein.",
    "kcal": 410,
    "p": 36,
    "f": 7.5,
@@ -7303,8 +7303,8 @@
   {
    "type": "Burgers & sandwiches",
    "restaurant": "McAlister's Deli",
-   "item": "Grilled Chicken deli sandwich",
-   "order": "Say \"Grilled Chicken deli sandwich on 9-Grain with lettuce, tomato and spicy brown mustard\". Say \"no croissant, no honey mustard, no cheese, no mayo\". It is not the Grilled Chicken Sandwich (croissant and honey mustard, 590 kcal, 27 g fat). No chips. For more protein, say \"add a grilled chicken breast\".",
+   "item": "Grilled chicken sandwich on 9-Grain (build your own)",
+   "order": "Build your own, not the menu's Grilled Chicken Sandwich (croissant and honey mustard, 590 kcal, 27 g fat). Say \"build my own sandwich: grilled chicken on 9-Grain with lettuce, tomato and spicy brown mustard. No cheese, no mayo.\" No chips. For more protein, say \"add a grilled chicken breast\".",
    "kcal": 490,
    "p": 38,
    "f": 6,
@@ -7411,8 +7411,8 @@
   {
    "type": "Burgers & sandwiches",
    "restaurant": "McAlister's Deli",
-   "item": "Turkey deli sandwich",
-   "order": "Say \"Turkey deli sandwich on 9-Grain with lettuce, tomato and spicy brown mustard\". Say \"no cheese, no mayo\". No chips. For more protein, say \"add a grilled chicken breast\".",
+   "item": "Turkey sandwich on 9-Grain (build your own)",
+   "order": "Build your own. Say \"build my own sandwich: turkey on 9-Grain with lettuce, tomato and spicy brown mustard. No cheese, no mayo.\" No chips. For more protein, say \"add a grilled chicken breast\".",
    "kcal": 460,
    "p": 32,
    "f": 5,
@@ -7429,8 +7429,8 @@
   {
    "type": "Burgers & sandwiches",
    "restaurant": "Rodeo Goat",
-   "item": "Grilled chicken breast on a bun (swap)",
-   "order": "Ask \"can I get grilled chicken breast instead of the beef patty?\" on a plain burger. Say \"bun, mustard, lettuce, tomato, onion; no cheese, no aioli or house sauce, no fried toppings\". Side salad instead of fries.",
+   "item": "Chicken burger on a bun (build your own)",
+   "order": "Build your own. Say \"BYO Burger with chicken instead of beef, on the bun, with mustard, lettuce, tomato and onion\". Ask \"is the chicken grilled?\", since they also serve fried chicken; the numbers are for grilled. Say \"no cheese, no aioli or house sauce\". Side salad instead of fries.",
    "kcal": 470,
    "p": 56,
    "f": 9,
@@ -7447,8 +7447,8 @@
   {
    "type": "Burgers & sandwiches",
    "restaurant": "Rodeo Goat",
-   "item": "Single patty burger, lettuce wrap",
-   "order": "Say \"single patty, lettuce wrap, mustard, lettuce, tomato and onion\". Say \"no cheese, no aioli or house sauce, no fried toppings, no fries\".",
+   "item": "Single patty burger, lettuce wrap (build your own)",
+   "order": "Build your own. Say \"BYO Burger, single patty, lettuce wrap, mustard, lettuce, tomato and onion\". Say \"no cheese, no aioli or house sauce, no fried toppings, no fries\".",
    "kcal": 370,
    "p": 31,
    "f": 24,
@@ -7465,8 +7465,8 @@
   {
    "type": "Burgers & sandwiches",
    "restaurant": "Rodeo Goat",
-   "item": "Single patty burger on the bun",
-   "order": "Say \"single patty on the bun, mustard, lettuce, tomato and onion\". Say \"no cheese, no aioli or house sauce, no fried toppings\". Side salad instead of fries.",
+   "item": "Single patty burger on the bun (build your own)",
+   "order": "Build your own. Say \"BYO Burger, single patty on the bun, mustard, lettuce, tomato and onion\". Say \"no cheese, no aioli or house sauce, no fried toppings\". Side salad instead of fries.",
    "kcal": 560,
    "p": 36,
    "f": 27,
@@ -7483,8 +7483,8 @@
   {
    "type": "Salads",
    "restaurant": "Didi's Downtown",
-   "item": "Salad with grilled chicken, no dressing",
-   "order": "Say \"salad with grilled chicken, dressing on the side, no croutons, no fried toppings\". Count any dressing you use (a vinaigrette is about 100 to 150 kcal for 2 tbsp).",
+   "item": "Cobb Salad, trimmed, no dressing",
+   "order": "Say \"Cobb Salad with grilled chicken, no bacon, no blue cheese, no avocado, dressing on the side\". Count any dressing you use (a vinaigrette is about 100 to 150 kcal for 2 tbsp).",
    "kcal": 350,
    "p": 45,
    "f": 14,
@@ -7537,8 +7537,8 @@
   {
    "type": "Grill plates",
    "restaurant": "Perry's Steakhouse & Grille",
-   "item": "Grilled chicken breast, no butter",
-   "order": "Say \"grilled chicken breast, no butter, sauce on the side\". No potato; pair it with steamed asparagus.",
+   "item": "Chicken Oscar, no crab or Bearnaise",
+   "order": "There is no plain chicken on the menu. Say \"Chicken Oscar, no crabmeat, no Bearnaise, no butter\". It comes with steamed asparagus.",
    "kcal": 350,
    "p": 60,
    "f": 10,
@@ -7861,8 +7861,8 @@
   {
    "type": "Grill plates",
    "restaurant": "Darna Mediterranean",
-   "item": "Chicken kebab skewers (about 6 oz)",
-   "order": "Say \"chicken kebab plate\" with salad instead of rice, sauce on the side.",
+   "item": "Saffron Chicken Kebob (chicken only)",
+   "order": "Say \"Saffron Chicken Kebob, extra arugula salad instead of the rice, sauce on the side\". It comes with rice, arugula salad and grilled vegetables; only the chicken (about 6 oz) is counted.",
    "kcal": 300,
    "p": 45,
    "f": 12,
@@ -7898,7 +7898,7 @@
    "type": "Sides, add-ons & drinks",
    "restaurant": "Darna Mediterranean",
    "item": "Hummus (small scoop)",
-   "order": "Ask for \"a small side of hummus\" (about 1/4 cup), with vegetables instead of extra pita.",
+   "order": "Ask for the \"classic hummus\". It is a full appetizer, so share it and take about 1/4 cup, with vegetables instead of extra pita.",
    "kcal": 100,
    "p": 4,
    "f": 6,
@@ -7915,8 +7915,8 @@
   {
    "type": "Grill plates",
    "restaurant": "Truluck's",
-   "item": "Grilled snapper or sea bass (8 oz), no butter",
-   "order": "Say \"grilled snapper\" (or sea bass), \"no butter sauce, any sauce on the side\", with steamed vegetables instead of the starch.",
+   "item": "Simply grilled fish (8 oz), no butter",
+   "order": "Ask \"what fish is fresh today, and can you grill it simply?\" Snapper or sea bass fit these numbers. Say \"no butter sauce, any sauce on the side\", with steamed vegetables instead of the starch.",
    "kcal": 300,
    "p": 52,
    "f": 8,
@@ -9410,7 +9410,7 @@
    "type": "Burgers & sandwiches",
    "restaurant": "Smashburger",
    "item": "Double Chicken Smash Burger",
-   "order": "Say \"a Double Chicken Smash Burger, burger only\". Fries are listed separately and not counted.",
+   "order": "Say \"a Double Chicken Smash Burger, burger only\". It is two seasoned ground chicken patties, not a grilled breast. Fries are listed separately and not counted.",
    "kcal": 620,
    "p": 46,
    "f": 32,
@@ -10885,8 +10885,8 @@
   {
    "type": "Burgers & sandwiches",
    "restaurant": "Logan's Roadhouse",
-   "item": "All American Chicken Sandwich",
-   "order": "Say \"the All American Chicken Sandwich, sandwich only\". Fries and sides are listed separately and not counted.",
+   "item": "All American Cheeseburger, grilled chicken instead of beef",
+   "order": "This is a swap, not its own menu item. Say \"All American Cheeseburger, make it a grilled chicken sandwich\" (no extra charge), \"no cheese, no fries\". Fries and sides are not counted.",
    "kcal": 410,
    "p": 45,
    "f": 5,
@@ -10904,7 +10904,7 @@
    "type": "Grill plates",
    "restaurant": "Logan's Roadhouse",
    "item": "BBQ Grilled Pork Chop",
-   "order": "Say \"the BBQ Grilled Pork Chop with green beans\". Numbers are the pork chop and its sauce; green beans add 30 kcal.",
+   "order": "Ask first: it is not on the current online menu, which lists Honey BBQ Pork Chops and Mesquite-Grilled Pork Chops (two 6 oz chops each, no numbers found). If they have it, say \"the BBQ Grilled Pork Chop with green beans\". Green beans add 30 kcal.",
    "kcal": 380,
    "p": 47,
    "f": 15,
@@ -11083,8 +11083,8 @@
   {
    "type": "Grill plates",
    "restaurant": "Garbanzo Mediterranean Fresh",
-   "item": "Sirloin steak (plate protein)",
-   "order": "Say \"a plate with sirloin steak and the vegetable blend\". Numbers are the steak only; the vegetables add 70 to 80 kcal, and rice, hummus and sauces are extra.",
+   "item": "Sirloin steak (build your own plate, protein only)",
+   "order": "Call first: the Houston location may have closed. Build your own. Say \"a plate with sirloin steak and the vegetable blend\". Numbers are the steak only; the vegetables add 70 to 80 kcal, and rice, hummus and sauces are extra.",
    "kcal": 180,
    "p": 29,
    "f": 6,
@@ -11462,16 +11462,16 @@
    "type": "Grill plates",
    "restaurant": "Saltgrass Steak House",
    "item": "Grilled Chicken Breast (entree only)",
-   "order": "Say \"grilled chicken breast\". Sides are not counted.",
-   "kcal": 320,
+   "order": "Say \"Grilled Chicken Breast, no butter\". Sides are not counted.",
+   "kcal": 560,
    "p": 53,
-   "f": 10,
+   "f": 39,
    "c": 0,
    "cost": "",
-   "data": "Estimate",
-   "source": "https://www.saltgrass.com/menu/",
-   "notes": "Estimate: assumes about 6 oz cooked (170 g) USDA chicken breast plus about 1 tsp oil from the marinade. Saltgrass publishes no nutrition.",
-   "checked": "2026-12-24",
+   "data": "Mixed",
+   "source": "https://www.saltgrass.com/pdf/SGLV/MM.pdf",
+   "notes": "560 kcal is Saltgrass's own menu number (was an estimate of 320 before 2026-12-30). Saltgrass publishes no macros: protein is for about 6 oz cooked chicken and the rest of the calories are counted as fat, so the fat is a cautious high guess.",
+   "checked": "2026-12-30",
    "verified": "No",
    "sauce": "No",
    "comes": "Not listed by the source."
@@ -11696,7 +11696,7 @@
    "type": "Grill plates",
    "restaurant": "Pappadeaux Seafood Kitchen",
    "item": "Grilled shrimp (about 6 oz cooked)",
-   "order": "Say \"grilled shrimp\" with steamed vegetables. Ask for no butter on top if you can; sides not counted.",
+   "order": "Ask \"can I get the grilled shrimp on its own with steamed vegetables?\" The menu lists it with the salads. Ask for no butter on top if you can; sides are not counted.",
    "kcal": 270,
    "p": 41,
    "f": 12,
@@ -11822,7 +11822,7 @@
    "type": "Burgers & sandwiches",
    "restaurant": "Snappy Salads",
    "item": "GoGo Steak Wrap",
-   "order": "Say \"the GoGo Steak Wrap\". No changes, so the numbers match the standard recipe.",
+   "order": "Ask first: it was not found on current menus. If they have it, say \"the GoGo Steak Wrap\". No changes, so the numbers match the standard recipe.",
    "kcal": 630,
    "p": 39,
    "f": 22,
@@ -13217,7 +13217,7 @@
    "cost": "$14-16",
    "data": "Official (chain guide via NutriScan, Oct 2026)",
    "notes": "Same build as a burrito bowl.",
-   "how": ""
+   "how": "Build your own. Say \"salad bowl, double chicken, black beans, fajita veggies, fresh tomato salsa, green salsa\". Say \"no rice, no cheese, no sour cream\"."
   },
   {
    "restaurant": "Chipotle",
@@ -13230,7 +13230,7 @@
    "cost": "$14-16",
    "data": "Official (chain guide via NutriScan, Oct 2026)",
    "notes": "Training-day bowl.",
-   "how": ""
+   "how": "Build your own. Say \"bowl, white rice, black beans, double chicken, fajita veggies, tomato salsa, cheese\"."
   },
   {
    "restaurant": "Chipotle",
@@ -13243,7 +13243,7 @@
    "cost": "$10-12",
    "data": "Official (chain guide via NutriScan, Oct 2026)",
    "notes": "Tortilla alone is 320 kcal.",
-   "how": ""
+   "how": "Build your own. Say \"burrito, no rice, black beans, chicken, fajita veggies, tomato salsa\". No cheese or sour cream."
   },
   {
    "restaurant": "CAVA",
@@ -13256,7 +13256,7 @@
    "cost": "$18-21",
    "data": "Official (chain guide via NutriScan, Oct 2026)",
    "notes": "Double protein assumed to equal 2 servings.",
-   "how": ""
+   "how": "Build your own. Say \"salad bowl with SuperGreens, double grilled steak, tzatziki, tomato and cucumber, pickled onions, yogurt dill dressing\"."
   },
   {
    "restaurant": "CAVA",
@@ -13269,7 +13269,7 @@
    "cost": "$18-21",
    "data": "Official (chain guide via NutriScan, Oct 2026)",
    "notes": "Lentils add 18 g protein vs rice.",
-   "how": ""
+   "how": "Build your own. Say \"grain bowl with black lentils, double grilled steak, tzatziki, tomato and cucumber, pickled onions, yogurt dill dressing\"."
   },
   {
    "restaurant": "CAVA",
@@ -13417,28 +13417,28 @@
   {
    "restaurant": "Jason's Deli",
    "rank": "2",
-   "order": "Grilled Chicken Breast Sandwich (regular) + extra grilled chicken + steamed veggies.",
-   "kcal": 606,
-   "p": 62,
-   "f": 18,
-   "c": 56,
-   "cost": "$15-18",
+   "order": "Build your own chicken sandwich, double chicken.",
+   "kcal": 540,
+   "p": 66,
+   "f": 11,
+   "c": 44,
+   "cost": "$14-17",
    "data": "Mixed",
-   "notes": "Sandwich is third-party data, add-ons estimated.",
-   "how": ""
+   "notes": "Built from the guide item: Build your own chicken sandwich, double chicken. Side not counted.",
+   "how": "Say \"Build your own on multigrain wheat, grilled chicken breast with double chicken, lettuce, tomato and stone-ground mustard. No mayo, no cheese.\""
   },
   {
    "restaurant": "Jason's Deli",
    "rank": "3",
-   "order": "Grilled Chicken Breast Sandwich (regular).",
-   "kcal": 420,
-   "p": 34,
-   "f": 15,
-   "c": 45,
-   "cost": "$11-13",
-   "data": "Third-party",
-   "notes": "FatSecret, Aug 2025.",
-   "how": ""
+   "order": "Build your own chicken sandwich, double chicken + steamed veggies.",
+   "kcal": 600,
+   "p": 70,
+   "f": 11,
+   "c": 55,
+   "cost": "$16-21",
+   "data": "Mixed",
+   "notes": "Built from the guide items: Build your own chicken sandwich, double chicken; Steamed veggies (side).",
+   "how": "Say \"Build your own on multigrain wheat, grilled chicken breast with double chicken, lettuce, tomato and stone-ground mustard. No mayo, no cheese.\" Then ask for steamed veggies as your side instead of chips."
   },
   {
    "restaurant": "54th Street",
@@ -13555,7 +13555,7 @@
    "cost": "$14-16",
    "data": "Estimate",
    "notes": "Rice, beans and veggie macros estimated.",
-   "how": ""
+   "how": "Build your own. Say \"burrito on the high-protein tortilla, double white meat chicken, cilantro lime rice, black beans, fajita veggies, pico, salsa\"."
   },
   {
    "restaurant": "Chuy's",
@@ -14049,7 +14049,7 @@
    "cost": "$16-20",
    "data": "Mixed",
    "notes": "Built from official parts.",
-   "how": ""
+   "how": "Build your own, not a menu burger. Say \"two chicken patties on an egg bun with lettuce, tomato, onion and HD1 steak sauce\". No cheese, no fries."
   },
   {
    "restaurant": "Hopdoddy",
@@ -14062,7 +14062,7 @@
    "cost": "$12-14",
    "data": "Mixed",
    "notes": "Add a side of fruit or a second patty for more.",
-   "how": ""
+   "how": "Build your own, not a menu burger. Say \"chicken patty on an egg bun with lettuce, tomato, onion and HD1 steak sauce\". No cheese, no fries."
   },
   {
    "restaurant": "Shake Shack",
@@ -14192,7 +14192,7 @@
    "cost": "$11-14",
    "data": "Mixed",
    "notes": "Pizza option; protein runs a little light.",
-   "how": ""
+   "how": "Build your own pizza. Say \"medium Crunchy Thin Crust with Premium Chicken\", regular sauce and cheese, no other toppings, and eat 1/4. Then say \"Chicken Caesar Salad, no Caesar dressing\"."
   },
   {
    "restaurant": "Velvet Taco",
@@ -14257,7 +14257,7 @@
    "cost": "$16-19",
    "data": "Third-party (Nutritionix, Jun 2025)",
    "notes": "Grilled chicken has no published numbers here; it is likely leaner.",
-   "how": ""
+   "how": "Build your own. Say \"a mixed greens bowl with fresh salmon, cucumber, pickled red onion and roasted sweet potatoes, Yogurt Harissa dressing on the side\"."
   },
   {
    "restaurant": "Taco Cabana",
@@ -14418,15 +14418,15 @@
   {
    "restaurant": "Salata",
    "rank": "1",
-   "order": "Double Chipotle Shrimp Quinoa Bowl with pita chips (built).",
+   "order": "Double Chipotle Shrimp Quinoa Bowl (build your own).",
    "kcal": 370,
    "p": 46,
    "f": 1.5,
    "c": 41,
    "cost": "$17-20",
    "data": "Mixed",
-   "notes": "Built from the guide items: Double Chipotle Shrimp Quinoa Bowl with pita chips (built).",
-   "how": "Say \"small Salata mix base with chipotle shrimp, add extra chipotle shrimp, quinoa and baked pita chips\", with the fat-free sun-dried tomato dressing."
+   "notes": "Built from the guide item: Double Chipotle Shrimp Quinoa Bowl (build your own).",
+   "how": "Build your own. Say \"small Salata mix base with chipotle shrimp, add extra chipotle shrimp, quinoa and baked pita chips\", with the fat-free sun-dried tomato dressing."
   },
   {
    "restaurant": "Panera Bread",
@@ -14535,15 +14535,15 @@
   {
    "restaurant": "Moe's Southwest Grill",
    "rank": "1",
-   "order": "Double White Meat Chicken Bowl (seasoned rice cup, Oaxaca cheese).",
+   "order": "Double White Meat Chicken Bowl (build your own).",
    "kcal": 650,
    "p": 52,
    "f": 21,
    "c": 62,
    "cost": "$13-15",
    "data": "Mixed",
-   "notes": "Built from the guide items: Double White Meat Chicken Bowl (seasoned rice cup, Oaxaca cheese).",
-   "how": "Say \"bowl with double white meat chicken\", with the seasoned rice cup portion and Oaxaca cheese. Say \"no beans\", and nothing else added."
+   "notes": "Built from the guide item: Double White Meat Chicken Bowl (build your own).",
+   "how": "Build your own. Say \"bowl with double white meat chicken, seasoned rice, Oaxaca cheese\". Say \"no beans\", and nothing else added."
   },
   {
    "restaurant": "El Pollo Loco",
@@ -14647,7 +14647,7 @@
    "cost": "$6-10",
    "data": "Third-party",
    "notes": "Built from the guide items: 2 × Kentucky Grilled Chicken Breast.",
-   "how": "Order 2 of this: Say \"Kentucky Grilled Chicken, breast piece\". No sides, no biscuit. Not every KFC has grilled; ask."
+   "how": "Call first: most KFCs no longer sell grilled chicken. If yours does, say \"two Kentucky Grilled Chicken breast pieces\". No sides, no biscuit."
   },
   {
    "restaurant": "MOD Pizza",
@@ -14790,7 +14790,7 @@
    "cost": "$21-23",
    "data": "Mixed",
    "notes": "Sum of Items rows Chicken plate with cauliflower risotto and brown rice, and Add chicken. Calories from Flower Child's menu; protein, fat and carbs from fatsecret.",
-   "how": ""
+   "how": "Pick your own sides. Say \"chicken entrée with Cauliflower Risotto and Simple Steamed Brown Rice, and add a second chicken\"."
   },
   {
    "restaurant": "Dickey's Barbecue Pit",
@@ -14834,15 +14834,15 @@
   {
    "restaurant": "McAlister's Deli",
    "rank": "2",
-   "order": "Grilled Chicken deli sandwich + an added grilled chicken breast.",
+   "order": "Grilled chicken sandwich on 9-Grain (build your own) + an added grilled chicken breast.",
    "kcal": 610,
    "p": 63,
    "f": 8.5,
    "c": 73,
    "cost": "$13-16",
    "data": "Third-party",
-   "notes": "Built from the guide items: Grilled Chicken deli sandwich, Grilled Chicken Breast (add-on). Training-day option: lowest fat, most carbs.",
-   "how": "Say \"Grilled Chicken deli sandwich on 9-Grain with lettuce, tomato and spicy brown mustard\". Say \"no croissant, no honey mustard, no cheese, no mayo\". It is not the Grilled Chicken Sandwich (croissant and honey mustard, 590 kcal, 27 g fat). No chips. Then say \"add a grilled chicken breast\" (it is counted in this meal)."
+   "notes": "Built from the guide items: Grilled chicken sandwich on 9-Grain (build your own), Grilled Chicken Breast (add-on). Training-day option.",
+   "how": "Build your own, not the menu's Grilled Chicken Sandwich (croissant and honey mustard). Say \"build my own sandwich: grilled chicken on 9-Grain with lettuce, tomato and spicy brown mustard. No cheese, no mayo.\" Then say \"add a grilled chicken breast\" (it is counted in this meal). No chips."
   },
   {
    "restaurant": "McAlister's Deli",
@@ -14860,41 +14860,41 @@
   {
    "restaurant": "Rodeo Goat",
    "rank": "1",
-   "order": "Grilled chicken breast on a bun (swap) + side salad, no dressing.",
+   "order": "Chicken burger on a bun (build your own) + side salad, no dressing.",
    "kcal": 520,
    "p": 58,
    "f": 12,
    "c": 43,
    "cost": "$17-20",
    "data": "Estimate",
-   "notes": "Built from the guide items: Grilled chicken breast on a bun (swap). Side salad, no dressing, about 50 kcal added. Estimate.",
-   "how": "Ask \"can I get grilled chicken breast instead of the beef patty?\" on a plain burger. Say \"bun, mustard, lettuce, tomato, onion; no cheese, no aioli or house sauce, no fried toppings\". Side salad instead of fries. Then add: Ask for \"a side salad, no dressing\"."
+   "notes": "Built from the guide item: Chicken burger on a bun (build your own). Side salad, no dressing, about 50 kcal added. Estimate.",
+   "how": "Build your own. Say \"BYO Burger with chicken instead of beef, on the bun, with mustard, lettuce, tomato and onion\". Ask \"is the chicken grilled?\", since they also serve fried chicken; the numbers are for grilled. Say \"no cheese, no aioli or house sauce\". Then ask for \"a side salad, no dressing\" instead of fries."
   },
   {
    "restaurant": "Didi's Downtown",
    "rank": "1",
-   "order": "Salad with grilled chicken, dressing on the side.",
+   "order": "Cobb Salad, trimmed, dressing on the side.",
    "kcal": 350,
    "p": 45,
    "f": 14,
    "c": 12,
    "cost": "$13-16",
    "data": "Estimate",
-   "notes": "Built from the guide items: Salad with grilled chicken, no dressing. Dressing not counted. Estimate.",
-   "how": "Say \"salad with grilled chicken, dressing on the side, no croutons, no fried toppings\". Count any dressing you use (a vinaigrette is about 100 to 150 kcal for 2 tbsp)."
+   "notes": "Built from the guide item: Cobb Salad, trimmed, no dressing. Dressing not counted. Estimate.",
+   "how": "Say \"Cobb Salad with grilled chicken, no bacon, no blue cheese, no avocado, dressing on the side\". Count any dressing you use (a vinaigrette is about 100 to 150 kcal for 2 tbsp)."
   },
   {
    "restaurant": "Perry's Steakhouse & Grille",
    "rank": "1",
-   "order": "Grilled chicken breast + steamed asparagus.",
+   "order": "Chicken Oscar, no crab or Bearnaise + its steamed asparagus.",
    "kcal": 410,
    "p": 64,
    "f": 13,
    "c": 8,
    "cost": "$36-46",
    "data": "Estimate",
-   "notes": "Built from the guide items: Grilled chicken breast, no butter, Steamed asparagus or vegetables. Estimate.",
-   "how": "Say \"grilled chicken breast, no butter, sauce on the side\". No potato; pair it with steamed asparagus. Then add: Ask for \"steamed asparagus, no butter, no hollandaise\" (or the steamed vegetable of the day)."
+   "notes": "Built from the guide items: Chicken Oscar, no crab or Bearnaise, Steamed asparagus or vegetables. Estimate.",
+   "how": "There is no plain chicken on the menu. Say \"Chicken Oscar, no crabmeat, no Bearnaise, no butter\". It comes with steamed asparagus; ask for that without butter too."
   },
   {
    "restaurant": "III Forks",
@@ -14977,28 +14977,28 @@
   {
    "restaurant": "Darna Mediterranean",
    "rank": "1",
-   "order": "Chicken kebab plate + Greek salad + small hummus.",
+   "order": "Saffron Chicken Kebob + Greek salad + a little classic hummus.",
    "kcal": 550,
    "p": 54,
    "f": 28,
    "c": 22,
    "cost": "$24-32",
    "data": "Estimate",
-   "notes": "Built from the guide items: Chicken kebab skewers (about 6 oz), Greek salad, dressing on the side, Hummus (small scoop). Estimate.",
-   "how": "Say \"chicken kebab plate\" with salad instead of rice, sauce on the side. Then add: Ask for \"Greek salad, dressing on the side\" and use about 1 tbsp. Then add: Ask for \"a small side of hummus\" (about 1/4 cup), with vegetables instead of extra pita."
+   "notes": "Built from the guide items: Saffron Chicken Kebob (chicken only), Greek salad, dressing on the side, Hummus (small scoop). Estimate.",
+   "how": "Say \"Saffron Chicken Kebob, no rice, sauce on the side\". Then say \"Greek salad, dressing on the side\" and use about 1 tbsp. Then ask for the \"classic hummus\" to share and take about 1/4 cup."
   },
   {
    "restaurant": "Truluck's",
    "rank": "1",
-   "order": "Grilled snapper, no butter + steamed vegetables.",
+   "order": "Simply grilled fish, no butter + steamed vegetables.",
    "kcal": 360,
    "p": 56,
    "f": 11,
    "c": 6,
    "cost": "$48-62",
    "data": "Estimate",
-   "notes": "Built from the guide items: Grilled snapper or sea bass (8 oz), no butter, Steamed asparagus or vegetables. Estimate.",
-   "how": "Say \"grilled snapper\" (or sea bass), \"no butter sauce, any sauce on the side\", with steamed vegetables instead of the starch. Then add: Ask for \"steamed asparagus, no butter, no hollandaise\" (or the steamed vegetable of the day)."
+   "notes": "Built from the guide items: Simply grilled fish (8 oz), no butter, Steamed asparagus or vegetables. Estimate.",
+   "how": "Ask \"what fish is fresh today, and can you grill it simply?\" Say \"no butter sauce, any sauce on the side\". Then ask for \"steamed asparagus, no butter, no hollandaise\" instead of the starch."
   },
   {
    "restaurant": "Mesero",
@@ -15596,7 +15596,7 @@
    "cost": "$10-12",
    "data": "Third-party",
    "notes": "Built from the guide items: Double Chicken Smash Burger. Sauces not counted unless listed.",
-   "how": "Say \"a Double Chicken Smash Burger, burger only\". Fries are listed separately and not counted."
+   "how": "Say \"a Double Chicken Smash Burger, burger only\". It is two seasoned ground chicken patties, not a grilled breast. Fries are listed separately and not counted."
   },
   {
    "restaurant": "Red Robin",
@@ -16225,15 +16225,15 @@
   {
    "restaurant": "Logan's Roadhouse",
    "rank": "1",
-   "order": "All American Chicken Sandwich.",
+   "order": "All American Cheeseburger, grilled chicken instead of beef.",
    "kcal": 410,
    "p": 45,
    "f": 5,
    "c": 45,
    "cost": "",
    "data": "Third-party",
-   "notes": "Built from the guide items: All American Chicken Sandwich. Sauces not counted unless listed.",
-   "how": "Say \"the All American Chicken Sandwich, sandwich only\". Fries and sides are listed separately and not counted."
+   "notes": "Built from the guide item: All American Cheeseburger, grilled chicken instead of beef. Cheese and sauces not counted.",
+   "how": "This is a swap, not its own menu item. Say \"All American Cheeseburger, make it a grilled chicken sandwich\" (no extra charge), \"no cheese, no fries\"."
   },
   {
    "restaurant": "Logan's Roadhouse",
@@ -16246,7 +16246,7 @@
    "cost": "",
    "data": "Third-party",
    "notes": "Built from the guide items: BBQ Grilled Pork Chop. Sauces not counted unless listed.",
-   "how": "Say \"the BBQ Grilled Pork Chop with green beans\". Numbers are the pork chop and its sauce; green beans add 30 kcal."
+   "how": "Ask first: it is not on the current online menu. If they have it, say \"the BBQ Grilled Pork Chop with green beans\". Green beans add 30 kcal."
   },
   {
    "restaurant": "Texas de Brazil",
@@ -16324,7 +16324,7 @@
    "cost": "",
    "data": "Third-party",
    "notes": "Built from the guide items: Sirloin steak (plate protein). Sauces not counted unless listed.",
-   "how": "Say \"a plate with sirloin steak and the vegetable blend\". Numbers are the steak only; the vegetables add 70 to 80 kcal, and rice, hummus and sauces are extra."
+   "how": "Call first: the Houston location may have closed. Build your own. Say \"a plate with sirloin steak and the vegetable blend\". Numbers are the steak only; the vegetables add 70 to 80 kcal, and rice, hummus and sauces are extra."
   },
   {
    "restaurant": "Firebirds Wood Fired Grill",
@@ -16584,7 +16584,7 @@
    "cost": "",
    "data": "Estimate",
    "notes": "Built from the guide items (estimates): Grilled shrimp (about 6 oz cooked).",
-   "how": "Say \"grilled shrimp\" with steamed vegetables. Ask for no butter on top if you can; sides not counted."
+   "how": "Ask \"can I get the grilled shrimp on its own with steamed vegetables?\" The menu lists it with the salads. Ask for no butter on top if you can; sides are not counted."
   },
   {
    "restaurant": "Bubba's 33",
@@ -16780,6 +16780,8 @@
   "Braum's|Milk, 22 fl oz": "Milk, 22 oz",
   "Bubba's 33|Boneless - 6 Wings": "Boneless wings, 6, plain",
   "Buffalo Wild Wings|5 Count Naked Chicken Tenders": "Naked chicken tenders, 5",
+  "CAVA|Steak lentil bowl, double steak": "Steak lentil bowl, double steak (build your own)",
+  "CAVA|Steak salad bowl, double steak": "Steak salad bowl, double steak (build your own)",
   "Carl's Jr.|Hand-Breaded Chicken Tenders 3 Pieces": "Hand-Breaded Chicken Tenders, 3",
   "Carl's Jr.|Hand-Breaded Chicken Tenders 5 Pieces": "Hand-Breaded Chicken Tenders, 5",
   "Carrabba's Italian Grill|Tuscan Grilled Sirloin, 7 oz.": "Tuscan-Grilled Sirloin, 7 oz",
@@ -16787,6 +16789,9 @@
   "Chili's|Classic Sirloin Steak 6 oz": "Classic Sirloin, 6 oz",
   "Chili's|Fajita Grilled Chicken": "Grilled chicken fajitas",
   "Chili's|Surf & Turf Sirloin Steak 10 oz and Shrimp": "Surf & Turf, 10 oz sirloin and shrimp",
+  "Chipotle|Chicken bowl with rice, double meat": "Chicken bowl with rice, double meat (build your own)",
+  "Chipotle|Chicken burrito, no rice": "Chicken burrito, no rice (build your own)",
+  "Chipotle|Chicken salad bowl, double meat": "Chicken salad bowl, double meat (build your own)",
   "Cicis Pizza|BBQ Chicken Pizza, Medium 12\"": "BBQ Chicken Pizza, medium (1 slice)",
   "Clean Juice|The Buffalo Chicken Sandwich, Sourdough": "Buffalo Chicken Sandwich on sourdough",
   "Clean Juice|The Chocolate One Smoothie, Whey, 24 oz": "The Chocolate One smoothie with whey, 24 oz",
@@ -16794,13 +16799,20 @@
   "Cracker Barrel|U.S. Farm-Raised Catfish: Spicy Grilled": "Spicy grilled catfish (2 fillets)",
   "Dairy Queen|Hamburger, Double": "Double hamburger",
   "Dairy Queen|Hamburger, Triple": "Triple hamburger",
+  "Darna Mediterranean|Chicken kebab skewers (about 6 oz)": "Saffron Chicken Kebob (chicken only)",
+  "Didi's Downtown|Salad with grilled chicken, no dressing": "Cobb Salad, trimmed, no dressing",
+  "Domino's|Medium Crunchy Thin, Premium Chicken (1/4 pizza)": "Medium thin crust chicken pizza, 1/4 (build your own)",
   "Dutch Bros|Protein Latte, Hot, Large": "Protein Latte, hot, large",
   "Dutch Bros|Protein Latte, Iced, Medium": "Protein Latte, iced, medium",
   "Firebirds Wood Fired Grill|Filet Mignon, 9 oz": "Filet mignon, 9 oz",
   "Firebirds Wood Fired Grill|Salad Add-On, Wood Grilled Chicken": "Wood-grilled chicken (salad add-on)",
+  "Firehouse Subs|Chicken sub (medium)": "Grilled Chicken Breast sub (medium)",
+  "Flower Child|Chicken plate with cauliflower risotto and brown rice": "Chicken plate, risotto and brown rice (pick your sides)",
   "Freddy's Frozen Custard & Steakburgers|Chicken Tenders, Regular (3-Piece)": "Chicken Tenders, regular (3 piece)",
   "Freddy's Frozen Custard & Steakburgers|Chili, Bowl (with Cheese)": "Chili, bowl (with cheese)",
+  "Freebirds|High-protein burrito build": "High-protein burrito (build your own)",
   "Garbanzo Mediterranean Fresh|Sirloin Steak, Plate": "Sirloin steak (plate protein)",
+  "Garbanzo Mediterranean Fresh|Sirloin steak (plate protein)": "Sirloin steak (build your own plate, protein only)",
   "Golden Corral|Sirloin Steak (8 oz)": "Sirloin steak, 8 oz",
   "Golden Corral|Smoked Chicken (White Meat)": "Smoked chicken, white meat",
   "Grimaldi's Pizzeria|Grilled Chicken": "Grilled chicken (add-on)",
@@ -16809,25 +16821,34 @@
   "Habit Burger|Chargrilled Ahi Tuna Sandwich On Seeded Bun": "Chargrilled Ahi Tuna Sandwich on a seeded bun",
   "Hooters|Hooters Smoked Wings, 6 Piece": "Smoked wings, 6",
   "Hooters|Naked Wings, 6 Piece": "Naked wings, 6",
+  "Hopdoddy|Bison patty on egg bun (built)": "Bison patty on egg bun (build your own)",
+  "Hopdoddy|Chicken patty on egg bun (built)": "Chicken patty on egg bun (build your own)",
   "IHOP|Roasted Turkey": "Roasted turkey dinner",
   "IHOP|T-Bone Steak (10 oz)": "T-bone steak, 10 oz",
   "Jamba|PB & Banana Protein (Whey) Smoothie, Small": "PB & Banana Protein smoothie with whey, small",
+  "Jason's Deli|Grilled Chicken Breast Sandwich (regular)": "Build your own chicken sandwich, double chicken",
   "Jet's Pizza|BBQ Chicken - Large NY Style Slice": "BBQ Chicken, large NY style (1 slice)",
   "Kura Sushi|Tuna Nigiri": "Tuna nigiri (1 piece)",
   "Lazy Dog Restaurant & Bar|Gluten Sensitive Flat Iron Steak": "Flat iron steak (gluten sensitive menu)",
   "Lazy Dog Restaurant & Bar|Gluten Sensitive Grilled Chicken Breast": "Grilled chicken breast (gluten sensitive menu)",
+  "Logan's Roadhouse|All American Chicken Sandwich": "All American Cheeseburger, grilled chicken instead of beef",
   "LongHorn Steakhouse|Lunch, Lemon Garlic Chicken, 9 oz": "Lemon Garlic Chicken, 9 oz (lunch)",
   "LongHorn Steakhouse|Redrock Grilled Shrimp 12 Count": "Redrock Grilled Shrimp, 12 count",
   "MOD Pizza|Calexico Pizza Mini": "Calexico Pizza, mini",
   "Maggiano's|Add Chicken to any Salad": "Chicken (salad add-on)",
   "Marco's Pizza|6 Count Plain Chicken Wings": "Plain chicken wings, 6",
+  "McAlister's Deli|Grilled Chicken deli sandwich": "Grilled chicken sandwich on 9-Grain (build your own)",
+  "McAlister's Deli|Turkey deli sandwich": "Turkey sandwich on 9-Grain (build your own)",
   "Mellow Mushroom|Wings - 5 Count": "Wings, 5, plain",
+  "Moe's Southwest Grill|Double White Meat Chicken Bowl (seasoned rice cup, Oaxaca cheese)": "Double White Meat Chicken Bowl (build your own)",
   "Nekter Juice Bar|Protein Smoothies, Health Nut, 16 oz": "Health Nut protein smoothie, 16 oz",
   "Newk's Eatery|All-Natural Chicken": "All-natural chicken (salad add-on)",
   "Newk's Eatery|Turkey Breast on Wheatberry": "Turkey Breast on Wheatberry (grab and go)",
   "Outback Steakhouse|Joey Sirloin": "Joey Sirloin (kids menu)",
   "P.F. Chang's|Gluten Free Chicken With Broccoli (1 of 2 Servings)": "Gluten-free Chicken With Broccoli (half)",
   "P.F. Chang's|Kung Pao Chicken Steamed (1 of 2 Servings)": "Kung Pao Chicken, steamed (half)",
+  "Perry's Steakhouse & Grille|Grilled chicken breast, no butter": "Chicken Oscar, no crab or Bearnaise",
+  "Piada|Salmon greens bowl (built)": "Salmon greens bowl (build your own)",
   "Pizza Hut|Baked Boneless Wings - 8 Count": "Baked boneless wings, 8, plain",
   "Pizza Hut|Traditional Wings - 6 Count": "Traditional wings, 6, plain",
   "Pluckers Wing Bar|5 Piece Wings": "Bone-in wings, 5",
@@ -16839,7 +16860,19 @@
   "Red Lobster|Steak, 7 oz Sirloin": "Sirloin, 7 oz",
   "Red Robin|Keep It Simple, Chicken": "Keep It Simple burger with grilled chicken",
   "Red Robin|Salmon Fillet (Select Locations Only)": "Salmon fillet (some locations)",
+  "Rodeo Goat|Grilled chicken breast on a bun (swap)": "Chicken burger on a bun (build your own)",
+  "Rodeo Goat|Single patty burger on the bun": "Single patty burger on the bun (build your own)",
+  "Rodeo Goat|Single patty burger, lettuce wrap": "Single patty burger, lettuce wrap (build your own)",
   "Rosa's Cafe|#14 Chicken Fajita with Queso": "#14 Chicken fajita burrito with queso",
+  "Salata|Chicken Quinoa Bowl (built)": "Chicken Quinoa Bowl (build your own)",
+  "Salata|Chipotle Shrimp Quinoa Bowl with pita chips (built)": "Chipotle Shrimp Quinoa Bowl (build your own)",
+  "Salata|Double Chipotle Shrimp Quinoa Bowl with pita chips (built)": "Double Chipotle Shrimp Quinoa Bowl (build your own)",
+  "Salata|Grilled Chicken Salad (built, small lettuce base)": "Grilled Chicken Salad, small (build your own)",
+  "Salata|Grilled Chicken Wrap (whole wheat)": "Grilled Chicken Wrap, whole wheat (build your own)",
+  "Salata|Pesto Chicken Salad (built, small lettuce base)": "Pesto Chicken Salad, small (build your own)",
+  "Salata|Smoked Turkey Wrap (whole wheat)": "Smoked Turkey Wrap, whole wheat (build your own)",
+  "Salata|Turkey and Chipotle Shrimp Quinoa Bowl with pita chips (built)": "Turkey and Chipotle Shrimp Quinoa Bowl (build your own)",
+  "Salata|Turkey and Chipotle Shrimp Wrap (whole wheat)": "Turkey and Chipotle Shrimp Wrap, whole wheat (build your own)",
   "Schlotzsky's|French Dip Sandwich, Pick 2": "French Dip, half (Pick 2)",
   "Scooter's Coffee|Peanut Butter Power, Blended, Small, 16 oz": "Peanut Butter Power, blended, small",
   "Seasons 52|Sesame-Grilled Salmon": "Sesame-Grilled Salmon salad",
@@ -16857,6 +16890,7 @@
   "Texas de Brazil|Flank Steak, 1/2 pound": "Flank steak, half pound (to-go)",
   "Texas de Brazil|Picanha, 1/2 pound": "Picanha, half pound (to-go)",
   "The Cheesecake Factory|Grilled Chicken": "Grilled chicken (salad add-on)",
+  "Truluck's|Grilled snapper or sea bass (8 oz), no butter": "Simply grilled fish (8 oz), no butter",
   "Twin Peaks|Bone-In Naked 6 Wings": "Bone-in naked wings, 6",
   "Twin Peaks|Steak Salad without Dressing": "Steak Salad, no dressing",
   "Uncle Julio's|Taco Bar, Chicken Fajita for 2": "Chicken fajita meat (taco bar for 2)",
