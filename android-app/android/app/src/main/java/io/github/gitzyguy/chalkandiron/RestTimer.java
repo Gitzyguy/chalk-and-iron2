@@ -16,8 +16,8 @@ import org.json.JSONObject;
  * A rest timer that still beeps on time when the app is not on screen.
  *
  * start() does two things, and both are needed:
- *  - It sets an alarm-clock alarm for the end of the rest. That is the one kind of alarm Android never
- *    delays, even on a sleeping phone. It goes to RestAlarmReceiver.
+ *  - It sets an alarm-clock alarm for just before the end of the rest. That is the one kind of alarm
+ *    Android never delays, even on a sleeping phone. It goes to RestAlarmReceiver.
  *  - It starts RestService, which shows the countdown in the notifications and plays the beep. Since
  *    Android 17 an app that is not on screen can only make a sound while it runs a foreground service;
  *    without one the beep is dropped silently.
@@ -54,11 +54,12 @@ final class RestTimer {
             .commit();
 
         AlarmManager alarms = context.getSystemService(AlarmManager.class);
+        long wakeAt = endAt - RestService.LEAD_MS;
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()) {
-            alarms.setAlarmClock(new AlarmManager.AlarmClockInfo(endAt, openApp(context)), alarm(context));
+            alarms.setAlarmClock(new AlarmManager.AlarmClockInfo(wakeAt, openApp(context)), alarm(context));
         } else {
             // Android 12 only, if someone turned off "Alarms & reminders" for the app: later, but not never.
-            alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, endAt, alarm(context));
+            alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, wakeAt, alarm(context));
         }
         ContextCompat.startForegroundService(context, new Intent(context, RestService.class).setAction(RestService.SHOW));
         return endAt;
