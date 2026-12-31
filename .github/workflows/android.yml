@@ -87,6 +87,7 @@ jobs:
             sleep 3
           done
           echo "$(date +%T) boot_completed=$(adb shell getprop sys.boot_completed)"
+          echo "processors: $(nproc) here, $(adb shell nproc) in the emulator"
           pactl list short clients; pactl list short sink-inputs
           if grep -i "could not init" emulator.log; then
             ls "$ANDROID_HOME"/emulator/lib64 | grep -i pulse; ldconfig -p | grep -i pulse; exit 1

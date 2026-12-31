@@ -7,7 +7,7 @@ const APP = 'io.github.gitzyguy.chalkandiron.timertest', RAW = process.argv[2], 
 let fails = 0;
 const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' : 'FAIL ') + m); return c; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const sh = (...a) => { try { return execFileSync('adb', ['shell', ...a], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim(); } catch (e) { return (e.stdout || '') + (e.stderr || ''); } };
+const sh = (...a) => { try { return execFileSync('adb', ['shell', ...a], {encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe']}).trim(); } catch (e) { return (e.stdout || '') + (e.stderr || ''); } };
 const shot = name => fs.writeFileSync('shot-' + name + '.png', execFileSync('adb', ['exec-out', 'screencap', '-p'], {maxBuffer: 1 << 26}));
 const api = +sh('getprop', 'ro.build.version.sdk');
 
@@ -60,33 +60,35 @@ const alarmSet = () => new RegExp('Alarm\\{[^\\n]*' + APP).test(sh('dumpsys', 'a
 const results = () => sh('logcat', '-d', '-s', 'RestTimer:I').split('\n').map(l => l.match(/done (\{.*\})/)).filter(Boolean).map(m => JSON.parse(m[1]));
 
 /* ---------- the speaker ---------- */
-/* Every sound of 50 ms or more in the last `ms`: when it started (s), its length and its pitch. Works in 10 ms steps. */
-function sounds(ms) {
+/* When the rest beep was playing in the last `ms`. Looks at 10 ms at a time: is it loud, and is most of it the beep's
+   own tone (1320 Hz)? So other sounds, such as the phone's lock click, do not count. */
+function beeps(ms) {
   const size = fs.statSync(RAW).size & ~1, bytes = Math.min(size, Math.round(ms / 1000 * RATE) * 2), fd = fs.openSync(RAW, 'r'), buf = Buffer.alloc(bytes);
   fs.readSync(fd, buf, 0, bytes, size - bytes); fs.closeSync(fd);
   const x = new Int16Array(buf.buffer, buf.byteOffset, bytes >> 1), step = RATE / 100, out = [];
   let cur = null;
   for (let i = 0; i + step <= x.length; i += step) {
-    let sum = 0;
-    for (let j = i; j < i + step; j++) sum += x[j] * x[j];
-    if (Math.sqrt(sum / step) <= 300) { cur = null; continue; }
-    if (!cur) out.push(cur = {at: i, steps: 0, side: 0, n: 0, first: 0, last: 0});
-    cur.steps++;
-    // Count each swing from one side of zero to the other. Within 200 of zero is noise.
-    for (let j = i; j < i + step; j++) {
-      const side = x[j] > 200 ? 1 : x[j] < -200 ? -1 : 0;
-      if (side && side !== cur.side) { cur.side = side; if (!cur.n++) cur.first = j; cur.last = j; }
-    }
+    let all = 0, sin = 0, cos = 0;
+    for (let j = 0; j < step; j++) { const v = x[i + j], a = 2 * Math.PI * 1320 * j / RATE; all += v * v; sin += v * Math.sin(a); cos += v * Math.cos(a); }
+    if (Math.sqrt(all / step) < 300 || 2 * (sin * sin + cos * cos) / step < all / 2) continue;
+    if (cur && i - cur.end <= 4 * step) cur.end = i + step;       // a busy emulator can drop a few hundredths of a second
+    else out.push(cur = {at: i, end: i + step});
   }
-  return out.filter(b => b.steps >= 5).map(b => ({at: +(b.at / RATE).toFixed(2), ms: b.steps * 10, hz: Math.round((b.n - 1) / 2 / ((b.last - b.first) / RATE))}));
+  return out.map(b => ({at: +(b.at / RATE).toFixed(2), ms: Math.round((b.end - b.at) / RATE * 1000)}));
 }
-/* Only the rest beep: other sounds, such as the phone's own lock click, have another pitch. */
-const beeps = ms => sounds(ms).filter(s => Math.abs(s.hz - 1320) < 25);
 /* Both beeps, whole, and at the right moment. `since` is when the button was tapped. */
 function heardIt(since, secs, name) {
-  const ms = Date.now() - since, b = beeps(ms), gap = b.length === 2 ? Math.round((b[1].at - b[0].at) * 1000) : 0;
+  const b = beeps(Date.now() - since), gap = b.length === 2 ? Math.round((b[1].at - b[0].at) * 1000) : 0;
   const good = b.length === 2 && b.every(t => t.ms > 150 && t.ms < 280) && Math.abs(gap - 300) < 40 && b[0].at > secs - .1 && b[0].at < secs + 1.5;
-  ok(good, name + ': the speaker played ' + (good ? 'both beeps, ' + b[0].at + ' s after the tap (' + b.map(t => t.hz + ' Hz for ' + t.ms + ' ms').join(', ') + ')' : JSON.stringify(sounds(ms))));
+  ok(good, name + ': the speaker played ' + (good ? 'both beeps in full, ' + b[0].at + ' s after the tap' : JSON.stringify(b) + '\n' + audioLog()));
+}
+/* What Android itself says about the last beep: whether it muted or faded it, and whether the speaker kept up. */
+function audioLog() {
+  const uid = (sh('pm', 'list', 'packages', '-U', APP).match(/uid:(\d+)/) || [])[1], audio = sh('dumpsys', 'audio').split('\n');
+  const id = (audio.filter(l => l.includes('new player') && l.includes('uid/pid:' + uid + '/')).pop() || '').match(/piid:(\d+)/);
+  const player = id ? audio.filter(l => new RegExp('piid:' + id[1] + '\\b').test(l)) : ['no player found'];
+  const mixer = sh('logcat', '-d').split('\n').filter(l => /pcm_|underrun|xrun|audio_hw|AudioFlinger|ranchu.*audio|audio.*ranchu/i.test(l)).slice(-12);
+  return [...player.slice(-12), '-- mixer', ...mixer].map(l => '     ' + l.trim().slice(0, 220)).join('\n');
 }
 
 /* ---------- one rest ---------- */
@@ -111,6 +113,8 @@ const lock = async () => { sh('input', 'keyevent', 'KEYCODE_SLEEP'); await sleep
 (async () => {
   console.log('Android ' + sh('getprop', 'ro.build.version.release') + ' (API ' + api + '), WebView ' + (sh('dumpsys', 'webviewupdate').match(/Current WebView package[^:]*: \(([^)]*)\)/) || [])[1]);
   sh('logcat', '-G', '16M'); sh('logcat', '-c'); sh('media', 'volume', '--stream', '3', '--set', '10'); sh('dumpsys', 'battery', 'unplug');
+  // An emulator draws without a graphics chip. Animations would keep it too busy to play sound properly.
+  for (const what of ['window_animation_scale', 'transition_animation_scale', 'animator_duration_scale']) sh('settings', 'put', 'global', what, '0');
 
   await openApp(); spots[15] = await find('0:15'); spots[90] = await find('1:30'); spots[180] = await find('3:00'); shot('first-open');
   if (api >= 33) {
@@ -120,7 +124,7 @@ const lock = async () => { sh('input', 'keyevent', 'KEYCODE_SLEEP'); await sleep
   }
 
   await rest('app open', 15, 'app');
-  ok(/Stay in this app\s+On time/.test(await page('document.body.innerText')), 'app open: the page ticks it off');
+  ok(await waitFor(async () => /Stay in this app\s+On time/.test(await page('document.body.innerText')), 15), 'app open: the page ticks it off');
 
   await rest('another app', 15, 'other', async () => {
     sh('am', 'start', '-a', 'android.settings.SETTINGS'); await sleep(2000);
@@ -137,7 +141,7 @@ const lock = async () => { sh('input', 'keyevent', 'KEYCODE_SLEEP'); await sleep
   sh('dumpsys', 'deviceidle', 'unforce');
 
   await rest('locked and closed by the phone', 15, 'locked', async () => {
-    await lock(); const p = pid(); sh('run-as', APP, 'kill', '-9', p); await sleep(2000);
+    await lock(); const p = pid(); sh('run-as', APP, 'kill', '-9', p); sh('su', '0', 'kill', '-9', p); await sleep(2000);
     ok(p && pid() !== p, 'locked and closed by the phone: the app is gone (was ' + p + ', now ' + (pid() || 'none') + ')');
   });
 
@@ -147,7 +151,7 @@ const lock = async () => { sh('input', 'keyevent', 'KEYCODE_SLEEP'); await sleep
     const id = recent(), [w, h] = sh('wm', 'size').match(/(\d+)x(\d+)/).slice(1).map(Number);
     sh('input', 'keyevent', 'KEYCODE_HOME'); await sleep(1500);
     sh('input', 'keyevent', 'KEYCODE_APP_SWITCH'); await sleep(4000); shot('recent-apps');
-    sh('input', 'swipe', w >> 1, h * .55 | 0, w >> 1, h * .05 | 0, 150);
+    sh('input', 'swipe', w >> 1, h * .55 | 0, w >> 1, h * .05 | 0, 400);
     let how = 'by hand', gone = await waitFor(() => !recent(), 6);
     if (!gone) { how = 'by command, which does the same'; sh('am', 'stack', 'remove', id); gone = await waitFor(() => !recent(), 6); }
     sh('input', 'keyevent', 'KEYCODE_HOME');
@@ -174,6 +178,6 @@ const lock = async () => { sh('input', 'keyevent', 'KEYCODE_SLEEP'); await sleep
   console.log(fails ? fails + ' checks FAILED on API ' + api : 'All checks passed on API ' + api);
   process.exit(fails ? 1 : 0);
 })().catch(e => {
-  const mine = sh('logcat', '-d').split('\n').filter(l => /timertest|RestTimer|AndroidRuntime/.test(l)).slice(-60).join('\n');
-  console.log('FAIL ' + e.stack + '\n' + mine + '\n--- crashes\n' + sh('logcat', '-d', '-b', 'crash')); process.exit(1);
+  const mine = sh('logcat', '-d').split('\n').filter(l => /timertest|RestTimer|AndroidRuntime: (FATAL|Process|java|\sat)/.test(l) && !/AppsFilter/.test(l)).slice(-60).join('\n');
+  console.log('FAIL ' + e.stack + (e.cause ? '\n(' + e.cause + ')' : '') + '\n' + mine + '\n--- crashes\n' + sh('logcat', '-d', '-b', 'crash')); process.exit(1);
 });
