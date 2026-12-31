@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the phone's own Google backup keeps: only the plain copy of the data (PhonePlugin.keepCopy). The app starts
+     from it when it finds no data of its own. This file is for Android 11 and older. -->
+<full-backup-content>
+    <include domain="file" path="state.json" />
+</full-backup-content>

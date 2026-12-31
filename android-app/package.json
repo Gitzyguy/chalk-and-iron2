@@ -1,0 +1,16 @@
+{
+  "name": "chalk-and-iron-android",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The Chalk & Iron web app as an Android app",
+  "scripts": {
+    "sync": "node tools/copy-web.js && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  }
+}

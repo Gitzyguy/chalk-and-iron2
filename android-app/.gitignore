@@ -1,0 +1,3 @@
+node_modules/
+# Made by tools/copy-web.js from the web app
+www/

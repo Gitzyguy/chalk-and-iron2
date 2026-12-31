@@ -1,0 +1,40 @@
+apply plugin: 'com.android.application'
+
+// One version number for the web app and this one: APP_VERSION in index.html (3.18.0 -> 31800).
+def appVersion = (file('../../www/index.html').text =~ /APP_VERSION = '(\d+\.\d+\.\d+)'/)[0][1]
+def (major, minor, patch) = appVersion.tokenize('.')*.toInteger()
+
+android {
+    namespace = "io.github.gitzyguy.chalkandiron"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        // Never change this: to Android, another ID is another app, without your data.
+        applicationId "io.github.gitzyguy.chalkandiron"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode major * 10000 + minor * 100 + patch
+        versionName appVersion
+        buildConfigField "String", "UPDATES", '"https://github.com/Gitzyguy/chalk-and-iron2/releases/latest/download/"'
+    }
+    buildTypes {
+        debug {
+            // The computer that runs the emulator (test/emulator.test.js)
+            buildConfigField "String", "UPDATES", '"http://10.0.2.2:8130/"'
+        }
+    }
+    buildFeatures {
+        buildConfig = true
+    }
+    lint {
+        textReport = true
+    }
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:$rootProject.ext.androidxAppCompatVersion"
+    implementation "androidx.core:core:$rootProject.ext.androidxCoreVersion"
+    implementation "androidx.core:core-splashscreen:$rootProject.ext.coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+}
+
+apply from: 'capacitor.build.gradle'

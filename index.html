@@ -278,8 +278,12 @@ body.food nav{display:none}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.17.1';
+const APP_VERSION = '3.18.0';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
+/* 3.18.0: the Android app shows this same page. Its own native.js (android-app/native.js) runs first and sets ChalkPhone;
+   the rest alarm, backup folder, guides and updates then go through Android. In a browser PHONE is null and nothing changes. */
+const PHONE = window.ChalkPhone || null;
+const webOrApp = (web, app) => PHONE ? app : web;
 
 /* ---------- small helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -376,6 +380,7 @@ function save(now) {
     if (guard.blocked) return Promise.resolve(false);
     const empty = isEmptyState(S);
     if (empty && guard.had && !guard.allow) return Promise.resolve(false);
+    if (PHONE) PHONE.keepCopy(S);
     return store.set(STATE_KEY, S).then(ok => {
       if (!ok) toast('Could not save. Storage may be full.');
       else { guard.had = !empty; guard.allow = false; }
@@ -1049,6 +1054,17 @@ function startRest(kind, set, tier, ov) {
   rest.start = Date.now();
   const sec = restSecs(kind, rest.tier, rest.ov); if (!sec) { stopRest(); return; }   // 0 = timer off
   rest.total = sec; rest.end = rest.start + sec * 1000;
+  restShow(); drawEff(); restPhone();
+  clearInterval(rest.h); rest.h = setInterval(tickRest, 250); tickRest();
+}
+/* 3.18.0: in the Android app the phone times the rest and beeps, so it is on time with the screen off or another app open.
+   Call it whenever the end of the rest changes. A rest that is already over beeps at once. */
+function restPhone() {
+  if (PHONE) PHONE.rest(rest.end ? {endAt:rest.end, seconds:rest.total, next:$('#restNext').textContent.replace('Next: ', ''), sound:!!S.settings.sound, volume:VOLUME[S.settings.volume] || VOLUME.loud} : null);
+}
+/* The phone closed the app during a rest: show the rest that is still running. */
+function resumeRest(r) {
+  Object.assign(rest, {kind:null, set:null, tier:null, ov:null, start:r.endAt - r.seconds * 1000, total:r.seconds, end:r.endAt});
   restShow(); drawEff();
   clearInterval(rest.h); rest.h = setInterval(tickRest, 250); tickRest();
 }
@@ -1089,16 +1105,16 @@ function setEffort(tier) {
   if (!sec) { if (rest.set) touchLive(true); stopRest(); return; }
   rest.total = sec; rest.end = rest.start + sec * 1000;
   if (rest.set) { rest.set.eff = tier; touchLive(true); }
-  drawEff(); tickRest();
+  drawEff(); restPhone(); tickRest();
 }
 document.getElementById('restEff').addEventListener('click', e => { const b = e.target.closest('[data-eff]'); if (b) setEffort(b.dataset.eff); });
-function stopRest() { clearInterval(rest.h); rest.end = 0; $('#rest').classList.remove('show', 'done', 'pulse'); document.body.classList.remove('resting'); }
+function stopRest(over) { clearInterval(rest.h); rest.end = 0; if (!over) restPhone(); $('#rest').classList.remove('show', 'done', 'pulse'); document.body.classList.remove('resting'); }
 function tickRest() {
   if (!rest.end) return;
   const left = Math.max(0, Math.ceil((rest.end - Date.now()) / 1000));
   $('#restTime').textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
   $('#restBar').style.width = (100 * left / rest.total) + '%';
-  if (left <= 0) { stopRest(); if (document.visibilityState === 'hidden') { rest.missed = true; restShowDone(); notifyRest(); if (navigator.vibrate) navigator.vibrate([400, 150, 400]); } else restDone(); }
+  if (left <= 0) { stopRest(true); if (document.visibilityState === 'hidden') { rest.missed = true; restShowDone(); if (!restByPhone()) { notifyRest(); if (navigator.vibrate) navigator.vibrate([400, 150, 400]); } } else restDone(); }
 }
 /* Rest is over while another app is on screen. Android may freeze the page first, so this can be late. */
 async function notifyRest() {
@@ -1156,9 +1172,12 @@ async function saveBeep() {
     toast('Saved to Downloads. Tap i for how to make it the notification sound.', 3600);
   } catch (e) { toast('Could not make the sound file on this phone.'); }
 }
+const restByPhone = () => !!(PHONE && PHONE.beeps);   // false in the app only if Android refused the alarm: then the page beeps
 function restDone() {
-  if (navigator.vibrate) navigator.vibrate([400, 150, 400]);
-  if (S.settings.sound) beep();
+  if (!restByPhone()) {
+    if (navigator.vibrate) navigator.vibrate([400, 150, 400]);
+    if (S.settings.sound) beep();
+  }
   toast('Rest done. Next set.');
 }
 
@@ -1199,7 +1218,7 @@ const topbar = right => `<div class="top"><div class="brand"><i><b></b></i>CHALK
 /* ---------- 3.15.0 Food mode ---------- */
 /* ?food is a second home-screen app on the same code: Eating out and Cook at home only, with this phone's own targets.
    It reads the same eatout.json and home.json; workouts, weigh-ins and backups never show here. */
-const foodLink = () => location.origin + location.pathname.replace(/index\.html$/, '') + '?food';
+const foodLink = () => (PHONE ? PHONE.site : location.origin + location.pathname.replace(/index\.html$/, '')) + '?food';
 function viewFood() {
   /* 3.15.5: targets are optional and tucked away; without them every food simply shows its own numbers. */
   const t = S.settings.food, set = t.kcal && t.p && t.f;
@@ -1300,6 +1319,7 @@ function viewBlocked() {
   <div class="small mt">Start over and Restore replace what is stored on this phone. Save a copy first if you can.</div></div>`;
 }
 function downloadJson(obj, name) {
+  if (PHONE) return void navigator.share({title:name, files:[new File([JSON.stringify(obj)], name, {type:'application/json'})]}).catch(() => {});
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj)], {type:'application/json'})); a.download = name;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
@@ -1311,13 +1331,13 @@ const INFO = {
   start: ['Starting estimate', '<p>Until about 2 weeks of weigh-ins show your real maintenance, the app estimates it from your stats with the Mifflin-St Jeor formula:</p><p>10 × weight (kg) + 6.25 × height (cm) minus 5 × age, plus 5 for men or minus 161 for women. That is your resting burn.</p><p>It is multiplied by an activity factor from your training days per week: 0 days 1.2, 1 to 2 days 1.375, 3 to 5 days 1.55, 6 to 7 days 1.725.</p><p>Formulas can be off by 10% either way, so the real number from your weigh-ins replaces it.</p>'],
   plates: ['Plates you own', '<p>Enter the total count of each plate (pairs = count ÷ 2). The plate math only uses plates you own.</p><p>Deadlifts and rows load as much bumper weight as possible, then steel.</p>'],
   pin: ['Pulley pin plates', '<p>Iron plates that fit on the pulley\'s loading pin, counted as single plates, not pairs. Set a size to 0 if it does not fit.</p><p>The weight you log is always the total. Change one exercise with the bar button on its card.</p>'],
-  rest: ['Rest timer', '<p>After each set, tap Easy, Hard or Fail on the timer and the rest changes to match. An AMRAP set short of its target starts on Fail.</p><p>Set a time to 0 to turn that timer off.</p><p>If you leave the app, the banner shows the time left when you come back, and turns green when rest is done.</p>'],
-  data: ['Your data', '<p>Everything is stored on this phone only. Keep a backup file somewhere safe; Google Drive works.</p><p>Clearing Chrome\'s <b>Cookies and site data</b> deletes everything here. When clearing Chrome, tick only <b>Cached images and files</b>.</p>'],
+  rest: ['Rest timer', '<p>After each set, tap Easy, Hard or Fail on the timer and the rest changes to match. An AMRAP set short of its target starts on Fail.</p><p>Set a time to 0 to turn that timer off.</p><p>If you leave the app, the banner shows the time left when you come back, and turns green when rest is done.' + webOrApp('', ' The phone beeps on time either way, with the screen off too.') + '</p>'],
+  data: ['Your data', '<p>Everything is stored on this phone only. Keep a backup file somewhere safe; Google Drive works.</p><p>' + webOrApp('Clearing Chrome\'s <b>Cookies and site data</b> deletes everything here. When clearing Chrome, tick only <b>Cached images and files</b>.', 'Removing the app, or <b>Clear data</b> in Android\'s settings for it, deletes everything here.') + '</p>'],
   tm: ['Training maxes', '<p>Weights for the main lifts come from these. After each cycle the app suggests raising them if you hit your AMRAP reps.</p><p>Programs without training maxes use your last session instead. To change one, tap the exercise below and set <b>Next workout weight</b>, or type the weight in set 1 on the Workout screen.</p>'],
   last: ['Your last session', '<p>The sets you did last time at this exercise. If last time was a deload, it shows your last full week instead, since deload weights say little about your strength.</p><p><b>Best AMRAP, 8 wk</b>: your strongest as-many-as-you-can set in the last 8 weeks, judged by estimated max so a 5s week and a 1s week compare fairly. <b>Heaviest</b>: the most weight you have ever done on it, with the most reps at that weight.</p><p><b>To beat it today</b>: on a day with an AMRAP set, the reps at today\'s weight that would top that 8-week best.</p><p><b style="color:#ff8a7e">Red</b>: fewer reps than the target. <b style="color:#8fd4a2">Green</b>: an AMRAP set that beat its target. <b style="color:var(--gold)">Gold</b>: an AMRAP set that hit it.</p>'],
   deload: ['Deload week', '<p>Week 4 of a 5/3/1 cycle is a deload: the main lift drops to 40, 50 and 60% for fives, and accessories get lighter so fatigue clears while you keep your strength.</p><p>A good deload cuts the total reps by roughly half for one week. <b>Half the reps</b> keeps every set at about half the reps, <b>Half the sets</b> keeps the reps and drops half the sets. Both cut the same amount; pick the one you prefer in Settings.</p><p>Weights stay where they were: a deload week never makes a weight go up or down, and the week after picks up from your last full week.</p>'],
   fsl: ['First Set Last', '<p>Extra sets of the main lift at the weight of the first work set that week: 65% of training max in week 1, 70% in week 2, 75% in week 3. A standard 5/3/1 add-on for more practice at the main lifts without heavy weights.</p><p><b>3 × 5</b> suits a cut or a busy week; <b>5 × 5</b> is the classic. Turn it on for any days you like. On each day you can keep all accessories or replace one; the recommended one repeats that day\'s main movement. Removing First Set Last from a day puts its accessory back.</p><p>Skipped on deload weeks.</p>'],
-  folder: ['Backup folder', '<p>Choose a folder once and every backup saves into it as <b>chalk-and-iron-backup-date.json</b>, with no share menu. Backing up twice in a day replaces that day\'s file.</p><p><b>Pick a folder that is copied off the phone.</b> A folder only on this phone is lost with the phone. Google Drive usually cannot be picked here, so use a folder your phone backs up to the cloud, or send a copy to Drive with the share menu now and then.</p><p>Android may ask you to allow the folder again after the app restarts; tap Allow. If saving fails, the share menu opens instead.</p>'],
+  folder: ['Backup folder', '<p>Choose a folder once and every backup saves into it as <b>chalk-and-iron-backup-date.json</b>, with no share menu. Backing up twice in a day replaces that day\'s file.</p><p><b>Pick a folder that is copied off the phone.</b> A folder only on this phone is lost with the phone. Google Drive usually cannot be picked here, so use a folder your phone backs up to the cloud, or send a copy to Drive with the share menu now and then.</p><p>' + webOrApp('Android may ask you to allow the folder again after the app restarts; tap Allow. ', '') + 'If saving fails, the share menu opens instead.</p>'],
   beepfile: ['Same beep in other apps', '<p>A notification from a web app plays the sound Android has set for that app, not the app\'s own beep. To make them match:</p><ol style="margin:6px 0 0 18px;padding:0;line-height:1.5"><li>Tap <b>Save</b>. The beep (at your Beep volume setting) goes to <b>Downloads</b> as <b>chalk-iron-rest-beep.wav</b>.</li><li>In the <b>My Files</b> or <b>Files</b> app, move it from Downloads to the <b>Notifications</b> folder, so Android lists it as a sound.</li><li>Open Android <b>Settings &gt; Apps &gt; Chalk &amp; Iron &gt; Notifications</b>. If the app is not listed there, it runs inside Chrome: use <b>Chrome &gt; Notifications</b> and this site instead.</li><li>Tap the notification category, then <b>Sound</b>, and pick <b>chalk-iron-rest-beep</b>.</li></ol><p>Turn on <b>Notify me in other apps</b> first, so the category exists. Names differ a little by phone; Samsung lists categories under <b>Notification categories</b>.</p>'],
   plateau: ['Plateau check', '<p>For each main lift it takes your best estimated max from AMRAP (+) sets in the last 8 weeks (two cycles) and compares it with the 8 weeks before. Deload weeks are left out.</p><p><b>Climbing</b>: up more than 2%. <b>Stalled</b>: within a few percent. <b>Reset</b>: you missed AMRAP targets, or your training max is over about 92% of your estimated max, so the weights are too heavy to progress on. <b>TM light</b>: you beat the targets by 5 or more reps and the training max is under 80%.</p><p>The standard 5/3/1 fixes, in order: get the training max right (about 85% of your estimated max), add main-lift volume (First Set Last 5x5), train the lift twice a week, and eat enough. During a cut, holding strength counts as success.</p><p>Nothing changes until you tap a button.</p>'],
   upcoming: ['Upcoming workouts', '<p>Main lift weights come from your current training maxes. Accessory weights come from your last full session, so they can go up as you hit your reps.</p><p>Nothing here changes your plan; use Change to jump to a different day.</p>'],
@@ -1676,10 +1696,10 @@ function viewSettings() {
     <div class="toggle"><div><b>Deload week ${info('deload')}</b><div class="small">Accessories in week 4</div></div><select data-in="deloadStyle" class="num" style="width:150px;font-size:15px">${[['reps', 'Half the reps'], ['sets', 'Half the sets'], ['off', 'Full workload']].map(([v, l]) => `<option value="${v}" ${st.deloadStyle === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     ${swRow('awake', 'Keep screen on', 'Screen stays awake while a workout is in progress.')}
     ${swRow('msSound', 'Milestone chime', 'A short chime the first time a set reaches a round number on the big four, like 225 on bench or 315 on squat. The list is on each lift\'s history page.')}
-    ${swRow('sound', 'Beep when rest is done', 'Phone also vibrates. Uses your media volume. If the screen was locked, it beeps when you come back to the app.')}
+    ${swRow('sound', 'Beep when rest is done', 'Phone also vibrates. Uses your media volume. ' + webOrApp('If the screen was locked, it beeps when you come back to the app.', 'Works with the screen off or another app open.'))}
     <div class="toggle"><div><b>Beep volume</b><div class="small">Turn the phone's media volume up too.</div></div><div class="row"><select data-in="volume" class="num" style="width:96px">${['normal', 'loud', 'max'].map(v => `<option ${st.volume === v ? 'selected' : ''} value="${v}">${v[0].toUpperCase() + v.slice(1)}</option>`).join('')}</select><button class="btn sm" data-act="testBeep">Test</button></div></div>
-    ${swRow('notify', 'Notify me in other apps', 'Shows a phone notification when rest ends while you are in another app. Android can pause web apps, so it may be late.')}
-    <div class="toggle"><div><b>Same beep in other apps ${info('beepfile')}</b><div class="small">Save the in-app beep as a sound file, then set it as this app's notification sound in Android.</div></div><button class="btn sm" data-act="saveBeep">Save</button></div>
+    ${PHONE ? '' : swRow('notify', 'Notify me in other apps', 'Shows a phone notification when rest ends while you are in another app. Android can pause web apps, so it may be late.') + `
+    <div class="toggle"><div><b>Same beep in other apps ${info('beepfile')}</b><div class="small">Save the in-app beep as a sound file, then set it as this app's notification sound in Android.</div></div><button class="btn sm" data-act="saveBeep">Save</button></div>`}
     ${swRow('lockDone', 'Lock finished sets', 'Checked sets cannot be changed by accident. Tap Edit under a set to change it.')}
     ${swRow('autoNext', 'Jump to the next set', 'After you check a set, the screen scrolls to the next one.')}
     ${swRow('cheer', 'Celebrate PRs and progress', 'A short note when a set is a PR, when every set hit the top of the range and the weight goes up, or when you beat last time.')}
@@ -1687,7 +1707,7 @@ function viewSettings() {
     <div class="toggle"><div><b>Round main lift weights to</b><div class="small">Smallest jump you can load.</div></div><select data-in="round" class="num" style="width:80px">${[2.5, 5, 10].map(v => `<option ${st.round === v ? 'selected' : ''} value="${v}">${v} lb</option>`).join('')}</select></div></div>`;
   if (S.active) h += `<h3>Exercises</h3><div class="card"><div class="small">Combine two exercises that are really the same. History is merged into the one you keep.</div><button class="btn block mt" data-act="mergeOpen">Merge exercises</button></div>`;
   h += `<h3>Danger zone</h3><div class="card"><button class="btn danger block" data-act="resetAll">Erase all data on this phone</button></div>
-    <div class="small" style="text-align:center;margin-top:16px">Chalk &amp; Iron ${APP_VERSION}. Works offline.</div>`;
+    <div class="small" style="text-align:center;margin-top:16px">Chalk &amp; Iron ${APP_VERSION}${webOrApp('', ' for Android')}. Works offline.</div>`;
   return h;
 }
 const swRow = (k, t, d) => `<div class="toggle"><div><b>${t}</b><div class="small">${d}</div></div><button class="sw ${S.settings[k] ? 'on' : ''}" data-act="sw" data-k="${k}"></button></div>`;
@@ -2478,10 +2498,12 @@ function eatFavCarry(d) {
   });
   if (moved) { S.settings.eatFav = [...new Set(next)]; save(); }
 }
+/* The guides are read from the web, with a saved copy for offline use: sw.js does that in a browser, native.js in the Android app. */
+const fetchGuide = file => PHONE ? PHONE.guide(file) : fetch('./' + file, {cache:'no-cache'});
 function loadEatOut() {
   if (EAT) return Promise.resolve(EAT);
   if (eatLoading) return eatLoading;
-  eatLoading = fetch('./eatout.json', {cache:'no-cache'})
+  eatLoading = fetchGuide('eatout.json')
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(d => {
       if (!d || d.schema !== 1 || !Array.isArray(d.items) || !Array.isArray(d.meals) || !Array.isArray(d.restaurants)) throw new Error('unreadable guide');
@@ -2712,7 +2734,7 @@ const COOK_GEAR = ['Grill', 'Smoker', 'Oven', 'Air fryer', 'Instant Pot', 'Rice 
 function loadHome() {
   if (HOME) return Promise.resolve(HOME);
   if (homeLoading) return homeLoading;
-  homeLoading = fetch('./home.json', {cache:'no-cache'})
+  homeLoading = fetchGuide('home.json')
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(d => { if (!d || d.schema !== 1 || !Array.isArray(d.items) || !Array.isArray(d.recipes)) throw new Error('unreadable'); HOME = homeForViewer(d); homeErr = null; return d; })
     .catch(e => { homeErr = String(e.message || e); return null; })
@@ -3269,7 +3291,7 @@ function importCsv() {
 /* ---------- help and updates ---------- */
 const HELP = [
   ['Getting around', `<p><b>Workout</b> is today's session. <b>History</b> lists every workout and every exercise with charts. <b>Body</b> tracks weight, phases and calories. <b>Program</b> is where you pick and edit programs. <b>Settings</b> has plates, bars, timers, backup and updates. The <b>?</b> at the top opens this guide from any screen.</p>`],
-  ['Logging a workout', `<p>Weights are filled in for you. Do the set, then tap the check box. If you did different weight or reps, change the boxes first (you can also fix them after checking). Tap <b>&minus;</b> or <b>+</b> beside the reps to change them by one without typing. Sets marked <b>AMRAP</b> mean as many reps as you can: type what you got.</p><p>Checking a set starts the rest timer at the bottom on <b>Easy</b> (by default 1:00 between warmups, 1:30 after the last warmup, 1:30 after main sets, 0:45 after accessory sets and 1:00 when you move to a different exercise, whatever the effort); tap <b>Hard</b> or <b>Fail</b> if the set was harder (times are in Settings; 0 turns one off), or +30 / Skip. If you got fewer reps than the target, it switches to Fail by itself. Checked sets lock so they cannot change by accident; tap <b>Edit</b> under a set to change it. The screen scrolls to the next set for you. The app shows one exercise at a time: when its last set is checked it moves to the next exercise. Tap a name in the row at the top (or the buttons under the card) to go back or skip ahead, or <b>Show all</b> to see the whole day; <b>Back to</b> returns you to the set you are on. <b>Options</b> on a card changes its sets, reps and rest times, for this workout or always. The main lift's warmups and work sets are on the same card. Turn this off in Settings, Workout. If you lock your phone or switch apps during rest, it beeps when you come back; turn on <b>Notify me in other apps</b> in Settings for a notification (it can be late). Typing a weight in one set fills it into the sets after it. Tap the plates under a set to pick a different way to load it; the sets after it adjust. Under each exercise, <b>Last</b> shows what you did last time; if that was a deload it shows your last full week instead and says so. Below it: your best AMRAP set of the last 8 weeks and your heaviest set ever. Tap an exercise name to see its full history. A set that beats your best gets a gold <b>PR</b> tag: more reps than ever at that weight or heavier, your heaviest weight, or your best estimated max. When you finish an exercise, a short note says if every set hit the top of the range (and the weight next time), or if you did more reps or volume than last time. Turn these off in Settings, <b>Celebrate PRs and progress</b>. When you are done tap <b>Finish workout</b>; only checked sets are saved. You can close the app mid-workout and pick up where you left off.</p>`],
+  ['Logging a workout', `<p>Weights are filled in for you. Do the set, then tap the check box. If you did different weight or reps, change the boxes first (you can also fix them after checking). Tap <b>&minus;</b> or <b>+</b> beside the reps to change them by one without typing. Sets marked <b>AMRAP</b> mean as many reps as you can: type what you got.</p><p>Checking a set starts the rest timer at the bottom on <b>Easy</b> (by default 1:00 between warmups, 1:30 after the last warmup, 1:30 after main sets, 0:45 after accessory sets and 1:00 when you move to a different exercise, whatever the effort); tap <b>Hard</b> or <b>Fail</b> if the set was harder (times are in Settings; 0 turns one off), or +30 / Skip. If you got fewer reps than the target, it switches to Fail by itself. Checked sets lock so they cannot change by accident; tap <b>Edit</b> under a set to change it. The screen scrolls to the next set for you. The app shows one exercise at a time: when its last set is checked it moves to the next exercise. Tap a name in the row at the top (or the buttons under the card) to go back or skip ahead, or <b>Show all</b> to see the whole day; <b>Back to</b> returns you to the set you are on. <b>Options</b> on a card changes its sets, reps and rest times, for this workout or always. The main lift's warmups and work sets are on the same card. Turn this off in Settings, Workout. ${webOrApp('If you lock your phone or switch apps during rest, it beeps when you come back; turn on <b>Notify me in other apps</b> in Settings for a notification (it can be late).', 'If you lock your phone or switch apps during rest, it still beeps on time.')} Typing a weight in one set fills it into the sets after it. Tap the plates under a set to pick a different way to load it; the sets after it adjust. Under each exercise, <b>Last</b> shows what you did last time; if that was a deload it shows your last full week instead and says so. Below it: your best AMRAP set of the last 8 weeks and your heaviest set ever. Tap an exercise name to see its full history. A set that beats your best gets a gold <b>PR</b> tag: more reps than ever at that weight or heavier, your heaviest weight, or your best estimated max. When you finish an exercise, a short note says if every set hit the top of the range (and the weight next time), or if you did more reps or volume than last time. Turn these off in Settings, <b>Celebrate PRs and progress</b>. When you are done tap <b>Finish workout</b>; only checked sets are saved. You can close the app mid-workout and pick up where you left off.</p>`],
   ['Training max (TM)', `<p>5/3/1 weights come from a training max, usually 90% of your true 1 rep max. Change it with the <b>training max button</b> in the top card of the Workout screen, the link under the main lift, or in <b>Program</b>. You can type a 1 rep max instead and it uses 90%.</p><p>Changing it updates every set you have not checked yet today, plus all future weeks. After week 4 of each cycle the app suggests new maxes: a lift goes up only if you logged its AMRAP sets and hit the target reps on every one. Skipped lifts hold.</p>`],
   ['Weeks, days and cycles', `<p>5/3/1 runs 4 weeks: 5s, 3s, 5/3/1 and a deload. Finishing a workout moves you to the next day. Tap <b>Change</b> on the Workout screen to jump to any week, day or cycle, for example to skip a deload or redo a missed day.</p><p>Tap <b>Upcoming</b> on the Workout screen to see your next workouts with their sets and weights. In the deload week (week 4) accessories get lighter: half the reps, half the sets or full, as you choose in Settings.</p>`],
   ['How accessory weights are picked', `<p>Accessories use a rep range like 3 x 8-10. When every set reaches the top of the range, the next workout adds one weight step and shows <b>Go up</b>. If your last session used a very different rep range, the weight is estimated from that set. On straight 5x5 style programs, missing reps twice at the same weight drops it about 10% (<b>Reset</b>). On deload weeks accessories are cut to half the sets (switch in Settings).</p><p>Deload weeks never change a weight: the deload keeps last time's weight, and the week after picks up from your last full week.</p>`],
@@ -3279,8 +3301,8 @@ const HELP = [
   ['Info buttons', `<p>Tap the small <b>i</b> next to any section for what it means and how it is worked out. Anything with an orange border, an underline, a ▾ or a › can be tapped.</p>`],
   ['Body tab', `<p>Log your morning weight (and body fat from your scale if you like). The trend line smooths out water swings. Pick a phase (cut, maintain, lean gain, recomp) and the app shows if you are on pace, your real maintenance calories after about 2 weeks, training and rest day calorie targets, and an abs weight range estimate. Weekly Cronometer averages make the calorie estimate sharper. <b>Weekly averages</b> lists every week you saved, lets you edit or delete it, and says whether it counts toward your maintenance estimate (up to 21 days ending at your last weigh-in). <b>Import file</b> reads Arboleaf's Excel export, a Cronometer daily nutrition or biometrics export, or any CSV or Excel file with dates and weights, and shows a preview before adding anything. Readings from noon on are skipped unless you turn that off. A weekly waist measurement is optional but the best check on fat loss.</p><p><b>Eating out</b> (right under the weigh-in on the Body tab) is your restaurant guide for Frisco and Plano. Tap <b>Find a meal</b> for top picks: <b>Best meals</b> are complete tested orders, <b>Best single items</b> are one item to build around. Set a fat limit and a price (Any, Under $12, Under $18). Search a place or food (every word you type must match, and plurals work, so tacos finds taco), or open a restaurant for its tested meals, tips and everything on file. Each item shows four tiles: calories, protein, fat and carbs, each with its share of today (training or rest day). Fat turns gold when one meal uses over 40% of your 65 g. <b>Lean score</b> = grams of protein ÷ calories × 100, so a 350 kcal wrap with 42 g protein scores 12.0. 10 or more is very lean, 7 to 10 is good, under 7 means more of the calories come from fat or carbs. Tap an item for exactly what to order, what it comes with, whether sauce is counted, its Lean score math, what pairs well and the source. Each item also shows an estimated cost before tax and tip, as $ (about $10 or less), $$ (up to about $18) or $$$ (more), with the dollar range; sort by <b>Lowest cost</b> to see the cheapest first. Orders with double meat or two entrees cost more, and the estimate includes that. <b>Map</b> on a restaurant (or <b>Where</b> in an item's details) opens Maps for the nearest one to Main &amp; Preston, Frisco. Tap ☆ to keep a food in Favorites at the top of Find a meal. It updates every week and works offline once loaded.</p>`],
   ['Form videos', `<p>Open an exercise (tap its name) and tap <b>Watch form video</b>; it plays inside the app. If YouTube asks you to sign in or prove you are not a bot, tap <b>Open in the YouTube app</b> instead. If it has none yet, tap <b>Find a form video on YouTube</b>; when you find a good one, copy its link, tap <b>Edit exercise</b> and paste it so it is saved.</p>`],
-  ['Backup, restore and merge', `<p>Everything is stored on this phone only. <b>Settings, Back up now</b> saves a file you can keep in Google Drive. The app reminds you when workouts are not backed up. <b>Restore</b> asks whether to <b>Merge</b> (adds anything new, never removes) or <b>Replace</b> (wipes this phone and uses the file). Use Merge unless you are moving to a new phone.</p><p>After each workout the app asks to back up; pick Google Drive in the share menu. Clearing Chrome's <b>Cookies and site data</b> deletes your workouts, so when clearing Chrome tick only <b>Cached images and files</b>. If the app ever cannot read your data, it says so and saves nothing until you choose what to do.</p>`],
-  ['Updates', `<p>Tap <b>Check for updates</b> in Settings. If a newer version is online, the app updates and reloads; your data is not touched. You need internet for this, but workouts work fully offline.</p>`],
+  ['Backup, restore and merge', `<p>Everything is stored on this phone only. <b>Settings, Back up now</b> saves a file you can keep in Google Drive. The app reminds you when workouts are not backed up. <b>Restore</b> asks whether to <b>Merge</b> (adds anything new, never removes) or <b>Replace</b> (wipes this phone and uses the file). Use Merge unless you are moving to a new phone.</p><p>After each workout the app asks to back up; pick Google Drive in the share menu. ${webOrApp(`Clearing Chrome's <b>Cookies and site data</b> deletes your workouts, so when clearing Chrome tick only <b>Cached images and files</b>.`, 'Removing the app deletes your workouts, so back up first.')} If the app ever cannot read your data, it says so and saves nothing until you choose what to do.</p>`],
+  ['Updates', `<p>Tap <b>Check for updates</b> in Settings. ${webOrApp('If a newer version is online, the app updates and reloads; your data is not touched.', 'If there is a newer version, the app downloads it and Android asks if you want to update; your data is not touched. The first time, Android also asks you to allow installs from this app.')} You need internet for this, but workouts work fully offline.</p>`],
   ['Troubleshooting', `<p><b>Weights look wrong:</b> check the training max and the bar weight in Settings. <b>Wrong day:</b> use Change on the Workout screen. <b>Something odd after an update:</b> close the app fully and reopen. <b>Before anything risky:</b> Back up now.</p>`]
 ];
 function helpSheet() {
@@ -3291,6 +3313,7 @@ function helpSheet() {
 async function checkUpdate() {
   const info = $('#updInfo'), say = t => { if (info) info.textContent = t; toast(t, 3000); };
   say('Checking...');
+  if (PHONE) return PHONE.update(say, () => save(true));
   try {
     const txt = await (await fetch('./index.html?check=' + Date.now(), {cache:'no-store'})).text();
     const m = txt.match(/APP_VERSION = '([0-9.]+)'/);
@@ -3310,16 +3333,18 @@ function exportData() {
 /* 3.12.0: a backup folder picked once. Chrome keeps the folder (its handle lives in IndexedDB, not in S,
    so it never goes into a backup file). Android may ask again to allow it; that is one tap. */
 let backupDir = null;
-const canPickFolder = () => typeof window.showDirectoryPicker === 'function';
-async function loadBackupDir() { try { const h = await store.get('backupDir'); backupDir = h && h.kind === 'directory' && typeof h.queryPermission === 'function' ? h : null; } catch (e) { backupDir = null; } }
+const canPickFolder = () => !!PHONE || typeof window.showDirectoryPicker === 'function';
+async function loadBackupDir() { if (PHONE) { backupDir = await PHONE.folder(); return; } try { const h = await store.get('backupDir'); backupDir = h && h.kind === 'directory' && typeof h.queryPermission === 'function' ? h : null; } catch (e) { backupDir = null; } }
 async function pickBackupFolder() {
   try {
-    const h = await window.showDirectoryPicker({id:'chalk-iron-backups', mode:'readwrite'});
-    backupDir = h; await store.set('backupDir', h); render(); toast('Backups now save to ' + h.name + '.');
+    const h = PHONE ? await PHONE.pickFolder() : await window.showDirectoryPicker({id:'chalk-iron-backups', mode:'readwrite'});
+    if (!h) return;   // closed without picking one
+    backupDir = h; if (!PHONE) await store.set('backupDir', h); render(); toast('Backups now save to ' + h.name + '.');
   } catch (e) { if (!e || e.name !== 'AbortError') toast('That folder cannot be used. Try another one, like Documents.', 3200); }
 }
-async function forgetBackupFolder() { backupDir = null; await store.set('backupDir', null); render(); toast('Backups use the share menu again.'); }
+async function forgetBackupFolder() { backupDir = null; if (PHONE) await PHONE.forgetFolder(); else await store.set('backupDir', null); render(); toast('Backups use the share menu again.'); }
 async function saveToFolder(name, data) {
+  if (PHONE) return PHONE.saveToFolder(name, data);
   try {
     let perm = await backupDir.queryPermission({mode:'readwrite'});
     if (perm !== 'granted') perm = await backupDir.requestPermission({mode:'readwrite'});
@@ -3340,6 +3365,7 @@ async function backup() {
   try {
     if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], title:'Chalk & Iron backup'}); ok = true; }
   } catch (e) { if (e && e.name === 'AbortError') return; }
+  if (!ok && PHONE) return toast('Could not open the share menu. Nothing was saved, try again.', 3500);
   if (!ok) {
     const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); ok = true;
@@ -3350,7 +3376,7 @@ async function backup() {
    then: what to show next (the end-of-cycle training max review), however this sheet is closed. */
 function backupAskSheet(then) {
   sheet(`<div class="hd"><h2>Workout saved</h2><button class="x" data-act="close">✕</button></div>
-    <p class="sub">Back up now? ${backupDir ? 'It saves to <b>' + esc(backupDir.name) + '</b>.' : 'Pick Google Drive in the share menu.'} A backup file is the only copy of your workouts that survives clearing Chrome's data or losing this phone.</p>
+    <p class="sub">Back up now? ${backupDir ? 'It saves to <b>' + esc(backupDir.name) + '</b>.' : 'Pick Google Drive in the share menu.'} ${webOrApp("A backup file is the only copy of your workouts that survives clearing Chrome's data or losing this phone.", 'If you remove the app or lose this phone, a backup file is the copy to count on.')}</p>
     <button class="btn primary block" id="baGo">Back up now</button>
     <button class="btn ghost block mt" data-act="close">Not now</button>
     <div class="small mt">Turn this off in Settings, Your data.</div>`, bg => {
@@ -3556,7 +3582,7 @@ const actions = {
   finish: () => finishSheet(),
   saveWorkout: () => saveWorkout(),
   discard: () => { if (!confirm('Clear everything entered for this workout?')) return; S.live = null; L = null; stopRest(); keepAwake(false); save(); render(); },
-  restAdd: () => { if (rest.end) { rest.end += 30000; rest.total += 30; tickRest(); } },
+  restAdd: () => { if (rest.end) { rest.end += 30000; rest.total += 30; restPhone(); tickRest(); } },
   restSkip: () => stopRest(),
   backup: () => backup(),
   saveBeep: () => saveBeep(),
@@ -3564,7 +3590,7 @@ const actions = {
   pickFolder: () => pickBackupFolder(),
   forgetFolder: () => forgetBackupFolder(),
   blkRetry: () => location.reload(),
-  blkCopy: () => { downloadJson(guard.blocked.raw, 'chalk-and-iron-stored-data-' + new Date().toISOString().slice(0, 10) + '.json'); toast('Copy saved to Downloads.'); },
+  blkCopy: () => { downloadJson(guard.blocked.raw, 'chalk-and-iron-stored-data-' + new Date().toISOString().slice(0, 10) + '.json'); if (!PHONE) toast('Copy saved to Downloads.'); },
   blkStart: () => { if (!confirm('Start over? What is stored on this phone will be replaced.')) return; guard.blocked = null; guard.allow = true; save(true); tab = 'today'; render(); },
   restorePick: () => restorePick(),
   startFresh: () => { freshProgram(); save(); tab = 'program'; editProgId = S.active; render(); toast('Enter your training maxes to get started.'); },
@@ -3820,6 +3846,8 @@ document.addEventListener('visibilitychange', () => {
 async function boot() {
   let raw;
   try { raw = await store.get(STATE_KEY); } catch (e) { store.failed = true; }
+  const copy = PHONE && raw === undefined ? await PHONE.savedCopy() : null;
+  if (copy) { raw = copy; store.failed = false; }
   if (raw === undefined && store.failed) guard.blocked = {why:'read'};
   else { try { S = normalize(raw); } catch (e) { guard.blocked = {why:'open', raw}; } }
   if (guard.blocked) S = normalize(null);    // usable on screen, never saved until the user decides
@@ -3827,10 +3855,12 @@ async function boot() {
   if (S.live) { S.live.ex.forEach(e => { if (!e.kind) e.kind = e.main ? 'main' : 'reps'; }); L = S.live; if (L.started) keepAwake(true); }
   if (canPickFolder() && !FOOD) await loadBackupDir();
   render();
+  if (copy) save(true);
+  if (PHONE) PHONE.running().then(r => { if (r && S.live && !rest.end) resumeRest(r); });
   if (navigator.storage && navigator.storage.persist) {
     try { const p = await navigator.storage.persist(); const el = $('#persistInfo'); if (el && p) el.textContent = 'Storage is protected from automatic clearing. Still keep a backup file somewhere safe.'; } catch (e) {}
   }
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  if (!PHONE && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').then(reg => {
       reg.addEventListener('updatefound', () => {
         const nw = reg.installing;
