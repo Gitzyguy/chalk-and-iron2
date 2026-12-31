@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Same as --bg, --text and --rust in index.html -->
+    <!-- The bg, text and rust colours of index.html -->
     <color name="ink">#15161A</color>
     <color name="chalk">#EEECE4</color>
     <color name="rust">#D2551A</color>
