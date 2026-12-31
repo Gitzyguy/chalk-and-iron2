@@ -39,8 +39,14 @@ async function page(js) {
 }
 const spots = {};      // where the buttons are; they do not move
 const openApp = async () => {
-  sh('input', 'keyevent', 'KEYCODE_WAKEUP'); sh('wm', 'dismiss-keyguard'); sh('am', 'start', '-n', APP + '/io.github.gitzyguy.chalkandiron.MainActivity');
-  await until('the start buttons', () => page("!document.hidden && !document.getElementById('starts').hidden && !!document.querySelector('.check')")); await sleep(500);
+  sh('input', 'keyevent', 'KEYCODE_WAKEUP'); sh('wm', 'dismiss-keyguard');
+  let asked = 0;
+  await until('the start buttons', () => {
+    // Again if nothing came of it: on its first boot an emulator can throw the home screen in front.
+    if (Date.now() - asked > 6000) { asked = Date.now(); sh('am', 'start', '-n', APP + '/io.github.gitzyguy.chalkandiron.MainActivity'); }
+    return page("!document.hidden && !document.getElementById('starts').hidden && !!document.querySelector('.check')");
+  }, 40);
+  await sleep(500);
 };
 
 /* ---------- what the phone and the app say ---------- */
@@ -153,4 +159,7 @@ const lock = async () => { sh('input', 'keyevent', 'KEYCODE_SLEEP'); await sleep
   ok(!crashes.includes(APP), 'no crashes' + (crashes.includes(APP) ? '\n' + crashes : ''));
   console.log(fails ? fails + ' checks FAILED on API ' + api : 'All checks passed on API ' + api);
   process.exit(fails ? 1 : 0);
-})().catch(e => { console.log('FAIL ' + e.stack + '\n' + sh('logcat', '-d', '-t', '150', '*:W')); process.exit(1); });
+})().catch(e => {
+  const mine = sh('logcat', '-d').split('\n').filter(l => /timertest|RestTimer|AndroidRuntime/.test(l)).slice(-60).join('\n');
+  console.log('FAIL ' + e.stack + '\n' + mine + '\n--- crashes\n' + sh('logcat', '-d', '-b', 'crash')); process.exit(1);
+});

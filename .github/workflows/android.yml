@@ -79,6 +79,7 @@ jobs:
           # With -no-window the emulator has no sound, so give it a virtual screen instead.
           nohup Xvfb :9 -screen 0 1280x1024x24 > /dev/null 2>&1 &
           export DISPLAY=:9
+          for i in $(seq 1 50); do [ -S /tmp/.X11-unix/X9 ] && break; sleep 0.2; done
           PULSE_SERVER=unix:/tmp/speaker.sock nohup emulator -avd phone -no-snapshot -no-boot-anim -gpu swiftshader_indirect -audio pa -memory 4096 > emulator.log 2>&1 &
           for i in $(seq 1 100); do
             kill -0 $! 2> /dev/null || { echo "the emulator stopped"; exit 1; }
