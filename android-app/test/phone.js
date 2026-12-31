@@ -114,7 +114,7 @@ async function run(name, test) {
     for (const what of ['window_animation_scale', 'transition_animation_scale', 'animator_duration_scale']) sh('settings', 'put', 'global', what, '0');
     sh('settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed');      // "Viewing full screen", shown once
     // Back to normal, if an earlier try stopped halfway.
-    for (const c of ['svc wifi enable', 'svc data enable', 'settings put system font_scale 1.0', 'cmd notification set_dnd off', 'rm -f /sdcard/D*/chalk-and-iron-backup*']) sh(c);
+    for (const c of ['am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS', 'svc wifi enable', 'svc data enable', 'settings put system font_scale 1.0', 'cmd notification set_dnd off', 'rm -f /sdcard/D*/chalk-and-iron-backup*']) sh(c);
     await calm(); await test();
     // [object Object]: a call to Android that failed, such as looking for updates without a connection. The app deals with those.
     const errors = sh('logcat', '-d', '-s', 'Capacitor/Console:E').split('\n').filter(l => / E Capacitor/.test(l) && !/Failed to load resource|Msg: \[object Object\]/.test(l));

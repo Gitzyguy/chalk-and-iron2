@@ -92,7 +92,7 @@ async function volume(n) {
   const sees = () => page("Capacitor.Plugins.RestTimer.start({endAt: Date.now() + 60000, seconds: 60}).then(r => r.volume)");
   let v = await sees();
   for (let i = 0; i < 20 && v !== n; i++) { key(v > n ? 'VOLUME_DOWN' : 'VOLUME_UP'); await sleep(300); v = await sees(); }
-  await page('PHONE.rest(null)'); return v;
+  await page('PHONE.rest(null)'); await sleep(6000); return v;      // Android 16 shows its volume panel over the check boxes for a while
 }
 
 run('rest timer' + (LONG ? ', long rests' : ''), async () => {

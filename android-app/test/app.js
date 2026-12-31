@@ -72,12 +72,14 @@ run('app', async () => {
   ok(pid() === p2 && await page('S.live.ex[0].sets[0].done'), 'the page crashed: the app loads it again, with the workout');
 
   /* ---------- the app that gets published ---------- */
+  /* Nobody can look inside that one, so it is used by what is on the screen. Android 12 does not tell where the tabs are. */
+  const settings = await spot('#nav [data-t=settings]'), workout = await spot('#nav [data-t=today]');
   sh('am', 'force-stop', APP); adb('uninstall', APP); adb('install', APK); sh('logcat', '-c');
   sh('am', 'start', '-n', APP + '/io.github.gitzyguy.chalkandiron.MainActivity');
   await tapText('Start a basic 5/3/1 program', 30); await sleep(3000); shot('published app');
-  await tapText('Settings'); await tapText('Check for updates'); await sleep(5000); shot('published app, updates');
+  tapAt(settings); await tapText('Check for updates'); await sleep(5000); shot('published app, updates');
   const says = texts(screen()); ok(/up to date|Could not reach GitHub/.test(says), 'published app: Check for updates asks GitHub: ' + (says.match(/[^|]*(up to date|GitHub)[^|]*/) || [])[0]);
-  await tapText('Workout'); await tapText('Set training max'); await tapText('tmV'); await sleep(1500); sh('input', 'text', '200'); key('BACK'); await sleep(1500);
+  tapAt(workout); await tapText('Set training max'); await tapText('tmV'); await sleep(1500); sh('input', 'text', '200'); key('BACK'); await sleep(1500);
   await tapText('Save'); await sleep(2000); shot('published app, workout');
   tapAt(findAll('done')[0]); if (api >= 33) await tapText('Allow');
   key('SLEEP'); ok(await waitFor(() => results().length, 70) && /"seconds":60,"where":"locked".*"error":""/.test(results()[0]), 'published app: a 1:00 rest ends with the phone locked: ' + (results()[0] || 'nothing').replace(/.*done /, ''));
