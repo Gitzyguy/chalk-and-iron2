@@ -1,5 +1,5 @@
 /* Fills www/, the folder that gets packed into the Android app, from the web app: the same index.html, with one line added
-   that loads native.js.
+   that loads native.js, and without viewport-fit=cover, so that nothing scrolls under the clock at the top.
      node tools/copy-web.js            (npm run sync does this)
      node tools/copy-web.js 99.0.0     as if it were that version, for the update test */
 const fs = require('fs'), path = require('path');
@@ -12,6 +12,7 @@ function copyWeb(out, version) {
     page = page.replace(old, () => now);
   };
   put('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<script src="native.js"></script>');
+  put(', viewport-fit=cover', '');
   if (version) put(page.match(/APP_VERSION = '[^']*'/)[0], `APP_VERSION = '${version}'`);
 
   fs.rmSync(out, {recursive: true, force: true});

@@ -43,7 +43,7 @@ const FAKE = `
   await tick(0); await p.waitForTimeout(100);
   let s = await asked('start'), now = Date.now();
   ok(s.length === 1 && s[0].seconds === 60 && Math.abs(s[0].endAt - now - 60000) < 1500 && s[0].sound === true && s[0].volume === .6, 'checking a warmup asks the phone for a 1:00 rest, sound on, Loud');
-  ok(/^Next: .+ · set \S+ · \d+ lb × \d/.test(s[0].next), 'the notification says what is next: ' + s[0].next);
+  ok(/^Overhead Press · set W2 · \d+ lb × \d/.test(s[0].next), 'the notification says what is next: ' + s[0].next);
   await p.click('[data-act=restAdd]'); s = await asked('start');
   ok(s.length === 2 && s[1].endAt - s[0].endAt === 30000 && s[1].seconds === 90, '+30 moves the alarm by 30 s');
   await tick(1); await tick(2); await tick(3); await p.waitForTimeout(100);

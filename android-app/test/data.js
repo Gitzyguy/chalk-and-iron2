@@ -2,7 +2,7 @@
    the second copy, an update, and what Android's own backup brings back.
      node test/data.js web-backup.json test.apk test-99.apk */
 const fs = require('fs'), http = require('http'), crypto = require('crypto'), path = require('path');
-const {APP, ok, sleep, adb, sh, shot, waitFor, until, screen, find, tapAt, tapText, key, front, page, tap, openApp, goTo, run} = require('./phone.js');
+const {APP, ok, sleep, adb, sh, shot, waitFor, until, screen, find, tapAt, tapText, texts, key, front, page, tap, openApp, goTo, run} = require('./phone.js');
 const [BACKUP, APK, APK99] = process.argv.slice(2), web = JSON.parse(fs.readFileSync(BACKUP));
 
 /* What has to survive everything below: each workout with its sets, the training maxes, the place in the program, the weigh-ins. */
@@ -48,9 +48,11 @@ run('data', async () => {
   const last = await page('S.settings.lastBackup'), inApp = () => front().startsWith(APP);
   await page("$('#toast').textContent = ''"); await tap('.grid2 [data-act=backup]');
   await until('the share menu', () => !inApp()); await sleep(2500); shot('share menu');
-  console.log('     share menu: ' + front() + ': ' + [...new Set(screen().match(/text="[^"]+"/g) || [])].join(' ').slice(0, 600));
-  key('BACK');
+  console.log('     share menu: ' + texts(screen())); key('BACK');
   ok(await waitFor(inApp, 10) && !await sleep(1500) && await page("S.settings.lastBackup + $('#toast').textContent") === String(last), 'share menu: closed without sharing does not count as a backup');
+  await tap('.grid2 [data-act=backup]'); await until('the share menu', () => !inApp()); await sleep(2000); await tapText('Drive'); await sleep(5000); shot('shared');
+  console.log('     Drive: ' + front() + ': ' + texts(screen())); key('BACK'); await sleep(1500); await openApp();
+  ok(await toastSays('Backup saved') && await page('S.settings.lastBackup') > last, 'share menu: an app picked counts as a backup');
 
   /* ---------- the second copy ---------- */
   await sleep(6000); await stop();
@@ -67,11 +69,13 @@ run('data', async () => {
   ok(await said('did not finish') && front().startsWith(APP), 'update: a damaged download is not installed');
   info = {...info, sha256};
   await tap('[data-act=checkUpdate]');
-  await until('Android\'s question', () => !inApp(), 60); await sleep(2000); shot('update, not allowed yet');
-  await tapText('Settings'); await sleep(2000); shot('update, allow this source');
-  await tapText('Allow from this source|Allow app installs|Permission allowed'); await sleep(1000); shot('update, allowed'); key('BACK'); await sleep(2000); shot('update, question');
-  await tapText('Update|Install'); await until('the update', () => /versionName=99\.0\.0/.test(sh('dumpsys', 'package', APP)), 90);
-  await sleep(2500); shot('update, done');
+  await until('Android\'s question', () => !inApp(), 60); await sleep(2000); shot('update 1');
+  /* The first time Android asks to allow it: in one step on Android 17, through a settings page before that. */
+  const always = await find('Always allow', 2).catch(() => null);
+  if (always) tapAt(always); else { await tapText('Settings'); await sleep(2000); shot('update 2'); await tapText('Allow from this source'); }
+  const update = await find('Update'); shot('update 3'); tapAt(update);
+  await until('the update', () => /versionName=99\.0\.0/.test(sh('dumpsys', 'package', APP)), 90);
+  await sleep(2500); shot('update 4');
   const open = await find('Open', 3).catch(() => null); if (open) tapAt(open); console.log('     Android ' + (open ? 'offers "Open"' : 'shows no "Open"') + ' after the update');
   await openApp();
   ok(await page('APP_VERSION') === '99.0.0' && await same(), 'update: the new version opens with everything in it');

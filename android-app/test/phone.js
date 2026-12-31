@@ -21,16 +21,19 @@ async function until(what, f, secs = 20) {
 
 /* ---------- the screen, as a screen reader sees it ---------- */
 function screen() { sh('uiautomator', 'dump', '/sdcard/ui.xml'); return sh('cat', '/sdcard/ui.xml'); }
-/* Where a text or a label is. `text` is a regular expression; tries = 1: just look, and return null if it is not there. */
+/* Where a text or a label is; the lowest one if it is there more than once. `text` is a regular expression.
+   tries = 1: just look, and return null if it is not there. */
 async function find(text, tries = 12) {
+  let seen;
   for (let i = 0; i < tries; i++) {
     if (i) await sleep(700);
-    const m = screen().match(new RegExp('(?:text|content-desc)="(?:' + text + ')"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"', 'i'));
+    const m = [...(seen = screen()).matchAll(new RegExp('(?:text|content-desc)="(?:' + text + ')"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"', 'gi'))].filter(x => +x[4] > +x[2]).pop();
     if (m) return {x: (+m[1] + +m[3]) >> 1, y: (+m[2] + +m[4]) >> 1};
   }
   if (tries === 1) return null;
-  shot('not-found'); throw new Error('"' + text + '" is not on the screen');
+  shot('not-found'); throw new Error('"' + text + '" is not on the screen: ' + texts(seen));
 }
+const texts = seen => [...new Set([...seen.matchAll(/(?:text|content-desc)="([^"]+)"/g)].map(m => m[1]))].join(' | ').slice(0, 1500) || seen.slice(0, 300);
 const tapAt = p => sh('input', 'tap', p.x, p.y);
 const tapText = async (text, tries) => tapAt(await find(text, tries));
 const key = k => sh('input', 'keyevent', 'KEYCODE_' + k);
@@ -86,6 +89,14 @@ const goTo = tab => page(`document.querySelector('#nav [data-t="${tab}"]').click
 /* A new 5/3/1 program with every training max at 200, and its first workout on the screen. */
 const startProgram = () => page("freshProgram(); S.programs[S.active].days.forEach(d => S.programs[S.active].tm[d.main] = 200); save(true).then(() => { tab = 'today'; render(); })");
 
+/* Just after its first boot Android is busy, and slow at everything. Waits until that is over, 2 minutes at most. */
+async function calm() {
+  const cpu = () => sh('head', '-1', '/proc/stat').trim().split(/\s+/).slice(1, 9).map(Number), t = Date.now();
+  let busy = 1;
+  while (busy > .35 && Date.now() - t < 120000) { const a = cpu(); await sleep(4000); const d = cpu().map((v, i) => v - a[i]); busy = 1 - (d[3] + d[4]) / d.reduce((x, y) => x + y); }
+  console.log('     calm after ' + Math.round((Date.now() - t) / 1000) + ' s: ' + Math.round(busy * 100) + '% busy');
+}
+
 /* ---------- what Android says about the app ---------- */
 const notes = () => sh('cmd', 'notification', 'list');       // the notifications showing now
 const crashes = () => { const c = sh('logcat', '-d', '-b', 'crash'); return c.includes(APP) ? c : ''; };
@@ -98,8 +109,10 @@ async function run(name, test) {
     sh('logcat', '-G', '16M'); sh('logcat', '-c'); sh('dumpsys', 'battery', 'unplug');
     // An emulator draws without a graphics chip. Animations would keep it too busy.
     for (const what of ['window_animation_scale', 'transition_animation_scale', 'animator_duration_scale']) sh('settings', 'put', 'global', what, '0');
-    await test();
-    const errors = sh('logcat', '-d', '-s', 'Capacitor/Console:E').split('\n').filter(l => / E Capacitor/.test(l) && !/Failed to load resource/.test(l));
+    sh('settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed');      // "Viewing full screen", shown once
+    await calm(); await test();
+    // [object Object]: a call to Android that failed, such as looking for updates without a connection. The app deals with those.
+    const errors = sh('logcat', '-d', '-s', 'Capacitor/Console:E').split('\n').filter(l => / E Capacitor/.test(l) && !/Failed to load resource|Msg: \[object Object\]/.test(l));
     ok(!errors.length, 'no errors in the page' + errors.map(l => '\n     ' + l).join(''));
     ok(!crashes(), 'no crashes\n' + crashes());
   } catch (e) {
@@ -111,4 +124,4 @@ async function run(name, test) {
   process.exit(fails ? 1 : 0);
 }
 
-module.exports = {APP, api, ok, sleep, adb, sh, shot, waitFor, until, screen, find, tapAt, tapText, key, front, pid, debug, page, spot, tap, tapFor, openApp, goTo, startProgram, notes, crashes, run};
+module.exports = {APP, api, ok, sleep, adb, sh, shot, waitFor, until, screen, find, tapAt, tapText, texts, key, front, pid, debug, page, spot, tap, tapFor, openApp, goTo, startProgram, notes, crashes, run};

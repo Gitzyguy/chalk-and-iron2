@@ -49,6 +49,7 @@ public class PhonePlugin extends Plugin {
     private String pickedAction;
     private boolean shared;
 
+    /** Android sends this when an app is picked in the share menu, and only then. */
     private final BroadcastReceiver appPicked = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
@@ -66,12 +67,6 @@ public class PhonePlugin extends Plugin {
     protected void handleOnDestroy() {
         getContext().unregisterReceiver(appPicked);
         folderWork.shutdown();
-    }
-
-    /** The app that was picked now covers this one. (The share menu itself does not.) */
-    @Override
-    protected void handleOnStop() {
-        shared = true;
     }
 
     /** share({title, text}) or share({title, name, type, data}) for a file -> {sent}: false if the menu was closed. */
@@ -101,7 +96,7 @@ public class PhonePlugin extends Plugin {
     @ActivityCallback
     private void shareClosed(PluginCall call, ActivityResult result) {
         if (call == null) return;
-        // The news that an app was picked can arrive just after this.
+        // appPicked can come just after this.
         new Handler(Looper.getMainLooper()).postDelayed(() -> call.resolve(new JSObject().put("sent", shared)), 500);
     }
 

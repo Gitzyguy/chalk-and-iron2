@@ -31,7 +31,7 @@ final class RestTimer {
         long endElapsed; // time since the phone started, to measure lateness even if the clock is adjusted
         int seconds;
         float volume; // 0 = no beep, only the buzz
-        String next; // "Next: Bench Press · set 3 · 185 lb × 5"
+        String next; // the next set, for the notifications: "Bench Press · set 3 · 185 lb × 5"
     }
 
     private RestTimer() {}

@@ -41,8 +41,11 @@ public class RestService extends Service {
     static final String ALARM = "alarm";
     static final String CANCEL = "cancel";
 
-    /** How long before the end of the rest the alarm goes off. See startSound(). */
-    static final int LEAD_MS = 1000;
+    /**
+     * How long before the end of the rest the alarm goes off. It leaves time to start the app again if the phone
+     * closed it, and to wake the speaker. See startSound().
+     */
+    static final int LEAD_MS = 3000;
 
     private static final String TAG = "RestTimer";
     private static final String COUNTDOWN = "countdown";
@@ -172,13 +175,11 @@ public class RestService extends Service {
     /* ---------- notifications ---------- */
 
     private Notification countdown(RestTimer.Rest rest) {
-        NotificationCompat.Builder note = note(COUNTDOWN, "Rest countdown", NotificationManagerCompat.IMPORTANCE_LOW)
-            .setContentTitle("Resting")
+        NotificationCompat.Builder note = note(COUNTDOWN, "Rest countdown", NotificationManagerCompat.IMPORTANCE_LOW, "Resting", rest)
             .setCategory(NotificationCompat.CATEGORY_STOPWATCH)
             .setOngoing(true)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE);
         if (rest != null) {
-            note.setContentText(rest.next);
             note.setWhen(rest.endAt).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true);
         }
         return note.build();
@@ -186,9 +187,7 @@ public class RestService extends Service {
 
     private void showDoneNote(RestTimer.Rest rest) {
         // No sound or buzz of its own: the beep and buzz() have done that.
-        Notification note = note(REST_DONE, "Rest done", NotificationManagerCompat.IMPORTANCE_HIGH)
-            .setContentTitle("Rest done")
-            .setContentText(rest.next)
+        Notification note = note(REST_DONE, "Rest done", NotificationManagerCompat.IMPORTANCE_HIGH, "Rest done", rest)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setAutoCancel(true)
             .build();
@@ -203,11 +202,15 @@ public class RestService extends Service {
         NotificationManagerCompat.from(context).cancel(REST_DONE_ID);
     }
 
-    private NotificationCompat.Builder note(String channel, String name, int importance) {
+    private NotificationCompat.Builder note(String channel, String name, int importance, String title, RestTimer.Rest rest) {
+        String next = rest == null ? "" : rest.next;
         NotificationManagerCompat.from(this).createNotificationChannel(
             new NotificationChannelCompat.Builder(channel, importance).setName(name).setSound(null, null).setVibrationEnabled(false).build()
         );
         return new NotificationCompat.Builder(this, channel)
+            .setContentTitle(title)
+            .setContentText(next)
+            .setStyle(new NotificationCompat.BigTextStyle().bigText(next)) // shows all of a long one when you open it
             .setSmallIcon(R.drawable.ic_rest)
             .setColor(getColor(R.color.rust))
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)

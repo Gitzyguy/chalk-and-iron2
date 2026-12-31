@@ -69,14 +69,18 @@ jobs:
           if [ -n "$KEY" ]; then
             echo "real=true" >> "$GITHUB_OUTPUT"
             cp android-app/signing-cert.pem cert.pem
-            tr -d '[:space:]' <<< "$KEY" | base64 -d > key.pk8 || { echo "::error::The secret ANDROID_SIGNING_KEY is not the text from the key file."; exit 1; }
           else
             echo "::notice::The secret ANDROID_SIGNING_KEY is missing, so this build is signed with a throwaway key and will not be published."
             openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 2 -subj "/CN=Throwaway" -keyout key.pem -out cert.pem
-            openssl pkcs8 -topk8 -nocrypt -outform DER -in key.pem -out key.pk8
+            KEY=$(openssl pkcs8 -topk8 -nocrypt -outform DER -in key.pem | base64 -w0)
           fi
+          # The key file starts with a few lines of explanation. The key is the one long line.
+          grep -oE '[A-Za-z0-9+/]{100,}={0,2}' <<< "$KEY" | base64 -d > key.pk8
           mkdir release
-          "$TOOLS/apksigner" sign --key key.pk8 --cert cert.pem --in unsigned.apk --out release/chalk-and-iron.apk
+          if ! "$TOOLS/apksigner" sign --key key.pk8 --cert cert.pem --in unsigned.apk --out release/chalk-and-iron.apk; then
+            echo "::error::The secret ANDROID_SIGNING_KEY is not the text of the key file that belongs to android-app/signing-cert.pem."
+            exit 1
+          fi
           rm -f key.pk8 key.pem release/*.idsig
           "$TOOLS/apksigner" verify --verbose --print-certs release/chalk-and-iron.apk
           "$TOOLS/zipalign" -c -P 16 4 release/chalk-and-iron.apk

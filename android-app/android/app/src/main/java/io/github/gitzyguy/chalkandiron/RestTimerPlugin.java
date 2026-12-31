@@ -41,9 +41,9 @@ public class RestTimerPlugin extends Plugin {
 
     @PermissionCallback
     private void asked(PluginCall call) {
-        // Android only shows the countdown if it is posted again after "Allow". Not in the last moments: the beep is on its way.
+        // Android only shows the countdown if it is posted again after "Allow". Not in the last seconds: the beep is on its way.
         RestTimer.Rest rest = RestTimer.running(getContext());
-        if (rest != null && rest.endAt - System.currentTimeMillis() > 2 * RestService.LEAD_MS) RestTimer.show(getContext());
+        if (rest != null && rest.endAt - System.currentTimeMillis() > RestService.LEAD_MS + 1000) RestTimer.show(getContext());
         started(call);
     }
 

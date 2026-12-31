@@ -1,15 +1,15 @@
 # Chalk & Iron
 
-A workout tracker for 5/3/1 and other strength programs. It installs on your phone like an app, works offline, and keeps all your data on your phone.
+A workout tracker for 5/3/1 and other strength programs. It works offline and keeps all your data on your phone. There are two ways to use it, with the same screens: as a web app, or as an [Android app](#android-app).
 
-Version 3.17.1
+Version 3.18.0
 
 ## What it does
 
 - **Workout screen**
   - Fills in today's weights from your training max or your last session.
   - Shows the plates to load per side, using only plates you own. Keeps a 45 on the bottom when it can; tap the plates under a set to load it another way.
-  - Rest timer that adjusts to how hard the set felt (Easy, Hard, Fail), warmup sets, AMRAP sets. **Settings > Same beep in other apps** saves the beep as a sound file to use as the app's Android notification sound.
+  - Rest timer that adjusts to how hard the set felt (Easy, Hard, Fail), warmup sets, AMRAP sets. In the Android app it beeps on time with the screen off or another app open. In the web app, **Settings > Same beep in other apps** saves the beep as a sound file to use as the app's Android notification sound.
   - Change your training max mid-workout and the remaining sets update.
   - Celebrates wins: a PR tag and a short note when a set beats your best reps at that weight, your heaviest weight or your best estimated max; when every set hits the top of the range it says the weight goes up next time; when the weight holds it tells you if you did more reps or more volume than last time. Saving a workout shows today's PRs and your weeks in a row. Turn it off in Settings.
 - **Plateau check**
@@ -50,11 +50,12 @@ Version 3.17.1
 | `tools/build-eatout.js`, `tools/check-eatout.js` | Build `eatout.json` from the Sheet and check it before it is published (not used by the app) |
 | `tools/publish-eatout.md` | How guide changes get from the Sheet to the app: one publisher rebuilds the whole file from the Sheet, so nothing gets stranded |
 | `tools/eatout-report.js` | Lists gaps in the guide for the next update: places with no tested meals, missing costs, items never rechecked |
+| `android-app/`, `.github/workflows/android.yml` | The Android app around `index.html`, and how GitHub builds, tests and publishes it ([more](android-app/README.md)) |
 | `tests/` | Browser tests: `node tests/run-all.js` (needs Node and Playwright with Chromium; not used by the app) |
 | `icon-192.png`, `icon-512.png`, `maskable-512.png` | App icons |
 | `README.md` | This guide |
 
-Every app file must sit at the top level of the repository (`tools/` and `tests/` are only for updates). If the icons are missing, Chrome says the app cannot be installed.
+Every app file must sit at the top level of the repository (`tools/`, `tests/` and `android-app/` are not part of the web app). If the icons are missing, Chrome says the app cannot be installed.
 
 ## First install (GitHub Pages)
 
@@ -75,15 +76,25 @@ Every app file must sit at the top level of the repository (`tools/` and `tests/
 
 The version number is shown in Settings and at the end of the help guide. Downloads are named with the version, for example `chalk-and-iron-app-v3.3.0.zip`. Backups are named `chalk-and-iron-backup-<date>.json`.
 
+## Android app
+
+The same app, installed like any other. It does what a web app cannot do on Android: the rest timer beeps on time with the screen off or another app open, and the backup folder never asks again.
+
+- **Install:** on the phone, download [chalk-and-iron.apk](https://github.com/Gitzyguy/chalk-and-iron2/releases/latest/download/chalk-and-iron.apk) and open it. The first time, Android asks you to allow installs from Chrome.
+- **Move your data:** in the web app tap **Settings > Back up now**. In the Android app tap **Restore from backup file** and pick that file. The two do not share data after that, so use only one. Remove the web app once your workout count and training maxes match.
+- **Updates:** the app says when there is a new version. **Settings > Check for updates** downloads it, and Android asks before it installs it. The eating out guide updates by itself.
+- **From March 2027** Android blocks installs and updates of apps from developers who are not registered with Google, like this one, until you turn on its *advanced flow* on the phone. An app that is already installed keeps working. You set it up once: turn on developer mode, start the setup, restart the phone, wait a day, confirm. Google explains it [here](https://developer.android.com/developer-verification/guides/faq).
+- **Publishing a new version:** raise `APP_VERSION` in `index.html`. For every new number on `main`, GitHub builds the app, tries it on Android 12, 14, 16 and 17 and puts it on the [Releases page](https://github.com/Gitzyguy/chalk-and-iron2/releases).
+
 ## Your data
 
-- **Where it's stored:** only on your phone, in the browser's storage for this app. The app asks Chrome to protect it from automatic clearing.
+- **Where it's stored:** only on your phone. The web app keeps it in Chrome's storage and asks Chrome to protect it from automatic clearing. The Android app has its own storage plus a second copy, which is also part of the phone's Google backup if you have that turned on.
 - **Backing up:** after each workout the app asks to back up (pick Google Drive in the share menu). **Settings > Back up now** does the same any time. A backup file is the only copy that survives clearing Chrome's data or losing the phone.
-- **Backup folder:** in **Settings > Your data > Backup folder**, choose a folder once and every backup saves there with no share menu. Pick a folder that your phone copies to the cloud; a folder only on the phone is lost with the phone. Android may ask you to allow the folder again after a restart.
+- **Backup folder:** in **Settings > Your data > Backup folder**, choose a folder once and every backup saves there with no share menu. Pick a folder that your phone copies to the cloud; a folder only on the phone is lost with the phone. The web app may ask you to allow the folder again after a restart.
 - **Restoring:**
   - **Merge** adds anything new and never changes or removes what is on the phone.
   - **Replace** wipes the phone and uses the file. Only use Replace when moving to a new phone.
-- **Uninstalling or clearing Chrome:** removing the app, or clearing Chrome's **Cookies and site data**, deletes your data. Clearing only **Cached images and files** is safe. Back up first.
+- **Uninstalling or clearing Chrome:** removing the app deletes its data. For the web app, so does clearing Chrome's **Cookies and site data**. Clearing only **Cached images and files** is safe. Back up first.
 - **If the app cannot read your data:** it says so and saves nothing until you choose to try again, save a copy, restore or start over.
 
 ## Troubleshooting
@@ -95,9 +106,20 @@ The version number is shown in Settings and at the end of the help guide. Downlo
 | Wrong day or week | Tap **Change** on the Workout screen. |
 | Update not showing | Wait 2 minutes after uploading, then tap **Check for updates**. Or close the app fully and reopen it twice. |
 | All workouts gone, "Let's get set up" screen | Chrome's site data was cleared. Tap **Restore from backup file** and pick your latest backup. |
-| Rest timer quiet with screen off | The app keeps the screen on during workouts (Settings). A web app cannot sound alerts reliably when the phone is locked. |
+| Rest timer quiet with screen off | A web app cannot beep reliably when the phone is locked. The [Android app](#android-app) can. |
+| No beep in the Android app | It uses the media volume. The app says so when that is off. |
 
 ## Version history
+
+- **3.18.0**
+  - Android app: the same app, installed like any other. The rest timer beeps on time with the screen off or another app open and shows the countdown and the next set in the notifications. The backup folder is picked once and never asks again. New versions come from **Check for updates**.
+  - The web app works as before.
+
+- **3.17.1**
+  - Settings, Same beep in other apps: saves the rest beep as a sound file, to use as the app's notification sound.
+
+- **3.17.0**
+  - Tap the plates under a set to load that weight another way. The sets after it follow, and Back to automatic undoes it. Automatic now keeps a 45 on the bottom unless that costs clearly more plate changes.
 
 - **3.16.0**
   - Fix: on Android, opening the Food mode link once made the full app's own icon start in Food mode. The saved mark is now used on iPhone only, and phones that already have it are repaired on the next start. Food mode also shows Open the full app on a phone that has workout data.

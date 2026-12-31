@@ -1060,7 +1060,7 @@ function startRest(kind, set, tier, ov) {
 /* 3.18.0: in the Android app the phone times the rest and beeps, so it is on time with the screen off or another app open.
    Call it whenever the end of the rest changes. A rest that is already over beeps at once. */
 function restPhone() {
-  if (PHONE) PHONE.rest(rest.end ? {endAt:rest.end, seconds:rest.total, next:$('#restNext').textContent, sound:!!S.settings.sound, volume:VOLUME[S.settings.volume] || VOLUME.loud} : null);
+  if (PHONE) PHONE.rest(rest.end ? {endAt:rest.end, seconds:rest.total, next:$('#restNext').textContent.replace('Next: ', ''), sound:!!S.settings.sound, volume:VOLUME[S.settings.volume] || VOLUME.loud} : null);
 }
 /* The phone closed the app during a rest: show the rest that is still running. */
 function resumeRest(r) {
