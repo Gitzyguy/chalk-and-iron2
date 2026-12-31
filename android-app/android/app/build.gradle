@@ -1,0 +1,24 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace = "io.github.gitzyguy.chalkandiron"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        // The full app will be io.github.gitzyguy.chalkandiron. The test has its own ID, so it can be
+        // installed next to it and removed without touching it.
+        applicationId "io.github.gitzyguy.chalkandiron.timertest"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "0.1"
+    }
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:$rootProject.ext.androidxAppCompatVersion"
+    implementation "androidx.core:core:$rootProject.ext.androidxCoreVersion"
+    implementation "androidx.core:core-splashscreen:$rootProject.ext.coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+}
+
+apply from: 'capacitor.build.gradle'

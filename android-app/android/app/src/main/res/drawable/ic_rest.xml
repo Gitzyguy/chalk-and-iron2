@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The dumbbell in one colour, for the status bar and notifications. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="300"
+    android:viewportHeight="300">
+    <group android:translateX="-106" android:translateY="-106">
+        <path android:fillColor="#FFFFFF" android:pathData="M126,219h38v74h-38zM348,219h38v74h-38zM169,194h26v49h122v-49h26v124h-26v-49h-122v49h-26z" />
+    </group>
+</vector>

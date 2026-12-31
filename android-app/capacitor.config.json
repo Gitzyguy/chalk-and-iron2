@@ -1,0 +1,14 @@
+{
+  "appId": "io.github.gitzyguy.chalkandiron",
+  "appName": "Timer Test",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#15161a"
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

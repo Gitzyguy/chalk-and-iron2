@@ -1,0 +1,16 @@
+{
+  "name": "chalk-and-iron-android",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Android shell for Chalk & Iron. For now: the rest timer test app only.",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  }
+}
