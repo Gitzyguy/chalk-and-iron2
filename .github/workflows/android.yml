@@ -69,12 +69,12 @@ jobs:
 
           export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH
           echo "PATH=$PATH" >> "$GITHUB_ENV"
-          sdkmanager --list 2>/dev/null | grep -oE 'system-images;android-(3[6-9]|4)[^ ]*x86_64' | sort -u
-          image=$(sdkmanager --list 2>/dev/null | grep -oE 'system-images;android-${{ matrix.api }}(\.[0-9]+)?;google_apis(_ps16k)?;x86_64' | sort -u | head -1)
+          export ANDROID_AVD_HOME=$HOME/.android/avd && mkdir -p "$ANDROID_AVD_HOME"
+          image=$(sdkmanager --list 2>/dev/null | grep -oE 'system-images;android-${{ matrix.api }}(\.[0-9]+)?;google_apis;x86_64' | sort -uV | tail -1)
           echo "image: $image"
           yes | sdkmanager --install emulator platform-tools "$image" > /dev/null
           echo no | avdmanager create avd -n phone -k "$image" -d pixel_7
-          echo "$(date +%T) image ready"; timeout 20 emulator -help-audio || true
+          echo "$(date +%T) image ready"
           nohup emulator -avd phone -no-window -no-snapshot -no-boot-anim -gpu swiftshader_indirect -audio pa -memory 4096 > emulator.log 2>&1 &
           for i in $(seq 1 100); do
             kill -0 $! 2> /dev/null || { echo "the emulator stopped"; exit 1; }
@@ -90,7 +90,9 @@ jobs:
         run: tail -40 emulator.log; cat parec.log; pactl list short sink-inputs; ls -l speaker.raw
       - name: Screenshots, as text in this log
         if: always()
-        run: for f in shot-*.png; do echo "SHOT $f"; base64 -w 4000 "$f"; done; echo "SHOT end"
+        run: |
+          shopt -s nullglob
+          for f in shot-*.png; do echo "SHOT $f"; base64 -w 4000 "$f"; done; echo "SHOT end"
 
   # The link stays the same for every build:
   # https://github.com/Gitzyguy/chalk-and-iron2/releases/download/timer-test/chalk-iron-timer-test.apk
