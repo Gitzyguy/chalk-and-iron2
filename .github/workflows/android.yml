@@ -74,7 +74,8 @@ jobs:
           image=$(sdkmanager --list 2>/dev/null | grep -oE 'system-images;android-${{ matrix.api }}(\.[0-9]+)?;google_apis;x86_64' | sort -uV | tail -1)
           echo "image: $image"
           yes | sdkmanager --install emulator platform-tools "$image" > /dev/null
-          echo no | avdmanager create avd -n phone -k "$image" -d pixel_7
+          # A small screen: there is no graphics chip here, and drawing a big one leaves too little time for the sound.
+          echo no | avdmanager create avd -n phone -k "$image" -d small_phone
           echo "$(date +%T) image ready"
           # With -no-window the emulator has no sound, so give it a virtual screen instead.
           nohup Xvfb :9 -screen 0 1280x1024x24 > /dev/null 2>&1 &

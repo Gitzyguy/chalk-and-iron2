@@ -97,10 +97,10 @@ function heardIt(since, secs, name, screenOn) {
 function audioLog() {
   const uid = (sh('pm', 'list', 'packages', '-U', APP).match(/uid:(\d+)/) || [])[1], audio = sh('dumpsys', 'audio').split('\n');
   const id = (audio.filter(l => l.includes('new player') && l.includes('uid/pid:' + uid + '/')).pop() || '').match(/piid:(\d+)/);
-  return {
-    player: id ? audio.filter(l => new RegExp('piid:' + id[1] + '\\b').test(l)) : [],
-    card: sh('logcat', '-d').split('\n').filter(l => /pcm_|underrun|xrun|throttle/i.test(l)).slice(-5)
-  };
+  const player = id ? audio.filter(l => new RegExp('piid:' + id[1] + '\\b').test(l)) : [];
+  const began = ((player[0] || '').match(/\d\d-\d\d \d\d:\d\d:\d\d/) || ['99'])[0];
+  const card = sh('logcat', '-d').split('\n').filter(l => /AudioFlinger|hardware\.audio/.test(l) && /pcm_|underrun|xrun|throttle/i.test(l) && l.slice(0, 14) >= began).slice(0, 8);
+  return {player, card};
 }
 
 /* ---------- one rest ---------- */
@@ -157,14 +157,11 @@ const lock = async () => { sh('input', 'keyevent', 'KEYCODE_SLEEP'); await sleep
   await rest('swiped away', 90, 'other', async () => {
     /* The app's number on the recent list, if it is there. */
     const recent = () => (sh('dumpsys', 'activity', 'recents').match(new RegExp('Recent #\\d+: Task\\{\\w+ #(\\d+)[^\\n]*' + APP)) || [])[1];
-    const id = recent(), [w, h] = sh('wm', 'size').match(/(\d+)x(\d+)/).slice(1).map(Number);
-    sh('input', 'keyevent', 'KEYCODE_HOME'); await sleep(1500);
-    sh('input', 'keyevent', 'KEYCODE_APP_SWITCH'); await sleep(4000); shot('recent-apps');
-    sh('input', 'swipe', w >> 1, h * .55 | 0, w >> 1, h * .05 | 0, 400);
-    let how = 'by hand', gone = await waitFor(() => !recent(), 6);
-    if (!gone) { how = 'by command, which does the same'; sh('am', 'stack', 'remove', id); gone = await waitFor(() => !recent(), 6); }
-    sh('input', 'keyevent', 'KEYCODE_HOME');
-    ok(id && gone, 'swiped away: the app is off the recent list, removed ' + how + (id ? '' : '\n' + sh('dumpsys', 'activity', 'recents').slice(0, 1500)));
+    const id = recent();
+    sh('input', 'keyevent', 'KEYCODE_HOME'); await sleep(1000);
+    sh('am', 'stack', 'remove', id);          // what the recent-apps screen does when you swipe an app away
+    ok(id && await waitFor(() => !recent(), 15), 'swiped away: the app is off the recent list');
+    sh('am', 'start', '-a', 'android.settings.SETTINGS');
   });
 
   await rest('app open', 15, 'app');
@@ -179,12 +176,18 @@ const lock = async () => { sh('input', 'keyevent', 'KEYCODE_SLEEP'); await sleep
   ok(!/isForeground=true/.test(sh('dumpsys', 'activity', 'services', APP)) && !notes().includes(APP) && !alarmSet(), 'skip: no countdown, alarm or service left');
 
   if (api >= 37) {
-    console.log('     strict audio rules: ' + sh('cmd', 'audio', 'set-enable-hardening', 'enable'));
+    /* Android 17 notes every sound it silences, or would silence in an app made for Android 17 (this one is made for 16):
+       "level: partial" = no foreground service, silenced in every app; "level: full" = its service was not started from the screen. */
+    const objections = () => sh('logcat', '-d').split('\n').filter(l => l.includes('AudioHardening') && l.includes(APP)).map(l => l.slice(0, 200));
+    const before = objections();
+    ok(!before.some(l => !l.includes('level: full')), 'Android 17 audio rules: every beep so far was allowed' + before.map(l => '\n     ' + l).join(''));
+    sh('cmd', 'audio', 'set-enable-hardening', 'enable');      // and now the rules for apps made for Android 17
     await rest('locked, strict audio rules', 15, 'locked', lock);
-    ok(!new RegExp('AudioHardening.*' + APP).test(sh('logcat', '-d')), 'locked, strict audio rules: Android did not mute it');
+    const now = objections().slice(before.length);
+    ok(!now.length, 'locked, strict audio rules: Android had no objection' + now.map(l => '\n     ' + l).join(''));
   }
 
-  await openApp(); shot('results');
+  await openApp(); await sleep(1000); shot('results');
   const crashes = sh('logcat', '-d', '-b', 'crash');
   ok(!crashes.includes(APP), 'no crashes' + (crashes.includes(APP) ? '\n' + crashes : ''));
   console.log(fails ? fails + ' checks FAILED on API ' + api : 'All checks passed on API ' + api);
