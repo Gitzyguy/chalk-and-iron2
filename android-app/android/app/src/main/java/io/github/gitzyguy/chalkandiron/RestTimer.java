@@ -7,10 +7,8 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.SystemClock;
+import android.util.Log;
 import androidx.core.content.ContextCompat;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
 
 /**
  * A rest timer that still beeps on time when the app is not on screen.
@@ -27,32 +25,33 @@ import org.json.JSONObject;
  */
 final class RestTimer {
 
-    private static final int KEEP_RESULTS = 50;
-
-    /** Set while the page is loaded; called on the main thread after each beep. */
-    static Runnable onDone;
-
     static final class Rest {
 
         long endAt; // clock time, for the alarm and the countdown
         long endElapsed; // time since the phone started, to measure lateness even if the clock is adjusted
         int seconds;
-        float volume;
+        float volume; // 0 = no beep, only the buzz
+        String next; // "Next: Bench Press · set 3 · 185 lb × 5"
     }
 
     private RestTimer() {}
 
-    /** Starts a rest, or replaces the one that is running. Returns when it ends, in clock time. */
-    static long start(Context context, int seconds, float volume) {
-        long endAt = System.currentTimeMillis() + seconds * 1000L;
+    /** Starts a rest, or replaces the one that is running. One that should have ended already beeps at once. */
+    static void start(Context context, long endAt, int seconds, float volume, String next) {
         prefs(context)
             .edit()
             .putLong("endAt", endAt)
-            .putLong("endElapsed", SystemClock.elapsedRealtime() + seconds * 1000L)
+            .putLong("endElapsed", SystemClock.elapsedRealtime() + endAt - System.currentTimeMillis())
             .putInt("seconds", seconds)
             .putFloat("volume", volume)
+            .putString("next", next)
             .commit();
 
+        try {
+            show(context); // before the alarm: a rest that is already over beeps at once, and this would cut it off
+        } catch (IllegalStateException e) {
+            Log.w("RestTimer", "the app just left the screen; the alarm alone is enough", e);
+        }
         AlarmManager alarms = context.getSystemService(AlarmManager.class);
         long wakeAt = endAt - RestService.LEAD_MS;
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()) {
@@ -61,8 +60,11 @@ final class RestTimer {
             // Android 12 only, if someone turned off "Alarms & reminders" for the app: later, but not never.
             alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, wakeAt, alarm(context));
         }
+    }
+
+    /** Shows the countdown of the running rest in the notifications. */
+    static void show(Context context) {
         ContextCompat.startForegroundService(context, new Intent(context, RestService.class).setAction(RestService.SHOW));
-        return endAt;
     }
 
     static void cancel(Context context) {
@@ -82,6 +84,7 @@ final class RestTimer {
         rest.endElapsed = p.getLong("endElapsed", 0);
         rest.seconds = p.getInt("seconds", 0);
         rest.volume = p.getFloat("volume", 1f);
+        rest.next = p.getString("next", "");
         return rest;
     }
 
@@ -98,27 +101,6 @@ final class RestTimer {
     private static PendingIntent alarm(Context context) {
         Intent fire = new Intent(context, RestAlarmReceiver.class).addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
         return PendingIntent.getBroadcast(context, 0, fire, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-    }
-
-    /* ---------- test results ---------- */
-
-    static JSONArray results(Context context) {
-        try {
-            return new JSONArray(prefs(context).getString("results", "[]"));
-        } catch (JSONException e) {
-            return new JSONArray();
-        }
-    }
-
-    static void addResult(Context context, JSONObject result) {
-        JSONArray all = results(context).put(result);
-        while (all.length() > KEEP_RESULTS) all.remove(0);
-        saveResults(context, all);
-        if (onDone != null) onDone.run();
-    }
-
-    static void saveResults(Context context, JSONArray all) {
-        prefs(context).edit().putString("results", all.toString()).commit();
     }
 
     private static SharedPreferences prefs(Context context) {

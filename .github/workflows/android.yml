@@ -1,17 +1,19 @@
-# Builds the Android rest timer test and tries it on emulators, locked phone included.
-name: Android timer test
+# The Android app: builds it from the web app, signs it, tries it on emulators and, from main, puts a new version on the
+# Releases page. There the app itself finds it (Settings, Check for updates).
+#   https://github.com/Gitzyguy/chalk-and-iron2/releases/latest/download/chalk-and-iron.apk
+name: Android app
 
 on:
   push:
-    branches: [android-timer-test]
-    paths: ['android-app/**', '.github/workflows/android.yml']
+    branches: [main, android-app]
+    paths: ['index.html', 'manifest.webmanifest', 'icon-192.png', 'android-app/**', '.github/workflows/android.yml']
 
 permissions:
   contents: read
 
 concurrency:
-  group: android-timer-test
-  cancel-in-progress: true
+  group: android-app-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   build:
@@ -25,104 +27,68 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
       - name: Build the app
         working-directory: android-app
         run: |
+          mkdir "$RUNNER_TEMP/apps"; OUT=android/app/build/outputs/apk
           npm ci
-          npx cap sync android
-          cd android
-          ./gradlew --no-daemon --console=plain lintDebug assembleDebug
-          cat app/build/reports/lint-results-debug.txt
-          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)/aapt2 dump badging app/build/outputs/apk/debug/app-debug.apk | grep -vE "^(locales|densities|application-label-)"
+
+          # For the update test: the same app as if it were version 99.0.0.
+          node tools/copy-web.js 99.0.0 && npx cap sync android
+          (cd android && ./gradlew --no-daemon --console=plain assembleDebug)
+          mv $OUT/debug/app-debug.apk "$RUNNER_TEMP/apps/test-99.apk"
+
+          npm run sync
+          (cd android && ./gradlew --no-daemon --console=plain lintRelease assembleDebug assembleRelease)
+          mv $OUT/debug/app-debug.apk "$RUNNER_TEMP/apps/test.apk"
+          mv $OUT/release/app-release-unsigned.apk "$RUNNER_TEMP/apps/unsigned.apk"
+          cat android/app/build/reports/lint-results-release.txt
       - uses: actions/upload-artifact@v7
         with:
-          name: timer-test
-          path: android-app/android/app/build/outputs/apk/debug/app-debug.apk
+          name: apps
+          path: ${{ runner.temp }}/apps
 
-  emulator:
+  # On a machine of its own: nothing that was downloaded for the build gets near the key.
+  sign:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        api: [31, 34, 36, 37]
+    outputs:
+      real: ${{ steps.sign.outputs.real }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
       - uses: actions/download-artifact@v8
         with:
-          name: timer-test
-      - name: Start an Android ${{ matrix.api }} emulator with a recorded speaker
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-
-          sudo apt-get update -qq && sudo apt-get install -y -qq pulseaudio pulseaudio-utils xvfb libxcb-cursor0 libxkbcommon-x11-0 > /dev/null
-          echo "$(date +%T) speaker"; pulseaudio --start --exit-idle-time=-1
-          pactl unload-module module-suspend-on-idle || true
-          pactl load-module module-null-sink sink_name=phone rate=44100
-          pactl set-default-sink phone
-          pactl load-module module-native-protocol-unix socket=/tmp/speaker.sock auth-anonymous=1
-          nohup parec -d phone.monitor --format=s16le --rate=44100 --channels=1 --latency-msec=50 > speaker.raw 2> parec.log &
-
-          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH
-          echo "PATH=$PATH" >> "$GITHUB_ENV"
-          export ANDROID_AVD_HOME=$HOME/.android/avd && mkdir -p "$ANDROID_AVD_HOME"
-          image=$(sdkmanager --list 2>/dev/null | grep -oE 'system-images;android-${{ matrix.api }}(\.[0-9]+)?;google_apis;x86_64' | sort -uV | tail -1)
-          echo "image: $image"
-          yes | sdkmanager --install emulator platform-tools "$image" > /dev/null
-          # A small screen: there is no graphics chip here, and drawing a big one leaves too little time for the sound.
-          echo no | avdmanager create avd -n phone -k "$image" -d small_phone
-          echo "$(date +%T) image ready"
-          # With -no-window the emulator has no sound, so give it a virtual screen instead.
-          nohup Xvfb :9 -screen 0 1280x1024x24 > /dev/null 2>&1 &
-          export DISPLAY=:9
-          for i in $(seq 1 50); do [ -S /tmp/.X11-unix/X9 ] && break; sleep 0.2; done
-          PULSE_SERVER=unix:/tmp/speaker.sock nohup emulator -avd phone -no-snapshot -no-boot-anim -gpu swiftshader_indirect -audio pa -memory 4096 > emulator.log 2>&1 &
-          for i in $(seq 1 100); do
-            kill -0 $! 2> /dev/null || { echo "the emulator stopped"; exit 1; }
-            [ "$(timeout 5 adb shell getprop sys.boot_completed 2> /dev/null)" = 1 ] && break
-            sleep 3
-          done
-          echo "$(date +%T) boot_completed=$(adb shell getprop sys.boot_completed)"
-          echo "processors: $(nproc) here, $(adb shell nproc) in the emulator"
-          pactl list short clients; pactl list short sink-inputs
-          if grep -i "could not init" emulator.log; then
-            ls "$ANDROID_HOME"/emulator/lib64 | grep -i pulse; ldconfig -p | grep -i pulse; exit 1
-          fi
-          adb install app-debug.apk
-      - name: Use it like a person would
-        run: node android-app/test/emulator.test.js speaker.raw
-      - name: What the emulator said
-        if: failure()
-        run: tail -40 emulator.log; cat parec.log; pactl list short sink-inputs; ls -l speaker.raw
-      - name: Screenshots, as text in this log
-        if: always()
-        run: |
-          shopt -s nullglob
-          for f in shot-*.png; do echo "SHOT $f"; base64 -w 4000 "$f"; done; echo "SHOT end"
-
-  # The link stays the same for every build:
-  # https://github.com/Gitzyguy/chalk-and-iron2/releases/download/timer-test/chalk-iron-timer-test.apk
-  release:
-    needs: emulator
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: timer-test
-      - name: Put the app on the Releases page
+          name: apps
+      - name: Sign the app
+        id: sign
         env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+          KEY: ${{ secrets.ANDROID_SIGNING_KEY }}
         run: |
-          mv app-debug.apk chalk-iron-timer-test.apk
-          gh release delete timer-test --cleanup-tag --yes 2> /dev/null || true
-          gh release create timer-test chalk-iron-timer-test.apk --prerelease --target "$GITHUB_SHA" \
-            --title "Rest timer test (Android)" \
-            --notes "Test build. It only checks that a rest ends on time with the phone locked or another app open. It does not contain the workout tracker and does not touch your data."
+          TOOLS=$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+          if [ -n "$KEY" ]; then
+            echo "real=true" >> "$GITHUB_OUTPUT"
+            cp android-app/signing-cert.pem cert.pem
+            tr -d '[:space:]' <<< "$KEY" | base64 -d > key.pk8 || { echo "::error::The secret ANDROID_SIGNING_KEY is not the text from the key file."; exit 1; }
+          else
+            echo "::notice::The secret ANDROID_SIGNING_KEY is missing, so this build is signed with a throwaway key and will not be published."
+            openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 2 -subj "/CN=Throwaway" -keyout key.pem -out cert.pem
+            openssl pkcs8 -topk8 -nocrypt -outform DER -in key.pem -out key.pk8
+          fi
+          mkdir release
+          "$TOOLS/apksigner" sign --key key.pk8 --cert cert.pem --in unsigned.apk --out release/chalk-and-iron.apk
+          rm -f key.pk8 key.pem release/*.idsig
+          "$TOOLS/apksigner" verify --verbose --print-certs release/chalk-and-iron.apk
+          "$TOOLS/zipalign" -c -P 16 4 release/chalk-and-iron.apk
+          "$TOOLS/aapt2" dump badging release/chalk-and-iron.apk | grep -vE "^(locales|densities|application-label-)"
+
+          VERSION=$("$TOOLS/aapt2" dump badging release/chalk-and-iron.apk | sed -n "s/^package:.* versionName='\([^']*\)'.*/\1/p")
+          jq -n --arg version "$VERSION" \
+            --arg url "https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION/chalk-and-iron.apk" \
+            --argjson size "$(stat -c %s release/chalk-and-iron.apk)" \
+            --arg sha256 "$(sha256sum release/chalk-and-iron.apk | cut -d' ' -f1)" \
+            '{version: $version, url: $url, size: $size, sha256: $sha256}' | tee release/version.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: release

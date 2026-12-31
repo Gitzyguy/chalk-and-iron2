@@ -1,6 +1,6 @@
 {
   "appId": "io.github.gitzyguy.chalkandiron",
-  "appName": "Timer Test",
+  "appName": "Chalk & Iron",
   "webDir": "www",
   "android": {
     "backgroundColor": "#15161a"

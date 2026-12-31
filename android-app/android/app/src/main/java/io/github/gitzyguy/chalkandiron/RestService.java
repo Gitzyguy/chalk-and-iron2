@@ -24,10 +24,9 @@ import androidx.core.app.NotificationChannelCompat;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.app.ServiceCompat;
+import com.getcapacitor.JSObject;
 import java.io.DataInputStream;
 import java.io.IOException;
-import org.json.JSONException;
-import org.json.JSONObject;
 
 /**
  * Runs from the start of a rest until its beep. See RestTimer for why this has to be a foreground service.
@@ -87,7 +86,13 @@ public class RestService extends Service {
      */
     private void startSound(RestTimer.Rest rest, long left) {
         stopSound();
-        String error = null;
+        String error = rest.volume > 0 ? play(rest.volume, left) : null;
+        long beepAt = SystemClock.elapsedRealtime() + left;
+        handler.postDelayed(() -> restOver(rest, beepAt, error), left);
+    }
+
+    /** Returns what went wrong, or null. */
+    private String play(float volume, long left) {
         try (DataInputStream wav = new DataInputStream(getResources().openRawResource(R.raw.rest_beep))) {
             wav.skipBytes(WAV_HEADER);
             int silence = (int) (left * RATE / 1000) * 2; // 16-bit samples, so always an even number of bytes
@@ -112,15 +117,13 @@ public class RestService extends Service {
                 .build();
             int written = track.write(sound, 0, sound.length);
             if (written != sound.length) throw new IOException("wrote " + written + " of " + sound.length);
-            track.setVolume(rest.volume);
+            track.setVolume(volume);
             track.play();
+            return null;
         } catch (IOException | RuntimeException e) {
             Log.e(TAG, "beep failed", e);
-            error = e.toString();
+            return e.toString();
         }
-        long beepAt = SystemClock.elapsedRealtime() + left;
-        String problem = error;
-        handler.postDelayed(() -> restOver(rest, beepAt, problem), left);
     }
 
     private void restOver(RestTimer.Rest rest, long beepAt, String error) {
@@ -130,20 +133,9 @@ public class RestService extends Service {
         if (!where.equals("app")) showDoneNote(rest);
         handler.postDelayed(this::finish, ALERT_MS);
 
-        AudioManager audio = getSystemService(AudioManager.class);
-        try {
-            JSONObject result = new JSONObject()
-                .put("id", System.currentTimeMillis())
-                .put("seconds", rest.seconds)
-                .put("where", where)
-                .put("lateMs", beepAt - rest.endElapsed)
-                .put("volume", audio.getStreamVolume(AudioManager.STREAM_MUSIC))
-                .put("error", error == null ? JSONObject.NULL : error);
-            Log.i(TAG, "done " + result);
-            RestTimer.addResult(this, result);
-        } catch (JSONException e) {
-            Log.e(TAG, "result not saved", e);
-        }
+        // For the emulator test, and for a look at the phone's log if a rest was ever late.
+        JSObject result = new JSObject().put("seconds", rest.seconds).put("where", where).put("lateMs", beepAt - rest.endElapsed);
+        Log.i(TAG, "done " + result.put("error", error == null ? "" : error));
     }
 
     private void stopSound() {
@@ -186,7 +178,7 @@ public class RestService extends Service {
             .setOngoing(true)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE);
         if (rest != null) {
-            note.setContentText(clock(rest.seconds) + " rest");
+            note.setContentText(rest.next);
             note.setWhen(rest.endAt).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true);
         }
         return note.build();
@@ -196,7 +188,7 @@ public class RestService extends Service {
         // No sound or buzz of its own: the beep and buzz() have done that.
         Notification note = note(REST_DONE, "Rest done", NotificationManagerCompat.IMPORTANCE_HIGH)
             .setContentTitle("Rest done")
-            .setContentText("Your " + clock(rest.seconds) + " rest is over.")
+            .setContentText(rest.next)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setAutoCancel(true)
             .build();
@@ -220,10 +212,6 @@ public class RestService extends Service {
             .setColor(getColor(R.color.rust))
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setContentIntent(RestTimer.openApp(this));
-    }
-
-    private static String clock(int seconds) {
-        return seconds / 60 + ":" + (seconds % 60 < 10 ? "0" : "") + seconds % 60;
     }
 
     /** Keeps the processor running long enough to start this service and beep. */
