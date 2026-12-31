@@ -22,8 +22,26 @@ async function find(text, tries = 12) {
   shot('not-found'); throw new Error('"' + text + '" is not on the screen');
 }
 const tapAt = p => sh('input', 'tap', p.x, p.y);
-const tap = async text => tapAt(await find(text));
-const openApp = async () => { sh('input', 'keyevent', 'KEYCODE_WAKEUP'); sh('wm', 'dismiss-keyguard'); sh('am', 'start', '-n', APP + '/io.github.gitzyguy.chalkandiron.MainActivity'); await sleep(1500); };
+const pid = () => sh('pidof', APP);
+async function until(what, f, secs = 20) {
+  for (const end = Date.now() + secs * 1000; Date.now() < end; await sleep(400)) { try { if (await f()) return true; } catch (e) {} }
+  shot('stuck'); throw new Error('waited ' + secs + ' s for ' + what);
+}
+/* Asks the app's page a question, the way Chrome's remote debugging does (test builds allow it). */
+async function page(js) {
+  execFileSync('adb', ['forward', 'tcp:9333', 'localabstract:webview_devtools_remote_' + pid()]);
+  const tab = (await (await fetch('http://127.0.0.1:9333/json')).json())[0], ws = new WebSocket(tab.webSocketDebuggerUrl);
+  return new Promise((done, fail) => {
+    ws.onopen = () => ws.send(JSON.stringify({id: 1, method: 'Runtime.evaluate', params: {expression: js, returnByValue: true}}));
+    ws.onmessage = m => { ws.close(); done(JSON.parse(m.data).result.result.value); };
+    ws.onerror = () => fail(new Error('no answer from the page'));
+  });
+}
+const spots = {};      // where the buttons are; they do not move
+const openApp = async () => {
+  sh('input', 'keyevent', 'KEYCODE_WAKEUP'); sh('wm', 'dismiss-keyguard'); sh('am', 'start', '-n', APP + '/io.github.gitzyguy.chalkandiron.MainActivity');
+  await until('the start buttons', () => page("!document.hidden && !document.getElementById('starts').hidden && !!document.querySelector('.check')")); await sleep(500);
+};
 
 /* ---------- what the phone and the app say ---------- */
 const COUNTDOWN = '|' + APP + '|1|', REST_DONE = '|' + APP + '|2|';
@@ -55,10 +73,9 @@ function heardIt(since, name) {
 }
 
 /* ---------- one rest ---------- */
-const BUTTON = {15: '0:15', 90: '1:30', 180: '3:00'};
 async function rest(name, secs, where, meanwhile) {
   await openApp();
-  const before = results().length, p = await find(BUTTON[secs]), t0 = Date.now();
+  const before = results().length, p = spots[secs], t0 = Date.now();
   tapAt(p); await sleep(800);
   if (meanwhile) await meanwhile(p);
   while (Date.now() < t0 + secs * 1000 + 1500) await sleep(100);
@@ -73,21 +90,20 @@ async function rest(name, secs, where, meanwhile) {
   return got;
 }
 const lock = async () => { sh('input', 'keyevent', 'KEYCODE_SLEEP'); await sleep(1500); };
-const pid = () => sh('pidof', APP);
 
 (async () => {
   console.log('Android ' + sh('getprop', 'ro.build.version.release') + ' (API ' + api + '), WebView ' + (sh('dumpsys', 'webviewupdate').match(/Current WebView package[^:]*: \(([^)]*)\)/) || [])[1]);
   sh('logcat', '-G', '16M'); sh('logcat', '-c'); sh('media', 'volume', '--stream', '3', '--set', '10'); sh('dumpsys', 'battery', 'unplug');
 
-  await openApp(); await find('Start a rest.', 40); shot('first-open');
+  await openApp(); spots[15] = await find('0:15'); spots[90] = await find('1:30'); shot('first-open');
   if (api >= 33) {
-    await tap('0:15'); await tap('Allow'); await sleep(1000);
-    ok(notes().includes(COUNTDOWN), 'first start: asks for notifications, then starts');
+    tapAt(spots[15]); tapAt(await find('Allow'));
+    ok(await until('the countdown', () => notes().includes(COUNTDOWN)), 'first start: asks for notifications, then starts');
     await sleep(17000);
   }
 
   await rest('app open', 15, 'app');
-  ok(/text="On time"/.test(screen()), 'app open: the page ticks it off');
+  ok(/Stay in this app\s+On time/.test(await page('document.body.innerText')), 'app open: the page ticks it off');
 
   await rest('another app', 15, 'other', async () => {
     sh('am', 'start', '-a', 'android.settings.SETTINGS'); await sleep(2000);
@@ -109,11 +125,18 @@ const pid = () => sh('pidof', APP);
   });
 
   await rest('swiped away', 15, 'other', async () => {
+    const recent = () => new RegExp('Recent #\\d+: Task[^\\n]*' + APP).test(sh('dumpsys', 'activity', 'recents'));
+    const was = recent(), [w, h] = sh('wm', 'size').match(/(\d+)x(\d+)/).slice(1).map(Number);
+    sh('input', 'keyevent', 'KEYCODE_HOME'); await sleep(800);
+    sh('input', 'keyevent', 'KEYCODE_APP_SWITCH'); await sleep(1800);
+    sh('input', 'swipe', w >> 1, h * .55 | 0, w >> 1, h * .05 | 0, 150); await sleep(1200);
     sh('input', 'keyevent', 'KEYCODE_HOME'); await sleep(500);
-    const id = (sh('am', 'stack', 'list').match(new RegExp('taskId=(\\d+): ' + APP)) || [])[1];
-    sh('am', 'stack', 'remove', id); await sleep(1000);
-    ok(id && !sh('am', 'stack', 'list').includes('taskId=' + id + ':'), 'swiped away: the app is off the recent list');
+    ok(was && !recent(), 'swiped away: the app is off the recent list');
   });
+
+  sh('cmd', 'notification', 'set_dnd', 'priority');
+  await rest('Do Not Disturb', 15, 'locked', lock);
+  sh('cmd', 'notification', 'set_dnd', 'off');
 
   const t = Date.now(), skipped = await rest('skip', 15, null, async p => { tapAt(p); await sleep(500); });
   ok(!skipped.length && !beeps(Date.now() - t).length, 'skip: no beep after Skip');

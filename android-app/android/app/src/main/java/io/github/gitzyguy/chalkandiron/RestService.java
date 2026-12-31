@@ -65,8 +65,8 @@ public class RestService extends Service {
             alerting = false;
             clearDoneNote(this);
         } else if (DONE.equals(action) && rest != null) {
-            // Not due yet: an alarm that was already on its way when the rest was changed. The new one will come.
-            if (rest.endAt <= System.currentTimeMillis()) alert(rest);
+            // More than a second to go: this alarm was already on its way when the rest was changed. The new one will come.
+            if (rest.endAt - System.currentTimeMillis() < 1000) alert(rest);
         } else if (!alerting) {
             finish();
         }
