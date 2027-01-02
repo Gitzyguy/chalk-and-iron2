@@ -72,7 +72,7 @@ a.btn{color:var(--text)}
 .exname{background:none;border:none;padding:0;text-align:left;font-weight:700;font-size:19px;color:var(--text);display:flex;align-items:center;gap:6px}
 .exname:after{content:"\203A";color:var(--dim);font-size:20px;line-height:1}
 .tag{font-size:10px;font-weight:700;letter-spacing:.06em;padding:2px 6px;border-radius:5px;background:var(--rust-dim);color:#fff;text-transform:uppercase}
-.tag.up{background:#2f5a3a}.tag.gold{background:#6b5016}
+.tag.up{background:#2f5a3a}.tag.gold{background:#6b5016}.tag.calm{background:#4a4d57}
 .meta{font-size:14px;color:var(--dim);margin:4px 0 8px;line-height:1.5}
 .chipbtn{border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:3px 10px;font-size:13px;font-weight:600;color:var(--text);margin-left:6px}
 .set{display:grid;grid-template-columns:24px minmax(0,1fr) 62px 104px 44px;gap:6px;align-items:center;padding:8px 4px;margin:0 -4px;border-top:1px dashed var(--line);border-radius:8px}
@@ -278,7 +278,7 @@ body.food nav{display:none}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.19.0';
+const APP_VERSION = '3.19.1';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 /* 3.18.0: the Android app shows this same page. Its own native.js (android-app/native.js) runs first and sets ChalkPhone;
    the rest alarm, backup folder, guides and updates then go through Android. In a browser PHONE is null and nothing changes. */
@@ -1328,7 +1328,7 @@ function downloadJson(obj, name) {
 /* ---------- info buttons (3.9.0): explanations live behind a small i instead of paragraphs ---------- */
 const INFO = {
   weighin: ['Weigh-in tips', '<p>Weigh in each morning after the bathroom, before eating, so days compare fairly.</p><p>Body fat from your scale is optional. It powers the abs estimate.</p><p>Import file reads a Cronometer or Arboleaf export (CSV or Excel) and shows a preview before adding anything.</p>'],
-  chart: ['Reading the chart', '<p>Dots are scale readings; the orange line is your trend, which smooths out water swings.</p><p>Shading shows each phase. The green band is your abs weight range.</p>'],
+  chart: ['Reading the chart', '<p>Dots are scale readings; the orange line is your trend, which smooths out water swings.</p><p>The pace card shows your last 3 weeks, and your average since the phase began once it is 4 weeks old. Water and food swing the scale by a few pounds, so it says <b>Too close to call</b> until the gap from your target is bigger than your own swings explain, or has lasted about 6 weeks.</p><p>Shading shows each phase. The green band is your abs weight range.</p>'],
   start: ['Starting estimate', '<p>Until about 2 weeks of weigh-ins show your real maintenance, the app estimates it from your stats with the Mifflin-St Jeor formula:</p><p>10 × weight (kg) + 6.25 × height (cm) minus 5 × age, plus 5 for men or minus 161 for women. That is your resting burn.</p><p>It is multiplied by an activity factor from your training days per week: 0 days 1.2, 1 to 2 days 1.375, 3 to 5 days 1.55, 6 to 7 days 1.725.</p><p>Formulas can be off by 10% either way, so the real number from your weigh-ins replaces it.</p>'],
   plates: ['Plates you own', '<p>Enter the total count of each plate (pairs = count ÷ 2). The plate math only uses plates you own.</p><p>Deadlifts and rows load as much bumper weight as possible, then steel.</p>'],
   pin: ['Pulley pin plates', '<p>Iron plates that fit on the pulley\'s loading pin, counted as single plates, not pairs. Set a size to 0 if it does not fit.</p><p>The weight you log is always the total. Change one exercise with the bar button on its card.</p>'],
@@ -2412,6 +2412,30 @@ function phaseRateBand(ph) {
   if (ph.type === 'gain') return [0.0005, 0.0012];
   return [-0.0025, 0.0025];
 }
+/* Straight line through the scale readings from day number `from` on: lb per day, and se, how far off scale swings can
+   easily put that pace (the standard error of the slope). */
+function rawSlope(tr, from) {
+  const pts = tr.filter(p => p.n >= from), k = pts.length;
+  if (k < 5 || pts[k - 1].n - pts[0].n < 7) return null;
+  const mx = pts.reduce((s, p) => s + p.n, 0) / k, my = pts.reduce((s, p) => s + p.lb, 0) / k;
+  let nu = 0, de = 0, rs = 0;
+  for (const p of pts) { nu += (p.n - mx) * (p.lb - my); de += (p.n - mx) * (p.n - mx); }
+  const b = nu / de;
+  for (const p of pts) rs += Math.pow(p.lb - my - b * (p.n - mx), 2);
+  return {b, se: Math.sqrt(rs / (k - 2) / de)};
+}
+/* 3.19.1: is the pace off plan, or is it only scale swings? pct = the 3 week pace, a share of bodyweight per week.
+   off: -1 below the band, 1 above it, 0 in it. clear: the gap is bigger than swings explain, over 3 weeks, or over
+   6 weeks of this phase when the small gap lasts. */
+function paceCheck(tr, pct, band) {
+  const off = pct < band[0] ? -1 : pct > band[1] ? 1 : 0;
+  if (!off) return {off, clear:true};
+  const end = tr[tr.length - 1].n, bw = tr[tr.length - 1].t, edge = off < 0 ? band[0] : band[1];
+  const beyond = (p, s) => (p - edge) * off > 1.3 * s.se * 7 / bw;
+  const s3 = rawSlope(tr, end - 20), s6 = rawSlope(tr, Math.max(end - 41, dnum(phaseSince())));
+  const long = s6 && end - dnum(phaseSince()) >= 35;
+  return {off, clear: !s3 || beyond(pct, s3) || !!(long && beyond(s6.b * 7 / bw, s6))};
+}
 function phaseCalories(ph, maint, bw) {
   if (!ph || !maint) return null;
   let avg = maint;
@@ -3024,14 +3048,25 @@ function viewBody() {
   const wk = slope != null ? slope * 7 : null, pct = wk != null ? wk / last.t : null;
   let pace = '', paceTag = '';
   if (pct != null && band) {
-    if (pct < band[0]) { paceTag = '<span class="tag">Too fast</span>'; pace = ph.type === 'cut' ? 'Losing faster than planned. Add about 150 calories, mostly carbs on training days.' : 'Dropping more than this phase calls for. Eat a little more.'; }
-    else if (pct > band[1]) { paceTag = '<span class="tag gold">Too slow</span>'; pace = ph.type === 'gain' ? 'Gaining faster than planned. Trim about 150 calories.' : ph.type === 'cut' ? 'Slower than planned. Trim about 150 calories or add a few walks.' : 'Creeping up. Trim about 150 calories.'; }
-    else { paceTag = '<span class="tag up">On pace</span>'; pace = 'Right where this phase should be. Change nothing.'; }
+    const ck = paceCheck(tr, pct, band), up = ck.off > 0, tag = (txt, cls) => `<span class="tag${cls ? ' ' + cls : ''}">${txt}</span>`;
+    if (!ck.off) { paceTag = tag('On pace', 'up'); pace = 'Right where this phase should be. Change nothing.'; }
+    else if (!ck.clear) {
+      paceTag = tag('Too close to call', 'calm');
+      pace = `A bit ${ph.type === 'cut' ? (up ? 'slower' : 'faster') : ph.type === 'gain' ? (up ? 'faster' : 'slower') : (up ? 'up' : 'down')}${ph.type === 'cut' || ph.type === 'gain' ? ' than planned' : ''}, but normal scale swings could explain it. Change nothing yet and keep weighing in.`;
+    }
+    else if (ph.type === 'cut') {
+      paceTag = up ? tag('Too slow', 'gold') : tag('Too fast');
+      pace = up ? 'Slower than planned. Trim about 150 calories or add a few walks.' : 'Losing faster than planned. Add about 150 calories, mostly carbs on training days.';
+    }
+    else if (ph.type === 'gain') { paceTag = up ? tag('Too fast', 'gold') : tag('Too slow'); pace = up ? 'Gaining faster than planned. Trim about 150 calories.' : 'Gaining slower than planned. Eat a little more.'; }
+    else { paceTag = up ? tag('Creeping up', 'gold') : tag('Dropping'); pace = up ? 'Creeping up. Trim about 150 calories.' : 'Dropping more than this phase calls for. Eat a little more.'; }
   }
+  const lb1 = v => { const s = v.toFixed(1); return (+s > 0 ? '+' : '') + (+s === 0 ? '0.0' : s); };
+  const since = ph && phaseSince(), whole = since && last.n - dnum(since) >= 28 ? rawSlope(tr, dnum(since)) : null;
   const phWeeks = ph ? Math.max(0, Math.floor((dnum(todayStr()) - dnum(phaseSince())) / 7)) : 0;
   h += `<div class="card"><div class="between"><div><div class="eyebrow">${ph ? esc(PHASES[ph.type].name) + ' · week ' + (phWeeks + 1) : 'No phase set'}</div>
     <h1 class="mono" style="text-transform:none">${(Math.round(last.t * 10) / 10).toFixed(1)} <span class="sub">lb trend</span></h1></div>${paceTag}</div>
-    <div class="sub">${wk != null ? (wk > 0 ? '+' : '') + wk.toFixed(1) + ' lb/week (' + (pct > 0 ? '+' : '') + (pct * 100).toFixed(2) + '% of bodyweight)' : 'About a week of weigh-ins shows your pace.'}
+    <div class="sub">${wk != null ? 'Last 3 weeks: ' + lb1(wk) + ' lb/week (' + (pct > 0 ? '+' : '') + (pct * 100).toFixed(2) + '% of bodyweight)' + (whole ? '<br>Since ' + esc(fmtDate(dts(since), {month:'short', day:'numeric'})) + ': ' + lb1(whole.b * 7) + ' lb/week' : '') : 'About a week of weigh-ins shows your pace.'}
     ${band ? '<br>Target for this phase: ' + rateText(band, last.t) : ''}</div>${pace ? `<div class="small mt">${pace}</div>` : ''}
     ${bodyChart(tr)}</div>`;
 

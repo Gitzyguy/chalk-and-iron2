@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It works offline and keeps all your data on your phone. There are two ways to use it, with the same screens: as a web app, or as an [Android app](#android-app).
 
-Version 3.19.0
+Version 3.19.1
 
 ## What it does
 
@@ -111,6 +111,10 @@ The same app, installed like any other. It does what a web app cannot do on Andr
 
 ## Version history
 
+- **3.19.1**
+  - Body tab, pace card: shows your average since the phase began next to the last 3 weeks.
+  - It only says Too slow or Too fast when the gap is bigger than your normal scale swings. Until then it says **Too close to call** and leaves your calories alone.
+  - Lean gain: the Too slow and Too fast tags were swapped. Fixed.
 - **3.19.0**
   - Phase alerts: the app now tells you when to stop cutting, hold, or gain. It pops up when you open the app or save a weigh-in, and stays as a banner on the Workout screen until you answer it. Before, this was only a line at the bottom of the Body tab.
   - Body tab, **Next alert** shows what the app is waiting for, and says so if body fat % or a phase is missing.
