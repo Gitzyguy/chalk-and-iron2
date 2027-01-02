@@ -82,7 +82,7 @@ const FAKE = `
 
   // ---- settings, backup folder, share
   await p.click('nav >> text=Settings'); await p.waitForTimeout(200);
-  let txt = await body(); ok(!/Notify me in other apps|Same beep in other apps/.test(txt) && /3\.18\.\d+ for Android/.test(txt) && /Works with the screen off/.test(txt), 'Settings has no web-only choices and says it is the Android app');
+  let txt = await body(); ok(!/Notify me in other apps|Same beep in other apps/.test(txt) && /\d+\.\d+\.\d+ for Android/.test(txt) && /Works with the screen off/.test(txt), 'Settings has no web-only choices and says it is the Android app');
   ok(!/Chrome/.test(await p.evaluate(() => INFO.data[1] + INFO.folder[1] + HELP.map(x => x[1]).join('') )), 'the help does not talk about Chrome');
   await p.evaluate(() => { phone.sent = false; }); await p.click('.grid2 [data-act=backup]'); await p.waitForTimeout(200);
   let sh = await asked('share'); ok(sh.length === 1 && /^chalk-and-iron-backup-\d{4}-\d\d-\d\d\.json$/.test(sh[0].name) && JSON.parse(sh[0].data).app === 'chalk-and-iron' && await p.evaluate(() => !S.settings.lastBackup), 'share menu closed without sharing: not counted as a backup');

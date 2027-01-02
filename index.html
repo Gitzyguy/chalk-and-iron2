@@ -278,7 +278,7 @@ body.food nav{display:none}
 /* =========================================================================
    Chalk & Iron v3. Offline 5/3/1 tracker. All data stays on this device.
    ========================================================================= */
-const APP_VERSION = '3.18.0';
+const APP_VERSION = '3.19.0';
 const DB_NAME = 'chalk-and-iron', DB_STORE = 'kv', STATE_KEY = 'state';
 /* 3.18.0: the Android app shows this same page. Its own native.js (android-app/native.js) runs first and sets ChalkPhone;
    the rest alarm, backup folder, guides and updates then go through Android. In a browser PHONE is null and nothing changes. */
@@ -358,7 +358,7 @@ function defaultSettings() {
     pin: {'45':4,'35':2,'25':2,'10':2,'5':4,'2.5':2},
     pinSides: 2, notify: false,
     rest: {warm:60, warmLast:90, between:60, main:{easy:90, hard:180, fail:300}, acc:{easy:45, hard:60, fail:90}, def:'easy'},
-    warmups: true, deloadAcc: true, deloadStyle: 'sets', awake: true, sound: true, msSound: true, round: 5, lastBackup: null, askBackup: true, eatFav: [], cookFav: [], foodSkip: [],
+    warmups: true, deloadAcc: true, deloadStyle: 'sets', awake: true, sound: true, msSound: true, round: 5, lastBackup: null, askBackup: true, eatFav: [], cookFav: [], foodSkip: [], phaseSeen: {},
     lockDone: true, autoNext: true, focus: true, volume: 'loud', cheer: true
   };
 }
@@ -394,6 +394,7 @@ function normalize(st) {
   const base = blankState();
   const out = Object.assign(base, st || {});
   out.settings = Object.assign(defaultSettings(), st && st.settings || {});
+  if (!out.settings.phaseSeen || typeof out.settings.phaseSeen !== 'object' || Array.isArray(out.settings.phaseSeen)) out.settings.phaseSeen = {};   // 3.19.0: phase alerts already answered
   if (!Array.isArray(out.settings.eatFav)) out.settings.eatFav = [];   // 3.8.2: starred eating out foods
   if (!Array.isArray(out.settings.cookFav)) out.settings.cookFav = [];   // 3.13.0: starred home recipes
   out.settings.foodSkip = (Array.isArray(out.settings.foodSkip) ? out.settings.foodSkip : []).filter(w => typeof w === 'string' && /^[a-z][a-z ]{2,30}$/.test(w));   // 3.16.0: foods to leave out of both lists
@@ -1359,7 +1360,7 @@ function viewToday() {
   const wv = p.wave ? WAVE[ps.week] : null;
   let h = topbar(`<span class="pill">${esc(p.name)}</span>`);
   h += backupBanner();
-  if (!L.started) h += plateauBanner(p);
+  if (!L.started) h += phaseBanner() + plateauBanner(p);
   h += `<div class="card"><div class="eyebrow" style="white-space:nowrap">${wv ? esc(wv.name + ' · ' + wv.scheme + ' · Cycle ' + ps.cycle) : 'Day ' + (ps.day + 1) + ' of ' + p.days.length}</div><div class="between"><div>
     <h1>${esc(d.name)}</h1><div class="sub">${L.started ? 'Started ' + new Date(L.started).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) : 'Not started'}</div></div>
     <div class="row"><button class="btn sm" data-act="upcoming">Upcoming</button><button class="btn sm" data-act="pickDay">Change</button></div></div>`;
@@ -2431,7 +2432,7 @@ function absRange(tr) {
   const lean = tr[tr.length - 1].t * (1 - bf.bf / 100);
   return {bf, lean, lo:lean / (1 - S.body.goal.bfLow / 100), hi:lean / (1 - S.body.goal.bfHigh / 100)};
 }
-function strengthSignal() {
+function strengthCount() {
   const p = prog(); if (!p) return null;
   const mains = waveLifts(p);
   const now = Date.now(); let up = 0, down = 0, hold = 0;
@@ -2442,7 +2443,11 @@ function strengthSignal() {
     const ch = (a - b) / b;
     if (ch > 0.02) up++; else if (ch < -0.03) down++; else hold++;
   }
-  if (!up && !down && !hold) return null;
+  return up || down || hold ? {up, down, hold} : null;
+}
+function strengthSignal() {
+  const c = strengthCount(); if (!c) return null;
+  const {up, down} = c;
   const pl = n => n + ' lift' + (n > 1 ? 's' : '');
   return down > up ? 'Estimated maxes are dropping on ' + pl(down) + ' vs the month before. Watch recovery and calories.'
     : up ? 'Estimated maxes are up on ' + pl(up) + ' vs the month before. You are keeping muscle.'
@@ -2452,14 +2457,80 @@ function rateText(band, bw) {
   const f = v => (v > 0 ? '+' : '') + (v * bw).toFixed(1);
   return f(band[0]) + ' to ' + f(band[1]) + ' lb/week';
 }
-function phaseNudge(ph, tr, pct) {
-  if (!ph || !tr.length) return '';
-  const weeks = (dnum(todayStr()) - dnum(ph.start)) / 7, ar = absRange(tr), last = tr[tr.length - 1];
-  if (ar && (ph.type === 'cut' || ph.type === 'recomp') && last.t <= ar.hi) return 'You have reached your abs range. Consider switching to Maintain or Lean gain.';
-  if (ph.type === 'cut' && weeks >= 12) return 'You have been cutting for ' + Math.floor(weeks) + ' weeks. A 2 to 4 week Maintain phase helps recovery, hunger and training before the next push.';
-  if (ph.type === 'cut' && pct != null && pct > -0.0015 && weeks >= 4) return 'Your cut has stalled. Check that everything is logged, then trim about 150 calories.';
-  if (ph.type === 'gain' && weeks >= 16) return 'Long gaining phase. If your waist is up a lot, a short cut or maintain phase keeps you lean.';
-  return '';
+/* When the current stretch began. Saving the same phase again (a new cut pace, say) does not restart the clock. */
+function phaseSince() {
+  const a = S.body.phases; let i = a.length - 1; if (i < 0) return null;
+  while (i > 0 && a[i - 1].type === a[i].type) i--;
+  return a[i].start;
+}
+/* ---------- 3.19.0: phase alerts ----------
+   The one thing worth telling you about your phase right now, or null. It pops up once when you open the app or save a
+   weigh-in, stays as a banner on the Workout screen, and is always on the Body tab. to = the phase it suggests.
+   What is measured: trials in lifters found breaks from a cut do not add fat loss or strength, but do lower hunger (ICECAP, 2021);
+   about 0.7% a week kept more muscle than 1.4% (Garthe, 2011). The 12, 4 and 16 week marks are rules of thumb. */
+function phaseAlert(ph, tr, pct) {
+  if (!ph || !tr.length) return null;
+  const since = phaseSince(), weeks = (dnum(todayStr()) - dnum(since)) / 7, ar = absRange(tr), last = tr[tr.length - 1], n = Math.floor(weeks);
+  const A = (key, title, text, to) => ({id:since + '|' + key, title, text, to});
+  const bf = recentBf(tr), st = strengthCount();
+  if (ph.type === 'cut' || ph.type === 'recomp') {
+    if (ar && last.t <= ar.hi) return A('abs', 'You reached your abs range', `Your trend weight is ${last.t.toFixed(1)} lb and the range starts at ${ar.hi.toFixed(0)} lb. If you can see your abs, stop cutting and hold here for about 4 weeks. If not, the scale's body fat % is probably off: lower the goal and keep going.`, 'maintain');
+  }
+  if (ph.type === 'cut') {
+    if (pct != null && pct < -0.01 && st && st.down > st.up) return A('fast', 'Slow the cut down', `You are losing ${(-pct * 100).toFixed(1)}% a week and your lifts are dropping. Losing about 0.7% a week kept more muscle than 1.4% in a study of athletes. Add about 150 to 250 calories a day.`, null);
+    if (weeks >= 12) return A('long' + Math.floor((weeks - 12) / 8), `${n} weeks of cutting`, 'If hunger, sleep or your lifts are getting worse, hold your weight for 2 weeks, then go again. If you feel fine, keep going: in studies breaks made dieting easier but did not add fat loss or strength.', 'maintain');
+    if (pct != null && pct > -0.0015 && weeks >= 4) return A('stall', 'Your cut has stalled', 'Check that everything is logged, then trim about 150 calories a day.', null);
+  }
+  if (ph.type === 'maintain' && weeks >= 4) return ar && last.t > ar.hi
+    ? A('hold', `${n} weeks of holding`, `You are ${(last.t - ar.hi).toFixed(1)} lb above your abs range. If you feel recovered, go back to the cut.`, 'cut')
+    : A('hold', `${n} weeks of holding`, ar ? 'Keep holding if you like how you look. Pick Lean gain if you want more muscle, including thicker abs.' : 'Time to choose: keep holding, cut, or gain slowly.', ar ? 'gain' : null);
+  if (ph.type === 'gain') {
+    if (bf && weeks >= 4 && bf.bf >= S.body.goal.bfHigh + 3) return A('gainfat', 'Time to end the gaining phase', `Body fat is reading ${bf.bf.toFixed(1)}%, 3 points over the top of your goal. Hold for 2 weeks, then cut.`, 'maintain');
+    if (weeks >= 16) return A('gainlong' + Math.floor((weeks - 16) / 8), `${n} weeks of gaining`, 'Check your waist. If it is up more than about an inch, hold or cut. If not, carry on.', null);
+  }
+  return null;
+}
+/* What the app is waiting for, so silence never leaves you guessing. */
+function phaseWatch(ph, tr) {
+  if (!ph) return 'Choose a phase and the app will tell you when to change it.';
+  if (!tr.length) return '';
+  const since = phaseSince(), day = w => fmtDate(dts(dstr(dnum(since) + w * 7)), {month:'short', day:'numeric'}), ar = absRange(tr), last = tr[tr.length - 1];
+  const wk = (dnum(todayStr()) - dnum(since)) / 7, nextAt = first => wk < first ? first : first + 8 * (Math.floor((wk - first) / 8) + 1);
+  const abs = ar ? `when your trend reaches ${ar.hi.toFixed(0)} lb (now ${last.t.toFixed(1)})` : '';
+  const need = ar ? '' : ' Add body fat % to a weigh-in, or set it under Goal. Without it the app cannot tell when you reach your abs range.';
+  if (ph.type === 'cut') return `You will get an alert ${abs ? abs + ', ' : ''}on ${day(nextAt(12))} (${nextAt(12)} weeks), or sooner if the cut stalls or your lifts drop.` + need;
+  if (ph.type === 'recomp') return ar ? `You will get an alert ${abs}.` : need.trim();
+  if (ph.type === 'maintain') return wk < 4 ? `You will get an alert on ${day(4)}, after 4 weeks of holding.` : '';
+  return `You will get an alert on ${day(nextAt(16))} (${nextAt(16)} weeks)${recentBf(tr) ? ', or if body fat reads ' + (S.body.goal.bfHigh + 3) + '%' : ''}.` + (recentBf(tr) ? '' : need);
+}
+function phaseNow() {
+  const ph = currentPhase(), tr = bodyTrend(), sl = trendSlope(tr, 21);
+  return phaseAlert(ph, tr, sl != null ? sl * 7 / tr[tr.length - 1].t : null);
+}
+const PH_DONE = '9999-12-31', phaseSeen = a => S.settings.phaseSeen[a.id] || '';
+function phaseBanner() {
+  const a = phaseNow(); if (!a || phaseSeen(a) === PH_DONE) return '';
+  return `<button class="banner" data-act="phaseAlert" style="width:100%;text-align:left;color:var(--text);font:inherit;font-size:13px"><div class="grow"><b>${esc(a.title)}.</b> See what to do ›</div></button>`;
+}
+/* Pops up by itself: never during a workout or over another sheet. Closing it means ask again in 2 weeks. */
+function phasePop() {
+  if (FOOD || guard.blocked || (S.live && S.live.started) || document.querySelector('.sheet-bg')) return;
+  const a = phaseNow(); if (!a || phaseSeen(a) > todayStr()) return;
+  phaseAlertSheet(a); return true;
+}
+function phaseAlertSheet(a) {
+  a = a || phaseNow(); if (!a) return;
+  const set = v => { S.settings.phaseSeen[a.id] = v; save(); };
+  if (phaseSeen(a) !== PH_DONE) set(dstr(dnum(todayStr()) + 14));
+  sheet(`<div class="hd"><h2>${esc(a.title)}</h2><button class="x" data-act="close">✕</button></div><p>${esc(a.text)}</p>
+    ${a.to ? `<button class="btn primary block" id="paGo">Switch to ${esc(PHASES[a.to].name)}</button>` : ''}
+    <button class="btn block mt" id="paLater">Remind me in 2 weeks</button><button class="btn block mt" id="paDone">Got it, do not remind me</button>`, bg => {
+    bg.addEventListener('click', e => {
+      const id = e.target.id; if (!/^pa/.test(id)) return;
+      if (id === 'paDone') set(PH_DONE);
+      closeSheet(bg); render(); if (id === 'paGo') phaseSheet(a.to);
+    });
+  });
 }
 
 /* ---------- eating out guide (3.8.0) ----------
@@ -2957,7 +3028,7 @@ function viewBody() {
     else if (pct > band[1]) { paceTag = '<span class="tag gold">Too slow</span>'; pace = ph.type === 'gain' ? 'Gaining faster than planned. Trim about 150 calories.' : ph.type === 'cut' ? 'Slower than planned. Trim about 150 calories or add a few walks.' : 'Creeping up. Trim about 150 calories.'; }
     else { paceTag = '<span class="tag up">On pace</span>'; pace = 'Right where this phase should be. Change nothing.'; }
   }
-  const phWeeks = ph ? Math.max(0, Math.floor((dnum(todayStr()) - dnum(ph.start)) / 7)) : 0;
+  const phWeeks = ph ? Math.max(0, Math.floor((dnum(todayStr()) - dnum(phaseSince())) / 7)) : 0;
   h += `<div class="card"><div class="between"><div><div class="eyebrow">${ph ? esc(PHASES[ph.type].name) + ' · week ' + (phWeeks + 1) : 'No phase set'}</div>
     <h1 class="mono" style="text-transform:none">${(Math.round(last.t * 10) / 10).toFixed(1)} <span class="sub">lb trend</span></h1></div>${paceTag}</div>
     <div class="sub">${wk != null ? (wk > 0 ? '+' : '') + wk.toFixed(1) + ' lb/week (' + (pct > 0 ? '+' : '') + (pct * 100).toFixed(2) + '% of bodyweight)' : 'About a week of weigh-ins shows your pace.'}
@@ -3005,8 +3076,9 @@ function viewBody() {
     wtxt = 'Latest ' + lw.in + ' in (' + fmtShort(dts(lw.d)) + ')' + (old ? ', ' + (lw.in - old.in > 0 ? '+' : '') + (lw.in - old.in).toFixed(2) + ' in vs a month earlier.' : '.');
   }
   h += `<div class="toggle"><div><b>Waist</b><div class="small">${esc(wtxt)}</div></div><button class="btn sm" data-act="waistAdd">+ Add</button></div>`;
-  const nudge = phaseNudge(ph, tr, pct);
-  if (nudge) h += `<div class="banner mt" style="margin-bottom:0"><div class="grow">${esc(nudge)}</div></div>`;
+  const alert = phaseAlert(ph, tr, pct), watch = phaseWatch(ph, tr);
+  if (alert) h += `<div class="banner mt" style="margin-bottom:0"><div class="grow"><b>${esc(alert.title)}.</b> ${esc(alert.text)}</div></div>`;
+  if (watch) h += `<div class="small mt"><b>Next alert:</b> ${esc(watch)}</div>`;
   h += `</div>`;
 
   if (B.phases.length) {
@@ -3053,9 +3125,9 @@ function bodyChart(tr) {
 }
 
 /* ---------- Body sheets ---------- */
-function phaseSheet() {
+function phaseSheet(pick) {
   const cur = currentPhase() || {};
-  let type = cur.type || 'cut', pace = cur.pace || 0.005;
+  let type = pick || cur.type || 'cut', pace = cur.pace || 0.005;
   const draw = bg => {
     bg.querySelector('#phBody').innerHTML = `<div class="chips">${Object.entries(PHASES).map(([k, v]) => `<button class="chip ${k === type ? 'on' : ''}" data-ph="${k}">${v.name}</button>`).join('')}</div>
       <p class="sub">${esc(PHASES[type].desc)}</p>
@@ -3113,7 +3185,7 @@ function bodySave() {
   if (bf) row.bf = bf;
   if (i >= 0) ws[i] = row; else ws.push(row);
   ws.sort((a, b) => a.d < b.d ? -1 : 1);
-  bodyLogDate = null; save(); render(); toast('Weigh-in saved.');
+  bodyLogDate = null; save(); render(); if (!phasePop()) toast('Weigh-in saved.');
 }
 
 /* ---------- form videos play inside the app (YouTube privacy mode, no autoplay of other videos) ---------- */
@@ -3299,7 +3371,7 @@ const HELP = [
   ['Programs and templates', `<p>In <b>Program</b>, tap <b>Use</b> to switch programs; each program remembers its own week and day. <b>+ Add program</b> lists your own programs (HulkFit Plan A v2, Plan B v2, Bodybuilder 5/3/1, GreySkull) and well known programs (5/3/1 Boring But Big, First Set Last, GZCLP, PHUL and more) set up for your equipment. Your history and training maxes carry over.</p><p>Tap any exercise in a program to change how it is progressed: rep range, 5/3/1 wave, First Set Last, a fixed % of training max, last set AMRAP, warmups, weight step, order, or remove it. To change an exercise for one day only, use <b>Swap</b> on the Workout screen.</p>`],
   ['Plates and bars', `<p>Each barbell set shows the plates to load per side using only plates you own (Settings, Plates you own). Deadlifts and rows load as much bumper weight as fits, then steel. Each set keeps the plates already on the bar and adds to them, so you are not stripping the bar between sets. Cable exercises show the plates to stack on the pulley's loading pin, which starts at 0, per side or as a single stack (Settings, Pulley pin plates). The weight you log is the total. Tap the bar button on an exercise to change how it is loaded (barbell, hex, EZ, pulley pin, another bar weight, or no plates), for this workout only or always; suggested weights round to what you can load. Dumbbell weights round to 5 lb PowerBlock steps. Default bar weights are in Settings.</p>`],
   ['Info buttons', `<p>Tap the small <b>i</b> next to any section for what it means and how it is worked out. Anything with an orange border, an underline, a ▾ or a › can be tapped.</p>`],
-  ['Body tab', `<p>Log your morning weight (and body fat from your scale if you like). The trend line smooths out water swings. Pick a phase (cut, maintain, lean gain, recomp) and the app shows if you are on pace, your real maintenance calories after about 2 weeks, training and rest day calorie targets, and an abs weight range estimate. Weekly Cronometer averages make the calorie estimate sharper. <b>Weekly averages</b> lists every week you saved, lets you edit or delete it, and says whether it counts toward your maintenance estimate (up to 21 days ending at your last weigh-in). <b>Import file</b> reads Arboleaf's Excel export, a Cronometer daily nutrition or biometrics export, or any CSV or Excel file with dates and weights, and shows a preview before adding anything. Readings from noon on are skipped unless you turn that off. A weekly waist measurement is optional but the best check on fat loss.</p><p><b>Eating out</b> (right under the weigh-in on the Body tab) is your restaurant guide for Frisco and Plano. Tap <b>Find a meal</b> for top picks: <b>Best meals</b> are complete tested orders, <b>Best single items</b> are one item to build around. Set a fat limit and a price (Any, Under $12, Under $18). Search a place or food (every word you type must match, and plurals work, so tacos finds taco), or open a restaurant for its tested meals, tips and everything on file. Each item shows four tiles: calories, protein, fat and carbs, each with its share of today (training or rest day). Fat turns gold when one meal uses over 40% of your 65 g. <b>Lean score</b> = grams of protein ÷ calories × 100, so a 350 kcal wrap with 42 g protein scores 12.0. 10 or more is very lean, 7 to 10 is good, under 7 means more of the calories come from fat or carbs. Tap an item for exactly what to order, what it comes with, whether sauce is counted, its Lean score math, what pairs well and the source. Each item also shows an estimated cost before tax and tip, as $ (about $10 or less), $$ (up to about $18) or $$$ (more), with the dollar range; sort by <b>Lowest cost</b> to see the cheapest first. Orders with double meat or two entrees cost more, and the estimate includes that. <b>Map</b> on a restaurant (or <b>Where</b> in an item's details) opens Maps for the nearest one to Main &amp; Preston, Frisco. Tap ☆ to keep a food in Favorites at the top of Find a meal. It updates every week and works offline once loaded.</p>`],
+  ['Body tab', `<p>Log your morning weight (and body fat from your scale if you like). The trend line smooths out water swings. Pick a phase (cut, maintain, lean gain, recomp) and the app shows if you are on pace, your real maintenance calories after about 2 weeks, training and rest day calorie targets, and an abs weight range estimate. Weekly Cronometer averages make the calorie estimate sharper. <b>Weekly averages</b> lists every week you saved, lets you edit or delete it, and says whether it counts toward your maintenance estimate (up to 21 days ending at your last weigh-in). <b>Import file</b> reads Arboleaf's Excel export, a Cronometer daily nutrition or biometrics export, or any CSV or Excel file with dates and weights, and shows a preview before adding anything. Readings from noon on are skipped unless you turn that off. A weekly waist measurement is optional but the best check on fat loss.</p><p><b>Eating out</b> (right under the weigh-in on the Body tab) is your restaurant guide for Frisco and Plano. Tap <b>Find a meal</b> for top picks: <b>Best meals</b> are complete tested orders, <b>Best single items</b> are one item to build around. Set a fat limit and a price (Any, Under $12, Under $18). Search a place or food (every word you type must match, and plurals work, so tacos finds taco), or open a restaurant for its tested meals, tips and everything on file. Each item shows four tiles: calories, protein, fat and carbs, each with its share of today (training or rest day). Fat turns gold when one meal uses over 40% of your 65 g. <b>Lean score</b> = grams of protein ÷ calories × 100, so a 350 kcal wrap with 42 g protein scores 12.0. 10 or more is very lean, 7 to 10 is good, under 7 means more of the calories come from fat or carbs. Tap an item for exactly what to order, what it comes with, whether sauce is counted, its Lean score math, what pairs well and the source. Each item also shows an estimated cost before tax and tip, as $ (about $10 or less), $$ (up to about $18) or $$$ (more), with the dollar range; sort by <b>Lowest cost</b> to see the cheapest first. Orders with double meat or two entrees cost more, and the estimate includes that. <b>Map</b> on a restaurant (or <b>Where</b> in an item's details) opens Maps for the nearest one to Main &amp; Preston, Frisco. Tap ☆ to keep a food in Favorites at the top of Find a meal. It updates every week and works offline once loaded.</p><p><b>Phase alerts</b>: the app tells you when to change phase. It pops up when you open the app or save a weigh-in, and stays as a banner on the Workout screen until you answer it. It needs a phase, and body fat % to know your abs range. <b>Next alert</b> on the Body tab shows what it is waiting for.</p>`],
   ['Form videos', `<p>Open an exercise (tap its name) and tap <b>Watch form video</b>; it plays inside the app. If YouTube asks you to sign in or prove you are not a bot, tap <b>Open in the YouTube app</b> instead. If it has none yet, tap <b>Find a form video on YouTube</b>; when you find a good one, copy its link, tap <b>Edit exercise</b> and paste it so it is saved.</p>`],
   ['Backup, restore and merge', `<p>Everything is stored on this phone only. <b>Settings, Back up now</b> saves a file you can keep in Google Drive. The app reminds you when workouts are not backed up. <b>Restore</b> asks whether to <b>Merge</b> (adds anything new, never removes) or <b>Replace</b> (wipes this phone and uses the file). Use Merge unless you are moving to a new phone.</p><p>After each workout the app asks to back up; pick Google Drive in the share menu. ${webOrApp(`Clearing Chrome's <b>Cookies and site data</b> deletes your workouts, so when clearing Chrome tick only <b>Cached images and files</b>.`, 'Removing the app deletes your workouts, so back up first.')} If the app ever cannot read your data, it says so and saves nothing until you choose what to do.</p>`],
   ['Updates', `<p>Tap <b>Check for updates</b> in Settings. ${webOrApp('If a newer version is online, the app updates and reloads; your data is not touched.', 'If there is a newer version, the app downloads it and Android asks if you want to update; your data is not touched. The first time, Android also asks you to allow installs from this app.')} You need internet for this, but workouts work fully offline.</p>`],
@@ -3650,6 +3722,7 @@ const actions = {
   bwDel: el => { if (!confirm('Delete the weigh-in on ' + el.dataset.d + '?')) return; guard.allow = true; S.body.weights = S.body.weights.filter(w => w.d !== el.dataset.d); save(); render(); },
   bwAll: () => { bodyShowAll = true; render(); },
   phaseSet: () => phaseSheet(),
+  phaseAlert: () => phaseAlertSheet(),
   targetsEdit: () => targetsSheet(),
   intakeAdd: () => {
     const n = dnum(todayStr()), mon = n - ((new Date(n * DAY + DAY / 2).getUTCDay() + 6) % 7) - 7;
@@ -3839,7 +3912,7 @@ document.addEventListener('change', e => {
 window.addEventListener('pagehide', () => { if (S) save(true); });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') { if (S) save(true); }
-  else { tickRest(); if (rest.missed) { rest.missed = false; if (rest.notified) toast('Rest done. Next set.'); else restDone(); restShowDone(); restPulse(); } else if (rest.end) restPulse(); clearRestNote(); if (S && S.live) keepAwake(true); }
+  else { tickRest(); if (rest.missed) { rest.missed = false; if (rest.notified) toast('Rest done. Next set.'); else restDone(); restShowDone(); restPulse(); } else if (rest.end) restPulse(); clearRestNote(); if (S && S.live) keepAwake(true); if (S) phasePop(); }
 });
 
 /* ---------- boot ---------- */
@@ -3857,6 +3930,7 @@ async function boot() {
   render();
   if (copy) save(true);
   if (PHONE) PHONE.running().then(r => { if (r && S.live && !rest.end) resumeRest(r); });
+  phasePop();
   if (navigator.storage && navigator.storage.persist) {
     try { const p = await navigator.storage.persist(); const el = $('#persistInfo'); if (el && p) el.textContent = 'Storage is protected from automatic clearing. Still keep a backup file somewhere safe.'; } catch (e) {}
   }
