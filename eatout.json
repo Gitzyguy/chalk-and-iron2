@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated": "2026-12-31",
- "sheetRevision": 121,
+ "updated": "2027-01-02",
+ "sheetRevision": 122,
  "targets": {
   "protein": 200,
   "fat": 65
@@ -2487,6 +2487,19 @@
    "tip": "Order All Kale The Caesar with wood grilled chicken and the vinaigrette on the side.",
    "source": "https://www.whiskeycake.com/menu/plano_tx/dinner",
    "style": "Sit-down",
+   "when": [
+    "Lunch",
+    "Dinner"
+   ]
+  },
+  {
+   "name": "Lucky House",
+   "type": "Usual",
+   "data": "Estimate",
+   "avoid": "General Tso's, Orange Peel, Sesame and Sweet and Sour Chicken (fried and sweet), Cream Pecan Shrimp, Asian Pecan (battered), Crab Rangoon, fried rice and lo mein.",
+   "tip": "Ask for light oil and sauce on the side. Every signature dish comes with steamed rice, so skip it or measure it. The restaurant publishes no nutrition, so every number here is an estimate.",
+   "source": "https://www.luckyhouseplano.com/menu",
+   "style": "Fast casual",
    "when": [
     "Lunch",
     "Dinner"
@@ -13203,6 +13216,96 @@
    "verified": "No",
    "sauce": "None",
    "comes": "Not listed by the source."
+  },
+  {
+   "type": "Asian",
+   "restaurant": "Lucky House",
+   "item": "Moo Goo Gai Pan (whole order)",
+   "order": "Say \"D7, Moo Goo Gai Pan with chicken, light oil, sauce on the side\". The menu lists only the vegetables, but it comes with chicken. Steamed rice comes with it and is not counted (1 cup adds 205 kcal and 45 g carbs).",
+   "kcal": 525,
+   "p": 65,
+   "f": 19,
+   "c": 22,
+   "cost": "$13",
+   "data": "Estimate",
+   "source": "https://www.luckyhouseplano.com/menu",
+   "notes": "Estimate: Lucky House publishes no nutrition. Worked out from a weighed order (536 g, about 200 g of it chicken) with USDA chicken breast; the oil in the sauce is a guess.",
+   "checked": "2027-01-02",
+   "verified": "No",
+   "sauce": "Yes",
+   "comes": "Chicken, mushroom, snow peas, carrot, zucchini and celery (from luckyhouseplano.com, 2027-01-02)."
+  },
+  {
+   "type": "Asian",
+   "restaurant": "Lucky House",
+   "item": "Broccoli Chicken (whole order)",
+   "order": "Say \"D2, Broccoli with chicken, light oil, sauce on the side\". Steamed rice comes with it and is not counted (1 cup adds 205 kcal and 45 g carbs).",
+   "kcal": 500,
+   "p": 58,
+   "f": 14,
+   "c": 40,
+   "cost": "$13",
+   "data": "Estimate",
+   "source": "https://www.luckyhouseplano.com/menu",
+   "notes": "Estimate: Lucky House publishes no nutrition. Uses P.F. Chang's gluten-free Chicken With Broccoli, whole plate, as listed by Nutritionix. Portions and oil will differ.",
+   "checked": "2027-01-02",
+   "verified": "No",
+   "sauce": "Yes",
+   "comes": "Chicken and broccoli (from luckyhouseplano.com, 2027-01-02)."
+  },
+  {
+   "type": "Asian",
+   "restaurant": "Lucky House",
+   "item": "Hibachi Chicken (chicken only)",
+   "order": "Say \"H1, Hibachi Chicken, light oil, no butter, steamed rice, sauce on the side\". Numbers are the chicken only. Steamed rice comes with it and is not counted (1 cup adds 205 kcal and 45 g carbs).",
+   "kcal": 280,
+   "p": 44,
+   "f": 11,
+   "c": 1,
+   "cost": "$14",
+   "data": "Estimate",
+   "source": "https://www.luckyhouseplano.com/menu",
+   "notes": "Estimate: Lucky House publishes no nutrition. Uses Benihana's Hibachi Chicken as listed by Nutritionix. Portion will differ.",
+   "checked": "2027-01-02",
+   "verified": "No",
+   "sauce": "No",
+   "comes": "Steamed rice; brown or fried rice costs 99 cents more (from luckyhouseplano.com, 2027-01-02)."
+  },
+  {
+   "type": "Asian",
+   "restaurant": "Lucky House",
+   "item": "Mongolian Beef (half the order)",
+   "order": "Say \"D10, Mongolian with beef, sauce on the side\", eat half and take the rest home. For a leaner plate say \"with chicken\". Steamed rice comes with it and is not counted (1 cup adds 205 kcal and 45 g carbs).",
+   "kcal": 385,
+   "p": 30,
+   "f": 21,
+   "c": 20,
+   "cost": "$14",
+   "data": "Estimate",
+   "source": "https://www.luckyhouseplano.com/menu",
+   "notes": "Estimate: Lucky House publishes no nutrition. Uses half of P.F. Chang's Mongolian Beef (770 kcal, 59 g protein, 42 g fat, 39 g carbs) as listed by CalorieKing. Portions and oil will differ.",
+   "checked": "2027-01-02",
+   "verified": "No",
+   "sauce": "Yes",
+   "comes": "Beef stir-fried with scallion and onion in a sweet garlic sauce; marked spicy (from luckyhouseplano.com, 2027-01-02)."
+  },
+  {
+   "type": "Sides, add-ons & drinks",
+   "restaurant": "Lucky House",
+   "item": "Steamed white rice (1 cup)",
+   "order": "It comes with the signature dishes and hibachi plates. Say \"steamed rice\", not fried rice. Measure 1 cup.",
+   "kcal": 205,
+   "p": 4,
+   "f": 0.5,
+   "c": 45,
+   "cost": "$0-1",
+   "data": "Estimate",
+   "source": "https://www.luckyhouseplano.com/menu",
+   "notes": "Estimate from USDA cooked white rice.",
+   "checked": "2027-01-02",
+   "verified": "No",
+   "sauce": "None",
+   "comes": "Comes with signature dishes and hibachi plates; brown or fried rice costs 99 cents more (from luckyhouseplano.com, 2027-01-02)."
   }
  ],
  "meals": [
@@ -16767,6 +16870,32 @@
    "data": "Third-party",
    "notes": "Built from the guide items: Grilled Chicken Salad. Dressing not counted.",
    "how": "Say \"Grilled Chicken Salad\" and ask for fat-free Italian dressing on the side (dressing is not counted). Say no to a biscuit, fries and other dressings."
+  },
+  {
+   "restaurant": "Lucky House",
+   "rank": "1",
+   "order": "Moo Goo Gai Pan, the whole order, no rice.",
+   "kcal": 525,
+   "p": 65,
+   "f": 19,
+   "c": 22,
+   "cost": "$13",
+   "data": "Estimate",
+   "notes": "Built from the guide item: Moo Goo Gai Pan (whole order). Rice not counted. Estimate.",
+   "how": "Say \"D7, Moo Goo Gai Pan with chicken, light oil, sauce on the side\". The menu lists only the vegetables, but it comes with chicken. Skip the rice that comes with it: 1 cup adds 205 kcal."
+  },
+  {
+   "restaurant": "Lucky House",
+   "rank": "2",
+   "order": "Hibachi Chicken + 1 cup steamed rice.",
+   "kcal": 485,
+   "p": 48,
+   "f": 11.5,
+   "c": 46,
+   "cost": "$14",
+   "data": "Estimate",
+   "notes": "Built from the guide items: Hibachi Chicken (chicken only), Steamed white rice (1 cup). Vegetables and sauce not counted. Estimate.",
+   "how": "Say \"H1, Hibachi Chicken, light oil, no butter, steamed rice, sauce on the side\". Measure 1 cup of the rice. Any sauce is extra."
   }
  ],
  "renamed": {
