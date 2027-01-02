@@ -2,7 +2,7 @@
 
 A workout tracker for 5/3/1 and other strength programs. It works offline and keeps all your data on your phone. There are two ways to use it, with the same screens: as a web app, or as an [Android app](#android-app).
 
-Version 3.18.0
+Version 3.19.0
 
 ## What it does
 
@@ -110,6 +110,13 @@ The same app, installed like any other. It does what a web app cannot do on Andr
 | No beep in the Android app | It uses the media volume. The app says so when that is off. |
 
 ## Version history
+
+- **3.19.0**
+  - Phase alerts: the app now tells you when to stop cutting, hold, or gain. It pops up when you open the app or save a weigh-in, and stays as a banner on the Workout screen until you answer it. Before, this was only a line at the bottom of the Body tab.
+  - Body tab, **Next alert** shows what the app is waiting for, and says so if body fat % or a phase is missing.
+  - Saving the same phase again (to change the cut pace, for example) no longer restarts its week count.
+  - Body tab, Phases: each phase now has **Edit** (type, pace and start date) and **✕** to delete it.
+  - The 12 week advice now matches the studies: a break makes a cut easier, it does not add fat loss or strength.
 
 - **3.18.0**
   - Android app: the same app, installed like any other. The rest timer beeps on time with the screen off or another app open and shows the countdown and the next set in the notifications. The backup folder is picked once and never asks again. New versions come from **Check for updates**.
