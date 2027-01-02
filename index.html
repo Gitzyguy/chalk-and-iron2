@@ -3086,7 +3086,7 @@ function viewBody() {
     const ps = B.phases;
     for (let i = ps.length - 1; i >= 0; i--) {
       const p = ps[i], end = i === ps.length - 1 ? 'now' : fmtShort(dts(ps[i + 1].start));
-      h += `<div class="it"><span style="width:10px;height:10px;border-radius:50%;background:${PHASES[p.type].color};flex-shrink:0"></span><div class="grow"><div class="t">${PHASES[p.type].name}${p.type === 'cut' ? ' · ' + esc(CUT_PACE[p.pace || 0.005] || '') : ''}</div><div class="s">${esc(fmtShort(dts(p.start)))} to ${esc(end)}</div></div></div>`;
+      h += `<div class="it"><span style="width:10px;height:10px;border-radius:50%;background:${PHASES[p.type].color};flex-shrink:0"></span><div class="grow"><div class="t">${PHASES[p.type].name}${p.type === 'cut' ? ' · ' + esc(CUT_PACE[p.pace || 0.005] || '') : ''}</div><div class="s">${esc(fmtShort(dts(p.start)))} to ${esc(end)}</div></div><button class="btn sm" data-act="phaseEdit" data-i="${i}">Edit</button><button class="ib" data-act="phaseDel" data-i="${i}" aria-label="delete">✕</button></div>`;
     }
     h += `</div><button class="btn block" data-act="phaseSet">Change phase</button>`;
   }
@@ -3125,16 +3125,17 @@ function bodyChart(tr) {
 }
 
 /* ---------- Body sheets ---------- */
-function phaseSheet(pick) {
-  const cur = currentPhase() || {};
+/* ed = the phase being edited, from the list on the Body tab; without it, Save starts a new phase. */
+function phaseSheet(pick, ed) {
+  const cur = ed || currentPhase() || {};
   let type = pick || cur.type || 'cut', pace = cur.pace || 0.005;
   const draw = bg => {
     bg.querySelector('#phBody').innerHTML = `<div class="chips">${Object.entries(PHASES).map(([k, v]) => `<button class="chip ${k === type ? 'on' : ''}" data-ph="${k}">${v.name}</button>`).join('')}</div>
       <p class="sub">${esc(PHASES[type].desc)}</p>
       ${type === 'cut' ? `<div class="field"><label>Pace</label><div class="chips">${Object.entries(CUT_PACE).map(([k, v]) => `<button class="chip ${+k === pace ? 'on' : ''}" data-pace="${k}">${v}</button>`).join('')}</div></div>` : ''}`;
   };
-  sheet(`<div class="hd"><h2>Phase</h2><button class="x" data-act="close">✕</button></div><div id="phBody"></div>
-    <div class="field mt"><label>Started on</label><input type="date" id="phStart" value="${todayStr()}" max="${todayStr()}"></div>
+  sheet(`<div class="hd"><h2>${ed ? 'Edit phase' : 'Phase'}</h2><button class="x" data-act="close">✕</button></div><div id="phBody"></div>
+    <div class="field mt"><label>Started on</label><input type="date" id="phStart" value="${ed ? esc(ed.start) : todayStr()}" max="${todayStr()}"></div>
     <button class="btn primary block" id="phGo">Save phase</button>`, bg => {
     draw(bg);
     bg.addEventListener('click', e => {
@@ -3143,9 +3144,15 @@ function phaseSheet(pick) {
       if (e.target.id === 'phGo') {
         const start = bg.querySelector('#phStart').value || todayStr();
         const ph = S.body.phases;
-        while (ph.length && ph[ph.length - 1].start >= start) ph.pop();
-        ph.push({type, start, pace:type === 'cut' ? pace : null});
-        save(); closeSheet(bg); render(); toast(PHASES[type].name + ' phase set.');
+        const next = {type, start, pace:type === 'cut' ? pace : null};
+        if (ed) {
+          if (ph.some(x => x !== ed && x.start === start)) return toast('Another phase already starts that day.');
+          Object.assign(ed, next); ph.sort((a, b) => a.start < b.start ? -1 : 1);
+        } else {
+          while (ph.length && ph[ph.length - 1].start >= start) ph.pop();
+          ph.push(next);
+        }
+        save(); closeSheet(bg); render(); toast(PHASES[type].name + (ed ? ' phase updated.' : ' phase set.'));
       }
     });
   });
@@ -3722,6 +3729,13 @@ const actions = {
   bwDel: el => { if (!confirm('Delete the weigh-in on ' + el.dataset.d + '?')) return; guard.allow = true; S.body.weights = S.body.weights.filter(w => w.d !== el.dataset.d); save(); render(); },
   bwAll: () => { bodyShowAll = true; render(); },
   phaseSet: () => phaseSheet(),
+  phaseEdit: el => { const p = S.body.phases[+el.dataset.i]; if (p) phaseSheet(null, p); },
+  phaseDel: el => {
+    const a = S.body.phases, i = +el.dataset.i, p = a[i]; if (!p) return;
+    const what = i > 0 ? ' The ' + PHASES[a[i - 1].type].name + ' phase before it will run on.' : '';
+    if (!confirm('Delete the ' + PHASES[p.type].name + ' phase that started ' + fmtShort(dts(p.start)) + '?' + what)) return;
+    guard.allow = true; a.splice(i, 1); save(); render();
+  },
   phaseAlert: () => phaseAlertSheet(),
   targetsEdit: () => targetsSheet(),
   intakeAdd: () => {

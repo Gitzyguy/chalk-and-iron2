@@ -59,6 +59,25 @@ let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' 
   await p.fill('#bwLb', '171'); await p.fill('#bwBf', '12'); await p.click('[data-act=bwSave]'); await p.waitForTimeout(500);
   ok(/you reached your abs range/.test(await pop()), 'pops up right after the weigh-in that gets you there');
   await p.screenshot({path: require('os').tmpdir() + '/s319_alert.png'});
+  // phases on the Body tab can be edited and deleted
+  const ph = () => p.evaluate(() => CI.state.body.phases.map(x => x.type + ' ' + (dnum(todayStr()) - dnum(x.start)) / 7).join(', '));
+  const ago13 = () => p.evaluate(() => dstr(dnum(todayStr()) - 13 * 7));
+  await set([['cut', 10], ['cut', 4]], 200, 195, 22); await load(); await body();
+  await p.click('[data-act=phaseEdit][data-i="0"]'); await p.waitForTimeout(300);
+  await p.fill('#phStart', await ago13()); await p.click('#phGo'); await p.waitForTimeout(400);
+  ok(await ph() === 'cut 13, cut 4', 'editing the older phase moves its start and keeps the newer one (' + await ph() + ')');
+  ok(/cut · week 14/i.test(await body()), 'the week count follows the new start');
+  await p.click('[data-act=phaseEdit][data-i="1"]'); await p.waitForTimeout(300);
+  await p.fill('#phStart', await ago13()); await p.click('#phGo'); await p.waitForTimeout(300);
+  ok(await ph() === 'cut 13, cut 4', 'two phases cannot start on the same day');
+  await p.click('.sheet-bg [data-act=close]'); await p.waitForTimeout(400);
+  await (await p.$('[data-act=phaseDel]')).scrollIntoViewIfNeeded(); await p.screenshot({path: require('os').tmpdir() + '/s319_phases.png'});
+  await p.click('[data-act=phaseDel][data-i="1"]'); await p.waitForTimeout(300);
+  ok(await ph() === 'cut 13', 'a phase can be deleted');
+  await load(); ok(await ph() === 'cut 13' && /^13 weeks of cutting/.test(await pop()), 'it stays deleted, and the 12 week alert pops up');
+  await p.click('#paDone'); await p.waitForTimeout(400); await body();
+  await p.click('[data-act=phaseDel][data-i="0"]'); await p.waitForTimeout(300);
+  ok(await ph() === '' && await p.$('[data-act=phaseSet]') !== null, 'with every phase deleted you can still set one');
   ok(!errs.length, 'no page errors ' + errs.join(' | '));
   await b.close(); srv.close(); process.exit(fails ? 1 : 0);
 })();

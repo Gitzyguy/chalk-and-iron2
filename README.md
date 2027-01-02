@@ -115,6 +115,7 @@ The same app, installed like any other. It does what a web app cannot do on Andr
   - Phase alerts: the app now tells you when to stop cutting, hold, or gain. It pops up when you open the app or save a weigh-in, and stays as a banner on the Workout screen until you answer it. Before, this was only a line at the bottom of the Body tab.
   - Body tab, **Next alert** shows what the app is waiting for, and says so if body fat % or a phase is missing.
   - Saving the same phase again (to change the cut pace, for example) no longer restarts its week count.
+  - Body tab, Phases: each phase now has **Edit** (type, pace and start date) and **✕** to delete it.
   - The 12 week advice now matches the studies: a break makes a cut easier, it does not add fat loss or strength.
 
 - **3.18.0**
